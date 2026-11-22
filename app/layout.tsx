@@ -1,44 +1,47 @@
 import type { Metadata } from "next";
+import { DM_Sans, Geist_Mono } from "next/font/google";
 import Script from "next/script";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
+import { SiteHeader } from "@/components/site/site-header";
 import { ScrollProgress } from "@/registry/flick/scroll-progress";
 import { Toaster } from "@/registry/flick/toast";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const dmSans = DM_Sans({
   subsets: ["latin"],
+  variable: "--font-dm-sans",
 });
 
 const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
   subsets: ["latin"],
+  variable: "--font-geist-mono",
 });
 
 const THEME_SCRIPT =
   "try{var t=localStorage.getItem('flick-theme');if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')}catch(e){}";
 
 export const metadata: Metadata = {
+  description:
+    "Pre-styled, animated React components you copy into your project with one command.",
   title: "Flick UI",
-  description: "Animated micro-interactions you can copy into any project.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
-  return (
-    <html
-      suppressHydrationWarning
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">
-        <Script id="flick-theme" strategy="beforeInteractive">
-          {THEME_SCRIPT}
-        </Script>
-        <ScrollProgress />
-        {children}
-        <Toaster />
-      </body>
-    </html>
-  );
-}
+const RootLayout = ({ children }: { children: React.ReactNode }) => (
+  <html
+    className={`${dmSans.variable} ${geistMono.variable} h-full antialiased`}
+    lang="en"
+    suppressHydrationWarning
+  >
+    <body className="flex min-h-full flex-col">
+      <Script id="flick-theme" strategy="beforeInteractive">
+        {THEME_SCRIPT}
+      </Script>
+      <ScrollProgress />
+      <SiteHeader />
+      {children}
+      <Toaster />
+    </body>
+  </html>
+);
+
+export default RootLayout;

@@ -1,87 +1,87 @@
 [
   {
-    "slug": "magnetic-button",
-    "title": "Magnetic Button",
-    "description": "A button that gently follows the cursor with a spring.",
-    "category": "Buttons & toggles"
+    "slug": "slide-to-confirm",
+    "title": "Slide to Confirm",
+    "description": "A draggable handle that fills the track. Release past the end to confirm.",
+    "category": "Controls"
   },
   {
-    "slug": "ripple-button",
-    "title": "Ripple Button",
-    "description": "Click ripple that expands from the pointer position.",
-    "category": "Buttons & toggles"
+    "slug": "knob",
+    "title": "Knob",
+    "description": "A rotary control. Drag up or down, scroll, or use the arrow keys.",
+    "category": "Controls"
   },
   {
-    "slug": "animated-switch",
-    "title": "Animated Switch",
-    "description": "Spring-physics toggle that stretches while pressed.",
-    "category": "Buttons & toggles"
+    "slug": "ruler-picker",
+    "title": "Ruler Picker",
+    "description": "A ruler you drag. It snaps to whole values and reads out the number.",
+    "category": "Controls"
   },
   {
-    "slug": "like-button",
-    "title": "Like Button",
-    "description": "Heart with a pop and particle burst.",
-    "category": "Buttons & toggles"
+    "slug": "directional-button",
+    "title": "Directional Button",
+    "description": "The fill slides in from the side the pointer entered, and out the side it leaves.",
+    "category": "Controls"
   },
   {
-    "slug": "copy-button",
-    "title": "Copy Button",
-    "description": "Copy to clipboard with an icon morph to a check.",
-    "category": "Buttons & toggles"
+    "slug": "key-cap",
+    "title": "Key Cap",
+    "description": "A 3D keyboard key that presses down for real, on click or on its actual key.",
+    "category": "Controls"
   },
   {
-    "slug": "floating-input",
-    "title": "Floating Input",
-    "description": "Input with a floating label and animated focus ring.",
-    "category": "Inputs & forms"
+    "slug": "dynamic-island",
+    "title": "Dynamic Island",
+    "description": "A pill that morphs its size and content between states.",
+    "category": "Surfaces"
   },
   {
-    "slug": "animated-checkbox",
-    "title": "Animated Checkbox",
-    "description": "Checkbox whose tick draws itself.",
-    "category": "Inputs & forms"
+    "slug": "morph-dialog",
+    "title": "Morph Dialog",
+    "description": "A button that expands into a dialog, then collapses back.",
+    "category": "Surfaces"
   },
   {
-    "slug": "otp-input",
-    "title": "OTP Input",
-    "description": "One-time code input with paste support and popping digits.",
-    "category": "Inputs & forms"
+    "slug": "radial-menu",
+    "title": "Radial Menu",
+    "description": "A button that fans its actions out along an arc.",
+    "category": "Surfaces"
   },
   {
-    "slug": "tilt-card",
-    "title": "Tilt Card",
-    "description": "3D tilt card with a moving glare.",
-    "category": "Cards & hover"
+    "slug": "peel-card",
+    "title": "Peel Card",
+    "description": "A card with a page-curl corner that peels back on hover or focus.",
+    "category": "Surfaces"
   },
   {
-    "slug": "spotlight-card",
-    "title": "Spotlight Card",
-    "description": "Card with a glow and border that follow the cursor.",
-    "category": "Cards & hover"
+    "slug": "odometer",
+    "title": "Odometer",
+    "description": "Digits that roll like a mechanical counter.",
+    "category": "Data & media"
   },
   {
-    "slug": "animated-tabs",
-    "title": "Animated Tabs",
-    "description": "Tabs with a sliding pill and keyboard support.",
-    "category": "Cards & hover"
+    "slug": "avatar-fan",
+    "title": "Avatar Fan",
+    "description": "Overlapping avatars that spread apart on hover, with a name tooltip.",
+    "category": "Data & media"
   },
   {
-    "slug": "animated-counter",
-    "title": "Animated Counter",
-    "description": "Number that springs up to its value when scrolled into view.",
-    "category": "Feedback & loaders"
+    "slug": "loupe",
+    "title": "Loupe",
+    "description": "A magnifying lens that follows the pointer over an image.",
+    "category": "Data & media"
   },
   {
-    "slug": "shimmer-skeleton",
-    "title": "Shimmer Skeleton",
-    "description": "Loading placeholder with a sweeping shimmer.",
-    "category": "Feedback & loaders"
+    "slug": "swipe-deck",
+    "title": "Swipe Deck",
+    "description": "A stack of cards. Drag the top one away, or use the arrow keys.",
+    "category": "Motion"
   },
   {
-    "slug": "stateful-button",
-    "title": "Stateful Button",
-    "description": "Button that morphs idle, loading, success and error.",
-    "category": "Feedback & loaders"
+    "slug": "scroll-velocity-text",
+    "title": "Scroll Velocity Text",
+    "description": "A text ticker that speeds up, reverses and skews with scroll velocity.",
+    "category": "Motion"
   },
   {
     "slug": "toast",

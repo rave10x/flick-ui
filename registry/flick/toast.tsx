@@ -77,13 +77,13 @@ export const toast = Object.assign(show, {
 });
 
 const ICONS = {
-  default: <InfoIcon className="size-5 text-sky-500" />,
+  default: <InfoIcon className="size-5 text-blue-500" />,
   error: <XCircleIcon className="size-5 text-rose-500" />,
   success: <CheckCircle2Icon className="size-5 text-emerald-500" />,
 } satisfies Record<ToastType, React.ReactNode>;
 
 const BAR_COLORS = {
-  default: "bg-sky-500",
+  default: "bg-blue-500",
   error: "bg-rose-500",
   success: "bg-emerald-500",
 } satisfies Record<ToastType, string>;

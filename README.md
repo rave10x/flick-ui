@@ -1,8 +1,16 @@
 # Flick UI
 
-A personal library of animated micro-interactions. shadcn-style registry: copy any component into your project and own the code.
+Pre-styled, animated React components you copy into your project. A shadcn-style registry built with Next.js, Tailwind CSS and [Motion](https://motion.dev). Each component is one file you own and can edit.
 
-Built with Next.js, Tailwind CSS and [Motion](https://motion.dev).
+Design: Blueprint palette (deep navy, one blue accent), DM Sans + Geist Mono, spring physics.
+
+## Components
+
+- **Controls:** slide-to-confirm, knob, ruler-picker, directional-button, key-cap
+- **Surfaces:** dynamic-island, morph-dialog, radial-menu, peel-card
+- **Data and media:** odometer, avatar-fan, loupe
+- **Motion:** swipe-deck, scroll-velocity-text
+- **Next.js kit:** toast, page-transition, scroll-progress
 
 ## Run the docs site
 
@@ -13,24 +21,16 @@ pnpm dev -p 3001
 
 ## Use a component in another project
 
-Build the registry, serve it, then add a component by URL:
-
 ```bash
 pnpm registry:build
-npx shadcn@latest add http://localhost:3001/r/magnetic-button.json
+npx shadcn@latest add http://localhost:3001/r/slide-to-confirm.json
 ```
 
-Once the site is deployed, replace the host with your own URL.
+When you deploy the site, set `NEXT_PUBLIC_REGISTRY_URL` to your domain so the install commands on the site point to it.
 
 ## Add a component
 
-1. Create `registry/flick/<name>.tsx` (self-contained, `"use client"`, respect `useReducedMotion`).
-2. Add an entry to `registry.json` and a demo to `app/page.tsx`.
-3. Run `pnpm registry:build`.
-
-## Components
-
-Buttons and toggles: magnetic-button, ripple-button, animated-switch, like-button, copy-button.
-Inputs and forms: floating-input, animated-checkbox, otp-input.
-Cards and hover: tilt-card, spotlight-card, animated-tabs.
-Feedback and loaders: animated-counter, shimmer-skeleton, stateful-button.
+1. Create `registry/flick/<name>.tsx`: self-contained, `"use client"`, honour reduced motion where it moves a lot.
+2. Add an entry to `registry.json` and `registry/meta.json`.
+3. Add a demo and usage snippet in `components/site/demos.tsx`.
+4. Run `pnpm registry:build`.

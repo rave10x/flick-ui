@@ -1,0 +1,285 @@
+import { ArrowRightIcon } from "lucide-react";
+import Link from "next/link";
+import type * as React from "react";
+
+import { IslandDemo } from "@/components/site/island-demo";
+import { OdometerDemo } from "@/components/site/odometer-demo";
+import { RadialDemo } from "@/components/site/radial-demo";
+import { ToastDemo } from "@/components/site/toast-demo";
+import { BLUEPRINT_SRC } from "@/lib/blueprint";
+import { AvatarFan } from "@/registry/flick/avatar-fan";
+import { DirectionalButton } from "@/registry/flick/directional-button";
+import { KeyCap } from "@/registry/flick/key-cap";
+import { Knob } from "@/registry/flick/knob";
+import { Loupe } from "@/registry/flick/loupe";
+import { MorphDialog } from "@/registry/flick/morph-dialog";
+import { PeelCard } from "@/registry/flick/peel-card";
+import { RulerPicker } from "@/registry/flick/ruler-picker";
+import { ScrollVelocityText } from "@/registry/flick/scroll-velocity-text";
+import { SlideToConfirm } from "@/registry/flick/slide-to-confirm";
+import { SwipeDeck } from "@/registry/flick/swipe-deck";
+
+export interface Demo {
+  bleed?: boolean;
+  node: React.ReactNode;
+  usage: string;
+}
+
+const PROJECTS = [
+  ["Northwind Redesign", "Brand system and web, 12 screens", "from-blue-600 to-sky-700"],
+  ["Harbor Analytics", "Dashboard for shipping data", "from-sky-600 to-teal-700"],
+  ["Atlas Mobile", "Travel companion for iOS", "from-slate-700 to-blue-800"],
+  ["Pulse Health", "Patient portal and booking", "from-blue-700 to-slate-800"],
+];
+
+const DeckCard = ({ title, note, tone }: { note: string; title: string; tone: string }) => (
+  <div className="flex size-full flex-col">
+    <div className={`h-28 bg-gradient-to-br ${tone}`} />
+    <div className="flex flex-1 flex-col justify-center gap-1 p-4">
+      <p className="font-semibold">{title}</p>
+      <p className="text-muted-foreground text-sm">{note}</p>
+    </div>
+  </div>
+);
+
+export const demos: Record<string, Demo> = {
+  "avatar-fan": {
+    node: (
+      <div className="pt-8">
+        <AvatarFan
+          people={[
+            { name: "Mira Okafor", role: "Design" },
+            { name: "Jon Reyes", role: "Engineering" },
+            { name: "Ana Ferreira", role: "Product" },
+            { name: "Sam Whitfield", role: "Data" },
+            { name: "Priya Nair", role: "Support" },
+          ]}
+        />
+      </div>
+    ),
+    usage: `import { AvatarFan } from "@/components/ui/avatar-fan";
+
+<AvatarFan
+  people={[
+    { name: "Mira Okafor", role: "Design" },
+    { name: "Jon Reyes", role: "Engineering" },
+  ]}
+/>`,
+  },
+  "directional-button": {
+    node: <DirectionalButton>Get started</DirectionalButton>,
+    usage: `import { DirectionalButton } from "@/components/ui/directional-button";
+
+<DirectionalButton onClick={() => console.log("clicked")}>
+  Get started
+</DirectionalButton>`,
+  },
+  "dynamic-island": {
+    node: <IslandDemo />,
+    usage: `import { DynamicIsland } from "@/components/ui/dynamic-island";
+
+const views = {
+  idle: { width: 128, height: 36, content: <span>Ready</span> },
+  timer: { width: 220, height: 52, content: <span>04:32</span> },
+};
+
+<DynamicIsland value={state} views={views} />`,
+  },
+  "key-cap": {
+    node: (
+      <div className="flex flex-col items-center gap-4">
+        <div className="flex gap-2">
+          <KeyCap keyName="Meta" label="⌘" />
+          <KeyCap keyName="k" label="K" />
+          <KeyCap keyName="Enter" label="Enter" span={2} />
+        </div>
+        <p className="text-muted-foreground text-sm">
+          Click the keys, or press them on your keyboard.
+        </p>
+      </div>
+    ),
+    usage: `import { KeyCap } from "@/components/ui/key-cap";
+
+<KeyCap keyName="k" label="K" onPress={() => openSearch()} />
+<KeyCap keyName="Enter" label="Enter" span={2} />`,
+  },
+  knob: {
+    node: <Knob label="Volume" />,
+    usage: `import { Knob } from "@/components/ui/knob";
+
+<Knob label="Volume" defaultValue={40} onValueChange={setVolume} />`,
+  },
+  loupe: {
+    node: <Loupe alt="Technical drawing of an assembly" className="w-full max-w-md" src={BLUEPRINT_SRC} />,
+    usage: `import { Loupe } from "@/components/ui/loupe";
+
+<Loupe src="/product.jpg" alt="Product photo" zoom={2.6} size={150} />`,
+  },
+  "morph-dialog": {
+    node: (
+      <MorphDialog
+        description="They will get an email with a link to join your workspace."
+        title="Invite a teammate"
+        trigger="Invite teammate"
+      >
+        <div className="flex flex-col gap-3">
+          <label className="text-sm font-medium" htmlFor="invite-email">
+            Email address
+          </label>
+          <input
+            className="bg-background h-11 rounded-xl border px-3.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            id="invite-email"
+            placeholder="name@company.com"
+            type="email"
+          />
+          <button
+            className="mt-1 h-11 cursor-pointer rounded-xl bg-blue-600 text-sm font-semibold text-white transition-colors hover:bg-blue-500"
+            type="button"
+          >
+            Send invite
+          </button>
+        </div>
+      </MorphDialog>
+    ),
+    usage: `import { MorphDialog } from "@/components/ui/morph-dialog";
+
+<MorphDialog
+  trigger="Invite teammate"
+  title="Invite a teammate"
+  description="They will get an email with a link to join."
+>
+  <form>...</form>
+</MorphDialog>`,
+  },
+  odometer: {
+    node: <OdometerDemo />,
+    usage: `import { Odometer } from "@/components/ui/odometer";
+
+<Odometer
+  value={12480.5}
+  format={{ style: "currency", currency: "USD" }}
+  className="text-5xl font-semibold"
+/>`,
+  },
+  "page-transition": {
+    node: (
+      <Link
+        className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-500"
+        href="/components/scroll-progress"
+      >
+        Go to another page
+        <ArrowRightIcon className="size-4" />
+      </Link>
+    ),
+    usage: `// app/template.tsx
+import { PageTransition } from "@/components/ui/page-transition";
+
+export default function Template({ children }: { children: React.ReactNode }) {
+  return <PageTransition>{children}</PageTransition>;
+}`,
+  },
+  "peel-card": {
+    node: (
+      <PeelCard
+        reveal={
+          <div>
+            <p className="text-lg font-semibold">Pro plan, 20% off</p>
+            <p className="text-sm text-white/80">Ends Friday</p>
+          </div>
+        }
+      >
+        <p className="font-semibold">Team workspace</p>
+        <p className="text-muted-foreground mt-1 text-sm">
+          Hover the bottom corner to peel it back.
+        </p>
+      </PeelCard>
+    ),
+    usage: `import { PeelCard } from "@/components/ui/peel-card";
+
+<PeelCard reveal={<p>Pro plan, 20% off</p>}>
+  <p>Team workspace</p>
+</PeelCard>`,
+  },
+  "radial-menu": {
+    node: <RadialDemo />,
+    usage: `import { RadialMenu } from "@/components/ui/radial-menu";
+
+<RadialMenu
+  items={[
+    { icon: <PencilIcon />, label: "Edit", onSelect: edit },
+    { icon: <ShareIcon />, label: "Share", onSelect: share },
+  ]}
+/>`,
+  },
+  "ruler-picker": {
+    node: <RulerPicker defaultValue={64} max={120} min={30} unit="kg" />,
+    usage: `import { RulerPicker } from "@/components/ui/ruler-picker";
+
+<RulerPicker min={30} max={120} defaultValue={64} unit="kg" onValueChange={setWeight} />`,
+  },
+  "scroll-progress": {
+    node: (
+      <p className="text-muted-foreground max-w-xs text-center text-sm">
+        Look at the very top of this page while you scroll.
+      </p>
+    ),
+    usage: `// app/layout.tsx
+import { ScrollProgress } from "@/components/ui/scroll-progress";
+
+<body>
+  <ScrollProgress />
+  {children}
+</body>`,
+  },
+  "scroll-velocity-text": {
+    bleed: true,
+    node: (
+      <div className="w-full py-10">
+        <ScrollVelocityText className="text-5xl font-bold tracking-tight">
+          Scroll this page, faster, slower
+        </ScrollVelocityText>
+      </div>
+    ),
+    usage: `import { ScrollVelocityText } from "@/components/ui/scroll-velocity-text";
+
+<ScrollVelocityText baseVelocity={-4} className="text-5xl font-bold">
+  Scroll this page
+</ScrollVelocityText>`,
+  },
+  "slide-to-confirm": {
+    node: <SlideToConfirm />,
+    usage: `import { SlideToConfirm } from "@/components/ui/slide-to-confirm";
+
+<SlideToConfirm label="Slide to pay" onConfirm={() => pay()} />`,
+  },
+  "swipe-deck": {
+    node: (
+      <SwipeDeck
+        items={PROJECTS.map(([title, note, tone]) => (
+          <DeckCard key={title} note={note} title={title} tone={tone} />
+        ))}
+      />
+    ),
+    usage: `import { SwipeDeck } from "@/components/ui/swipe-deck";
+
+<SwipeDeck
+  items={projects.map((p) => <ProjectCard key={p.id} {...p} />)}
+  onSwipe={(index, direction) => console.log(index, direction)}
+/>`,
+  },
+  toast: {
+    node: <ToastDemo />,
+    usage: `// app/layout.tsx
+import { Toaster } from "@/components/ui/toast";
+
+<body>
+  {children}
+  <Toaster position="bottom-right" />
+</body>
+
+// anywhere in a client component
+import { toast } from "@/components/ui/toast";
+
+toast.success("Saved", { description: "All changes synced." });`,
+  },
+};

@@ -25,7 +25,7 @@ export const ScrollProgress = ({
     <motion.div
       aria-hidden="true"
       className={cn(
-        "bg-primary fixed inset-x-0 z-50 h-0.5 origin-left",
+        "fixed inset-x-0 z-50 h-0.5 origin-left bg-gradient-to-r from-sky-400 via-blue-500 to-blue-600",
         position === "top" ? "top-0" : "bottom-0",
         className
       )}

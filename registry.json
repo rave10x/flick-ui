@@ -4,254 +4,258 @@
   "homepage": "http://localhost:3001",
   "items": [
     {
-      "name": "magnetic-button",
+      "name": "slide-to-confirm",
       "type": "registry:ui",
-      "title": "Magnetic Button",
-      "description": "A button that gently follows the cursor with a spring.",
-      "dependencies": [
-        "motion"
-      ],
-      "files": [
-        {
-          "path": "registry/flick/magnetic-button.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "categories": [
-        "Buttons & toggles"
-      ]
-    },
-    {
-      "name": "ripple-button",
-      "type": "registry:ui",
-      "title": "Ripple Button",
-      "description": "Click ripple that expands from the pointer position.",
-      "dependencies": [
-        "motion"
-      ],
-      "files": [
-        {
-          "path": "registry/flick/ripple-button.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "categories": [
-        "Buttons & toggles"
-      ]
-    },
-    {
-      "name": "animated-switch",
-      "type": "registry:ui",
-      "title": "Animated Switch",
-      "description": "Spring-physics toggle that stretches while pressed.",
-      "dependencies": [
-        "motion"
-      ],
-      "files": [
-        {
-          "path": "registry/flick/animated-switch.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "categories": [
-        "Buttons & toggles"
-      ]
-    },
-    {
-      "name": "like-button",
-      "type": "registry:ui",
-      "title": "Like Button",
-      "description": "Heart with a pop and particle burst.",
-      "dependencies": [
-        "motion"
-      ],
-      "files": [
-        {
-          "path": "registry/flick/like-button.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "categories": [
-        "Buttons & toggles"
-      ]
-    },
-    {
-      "name": "copy-button",
-      "type": "registry:ui",
-      "title": "Copy Button",
-      "description": "Copy to clipboard with an icon morph to a check.",
+      "title": "Slide to Confirm",
+      "description": "A draggable handle that fills the track. Release past the end to confirm.",
       "dependencies": [
         "motion",
         "lucide-react"
       ],
       "files": [
         {
-          "path": "registry/flick/copy-button.tsx",
+          "path": "registry/flick/slide-to-confirm.tsx",
           "type": "registry:ui"
         }
       ],
       "categories": [
-        "Buttons & toggles"
+        "Controls"
       ]
     },
     {
-      "name": "floating-input",
+      "name": "knob",
       "type": "registry:ui",
-      "title": "Floating Input",
-      "description": "Input with a floating label and animated focus ring.",
-      "files": [
-        {
-          "path": "registry/flick/floating-input.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "categories": [
-        "Inputs & forms"
-      ]
-    },
-    {
-      "name": "animated-checkbox",
-      "type": "registry:ui",
-      "title": "Animated Checkbox",
-      "description": "Checkbox whose tick draws itself.",
+      "title": "Knob",
+      "description": "A rotary control. Drag up or down, scroll, or use the arrow keys.",
       "dependencies": [
         "motion"
       ],
       "files": [
         {
-          "path": "registry/flick/animated-checkbox.tsx",
+          "path": "registry/flick/knob.tsx",
           "type": "registry:ui"
         }
       ],
       "categories": [
-        "Inputs & forms"
+        "Controls"
       ]
     },
     {
-      "name": "otp-input",
+      "name": "ruler-picker",
       "type": "registry:ui",
-      "title": "OTP Input",
-      "description": "One-time code input with paste support and popping digits.",
+      "title": "Ruler Picker",
+      "description": "A ruler you drag. It snaps to whole values and reads out the number.",
       "dependencies": [
         "motion"
       ],
       "files": [
         {
-          "path": "registry/flick/otp-input.tsx",
+          "path": "registry/flick/ruler-picker.tsx",
           "type": "registry:ui"
         }
       ],
       "categories": [
-        "Inputs & forms"
+        "Controls"
       ]
     },
     {
-      "name": "tilt-card",
+      "name": "directional-button",
       "type": "registry:ui",
-      "title": "Tilt Card",
-      "description": "3D tilt card with a moving glare.",
+      "title": "Directional Button",
+      "description": "The fill slides in from the side the pointer entered, and out the side it leaves.",
       "dependencies": [
         "motion"
       ],
       "files": [
         {
-          "path": "registry/flick/tilt-card.tsx",
+          "path": "registry/flick/directional-button.tsx",
           "type": "registry:ui"
         }
       ],
       "categories": [
-        "Cards & hover"
+        "Controls"
       ]
     },
     {
-      "name": "spotlight-card",
+      "name": "key-cap",
       "type": "registry:ui",
-      "title": "Spotlight Card",
-      "description": "Card with a glow and border that follow the cursor.",
+      "title": "Key Cap",
+      "description": "A 3D keyboard key that presses down for real, on click or on its actual key.",
       "dependencies": [
         "motion"
       ],
       "files": [
         {
-          "path": "registry/flick/spotlight-card.tsx",
+          "path": "registry/flick/key-cap.tsx",
           "type": "registry:ui"
         }
       ],
       "categories": [
-        "Cards & hover"
+        "Controls"
       ]
     },
     {
-      "name": "animated-tabs",
+      "name": "dynamic-island",
       "type": "registry:ui",
-      "title": "Animated Tabs",
-      "description": "Tabs with a sliding pill and keyboard support.",
+      "title": "Dynamic Island",
+      "description": "A pill that morphs its size and content between states.",
       "dependencies": [
         "motion"
       ],
       "files": [
         {
-          "path": "registry/flick/animated-tabs.tsx",
+          "path": "registry/flick/dynamic-island.tsx",
           "type": "registry:ui"
         }
       ],
       "categories": [
-        "Cards & hover"
+        "Surfaces"
       ]
     },
     {
-      "name": "animated-counter",
+      "name": "morph-dialog",
       "type": "registry:ui",
-      "title": "Animated Counter",
-      "description": "Number that springs up to its value when scrolled into view.",
-      "dependencies": [
-        "motion"
-      ],
-      "files": [
-        {
-          "path": "registry/flick/animated-counter.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "categories": [
-        "Feedback & loaders"
-      ]
-    },
-    {
-      "name": "shimmer-skeleton",
-      "type": "registry:ui",
-      "title": "Shimmer Skeleton",
-      "description": "Loading placeholder with a sweeping shimmer.",
-      "dependencies": [
-        "motion"
-      ],
-      "files": [
-        {
-          "path": "registry/flick/shimmer-skeleton.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "categories": [
-        "Feedback & loaders"
-      ]
-    },
-    {
-      "name": "stateful-button",
-      "type": "registry:ui",
-      "title": "Stateful Button",
-      "description": "Button that morphs idle, loading, success and error.",
+      "title": "Morph Dialog",
+      "description": "A button that expands into a dialog, then collapses back.",
       "dependencies": [
         "motion",
         "lucide-react"
       ],
       "files": [
         {
-          "path": "registry/flick/stateful-button.tsx",
+          "path": "registry/flick/morph-dialog.tsx",
           "type": "registry:ui"
         }
       ],
       "categories": [
-        "Feedback & loaders"
+        "Surfaces"
+      ]
+    },
+    {
+      "name": "radial-menu",
+      "type": "registry:ui",
+      "title": "Radial Menu",
+      "description": "A button that fans its actions out along an arc.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/flick/radial-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Surfaces"
+      ]
+    },
+    {
+      "name": "peel-card",
+      "type": "registry:ui",
+      "title": "Peel Card",
+      "description": "A card with a page-curl corner that peels back on hover or focus.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/flick/peel-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Surfaces"
+      ]
+    },
+    {
+      "name": "odometer",
+      "type": "registry:ui",
+      "title": "Odometer",
+      "description": "Digits that roll like a mechanical counter.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/flick/odometer.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Data & media"
+      ]
+    },
+    {
+      "name": "avatar-fan",
+      "type": "registry:ui",
+      "title": "Avatar Fan",
+      "description": "Overlapping avatars that spread apart on hover, with a name tooltip.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/flick/avatar-fan.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Data & media"
+      ]
+    },
+    {
+      "name": "loupe",
+      "type": "registry:ui",
+      "title": "Loupe",
+      "description": "A magnifying lens that follows the pointer over an image.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/flick/loupe.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Data & media"
+      ]
+    },
+    {
+      "name": "swipe-deck",
+      "type": "registry:ui",
+      "title": "Swipe Deck",
+      "description": "A stack of cards. Drag the top one away, or use the arrow keys.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/flick/swipe-deck.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Motion"
+      ]
+    },
+    {
+      "name": "scroll-velocity-text",
+      "type": "registry:ui",
+      "title": "Scroll Velocity Text",
+      "description": "A text ticker that speeds up, reverses and skews with scroll velocity.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/flick/scroll-velocity-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Motion"
       ]
     },
     {

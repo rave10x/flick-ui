@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "peel-card",
+  "title": "Peel Card",
+  "description": "A card with a page-curl corner that peels back on hover or focus.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/flick/peel-card.tsx",
+      "content": "\"use client\";\n\nimport {\n  animate,\n  motion,\n  useMotionTemplate,\n  useMotionValue,\n} from \"motion/react\";\nimport * as React from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport interface PeelCardProps {\n  children: React.ReactNode;\n  className?: string;\n  /** Shown underneath when the corner peels back. */\n  reveal: React.ReactNode;\n  /** How far the corner peels, in pixels. */\n  size?: number;\n}\n\nconst SPRING = { damping: 18, mass: 0.7, stiffness: 260, type: \"spring\" } as const;\n\n/** A card with a page-curl corner that peels back on hover or focus. */\nexport const PeelCard = ({\n  children,\n  className,\n  reveal,\n  size = 84,\n}: PeelCardProps) => {\n  const peel = useMotionValue(0);\n  const clip = useMotionTemplate`polygon(0 0, 100% 0, 100% calc(100% - ${peel}px), calc(100% - ${peel}px) 100%, 0 100%)`;\n\n  const open = () => animate(peel, size, SPRING);\n  const close = () => animate(peel, 0, SPRING);\n\n  return (\n    <div\n      className={cn(\n        \"relative h-52 w-full max-w-sm rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-blue-500\",\n        className\n      )}\n      onBlur={close}\n      onFocus={open}\n      onPointerEnter={open}\n      onPointerLeave={close}\n      tabIndex={0}\n    >\n      <div className=\"absolute inset-0 flex items-end justify-end overflow-hidden rounded-2xl bg-gradient-to-br from-blue-600 to-sky-700 p-5 text-white\">\n        {reveal}\n      </div>\n      <motion.div\n        className=\"bg-card text-card-foreground absolute inset-0 overflow-hidden rounded-2xl border p-5 shadow-sm\"\n        style={{ clipPath: clip }}\n      >\n        {children}\n      </motion.div>\n      <motion.div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute right-0 bottom-0 bg-gradient-to-br from-zinc-50 via-zinc-200 to-zinc-300 drop-shadow-[-4px_-4px_8px_rgb(0_0_0/0.25)] dark:from-zinc-500 dark:via-zinc-600 dark:to-zinc-700\"\n        style={{\n          clipPath: \"polygon(0 0, 100% 0, 0 100%)\",\n          height: peel,\n          width: peel,\n        }}\n      />\n    </div>\n  );\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "Surfaces"
+  ],
+  "type": "registry:ui"
+}

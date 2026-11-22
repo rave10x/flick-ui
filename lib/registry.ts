@@ -1,0 +1,34 @@
+import meta from "@/registry/meta.json";
+
+export interface ComponentMeta {
+  category: string;
+  description: string;
+  slug: string;
+  title: string;
+}
+
+const CATEGORY_ORDER = ["Controls", "Surfaces", "Data & media", "Motion", "Next.js kit"];
+
+/** Base URL the install commands point at. Set NEXT_PUBLIC_REGISTRY_URL when you deploy. */
+export const REGISTRY_URL =
+  process.env.NEXT_PUBLIC_REGISTRY_URL ?? "http://localhost:3001";
+
+export const components: ComponentMeta[] = meta;
+
+export const groups = CATEGORY_ORDER.map((name) => ({
+  items: components.filter((item) => item.category === name),
+  name,
+})).filter((group) => group.items.length > 0);
+
+export const orderedComponents = groups.flatMap((group) => group.items);
+
+export const getComponent = (slug: string) =>
+  components.find((item) => item.slug === slug);
+
+export const getNeighbours = (slug: string) => {
+  const index = orderedComponents.findIndex((item) => item.slug === slug);
+  return {
+    next: orderedComponents[index + 1],
+    previous: orderedComponents[index - 1],
+  };
+};

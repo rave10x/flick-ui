@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "loupe",
+  "title": "Loupe",
+  "description": "A magnifying lens that follows the pointer over an image.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/flick/loupe.tsx",
+      "content": "\"use client\";\n\nimport {\n  motion,\n  useMotionTemplate,\n  useMotionValue,\n  useSpring,\n} from \"motion/react\";\nimport * as React from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport interface LoupeProps {\n  alt: string;\n  className?: string;\n  /** Lens diameter in pixels. */\n  size?: number;\n  src: string;\n  zoom?: number;\n}\n\n/** A magnifying lens that follows the pointer over an image. */\nexport const Loupe = ({\n  alt,\n  className,\n  size = 150,\n  src,\n  zoom = 2.6,\n}: LoupeProps) => {\n  const x = useMotionValue(0);\n  const y = useMotionValue(0);\n  const bgX = useMotionValue(0);\n  const bgY = useMotionValue(0);\n  const bgSize = useMotionValue(\"0px 0px\");\n  const bgPosition = useMotionTemplate`${bgX}px ${bgY}px`;\n  const scale = useSpring(0, { damping: 22, stiffness: 340 });\n\n  const handleMove = (event: React.PointerEvent<HTMLDivElement>) => {\n    const rect = event.currentTarget.getBoundingClientRect();\n    const px = event.clientX - rect.left;\n    const py = event.clientY - rect.top;\n    x.set(px - size / 2);\n    y.set(py - size / 2);\n    bgX.set(-(px * zoom - size / 2));\n    bgY.set(-(py * zoom - size / 2));\n    bgSize.set(`${rect.width * zoom}px ${rect.height * zoom}px`);\n    scale.set(1);\n  };\n\n  return (\n    <div\n      className={cn(\n        \"relative cursor-none touch-pan-y overflow-hidden rounded-2xl border\",\n        className\n      )}\n      onPointerLeave={() => scale.set(0)}\n      onPointerMove={handleMove}\n    >\n      {/* eslint-disable-next-line @next/next/no-img-element */}\n      <img alt={alt} className=\"block h-auto w-full select-none\" draggable={false} src={src} />\n      <motion.div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute top-0 left-0 rounded-full border-2 border-white shadow-[0_12px_40px_rgb(0_0_0/0.4)] ring-1 ring-black/20\"\n        style={{\n          backgroundColor: \"white\",\n          backgroundImage: `url(\"${src}\")`,\n          backgroundPosition: bgPosition,\n          backgroundRepeat: \"no-repeat\",\n          backgroundSize: bgSize,\n          height: size,\n          scale,\n          width: size,\n          x,\n          y,\n        }}\n      />\n    </div>\n  );\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "Data & media"
+  ],
+  "type": "registry:ui"
+}
