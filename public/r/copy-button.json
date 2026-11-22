@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "copy-button",
+  "title": "Copy Button",
+  "description": "Copy to clipboard with an icon morph to a check.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "registry/flick/copy-button.tsx",
+      "content": "\"use client\";\n\nimport { CheckIcon, CopyIcon } from \"lucide-react\";\nimport { AnimatePresence, motion } from \"motion/react\";\nimport * as React from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport interface CopyButtonProps {\n  className?: string;\n  /** Text copied to the clipboard. */\n  value: string;\n}\n\nconst RESET_AFTER_MS = 1800;\n\nexport const CopyButton = ({ className, value }: CopyButtonProps) => {\n  const [copied, setCopied] = React.useState(false);\n\n  React.useEffect(() => {\n    if (!copied) {\n      return;\n    }\n    const timer = setTimeout(() => setCopied(false), RESET_AFTER_MS);\n    return () => clearTimeout(timer);\n  }, [copied]);\n\n  const copy = async () => {\n    try {\n      await navigator.clipboard.writeText(value);\n      setCopied(true);\n    } catch {\n      setCopied(false);\n    }\n  };\n\n  return (\n    <button\n      aria-label={copied ? \"Copied\" : \"Copy to clipboard\"}\n      className={cn(\n        \"text-muted-foreground hover:bg-accent hover:text-foreground relative flex size-9 cursor-pointer items-center justify-center rounded-lg outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring\",\n        className\n      )}\n      onClick={copy}\n      type=\"button\"\n    >\n      <AnimatePresence initial={false} mode=\"wait\">\n        <motion.span\n          animate={{ opacity: 1, rotate: 0, scale: 1 }}\n          exit={{ opacity: 0, rotate: 45, scale: 0.4 }}\n          initial={{ opacity: 0, rotate: -45, scale: 0.4 }}\n          key={copied ? \"check\" : \"copy\"}\n          transition={{ duration: 0.18 }}\n        >\n          {copied ? (\n            <CheckIcon className=\"size-4 text-emerald-500\" />\n          ) : (\n            <CopyIcon className=\"size-4\" />\n          )}\n        </motion.span>\n      </AnimatePresence>\n    </button>\n  );\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "Buttons & toggles"
+  ],
+  "type": "registry:ui"
+}

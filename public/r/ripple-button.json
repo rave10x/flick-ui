@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ripple-button",
+  "title": "Ripple Button",
+  "description": "Click ripple that expands from the pointer position.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/flick/ripple-button.tsx",
+      "content": "\"use client\";\n\nimport { AnimatePresence, motion } from \"motion/react\";\nimport * as React from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\ninterface Ripple {\n  id: number;\n  size: number;\n  x: number;\n  y: number;\n}\n\nexport const RippleButton = ({\n  className,\n  children,\n  onClick,\n  ...props\n}: React.ComponentProps<\"button\">) => {\n  const [ripples, setRipples] = React.useState<Ripple[]>([]);\n  const nextId = React.useRef(0);\n\n  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {\n    const rect = event.currentTarget.getBoundingClientRect();\n    const size = Math.max(rect.width, rect.height) * 2;\n    const id = nextId.current++;\n    setRipples((current) => [\n      ...current,\n      {\n        id,\n        size,\n        x: event.clientX - rect.left - size / 2,\n        y: event.clientY - rect.top - size / 2,\n      },\n    ]);\n    onClick?.(event);\n  };\n\n  const removeRipple = (id: number) =>\n    setRipples((current) => current.filter((ripple) => ripple.id !== id));\n\n  return (\n    <button\n      className={cn(\n        \"bg-primary text-primary-foreground relative inline-flex h-11 items-center justify-center overflow-hidden rounded-xl px-6 text-sm font-medium outline-none transition-transform active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2\",\n        className\n      )}\n      onClick={handleClick}\n      type=\"button\"\n      {...props}\n    >\n      <span className=\"relative z-10\">{children}</span>\n      <AnimatePresence>\n        {ripples.map((ripple) => (\n          <motion.span\n            animate={{ opacity: 0, scale: 1 }}\n            aria-hidden=\"true\"\n            className=\"bg-primary-foreground/30 pointer-events-none absolute rounded-full\"\n            initial={{ opacity: 0.6, scale: 0 }}\n            key={ripple.id}\n            onAnimationComplete={() => removeRipple(ripple.id)}\n            style={{\n              height: ripple.size,\n              left: ripple.x,\n              top: ripple.y,\n              width: ripple.size,\n            }}\n            transition={{ duration: 0.7, ease: \"easeOut\" }}\n          />\n        ))}\n      </AnimatePresence>\n    </button>\n  );\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "Buttons & toggles"
+  ],
+  "type": "registry:ui"
+}

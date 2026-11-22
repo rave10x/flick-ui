@@ -1,0 +1,258 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "flick-ui",
+  "homepage": "http://localhost:3001",
+  "items": [
+    {
+      "name": "magnetic-button",
+      "type": "registry:ui",
+      "title": "Magnetic Button",
+      "description": "A button that gently follows the cursor with a spring.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/flick/magnetic-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Buttons & toggles"
+      ]
+    },
+    {
+      "name": "ripple-button",
+      "type": "registry:ui",
+      "title": "Ripple Button",
+      "description": "Click ripple that expands from the pointer position.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/flick/ripple-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Buttons & toggles"
+      ]
+    },
+    {
+      "name": "animated-switch",
+      "type": "registry:ui",
+      "title": "Animated Switch",
+      "description": "Spring-physics toggle that stretches while pressed.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/flick/animated-switch.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Buttons & toggles"
+      ]
+    },
+    {
+      "name": "like-button",
+      "type": "registry:ui",
+      "title": "Like Button",
+      "description": "Heart with a pop and particle burst.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/flick/like-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Buttons & toggles"
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy Button",
+      "description": "Copy to clipboard with an icon morph to a check.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/flick/copy-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Buttons & toggles"
+      ]
+    },
+    {
+      "name": "floating-input",
+      "type": "registry:ui",
+      "title": "Floating Input",
+      "description": "Input with a floating label and animated focus ring.",
+      "files": [
+        {
+          "path": "registry/flick/floating-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Inputs & forms"
+      ]
+    },
+    {
+      "name": "animated-checkbox",
+      "type": "registry:ui",
+      "title": "Animated Checkbox",
+      "description": "Checkbox whose tick draws itself.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/flick/animated-checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Inputs & forms"
+      ]
+    },
+    {
+      "name": "otp-input",
+      "type": "registry:ui",
+      "title": "OTP Input",
+      "description": "One-time code input with paste support and popping digits.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/flick/otp-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Inputs & forms"
+      ]
+    },
+    {
+      "name": "tilt-card",
+      "type": "registry:ui",
+      "title": "Tilt Card",
+      "description": "3D tilt card with a moving glare.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/flick/tilt-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Cards & hover"
+      ]
+    },
+    {
+      "name": "spotlight-card",
+      "type": "registry:ui",
+      "title": "Spotlight Card",
+      "description": "Card with a glow and border that follow the cursor.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/flick/spotlight-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Cards & hover"
+      ]
+    },
+    {
+      "name": "animated-tabs",
+      "type": "registry:ui",
+      "title": "Animated Tabs",
+      "description": "Tabs with a sliding pill and keyboard support.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/flick/animated-tabs.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Cards & hover"
+      ]
+    },
+    {
+      "name": "animated-counter",
+      "type": "registry:ui",
+      "title": "Animated Counter",
+      "description": "Number that springs up to its value when scrolled into view.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/flick/animated-counter.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Feedback & loaders"
+      ]
+    },
+    {
+      "name": "shimmer-skeleton",
+      "type": "registry:ui",
+      "title": "Shimmer Skeleton",
+      "description": "Loading placeholder with a sweeping shimmer.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/flick/shimmer-skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Feedback & loaders"
+      ]
+    },
+    {
+      "name": "stateful-button",
+      "type": "registry:ui",
+      "title": "Stateful Button",
+      "description": "Button that morphs idle, loading, success and error.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/flick/stateful-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Feedback & loaders"
+      ]
+    }
+  ]
+}

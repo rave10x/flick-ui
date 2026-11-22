@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "like-button",
+  "title": "Like Button",
+  "description": "Heart with a pop and particle burst.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/flick/like-button.tsx",
+      "content": "\"use client\";\n\nimport { AnimatePresence, motion } from \"motion/react\";\nimport * as React from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nconst PARTICLES = Array.from({ length: 8 }, (_, index) => {\n  const angle = (index / 8) * Math.PI * 2;\n  return { x: Math.cos(angle) * 26, y: Math.sin(angle) * 26 };\n});\n\nexport interface LikeButtonProps {\n  className?: string;\n  defaultLiked?: boolean;\n  onLikedChange?: (liked: boolean) => void;\n}\n\nexport const LikeButton = ({\n  className,\n  defaultLiked = false,\n  onLikedChange,\n}: LikeButtonProps) => {\n  const [liked, setLiked] = React.useState(defaultLiked);\n\n  const toggle = () => {\n    const next = !liked;\n    setLiked(next);\n    onLikedChange?.(next);\n  };\n\n  return (\n    <motion.button\n      aria-label={liked ? \"Unlike\" : \"Like\"}\n      aria-pressed={liked}\n      className={cn(\n        \"relative flex size-12 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring\",\n        className\n      )}\n      onClick={toggle}\n      type=\"button\"\n      whileTap={{ scale: 0.8 }}\n    >\n      <motion.svg\n        animate={liked ? { scale: [1, 1.35, 1] } : { scale: 1 }}\n        className={cn(\n          \"size-6 transition-colors duration-200\",\n          liked ? \"fill-rose-500 stroke-rose-500\" : \"fill-transparent stroke-current\"\n        )}\n        key={String(liked)}\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        strokeWidth=\"2\"\n        transition={{ duration: 0.4 }}\n        viewBox=\"0 0 24 24\"\n      >\n        <path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\" />\n      </motion.svg>\n      <AnimatePresence>\n        {liked &&\n          PARTICLES.map((particle, index) => (\n            <motion.span\n              animate={{ opacity: 0, scale: 0, x: particle.x, y: particle.y }}\n              aria-hidden=\"true\"\n              className=\"pointer-events-none absolute size-1.5 rounded-full bg-rose-500\"\n              initial={{ opacity: 1, scale: 1, x: 0, y: 0 }}\n              key={index}\n              transition={{ duration: 0.6, ease: \"easeOut\" }}\n            />\n          ))}\n      </AnimatePresence>\n    </motion.button>\n  );\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "Buttons & toggles"
+  ],
+  "type": "registry:ui"
+}

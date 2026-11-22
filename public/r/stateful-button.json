@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stateful-button",
+  "title": "Stateful Button",
+  "description": "Button that morphs idle, loading, success and error.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "registry/flick/stateful-button.tsx",
+      "content": "\"use client\";\n\nimport { CheckIcon, Loader2Icon, XIcon } from \"lucide-react\";\nimport { AnimatePresence, motion } from \"motion/react\";\nimport * as React from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\ntype Status = \"idle\" | \"loading\" | \"success\" | \"error\";\n\nexport interface StatefulButtonProps {\n  className?: string;\n  /** Async action. Resolve for success, reject for error. */\n  onAction: () => Promise<unknown>;\n  children: React.ReactNode;\n}\n\nconst RESET_AFTER_MS = 1800;\n\nconst STYLES: Record<Status, string> = {\n  error: \"bg-destructive text-white\",\n  idle: \"bg-primary text-primary-foreground\",\n  loading: \"bg-primary text-primary-foreground\",\n  success: \"bg-emerald-600 text-white\",\n};\n\nexport const StatefulButton = ({\n  children,\n  className,\n  onAction,\n}: StatefulButtonProps) => {\n  const [status, setStatus] = React.useState<Status>(\"idle\");\n\n  const run = async () => {\n    if (status !== \"idle\") {\n      return;\n    }\n    setStatus(\"loading\");\n    let next: Status = \"success\";\n    try {\n      await onAction();\n    } catch {\n      next = \"error\";\n    }\n    setStatus(next);\n    setTimeout(() => setStatus(\"idle\"), RESET_AFTER_MS);\n  };\n\n  return (\n    <motion.button\n      aria-busy={status === \"loading\"}\n      className={cn(\n        \"inline-flex h-11 min-w-36 cursor-pointer items-center justify-center overflow-hidden rounded-xl px-6 text-sm font-medium outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2\",\n        STYLES[status],\n        className\n      )}\n      layout\n      onClick={run}\n      type=\"button\"\n      whileTap={status === \"idle\" ? { scale: 0.96 } : undefined}\n    >\n      <AnimatePresence initial={false} mode=\"popLayout\">\n        <motion.span\n          animate={{ opacity: 1, y: 0 }}\n          className=\"flex items-center gap-2\"\n          exit={{ opacity: 0, y: -12 }}\n          initial={{ opacity: 0, y: 12 }}\n          key={status}\n          transition={{ duration: 0.18 }}\n        >\n          {status === \"idle\" && children}\n          {status === \"loading\" && (\n            <>\n              <Loader2Icon className=\"size-4 animate-spin\" />\n              Working\n            </>\n          )}\n          {status === \"success\" && (\n            <>\n              <CheckIcon className=\"size-4\" />\n              Done\n            </>\n          )}\n          {status === \"error\" && (\n            <>\n              <XIcon className=\"size-4\" />\n              Failed\n            </>\n          )}\n        </motion.span>\n      </AnimatePresence>\n    </motion.button>\n  );\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "Feedback & loaders"
+  ],
+  "type": "registry:ui"
+}

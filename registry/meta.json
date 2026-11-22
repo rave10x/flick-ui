@@ -1,0 +1,86 @@
+[
+  {
+    "slug": "magnetic-button",
+    "title": "Magnetic Button",
+    "description": "A button that gently follows the cursor with a spring.",
+    "category": "Buttons & toggles"
+  },
+  {
+    "slug": "ripple-button",
+    "title": "Ripple Button",
+    "description": "Click ripple that expands from the pointer position.",
+    "category": "Buttons & toggles"
+  },
+  {
+    "slug": "animated-switch",
+    "title": "Animated Switch",
+    "description": "Spring-physics toggle that stretches while pressed.",
+    "category": "Buttons & toggles"
+  },
+  {
+    "slug": "like-button",
+    "title": "Like Button",
+    "description": "Heart with a pop and particle burst.",
+    "category": "Buttons & toggles"
+  },
+  {
+    "slug": "copy-button",
+    "title": "Copy Button",
+    "description": "Copy to clipboard with an icon morph to a check.",
+    "category": "Buttons & toggles"
+  },
+  {
+    "slug": "floating-input",
+    "title": "Floating Input",
+    "description": "Input with a floating label and animated focus ring.",
+    "category": "Inputs & forms"
+  },
+  {
+    "slug": "animated-checkbox",
+    "title": "Animated Checkbox",
+    "description": "Checkbox whose tick draws itself.",
+    "category": "Inputs & forms"
+  },
+  {
+    "slug": "otp-input",
+    "title": "OTP Input",
+    "description": "One-time code input with paste support and popping digits.",
+    "category": "Inputs & forms"
+  },
+  {
+    "slug": "tilt-card",
+    "title": "Tilt Card",
+    "description": "3D tilt card with a moving glare.",
+    "category": "Cards & hover"
+  },
+  {
+    "slug": "spotlight-card",
+    "title": "Spotlight Card",
+    "description": "Card with a glow and border that follow the cursor.",
+    "category": "Cards & hover"
+  },
+  {
+    "slug": "animated-tabs",
+    "title": "Animated Tabs",
+    "description": "Tabs with a sliding pill and keyboard support.",
+    "category": "Cards & hover"
+  },
+  {
+    "slug": "animated-counter",
+    "title": "Animated Counter",
+    "description": "Number that springs up to its value when scrolled into view.",
+    "category": "Feedback & loaders"
+  },
+  {
+    "slug": "shimmer-skeleton",
+    "title": "Shimmer Skeleton",
+    "description": "Loading placeholder with a sweeping shimmer.",
+    "category": "Feedback & loaders"
+  },
+  {
+    "slug": "stateful-button",
+    "title": "Stateful Button",
+    "description": "Button that morphs idle, loading, success and error.",
+    "category": "Feedback & loaders"
+  }
+]

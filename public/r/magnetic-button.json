@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "magnetic-button",
+  "title": "Magnetic Button",
+  "description": "A button that gently follows the cursor with a spring.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/flick/magnetic-button.tsx",
+      "content": "\"use client\";\n\nimport {\n  motion,\n  useMotionValue,\n  useReducedMotion,\n  useSpring,\n} from \"motion/react\";\nimport type { HTMLMotionProps } from \"motion/react\";\nimport * as React from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport interface MagneticButtonProps\n  extends Omit<HTMLMotionProps<\"button\">, \"onPointerMove\" | \"onPointerLeave\"> {\n  /** How far the button follows the cursor (0 - 1). */\n  strength?: number;\n}\n\nconst SPRING = { damping: 18, mass: 0.4, stiffness: 260 };\n\nexport const MagneticButton = ({\n  className,\n  strength = 0.35,\n  children,\n  ...props\n}: MagneticButtonProps) => {\n  const ref = React.useRef<HTMLButtonElement>(null);\n  const reduceMotion = useReducedMotion();\n  const x = useMotionValue(0);\n  const y = useMotionValue(0);\n  const springX = useSpring(x, SPRING);\n  const springY = useSpring(y, SPRING);\n\n  const handleMove = (event: React.PointerEvent<HTMLButtonElement>) => {\n    const node = ref.current;\n    if (!node || reduceMotion) {\n      return;\n    }\n    const rect = node.getBoundingClientRect();\n    x.set((event.clientX - (rect.left + rect.width / 2)) * strength);\n    y.set((event.clientY - (rect.top + rect.height / 2)) * strength);\n  };\n\n  const reset = () => {\n    x.set(0);\n    y.set(0);\n  };\n\n  return (\n    <motion.button\n      className={cn(\n        \"bg-primary text-primary-foreground inline-flex h-11 items-center justify-center rounded-full px-6 text-sm font-medium shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2\",\n        className\n      )}\n      onPointerLeave={reset}\n      onPointerMove={handleMove}\n      ref={ref}\n      style={{ x: springX, y: springY }}\n      type=\"button\"\n      whileTap={{ scale: 0.95 }}\n      {...props}\n    >\n      {children}\n    </motion.button>\n  );\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "Buttons & toggles"
+  ],
+  "type": "registry:ui"
+}
