@@ -1,0 +1,115 @@
+{
+  "cssVars": {
+    "theme": {
+      "font-sans": "var(--font-dm), ui-sans-serif, system-ui, sans-serif",
+      "font-mono": "var(--font-geist-mono), ui-monospace, monospace",
+      "color-surface": "var(--surface)",
+      "color-rail": "var(--rail)",
+      "color-brand": "var(--brand)",
+      "color-brand-ink": "var(--brand-ink)"
+    },
+    "light": {
+      "background": "#ffffff",
+      "foreground": "#0b1b3a",
+      "muted-foreground": "#5b6b85",
+      "border": "#dde4ef",
+      "surface": "#f3f6fb",
+      "rail": "#b9c4d6",
+      "brand": "#1f5fff",
+      "brand-ink": "#ffffff",
+      "card": "#ffffff",
+      "shadow-soft": "0 1px 2px rgb(11 27 58 / 0.06), 0 12px 32px -12px rgb(11 27 58 / 0.18)"
+    },
+    "dark": {
+      "background": "#060d1c",
+      "foreground": "#eaf0fb",
+      "muted-foreground": "#93a3bf",
+      "border": "#1c2a47",
+      "surface": "#0b1630",
+      "rail": "#2b3a5c",
+      "brand": "#4c86ff",
+      "brand-ink": "#04102a",
+      "card": "#0d1933",
+      "shadow-soft": "0 1px 2px rgb(0 0 0 / 0.4), 0 16px 36px -14px rgb(0 0 0 / 0.7)"
+    }
+  },
+  "css": {
+    "[data-theme=\"emerald\"]": {
+      "--brand": "#0f9d6b",
+      "--brand-ink": "#ffffff"
+    },
+    ".dark[data-theme=\"emerald\"]": {
+      "--brand": "#2fd39a",
+      "--brand-ink": "#03170f"
+    },
+    "[data-theme=\"amber\"]": {
+      "--brand": "#d99a06",
+      "--brand-ink": "#1b1200"
+    },
+    ".dark[data-theme=\"amber\"]": {
+      "--brand": "#f2b52a",
+      "--brand-ink": "#1b1200"
+    },
+    "[data-theme=\"graphite\"]": {
+      "--brand": "#3b4a63",
+      "--brand-ink": "#ffffff"
+    },
+    ".dark[data-theme=\"graphite\"]": {
+      "--brand": "#9fb0cc",
+      "--brand-ink": "#0a1222"
+    },
+    "html": {
+      "scroll-behavior": "smooth"
+    },
+    "body": {
+      "background": "var(--background)",
+      "color": "var(--foreground)",
+      "font-family": "var(--font-dm), ui-sans-serif, system-ui, sans-serif"
+    },
+    ".dots-h": {
+      "background-image": "radial-gradient(var(--rail) 1px, transparent 1.2px)",
+      "background-size": "8px 2px",
+      "background-repeat": "repeat-x",
+      "height": "2px"
+    },
+    ".checker": {
+      "background-color": "var(--surface)",
+      "background-image": "radial-gradient(color-mix(in oklab, var(--rail) 55%, transparent) 0.8px, transparent 1px)",
+      "background-size": "6px 6px"
+    },
+    ".hl": {
+      "background": "var(--brand)",
+      "color": "var(--brand-ink)",
+      "padding": "0 0.18em",
+      "box-decoration-break": "clone",
+      "-webkit-box-decoration-break": "clone"
+    },
+    "@keyframes hl-text": {
+      "from": {
+        "color": "var(--foreground)"
+      },
+      "to": {
+        "color": "var(--brand-ink)"
+      }
+    },
+    ".hl-text": {
+      "animation": "hl-text 0.3s 0.7s both"
+    },
+    "@media (prefers-reduced-motion: reduce)": {
+      "*": {
+        "animation-duration": "0.001ms !important",
+        "transition-duration": "0.001ms !important"
+      }
+    },
+    "::view-transition-old(root), ::view-transition-new(root)": {
+      "animation": "none",
+      "mix-blend-mode": "normal"
+    },
+    "::view-transition-old(root)": {
+      "z-index": "0"
+    },
+    "::view-transition-new(root)": {
+      "z-index": "1"
+    }
+  }
+}

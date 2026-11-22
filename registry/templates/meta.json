@@ -1,0 +1,255 @@
+[
+  {
+    "slug": "fathom-template",
+    "title": "Fathom \u2014 agency landing page",
+    "dir": "fathom",
+    "description": "A full agency landing page: floating nav, hero, process, services, work, pricing, FAQ and footer. Light and dark mode plus four colour themes that spread from the corner of the screen.",
+    "dependencies": [
+      "motion"
+    ],
+    "files": [
+      {
+        "path": "page.tsx",
+        "target": "app/page.tsx",
+        "type": "registry:page"
+      },
+      {
+        "path": "layout.tsx",
+        "target": "app/layout.tsx",
+        "type": "registry:file"
+      },
+      {
+        "path": "lib/fathom-theme.ts",
+        "target": "lib/fathom-theme.ts",
+        "type": "registry:lib"
+      },
+      {
+        "path": "ui/frame.tsx",
+        "target": "components/fathom/frame.tsx",
+        "type": "registry:component"
+      },
+      {
+        "path": "ui/hero.tsx",
+        "target": "components/fathom/hero.tsx",
+        "type": "registry:component"
+      },
+      {
+        "path": "ui/more.tsx",
+        "target": "components/fathom/more.tsx",
+        "type": "registry:component"
+      },
+      {
+        "path": "ui/nav.tsx",
+        "target": "components/fathom/nav.tsx",
+        "type": "registry:component"
+      },
+      {
+        "path": "ui/photos.ts",
+        "target": "components/fathom/photos.ts",
+        "type": "registry:component"
+      },
+      {
+        "path": "ui/process.tsx",
+        "target": "components/fathom/process.tsx",
+        "type": "registry:component"
+      },
+      {
+        "path": "ui/services.tsx",
+        "target": "components/fathom/services.tsx",
+        "type": "registry:component"
+      },
+      {
+        "path": "ui/theme-toggle.tsx",
+        "target": "components/fathom/theme-toggle.tsx",
+        "type": "registry:component"
+      }
+    ]
+  },
+  {
+    "slug": "tidemark-template",
+    "title": "Tidemark \u2014 marketing agency landing page",
+    "dir": "tidemark",
+    "description": "A marketing agency landing page with a live dashboard hero, count-up results, hover services, spotlight case studies, a ROI calculator, testimonial carousel and pricing toggle. Light and dark mode plus four accent colours that spread from the corner.",
+    "dependencies": [
+      "motion"
+    ],
+    "files": [
+      {
+        "path": "page.tsx",
+        "target": "app/page.tsx",
+        "type": "registry:page"
+      },
+      {
+        "path": "layout.tsx",
+        "target": "app/layout.tsx",
+        "type": "registry:file"
+      },
+      {
+        "path": "lib/tidemark-theme.ts",
+        "target": "lib/tidemark-theme.ts",
+        "type": "registry:lib"
+      },
+      {
+        "path": "ui/fx.tsx",
+        "target": "components/tidemark/fx.tsx",
+        "type": "registry:component"
+      },
+      {
+        "path": "ui/nav.tsx",
+        "target": "components/tidemark/nav.tsx",
+        "type": "registry:component"
+      },
+      {
+        "path": "ui/hero.tsx",
+        "target": "components/tidemark/hero.tsx",
+        "type": "registry:component"
+      },
+      {
+        "path": "ui/dashboard.tsx",
+        "target": "components/tidemark/dashboard.tsx",
+        "type": "registry:component"
+      },
+      {
+        "path": "ui/results.tsx",
+        "target": "components/tidemark/results.tsx",
+        "type": "registry:component"
+      },
+      {
+        "path": "ui/services.tsx",
+        "target": "components/tidemark/services.tsx",
+        "type": "registry:component"
+      },
+      {
+        "path": "ui/work.tsx",
+        "target": "components/tidemark/work.tsx",
+        "type": "registry:component"
+      },
+      {
+        "path": "ui/roi.tsx",
+        "target": "components/tidemark/roi.tsx",
+        "type": "registry:component"
+      },
+      {
+        "path": "ui/process.tsx",
+        "target": "components/tidemark/process.tsx",
+        "type": "registry:component"
+      },
+      {
+        "path": "ui/proof.tsx",
+        "target": "components/tidemark/proof.tsx",
+        "type": "registry:component"
+      },
+      {
+        "path": "ui/pricing.tsx",
+        "target": "components/tidemark/pricing.tsx",
+        "type": "registry:component"
+      },
+      {
+        "path": "ui/faq-cta.tsx",
+        "target": "components/tidemark/faq-cta.tsx",
+        "type": "registry:component"
+      },
+      {
+        "path": "ui/theme-toggle.tsx",
+        "target": "components/tidemark/theme-toggle.tsx",
+        "type": "registry:component"
+      },
+      {
+        "path": "ui/photos.ts",
+        "target": "components/tidemark/photos.ts",
+        "type": "registry:component"
+      }
+    ]
+  },
+  {
+    "slug": "folio-template",
+    "title": "Folio \u2014 developer & designer portfolio",
+    "description": "A dark-first portfolio with a command palette (Cmd+K), cursor-following project previews, a bento about grid with a contribution heatmap, an experience timeline, and light/dark mode with four accent colours that spread from the corner. All content lives in one site.ts file.",
+    "dependencies": [
+      "motion"
+    ],
+    "files": [
+      {
+        "path": "page.tsx",
+        "target": "app/page.tsx",
+        "type": "registry:page"
+      },
+      {
+        "path": "layout.tsx",
+        "target": "app/layout.tsx",
+        "type": "registry:file"
+      },
+      {
+        "path": "lib/folio-theme.ts",
+        "target": "lib/folio-theme.ts",
+        "type": "registry:lib"
+      },
+      {
+        "path": "ui/fx.tsx",
+        "target": "components/folio/fx.tsx",
+        "type": "registry:component"
+      },
+      {
+        "path": "ui/nav.tsx",
+        "target": "components/folio/nav.tsx",
+        "type": "registry:component"
+      },
+      {
+        "path": "ui/palette.tsx",
+        "target": "components/folio/palette.tsx",
+        "type": "registry:component"
+      },
+      {
+        "path": "ui/theme-toggle.tsx",
+        "target": "components/folio/theme-toggle.tsx",
+        "type": "registry:component"
+      },
+      {
+        "path": "ui/hero.tsx",
+        "target": "components/folio/hero.tsx",
+        "type": "registry:component"
+      },
+      {
+        "path": "ui/work.tsx",
+        "target": "components/folio/work.tsx",
+        "type": "registry:component"
+      },
+      {
+        "path": "ui/about.tsx",
+        "target": "components/folio/about.tsx",
+        "type": "registry:component"
+      },
+      {
+        "path": "ui/experience.tsx",
+        "target": "components/folio/experience.tsx",
+        "type": "registry:component"
+      },
+      {
+        "path": "ui/services.tsx",
+        "target": "components/folio/services.tsx",
+        "type": "registry:component"
+      },
+      {
+        "path": "ui/proof.tsx",
+        "target": "components/folio/proof.tsx",
+        "type": "registry:component"
+      },
+      {
+        "path": "ui/contact.tsx",
+        "target": "components/folio/contact.tsx",
+        "type": "registry:component"
+      },
+      {
+        "path": "ui/site.ts",
+        "target": "components/folio/site.ts",
+        "type": "registry:component"
+      },
+      {
+        "path": "ui/photos.ts",
+        "target": "components/folio/photos.ts",
+        "type": "registry:component"
+      }
+    ],
+    "dir": "folio"
+  }
+]

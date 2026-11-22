@@ -9,6 +9,8 @@ const base =
 const components = JSON.parse(readFileSync("registry/meta.json", "utf8"));
 const blocks = JSON.parse(readFileSync("registry/blocks/meta.json", "utf8"));
 
+const templates = JSON.parse(readFileSync("registry/templates/meta.json", "utf8"));
+
 const items = [
   ...components.map((c) => ({
     categories: [c.category],
@@ -36,6 +38,16 @@ const items = [
     title: b.title,
     type: "registry:block",
   })),
+  ...templates.map((t) => ({
+    categories: ["Templates"],
+    ...JSON.parse(readFileSync(`registry/templates/${t.dir}/styles.json`, "utf8")),
+    dependencies: t.dependencies,
+    description: t.description,
+    files: t.files.map((f) => ({ ...f, path: `registry/templates/${t.dir}/${f.path}` })),
+    name: t.slug,
+    title: t.title,
+    type: "registry:block",
+  })),
 ];
 
 writeFileSync(
@@ -51,4 +63,4 @@ writeFileSync(
     2
   )
 );
-console.log(`Wrote registry.json (${components.length} components, ${blocks.length} blocks)`);
+console.log(`Wrote registry.json (${components.length} components, ${blocks.length} blocks, ${templates.length} templates)`);

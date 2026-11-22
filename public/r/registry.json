@@ -1640,6 +1640,602 @@
       "registryDependencies": [],
       "title": "Path journey",
       "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Templates"
+      ],
+      "cssVars": {
+        "theme": {
+          "font-sans": "var(--font-dm), ui-sans-serif, system-ui, sans-serif",
+          "font-mono": "var(--font-geist-mono), ui-monospace, monospace",
+          "color-surface": "var(--surface)",
+          "color-rail": "var(--rail)",
+          "color-brand": "var(--brand)",
+          "color-brand-ink": "var(--brand-ink)"
+        },
+        "light": {
+          "background": "#ffffff",
+          "foreground": "#0b1b3a",
+          "muted-foreground": "#5b6b85",
+          "border": "#dde4ef",
+          "surface": "#f3f6fb",
+          "rail": "#b9c4d6",
+          "brand": "#1f5fff",
+          "brand-ink": "#ffffff",
+          "card": "#ffffff",
+          "shadow-soft": "0 1px 2px rgb(11 27 58 / 0.06), 0 12px 32px -12px rgb(11 27 58 / 0.18)"
+        },
+        "dark": {
+          "background": "#060d1c",
+          "foreground": "#eaf0fb",
+          "muted-foreground": "#93a3bf",
+          "border": "#1c2a47",
+          "surface": "#0b1630",
+          "rail": "#2b3a5c",
+          "brand": "#4c86ff",
+          "brand-ink": "#04102a",
+          "card": "#0d1933",
+          "shadow-soft": "0 1px 2px rgb(0 0 0 / 0.4), 0 16px 36px -14px rgb(0 0 0 / 0.7)"
+        }
+      },
+      "css": {
+        "[data-theme=\"emerald\"]": {
+          "--brand": "#0f9d6b",
+          "--brand-ink": "#ffffff"
+        },
+        ".dark[data-theme=\"emerald\"]": {
+          "--brand": "#2fd39a",
+          "--brand-ink": "#03170f"
+        },
+        "[data-theme=\"amber\"]": {
+          "--brand": "#d99a06",
+          "--brand-ink": "#1b1200"
+        },
+        ".dark[data-theme=\"amber\"]": {
+          "--brand": "#f2b52a",
+          "--brand-ink": "#1b1200"
+        },
+        "[data-theme=\"graphite\"]": {
+          "--brand": "#3b4a63",
+          "--brand-ink": "#ffffff"
+        },
+        ".dark[data-theme=\"graphite\"]": {
+          "--brand": "#9fb0cc",
+          "--brand-ink": "#0a1222"
+        },
+        "html": {
+          "scroll-behavior": "smooth"
+        },
+        "body": {
+          "background": "var(--background)",
+          "color": "var(--foreground)",
+          "font-family": "var(--font-dm), ui-sans-serif, system-ui, sans-serif"
+        },
+        ".dots-h": {
+          "background-image": "radial-gradient(var(--rail) 1px, transparent 1.2px)",
+          "background-size": "8px 2px",
+          "background-repeat": "repeat-x",
+          "height": "2px"
+        },
+        ".checker": {
+          "background-color": "var(--surface)",
+          "background-image": "radial-gradient(color-mix(in oklab, var(--rail) 55%, transparent) 0.8px, transparent 1px)",
+          "background-size": "6px 6px"
+        },
+        ".hl": {
+          "background": "var(--brand)",
+          "color": "var(--brand-ink)",
+          "padding": "0 0.18em",
+          "box-decoration-break": "clone",
+          "-webkit-box-decoration-break": "clone"
+        },
+        "@keyframes hl-text": {
+          "from": {
+            "color": "var(--foreground)"
+          },
+          "to": {
+            "color": "var(--brand-ink)"
+          }
+        },
+        ".hl-text": {
+          "animation": "hl-text 0.3s 0.7s both"
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          "*": {
+            "animation-duration": "0.001ms !important",
+            "transition-duration": "0.001ms !important"
+          }
+        },
+        "::view-transition-old(root), ::view-transition-new(root)": {
+          "animation": "none",
+          "mix-blend-mode": "normal"
+        },
+        "::view-transition-old(root)": {
+          "z-index": "0"
+        },
+        "::view-transition-new(root)": {
+          "z-index": "1"
+        }
+      },
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A full agency landing page: floating nav, hero, process, services, work, pricing, FAQ and footer. Light and dark mode plus four colour themes that spread from the corner of the screen.",
+      "files": [
+        {
+          "path": "registry/templates/fathom/page.tsx",
+          "target": "app/page.tsx",
+          "type": "registry:page"
+        },
+        {
+          "path": "registry/templates/fathom/layout.tsx",
+          "target": "app/layout.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "registry/templates/fathom/lib/fathom-theme.ts",
+          "target": "lib/fathom-theme.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/templates/fathom/ui/frame.tsx",
+          "target": "components/fathom/frame.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/fathom/ui/hero.tsx",
+          "target": "components/fathom/hero.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/fathom/ui/more.tsx",
+          "target": "components/fathom/more.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/fathom/ui/nav.tsx",
+          "target": "components/fathom/nav.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/fathom/ui/photos.ts",
+          "target": "components/fathom/photos.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/fathom/ui/process.tsx",
+          "target": "components/fathom/process.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/fathom/ui/services.tsx",
+          "target": "components/fathom/services.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/fathom/ui/theme-toggle.tsx",
+          "target": "components/fathom/theme-toggle.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "fathom-template",
+      "title": "Fathom — agency landing page",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Templates"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-surface": "var(--surface)",
+          "color-signal": "var(--signal)",
+          "color-signal-ink": "var(--signal-ink)",
+          "color-deep": "var(--deep)",
+          "color-deep-ink": "var(--deep-ink)"
+        },
+        "light": {
+          "background": "#f6f3ec",
+          "foreground": "#111815",
+          "muted-foreground": "#5e665f",
+          "border": "#ddd8cb",
+          "card": "#ffffff",
+          "surface": "#efebe0",
+          "signal": "#c6f135",
+          "signal-ink": "#111815",
+          "deep": "#0f3d2e",
+          "deep-ink": "#f4f1e8",
+          "shadow-soft": "0 1px 2px rgb(17 24 21 / 0.06), 0 18px 40px -18px rgb(17 24 21 / 0.25)"
+        },
+        "dark": {
+          "background": "#0b100e",
+          "foreground": "#f2efe6",
+          "muted-foreground": "#98a39b",
+          "border": "#1f2a25",
+          "card": "#121a16",
+          "surface": "#0f1613",
+          "signal": "#c6f135",
+          "signal-ink": "#0b100e",
+          "deep": "#0f2a20",
+          "deep-ink": "#f2efe6",
+          "shadow-soft": "0 1px 2px rgb(0 0 0 / 0.5), 0 20px 44px -18px rgb(0 0 0 / 0.8)"
+        }
+      },
+      "css": {
+        "[data-accent=\"sky\"]": {
+          "--signal": "#8fd0ff"
+        },
+        "[data-accent=\"sun\"]": {
+          "--signal": "#ffd84d"
+        },
+        "[data-accent=\"mint\"]": {
+          "--signal": "#6fe3b0"
+        },
+        "html": {
+          "scroll-behavior": "smooth"
+        },
+        "body": {
+          "background": "var(--background)",
+          "color": "var(--foreground)",
+          "font-family": "var(--font-dm), ui-sans-serif, system-ui, sans-serif"
+        },
+        ".tm-display": {
+          "font-family": "var(--font-dm), ui-sans-serif, system-ui, sans-serif",
+          "font-weight": "600",
+          "letter-spacing": "-0.035em"
+        },
+        ".tm-hl": {
+          "background": "var(--signal)",
+          "color": "var(--signal-ink)",
+          "padding": "0 0.16em",
+          "border-radius": "0.12em",
+          "box-decoration-break": "clone",
+          "-webkit-box-decoration-break": "clone"
+        },
+        ".tm-grain::after": {
+          "content": "\"\"",
+          "position": "absolute",
+          "inset": "0",
+          "pointer-events": "none",
+          "opacity": "0.07",
+          "background-image": "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")",
+          "mix-blend-mode": "multiply"
+        },
+        ".dark .tm-grain::after": {
+          "mix-blend-mode": "screen",
+          "opacity": "0.05"
+        },
+        "@keyframes tm-marquee": {
+          "to": {
+            "transform": "translateX(-50%)"
+          }
+        },
+        ".tm-marquee": {
+          "animation": "tm-marquee 38s linear infinite"
+        },
+        ".tm-marquee-wrap:hover .tm-marquee": {
+          "animation-play-state": "paused"
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          "*": {
+            "animation-duration": "0.001ms !important",
+            "animation-iteration-count": "1 !important",
+            "transition-duration": "0.001ms !important"
+          }
+        },
+        "::view-transition-old(root), ::view-transition-new(root)": {
+          "animation": "none",
+          "mix-blend-mode": "normal"
+        },
+        "::view-transition-old(root)": {
+          "z-index": "0"
+        },
+        "::view-transition-new(root)": {
+          "z-index": "1"
+        }
+      },
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A marketing agency landing page with a live dashboard hero, count-up results, hover services, spotlight case studies, a ROI calculator, testimonial carousel and pricing toggle. Light and dark mode plus four accent colours that spread from the corner.",
+      "files": [
+        {
+          "path": "registry/templates/tidemark/page.tsx",
+          "target": "app/page.tsx",
+          "type": "registry:page"
+        },
+        {
+          "path": "registry/templates/tidemark/layout.tsx",
+          "target": "app/layout.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "registry/templates/tidemark/lib/tidemark-theme.ts",
+          "target": "lib/tidemark-theme.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/templates/tidemark/ui/fx.tsx",
+          "target": "components/tidemark/fx.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/tidemark/ui/nav.tsx",
+          "target": "components/tidemark/nav.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/tidemark/ui/hero.tsx",
+          "target": "components/tidemark/hero.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/tidemark/ui/dashboard.tsx",
+          "target": "components/tidemark/dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/tidemark/ui/results.tsx",
+          "target": "components/tidemark/results.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/tidemark/ui/services.tsx",
+          "target": "components/tidemark/services.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/tidemark/ui/work.tsx",
+          "target": "components/tidemark/work.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/tidemark/ui/roi.tsx",
+          "target": "components/tidemark/roi.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/tidemark/ui/process.tsx",
+          "target": "components/tidemark/process.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/tidemark/ui/proof.tsx",
+          "target": "components/tidemark/proof.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/tidemark/ui/pricing.tsx",
+          "target": "components/tidemark/pricing.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/tidemark/ui/faq-cta.tsx",
+          "target": "components/tidemark/faq-cta.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/tidemark/ui/theme-toggle.tsx",
+          "target": "components/tidemark/theme-toggle.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/tidemark/ui/photos.ts",
+          "target": "components/tidemark/photos.ts",
+          "type": "registry:component"
+        }
+      ],
+      "name": "tidemark-template",
+      "title": "Tidemark — marketing agency landing page",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Templates"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-surface": "var(--surface)",
+          "color-pulse": "var(--pulse)",
+          "color-pulse-ink": "var(--pulse-ink)"
+        },
+        "light": {
+          "background": "#f7f7f8",
+          "foreground": "#0c0c0e",
+          "muted-foreground": "#62626d",
+          "border": "#e3e3e8",
+          "card": "#ffffff",
+          "surface": "#eeeef2",
+          "pulse": "#22d3ee",
+          "pulse-ink": "#04141a",
+          "shadow-soft": "0 1px 2px rgb(12 12 14 / 0.05), 0 18px 40px -20px rgb(12 12 14 / 0.25)"
+        },
+        "dark": {
+          "background": "#09090b",
+          "foreground": "#f4f4f5",
+          "muted-foreground": "#8f8f9a",
+          "border": "#212126",
+          "card": "#101013",
+          "surface": "#0d0d10",
+          "pulse": "#22d3ee",
+          "pulse-ink": "#04141a",
+          "shadow-soft": "0 1px 2px rgb(0 0 0 / 0.5), 0 20px 44px -20px rgb(0 0 0 / 0.85)"
+        }
+      },
+      "css": {
+        "[data-accent=\"lime\"]": {
+          "--pulse": "#b5f23d",
+          "--pulse-ink": "#121a02"
+        },
+        "[data-accent=\"sun\"]": {
+          "--pulse": "#ffd84d",
+          "--pulse-ink": "#1d1500"
+        },
+        "[data-accent=\"blue\"]": {
+          "--pulse": "#6ea8ff",
+          "--pulse-ink": "#06142e"
+        },
+        "html": {
+          "scroll-behavior": "smooth"
+        },
+        "body": {
+          "background": "var(--background)",
+          "color": "var(--foreground)",
+          "font-family": "var(--font-pf), ui-sans-serif, system-ui, sans-serif"
+        },
+        ".pf-display": {
+          "font-family": "var(--font-pf), ui-sans-serif, system-ui, sans-serif",
+          "font-weight": "600",
+          "letter-spacing": "-0.045em"
+        },
+        ".pf-mono": {
+          "font-family": "var(--font-pf-mono), ui-monospace, monospace"
+        },
+        ".pf-mark": {
+          "background": "var(--pulse)",
+          "color": "var(--pulse-ink)",
+          "padding": "0 0.14em",
+          "border-radius": "0.14em",
+          "box-decoration-break": "clone",
+          "-webkit-box-decoration-break": "clone"
+        },
+        ".pf-grid-bg": {
+          "background-image": "linear-gradient(to right, color-mix(in oklab, var(--border) 70%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in oklab, var(--border) 70%, transparent) 1px, transparent 1px)",
+          "background-size": "56px 56px",
+          "mask-image": "radial-gradient(ellipse 70% 60% at 50% 0%, black 30%, transparent 80%)"
+        },
+        "@keyframes pf-marquee": {
+          "to": {
+            "transform": "translateX(-50%)"
+          }
+        },
+        ".pf-marquee": {
+          "animation": "pf-marquee 32s linear infinite"
+        },
+        ".pf-marquee-wrap:hover .pf-marquee": {
+          "animation-play-state": "paused"
+        },
+        "@keyframes pf-pop": {
+          "from": {
+            "opacity": "0",
+            "transform": "scale(0.4)"
+          },
+          "to": {
+            "opacity": "1",
+            "transform": "scale(1)"
+          }
+        },
+        ".pf-cell": {
+          "animation": "pf-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both"
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          "*": {
+            "animation-duration": "0.001ms !important",
+            "animation-iteration-count": "1 !important",
+            "transition-duration": "0.001ms !important"
+          }
+        },
+        "::view-transition-old(root), ::view-transition-new(root)": {
+          "animation": "none",
+          "mix-blend-mode": "normal"
+        },
+        "::view-transition-old(root)": {
+          "z-index": "0"
+        },
+        "::view-transition-new(root)": {
+          "z-index": "1"
+        }
+      },
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A dark-first portfolio with a command palette (Cmd+K), cursor-following project previews, a bento about grid with a contribution heatmap, an experience timeline, and light/dark mode with four accent colours that spread from the corner. All content lives in one site.ts file.",
+      "files": [
+        {
+          "path": "registry/templates/folio/page.tsx",
+          "target": "app/page.tsx",
+          "type": "registry:page"
+        },
+        {
+          "path": "registry/templates/folio/layout.tsx",
+          "target": "app/layout.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "registry/templates/folio/lib/folio-theme.ts",
+          "target": "lib/folio-theme.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/templates/folio/ui/fx.tsx",
+          "target": "components/folio/fx.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/folio/ui/nav.tsx",
+          "target": "components/folio/nav.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/folio/ui/palette.tsx",
+          "target": "components/folio/palette.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/folio/ui/theme-toggle.tsx",
+          "target": "components/folio/theme-toggle.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/folio/ui/hero.tsx",
+          "target": "components/folio/hero.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/folio/ui/work.tsx",
+          "target": "components/folio/work.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/folio/ui/about.tsx",
+          "target": "components/folio/about.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/folio/ui/experience.tsx",
+          "target": "components/folio/experience.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/folio/ui/services.tsx",
+          "target": "components/folio/services.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/folio/ui/proof.tsx",
+          "target": "components/folio/proof.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/folio/ui/contact.tsx",
+          "target": "components/folio/contact.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/folio/ui/site.ts",
+          "target": "components/folio/site.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/folio/ui/photos.ts",
+          "target": "components/folio/photos.ts",
+          "type": "registry:component"
+        }
+      ],
+      "name": "folio-template",
+      "title": "Folio — developer & designer portfolio",
+      "type": "registry:block"
     }
   ],
   "name": "flick-ui"

@@ -141,3 +141,48 @@
 .shiki-wrap pre {
   background: transparent;
 }
+
+/* Homepage marquee */
+@keyframes flick-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.flick-marquee {
+  animation: flick-marquee 36s linear infinite;
+}
+.flick-marquee-wrap:hover .flick-marquee {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flick-marquee {
+    animation: none;
+  }
+}
+
+/* Homepage: vertical scrolling preview wall */
+@keyframes flick-col-up {
+  to {
+    transform: translateY(-50%);
+  }
+}
+@keyframes flick-col-down {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.flick-col-up {
+  animation: flick-col-up 70s linear infinite;
+}
+.flick-col-down {
+  animation: flick-col-down 80s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flick-col-up,
+  .flick-col-down {
+    animation: none;
+  }
+}

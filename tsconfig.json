@@ -26,6 +26,24 @@
       "@/*": [
         "./*"
       ],
+      "@/components/fathom/*": [
+        "./registry/templates/fathom/ui/*"
+      ],
+      "@/components/tidemark/*": [
+        "./registry/templates/tidemark/ui/*"
+      ],
+      "@/lib/tidemark-theme": [
+        "./registry/templates/tidemark/lib/tidemark-theme.ts"
+      ],
+      "@/components/folio/*": [
+        "./registry/templates/folio/ui/*"
+      ],
+      "@/lib/folio-theme": [
+        "./registry/templates/folio/lib/folio-theme.ts"
+      ],
+      "@/lib/fathom-theme": [
+        "./registry/templates/fathom/lib/fathom-theme.ts"
+      ],
       "@/components/ui/*": [
         "./registry/flick/*",
         "./components/ui/*"

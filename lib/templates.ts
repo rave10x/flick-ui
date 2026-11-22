@@ -1,0 +1,65 @@
+import templateMeta from "@/registry/templates/meta.json";
+
+export interface TemplateInfo {
+  description: string;
+  id: string;
+  panes: string[];
+  previewUrl: string;
+  name: string;
+  subtitle: string;
+  kind: string;
+  mode: string;
+  preview: string;
+  slug: string;
+  tags: string[];
+  title: string;
+}
+
+const EXTRAS: Record<string, Pick<TemplateInfo, "kind" | "mode" | "preview" | "tags">> = {
+  "fathom-template": {
+    kind: "Agency",
+    mode: "Light + dark, 4 colour themes",
+    preview: "/templates/fathom.jpg",
+    tags: ["Interactive mock-ups", "Corner theme reveal", "Pricing & FAQ"],
+  },
+  "folio-template": {
+    kind: "Portfolio",
+    mode: "Dark first, 4 accents",
+    preview: "/templates/folio.jpg",
+    tags: ["Command palette", "Cursor preview", "Bento about"],
+  },
+  "tidemark-template": {
+    kind: "Marketing agency",
+    mode: "Light + dark, 4 accents",
+    preview: "/templates/tidemark.jpg",
+    tags: ["Live dashboard", "ROI calculator", "Count-up stats"],
+  },
+};
+
+const ORDER = ["fathom-template", "tidemark-template", "folio-template"];
+
+export const templates: TemplateInfo[] = ORDER.flatMap((slug) => {
+  const base = templateMeta.find((item) => item.slug === slug);
+  const extra = EXTRAS[slug];
+  if (!(base && extra)) {
+    return [];
+  }
+  const [name, rest = ""] = base.title.split(" — ");
+  const subtitle = rest.charAt(0).toUpperCase() + rest.slice(1);
+  const id = slug.replace("-template", "");
+  return [
+    {
+      description: base.description,
+      id,
+      name,
+      panes: [1, 2, 3].map((n) => `/templates/${id}-${n}.jpg`),
+      previewUrl: `/previews/${id}/index.html`,
+      slug,
+      subtitle,
+      title: base.title,
+      ...extra,
+    },
+  ];
+});
+
+export const getTemplate = (id: string) => templates.find((item) => item.id === id);
