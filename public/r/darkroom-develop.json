@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "darkroom-develop",
+  "title": "Darkroom Develop",
+  "description": "A print in a developing tray. Press Develop and the image slowly appears.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/flick/darkroom-develop.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\n\nexport interface DarkroomDevelopProps {\n  className?: string;\n  image: string;\n  /** Seconds the print takes to develop. */\n  seconds?: number;\n}\n\n/** A print in a developing tray. Press Develop and the image slowly appears, first in grey, then in colour. Opacity transitions only. */\nexport const DarkroomDevelop = ({ className, image, seconds = 5 }: DarkroomDevelopProps) => {\n  const [round, setRound] = useState(0);\n  const [started, setStarted] = useState(false);\n\n  const develop = () => {\n    if (started) {\n      setStarted(false);\n      setRound((value) => value + 1);\n      return;\n    }\n    setStarted(true);\n  };\n\n  const ease = \"cubic-bezier(0.4, 0, 0.2, 1)\";\n\n  return (\n    <div className={`flex flex-col items-center gap-6 ${className ?? \"\"}`}>\n      <div className=\"relative aspect-[4/3] w-full max-w-xl overflow-hidden rounded-md bg-stone-100 p-3 shadow-2xl\" key={round}>\n        <div className=\"relative size-full overflow-hidden bg-stone-200\">\n          {/* eslint-disable-next-line @next/next/no-img-element */}\n          <img\n            alt=\"\"\n            className=\"absolute inset-0 size-full object-cover grayscale contrast-125\"\n            decoding=\"async\"\n            draggable={false}\n            src={image}\n            style={{ opacity: started ? 1 : 0, transition: `opacity ${seconds * 0.7}s ${ease}` }}\n          />\n          {/* eslint-disable-next-line @next/next/no-img-element */}\n          <img\n            alt=\"\"\n            className=\"absolute inset-0 size-full object-cover\"\n            decoding=\"async\"\n            draggable={false}\n            src={image}\n            style={{ opacity: started ? 1 : 0, transition: `opacity ${seconds * 0.5}s ${ease} ${seconds * 0.55}s` }}\n          />\n          <div\n            className=\"pointer-events-none absolute inset-0 bg-stone-100\"\n            style={{ opacity: started ? 0 : 0.85, transition: `opacity ${seconds}s ${ease}` }}\n          />\n        </div>\n      </div>\n      <button\n        className=\"h-11 cursor-pointer rounded-full bg-blue-600 px-8 text-sm font-semibold text-white outline-none transition-colors hover:bg-blue-500 focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2\"\n        onClick={develop}\n        type=\"button\"\n      >\n        {started ? \"Start over\" : \"Develop\"}\n      </button>\n    </div>\n  );\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "Photography"
+  ],
+  "type": "registry:ui"
+}

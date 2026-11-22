@@ -76,8 +76,21 @@ const ComponentContent = async ({
           <CopyButton value={command} />
         </div>
         <p className="text-muted-foreground text-sm">
-          Adds the file to your project. It depends on{" "}
-          <code className="font-mono text-foreground">motion</code>, which shadcn installs for you.
+          Adds the file to your project.{" "}
+          {item.dependencies.length === 0 ? (
+            "It has no dependencies."
+          ) : (
+            <>
+              It depends on{" "}
+              {item.dependencies.map((dependency, index) => (
+                <span key={dependency}>
+                  {index > 0 && ", "}
+                  <code className="font-mono text-foreground">{dependency}</code>
+                </span>
+              ))}
+              , which shadcn installs for you.
+            </>
+          )}
         </p>
       </section>
 

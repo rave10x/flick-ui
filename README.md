@@ -4,8 +4,9 @@ Pre-styled, animated React components you copy into your project. A shadcn-style
 
 Design: Blueprint palette (deep navy, one blue accent), DM Sans + Geist Mono, spring physics.
 
-## Components (52)
+## Components (59)
 
+- **Photography (no dependencies):** flipbook-scrub, aperture-reveal, focus-pull, photo-orbit, deal-spread, day-scrub, darkroom-develop
 - **Anime (anime.js):** mosaic-reveal, morph-mask, ripple-grid, image-trail, pin-board, filter-gallery
 - **Effects:** split-text, blur-text, shiny-text, scroll-float, scroll-reveal, star-border, glare-hover, click-spark, bounce-cards, card-swap, flowing-menu, tilted-card, magnet-lines
 - **Controls:** slide-to-confirm, knob, ruler-picker, directional-button, key-cap, hold-button, elastic-tabs, date-strip, pull-cord, rubber-slider, combination-lock
@@ -25,6 +26,10 @@ Page sections built from the components. Installing a block also installs every 
 - **Sections:** hero-island, pricing-peel, ops-dashboard, event-booking, vault-unlock, faq-fold, checkout-card
 
 Scroll-pinned blocks read an optional `--flick-sticky-top` CSS variable if you have a sticky header.
+
+## Performance
+
+The Photography components use no animation library. They animate only `transform` and `opacity`, update the DOM directly in pointer handlers (no React re-renders while you move), throttle work with `requestAnimationFrame`, pause when off-screen and respect reduced motion. In Chrome they run at the same frame rate as an idle page with no long tasks.
 
 ## Photos
 

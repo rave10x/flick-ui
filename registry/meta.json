@@ -472,5 +472,54 @@
     "dependencies": [
       "animejs"
     ]
+  },
+  {
+    "slug": "flipbook-scrub",
+    "title": "Flipbook Scrub",
+    "description": "Slide across the image to scrub through a burst of frames. One photo becomes a push-in zoom.",
+    "category": "Photography",
+    "dependencies": []
+  },
+  {
+    "slug": "aperture-reveal",
+    "title": "Aperture Reveal",
+    "description": "A camera iris. The blades slide apart to reveal the photo and close again on the next click.",
+    "category": "Photography",
+    "dependencies": []
+  },
+  {
+    "slug": "focus-pull",
+    "title": "Focus Pull",
+    "description": "A blurred photo with a sharp lens that follows you. Scroll over it to change the aperture.",
+    "category": "Photography",
+    "dependencies": []
+  },
+  {
+    "slug": "photo-orbit",
+    "title": "Photo Orbit",
+    "description": "Photos circle a headline on a tilted ellipse, bigger and brighter at the front.",
+    "category": "Photography",
+    "dependencies": []
+  },
+  {
+    "slug": "deal-spread",
+    "title": "Deal Spread",
+    "description": "A face-down deck. Press Deal and every card flips and fans out.",
+    "category": "Photography",
+    "dependencies": []
+  },
+  {
+    "slug": "day-scrub",
+    "title": "Day Scrub",
+    "description": "Drag the sun across its arc to scrub one place from morning to night.",
+    "category": "Photography",
+    "dependencies": []
+  },
+  {
+    "slug": "darkroom-develop",
+    "title": "Darkroom Develop",
+    "description": "A print in a developing tray. Press Develop and the image slowly appears.",
+    "category": "Photography",
+    "dependencies": []
   }
 ]

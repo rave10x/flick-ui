@@ -35,6 +35,13 @@ import { MorphMask } from "@/registry/flick/morph-mask";
 import { MosaicReveal } from "@/registry/flick/mosaic-reveal";
 import { PinBoard } from "@/registry/flick/pin-board";
 import { RippleGrid } from "@/registry/flick/ripple-grid";
+import { ApertureReveal } from "@/registry/flick/aperture-reveal";
+import { DarkroomDevelop } from "@/registry/flick/darkroom-develop";
+import { DayScrub } from "@/registry/flick/day-scrub";
+import { DealSpread } from "@/registry/flick/deal-spread";
+import { FlipbookScrub } from "@/registry/flick/flipbook-scrub";
+import { FocusPull } from "@/registry/flick/focus-pull";
+import { PhotoOrbit } from "@/registry/flick/photo-orbit";
 import { AvatarFan } from "@/registry/flick/avatar-fan";
 import { DirectionalButton } from "@/registry/flick/directional-button";
 import { DateStrip } from "@/registry/flick/date-strip";
@@ -79,6 +86,60 @@ const DeckCard = ({ title, note, tone }: { note: string; title: string; tone: st
 );
 
 export const demos: Record<string, Demo> = {
+  "aperture-reveal": {
+    node: <ApertureReveal image="/demo/hotel-02.jpg" />,
+    usage: `import { ApertureReveal } from "@/components/ui/aperture-reveal";
+
+<ApertureReveal image="/photo.jpg" blades={7} auto />`,
+  },
+  "darkroom-develop": {
+    node: <DarkroomDevelop image="/demo/nature-04.jpg" seconds={5} />,
+    usage: `import { DarkroomDevelop } from "@/components/ui/darkroom-develop";
+
+<DarkroomDevelop image="/photo.jpg" seconds={5} />`,
+  },
+  "day-scrub": {
+    node: <DayScrub photos={["hotel-01", "hotel-03", "hotel-02", "hotel-05"].map((name) => `/demo/${name}.jpg`)} />,
+    usage: `import { DayScrub } from "@/components/ui/day-scrub";
+
+// Photos in time order: day, sunset, dusk, night.
+<DayScrub photos={["/day.jpg", "/sunset.jpg", "/dusk.jpg", "/night.jpg"]} />`,
+  },
+  "deal-spread": {
+    node: <DealSpread photos={["travel-01", "travel-09", "travel-06", "nature-04", "travel-15"].map((name) => `/demo/${name}.jpg`)} />,
+    usage: `import { DealSpread } from "@/components/ui/deal-spread";
+
+<DealSpread photos={["/a.jpg", "/b.jpg", "/c.jpg", "/d.jpg", "/e.jpg"]} />`,
+  },
+  "flipbook-scrub": {
+    node: <FlipbookScrub frames={["/demo/nature-00.jpg"]} />,
+    usage: `import { FlipbookScrub } from "@/components/ui/flipbook-scrub";
+
+// One photo: a push-in zoom burst.
+<FlipbookScrub frames={["/photo.jpg"]} zoomFrames={18} />
+
+// Several photos: flip through them.
+<FlipbookScrub frames={["/1.jpg", "/2.jpg", "/3.jpg"]} />`,
+  },
+  "focus-pull": {
+    node: <FocusPull image="/demo/travel-09.jpg" />,
+    usage: `import { FocusPull } from "@/components/ui/focus-pull";
+
+<FocusPull image="/photo.jpg" />`,
+  },
+  "photo-orbit": {
+    bleed: true,
+    node: (
+      <PhotoOrbit photos={["travel-01", "travel-09", "travel-06", "nature-04", "travel-15", "travel-11", "nature-14", "travel-03"].map((name) => `/demo/${name}.jpg`)}>
+        <h3 className="text-4xl font-bold tracking-tight">Around the world</h3>
+      </PhotoOrbit>
+    ),
+    usage: `import { PhotoOrbit } from "@/components/ui/photo-orbit";
+
+<PhotoOrbit photos={["/a.jpg", "/b.jpg", "/c.jpg"]} period={28}>
+  <h2>Around the world</h2>
+</PhotoOrbit>`,
+  },
   "filter-gallery": {
     node: (
       <FilterGallery

@@ -946,6 +946,118 @@
     },
     {
       "categories": [
+        "Photography"
+      ],
+      "dependencies": [],
+      "description": "Slide across the image to scrub through a burst of frames. One photo becomes a push-in zoom.",
+      "files": [
+        {
+          "path": "registry/flick/flipbook-scrub.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "flipbook-scrub",
+      "title": "Flipbook Scrub",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Photography"
+      ],
+      "dependencies": [],
+      "description": "A camera iris. The blades slide apart to reveal the photo and close again on the next click.",
+      "files": [
+        {
+          "path": "registry/flick/aperture-reveal.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "aperture-reveal",
+      "title": "Aperture Reveal",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Photography"
+      ],
+      "dependencies": [],
+      "description": "A blurred photo with a sharp lens that follows you. Scroll over it to change the aperture.",
+      "files": [
+        {
+          "path": "registry/flick/focus-pull.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "focus-pull",
+      "title": "Focus Pull",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Photography"
+      ],
+      "dependencies": [],
+      "description": "Photos circle a headline on a tilted ellipse, bigger and brighter at the front.",
+      "files": [
+        {
+          "path": "registry/flick/photo-orbit.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "photo-orbit",
+      "title": "Photo Orbit",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Photography"
+      ],
+      "dependencies": [],
+      "description": "A face-down deck. Press Deal and every card flips and fans out.",
+      "files": [
+        {
+          "path": "registry/flick/deal-spread.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "deal-spread",
+      "title": "Deal Spread",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Photography"
+      ],
+      "dependencies": [],
+      "description": "Drag the sun across its arc to scrub one place from morning to night.",
+      "files": [
+        {
+          "path": "registry/flick/day-scrub.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "day-scrub",
+      "title": "Day Scrub",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Photography"
+      ],
+      "dependencies": [],
+      "description": "A print in a developing tray. Press Develop and the image slowly appears.",
+      "files": [
+        {
+          "path": "registry/flick/darkroom-develop.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "darkroom-develop",
+      "title": "Darkroom Develop",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
         "Blocks"
       ],
       "dependencies": [

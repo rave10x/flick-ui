@@ -3,12 +3,13 @@ import meta from "@/registry/meta.json";
 
 export interface ComponentMeta {
   category: string;
+  dependencies: string[];
   description: string;
   slug: string;
   title: string;
 }
 
-const CATEGORY_ORDER = ["Anime", "Effects", "Controls", "Surfaces", "Data & media", "Motion", "Next.js kit"];
+const CATEGORY_ORDER = ["Photography", "Anime", "Effects", "Controls", "Surfaces", "Data & media", "Motion", "Next.js kit"];
 
 /** Base URL the install commands point at. Set NEXT_PUBLIC_REGISTRY_URL when you deploy. */
 export const REGISTRY_URL =
