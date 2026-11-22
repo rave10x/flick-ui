@@ -18,6 +18,7 @@ const COLUMNS = [
       { href: "/templates/tidemark", label: "Tidemark — marketing" },
       { href: "/templates/folio", label: "Folio — portfolio" },
       { href: "/templates/joist", label: "Joist — coworking" },
+      { href: "/templates/kern", label: "Kern — design engineer" },
     ],
     title: "Templates",
   },

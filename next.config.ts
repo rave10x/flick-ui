@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
   env: { NEXT_PUBLIC_REGISTRY_URL: registryUrl },
   /* config options here */
   cacheComponents: true,
+  outputFileTracingIncludes: { "/api/site": ["./registry/composer/**/*"] },
   partialPrefetching: true,
   turbopack: {
     rules: {

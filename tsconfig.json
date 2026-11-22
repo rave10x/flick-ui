@@ -47,8 +47,17 @@
       "@/lib/joist-theme": [
         "./registry/templates/joist/lib/joist-theme.ts"
       ],
+      "@/components/kern/*": [
+        "./registry/templates/kern/ui/*"
+      ],
+      "@/lib/kern-theme": [
+        "./registry/templates/kern/lib/kern-theme.ts"
+      ],
       "@/lib/fathom-theme": [
         "./registry/templates/fathom/lib/fathom-theme.ts"
+      ],
+      "@/components/blocks/*": [
+        "./registry/blocks/*"
       ],
       "@/components/ui/*": [
         "./registry/flick/*",

@@ -44,3 +44,7 @@ All photos in this folder come from Unsplash and are used under the [Unsplash Li
 | travel-11.jpg | https://unsplash.com/photos/1524231757912-21f4fe3a7200 | Istanbul rooftops |
 | travel-13.jpg | https://unsplash.com/photos/1517760444937-f6397edcbbcd | hiker at a waterfall |
 | travel-15.jpg | https://unsplash.com/photos/1524492412937-b28074a5d7da | Taj Mahal reflection |
+| person-01.jpg | https://unsplash.com/photos/1573496359142-b8d87734a5a2 | portrait of a woman in a blazer |
+| person-02.jpg | https://unsplash.com/photos/1500648767791-00dcc994a43e | portrait of a man in a grey sweater |
+| person-03.jpg | https://unsplash.com/photos/1494790108377-be9c29b29330 | portrait of a smiling woman |
+| person-04.jpg | https://unsplash.com/photos/1507003211169-0a1dd7228f2d | portrait of a man in a shirt |

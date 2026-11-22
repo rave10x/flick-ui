@@ -1058,6 +1058,132 @@
     },
     {
       "categories": [
+        "Surfaces"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A testimonial printed on foil, plus a deck for several. It tilts to the pointer, a holographic edge follows the angle, the portrait develops from a halftone screen, and the result counts up. Click to flip it, flick the deck to move between people.",
+      "files": [
+        {
+          "path": "registry/flick/foil-testimonial.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "foil-testimonial",
+      "title": "Foil Testimonial",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Motion"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A status line instead of a spinner. It names each step, and the letters two steps share glide into place while the rest dissolve. Ends on a drawn check mark.",
+      "files": [
+        {
+          "path": "registry/flick/morph-status.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "morph-status",
+      "title": "Morph Status",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Motion"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A lottery machine for words. Letter balls tumble in a glass globe under gravity, then are drawn one by one, roll down the chute and drop into a rack to spell your text.",
+      "files": [
+        {
+          "path": "registry/flick/glyph-lottery.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "glyph-lottery",
+      "title": "Glyph Lottery",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Motion"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A turning globe wrapped in rings of text you can spin by hand. Every letter sits on the sphere with real perspective, and the rings coast on their own pace after a flick.",
+      "files": [
+        {
+          "path": "registry/flick/orbital-type.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "orbital-type",
+      "title": "Orbital Type",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Effects"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A hero lit by a glowing tube. When it scrolls into view the tube warms up, the beam swings open like barn doors, dust drifts through the light and the heading rises into it.",
+      "files": [
+        {
+          "path": "registry/flick/lamp-hero.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "lamp-hero",
+      "title": "Lamp Hero",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Surfaces"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "Translucent design layers stacked in isometric view that fan apart on hover, with a layers panel to spotlight each one.",
+      "files": [
+        {
+          "path": "registry/flick/layer-stack.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "layer-stack",
+      "title": "Layer Stack",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Surfaces"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A polished metal or glass card whose streaks, specular band and hotspot slide across the surface as the pointer tilts it.",
+      "files": [
+        {
+          "path": "registry/flick/sheen-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "sheen-card",
+      "title": "Sheen Card",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
         "Blocks"
       ],
       "dependencies": [
@@ -2412,6 +2538,310 @@
       ],
       "name": "joist-template",
       "title": "Joist - coworking space landing page",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Templates"
+      ],
+      "cssVars": {
+        "theme": {
+          "font-sans": "var(--font-kn), ui-sans-serif, system-ui, sans-serif",
+          "font-mono": "var(--font-kn-mono), ui-monospace, monospace",
+          "color-surface": "var(--surface)",
+          "color-rail": "var(--rail)",
+          "color-spark": "var(--spark)",
+          "color-spark-ink": "var(--spark-ink)",
+          "color-spark-text": "var(--spark-text)"
+        }
+      },
+      "css": {
+        ":root": {
+          "--background": "#f6f6f7",
+          "--foreground": "#0f1012",
+          "--muted-foreground": "#5d636e",
+          "--border": "#dfe0e4",
+          "--card": "#ffffff",
+          "--surface": "#ececef",
+          "--rail": "#c3c6ce",
+          "--spark": "#ff5a1f",
+          "--spark-ink": "#1a0a02",
+          "--spark-text": "#c93a00",
+          "--shadow-soft": "0 1px 2px rgb(15 16 18 / 0.05), 0 18px 40px -20px rgb(15 16 18 / 0.28)"
+        },
+        ".dark": {
+          "--background": "#0c0c0e",
+          "--foreground": "#f2f2f4",
+          "--muted-foreground": "#9a9ca6",
+          "--border": "#25262b",
+          "--card": "#141417",
+          "--surface": "#111113",
+          "--rail": "#3a3c44",
+          "--spark": "#ff7a45",
+          "--spark-ink": "#1a0a02",
+          "--spark-text": "#ff8a5c",
+          "--shadow-soft": "0 1px 2px rgb(0 0 0 / 0.5), 0 22px 44px -22px rgb(0 0 0 / 0.85)"
+        },
+        "[data-accent=\"cobalt\"]": {
+          "--spark": "#3d5afe",
+          "--spark-ink": "#ffffff",
+          "--spark-text": "#2c46d8"
+        },
+        ".dark[data-accent=\"cobalt\"]": {
+          "--spark": "#7b8fff",
+          "--spark-ink": "#0b1033",
+          "--spark-text": "#93a3ff"
+        },
+        "[data-accent=\"teal\"]": {
+          "--spark": "#0fb5a6",
+          "--spark-ink": "#03201d",
+          "--spark-text": "#0a7f74"
+        },
+        ".dark[data-accent=\"teal\"]": {
+          "--spark": "#2dd4c4",
+          "--spark-ink": "#03201d",
+          "--spark-text": "#3ee0d0"
+        },
+        "[data-accent=\"ink\"]": {
+          "--spark": "#14161a",
+          "--spark-ink": "#ffffff",
+          "--spark-text": "#14161a"
+        },
+        ".dark[data-accent=\"ink\"]": {
+          "--spark": "#f2f2f4",
+          "--spark-ink": "#0e1013",
+          "--spark-text": "#f2f2f4"
+        },
+        "html": {
+          "scroll-behavior": "smooth"
+        },
+        "body": {
+          "background": "var(--background)",
+          "color": "var(--foreground)",
+          "font-family": "var(--font-kn), ui-sans-serif, system-ui, sans-serif"
+        },
+        ".kn-display": {
+          "font-weight": "700",
+          "letter-spacing": "-0.04em"
+        },
+        ".kn-mark": {
+          "background-image": "linear-gradient(104deg, transparent 0 1.2%, var(--spark) 1.2% 98.8%, transparent 98.8%)",
+          "background-repeat": "no-repeat",
+          "background-size": "100% 86%",
+          "background-position": "0 62%",
+          "padding": "0 0.16em",
+          "border-radius": "0.12em 0.4em 0.14em 0.36em",
+          "color": "var(--spark-ink)",
+          "box-decoration-break": "clone",
+          "-webkit-box-decoration-break": "clone"
+        },
+        "@keyframes kn-swipe": {
+          "from": {
+            "background-size": "0% 86%"
+          },
+          "to": {
+            "background-size": "100% 86%"
+          }
+        },
+        "@keyframes kn-ink": {
+          "from": {
+            "color": "var(--foreground)"
+          },
+          "to": {
+            "color": "var(--spark-ink)"
+          }
+        },
+        ".kn-swipe": {
+          "animation": "kn-swipe 0.7s 0.45s cubic-bezier(0.22, 1, 0.36, 1) both, kn-ink 0.3s 0.8s both"
+        },
+        ".kn-grid": {
+          "background-image": "linear-gradient(to right, color-mix(in oklab, var(--foreground) 6.5%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 6.5%, transparent) 1px, transparent 1px)",
+          "background-size": "56px 56px",
+          "background-position": "center top",
+          "mask-image": "linear-gradient(to bottom, black 55%, transparent 100%)",
+          "-webkit-mask-image": "linear-gradient(to bottom, black 55%, transparent 100%)"
+        },
+        ".kn-dots-h": {
+          "background-image": "radial-gradient(var(--rail) 1px, transparent 1.2px)",
+          "background-size": "8px 2px",
+          "background-repeat": "repeat-x",
+          "height": "2px"
+        },
+        ".kn-checker": {
+          "background-color": "var(--surface)",
+          "background-image": "radial-gradient(color-mix(in oklab, var(--rail) 55%, transparent) 0.8px, transparent 1px)",
+          "background-size": "6px 6px"
+        },
+        ".kn-ruler": {
+          "background-image": "repeating-linear-gradient(to bottom, var(--rail) 0 1px, transparent 1px 8px), repeating-linear-gradient(to bottom, var(--foreground) 0 1px, transparent 1px 40px)",
+          "background-size": "6px 100%, 12px 100%",
+          "background-repeat": "no-repeat"
+        },
+        ".kn-ticks": {
+          "background-image": "repeating-linear-gradient(to right, color-mix(in oklab, var(--foreground) 22%, transparent) 0 1px, transparent 1px 14px)",
+          "background-size": "100% 8px",
+          "background-repeat": "no-repeat",
+          "background-position": "0 0"
+        },
+        ".kn-range": {
+          "-webkit-appearance": "none",
+          "appearance": "none",
+          "height": "4px",
+          "border-radius": "999px",
+          "background": "var(--border)",
+          "outline": "none",
+          "cursor": "pointer"
+        },
+        ".kn-range::-webkit-slider-thumb": {
+          "-webkit-appearance": "none",
+          "appearance": "none",
+          "width": "16px",
+          "height": "16px",
+          "border-radius": "5px",
+          "background": "var(--spark)",
+          "border": "2px solid var(--card)",
+          "box-shadow": "0 0 0 1px var(--foreground)"
+        },
+        ".kn-range::-moz-range-thumb": {
+          "width": "14px",
+          "height": "14px",
+          "border-radius": "5px",
+          "background": "var(--spark)",
+          "border": "2px solid var(--card)",
+          "box-shadow": "0 0 0 1px var(--foreground)"
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          "*": {
+            "animation-duration": "0.001ms !important",
+            "animation-iteration-count": "1 !important",
+            "transition-duration": "0.001ms !important"
+          }
+        },
+        "::view-transition-old(root), ::view-transition-new(root)": {
+          "animation": "none",
+          "mix-blend-mode": "normal"
+        },
+        "::view-transition-old(root)": {
+          "z-index": "0"
+        },
+        "::view-transition-new(root)": {
+          "z-index": "1"
+        }
+      },
+      "dependencies": [
+        "motion",
+        "@phosphor-icons/react"
+      ],
+      "description": "A site for an independent design engineer or small studio. A live spring tuner in the hero, a dock that magnifies as you point at it, a measuring ruler that follows your scroll, six playable experiments, selected work, a four-step process, fixed-price plans, notes, an FAQ and a contact form. Built with three Flick UI blocks (Stats band, Hover reveal list, FAQ fold). Light and dark mode plus four accent colours that spread from the corner. All content lives in one site.ts file.",
+      "files": [
+        {
+          "path": "registry/templates/kern/page.tsx",
+          "target": "app/page.tsx",
+          "type": "registry:page"
+        },
+        {
+          "path": "registry/templates/kern/layout.tsx",
+          "target": "app/layout.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "registry/templates/kern/lib/kern-theme.ts",
+          "target": "lib/kern-theme.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/templates/kern/ui/contact.tsx",
+          "target": "components/kern/contact.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/kern/ui/dock.tsx",
+          "target": "components/kern/dock.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/kern/ui/faq.tsx",
+          "target": "components/kern/faq.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/kern/ui/fx.tsx",
+          "target": "components/kern/fx.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/kern/ui/hero.tsx",
+          "target": "components/kern/hero.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/kern/ui/lab.tsx",
+          "target": "components/kern/lab.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/kern/ui/nav.tsx",
+          "target": "components/kern/nav.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/kern/ui/notes.tsx",
+          "target": "components/kern/notes.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/kern/ui/photos.ts",
+          "target": "components/kern/photos.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/kern/ui/plans.tsx",
+          "target": "components/kern/plans.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/kern/ui/process.tsx",
+          "target": "components/kern/process.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/kern/ui/proof.tsx",
+          "target": "components/kern/proof.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/kern/ui/ruler.tsx",
+          "target": "components/kern/ruler.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/kern/ui/site.ts",
+          "target": "components/kern/site.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/kern/ui/spring-tuner.tsx",
+          "target": "components/kern/spring-tuner.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/kern/ui/theme-toggle.tsx",
+          "target": "components/kern/theme-toggle.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/kern/ui/work.tsx",
+          "target": "components/kern/work.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "kern-template",
+      "registryDependencies": [
+        "http://localhost:3001/r/stats-band.json",
+        "http://localhost:3001/r/hover-reveal-list.json",
+        "http://localhost:3001/r/faq-fold.json"
+      ],
+      "title": "Kern - design engineer studio site",
       "type": "registry:block"
     }
   ],

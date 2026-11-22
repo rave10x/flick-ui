@@ -10,6 +10,7 @@ import { IslandDemo } from "@/components/site/island-demo";
 import { LampDemo } from "@/components/site/lamp-demo";
 import { LiquidDemo } from "@/components/site/liquid-demo";
 import { LockDemo } from "@/components/site/lock-demo";
+import { MorphDemo } from "@/components/site/morph-demo";
 import { OdometerDemo } from "@/components/site/odometer-demo";
 import { RadialDemo } from "@/components/site/radial-demo";
 import { ScratchDemo } from "@/components/site/scratch-demo";
@@ -29,6 +30,12 @@ import { ShinyText } from "@/registry/flick/shiny-text";
 import { SplitText } from "@/registry/flick/split-text";
 import { StarBorder } from "@/registry/flick/star-border";
 import { TiltedCard } from "@/registry/flick/tilted-card";
+import { FoilTestimonialDeck } from "@/registry/flick/foil-testimonial";
+import { GlyphLottery } from "@/registry/flick/glyph-lottery";
+import { LampHero } from "@/registry/flick/lamp-hero";
+import { LayerStack } from "@/registry/flick/layer-stack";
+import { OrbitalType } from "@/registry/flick/orbital-type";
+import { SheenCard } from "@/registry/flick/sheen-card";
 import { FilterGallery } from "@/registry/flick/filter-gallery";
 import { ImageTrail } from "@/registry/flick/image-trail";
 import { MorphMask } from "@/registry/flick/morph-mask";
@@ -351,6 +358,172 @@ export const demos: Record<string, Demo> = {
     usage: `import { StarBorder } from "@/components/ui/star-border";
 
 <StarBorder color="#38bdf8" speed={5}>Get started</StarBorder>`,
+  },
+  "lamp-hero": {
+    node: (
+      <LampHero description="Components you copy into your project and own from then on." eyebrow="Now in beta" title="Build interfaces that glow">
+        <a className="rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-slate-900" href="#">Get started</a>
+        <a className="rounded-xl border border-white/20 px-5 py-2.5 text-sm font-semibold text-white" href="#">Read the docs</a>
+      </LampHero>
+    ),
+    usage: `import { LampHero } from "@/components/ui/lamp-hero";
+
+<LampHero
+  eyebrow="Now in beta"
+  title="Build interfaces that glow"
+  description="Components you copy into your project."
+  color="#38bdf8"
+>
+  <a href="/start">Get started</a>
+</LampHero>`,
+  },
+  "layer-stack": {
+    node: <LayerStack />,
+    usage: `import { LayerStack } from "@/components/ui/layer-stack";
+
+// The default five layers
+<LayerStack />
+
+// Or your own, bottom layer first
+<LayerStack
+  layers={[
+    { name: "Background", color: "#38bdf8", content: <Grid /> },
+    { name: "Content", color: "#fbbf24", content: <Card /> },
+  ]}
+/>`,
+  },
+  "sheen-card": {
+    node: (
+      <div className="grid w-full gap-8 sm:grid-cols-2">
+        <SheenCard tone="titanium">
+          <div className="flex items-start justify-between">
+            <span className="text-lg font-semibold tracking-tight">Flick</span>
+            <span className="rounded-full border border-white/30 px-2.5 py-0.5 text-[11px] font-medium tracking-widest uppercase">Platinum</span>
+          </div>
+          <div>
+            <p className="font-mono text-base tracking-[0.16em] whitespace-nowrap">•••• •••• 4242</p>
+            <p className="mt-1 text-sm text-white/70">Nora Lindqvist</p>
+          </div>
+        </SheenCard>
+        <div className="rounded-3xl bg-gradient-to-br from-sky-500 via-blue-600 to-teal-400 p-6">
+          <SheenCard tone="glass">
+            <div className="flex items-start justify-between">
+              <span className="text-lg font-semibold tracking-tight">Flick</span>
+              <span className="text-xs tracking-widest uppercase opacity-80">Glass</span>
+            </div>
+            <div>
+              <p className="font-mono text-base tracking-[0.16em] whitespace-nowrap">•••• •••• 0917</p>
+              <p className="mt-1 text-sm text-white/75">Alex Morgan</p>
+            </div>
+          </SheenCard>
+        </div>
+      </div>
+    ),
+    usage: `import { SheenCard } from "@/components/ui/sheen-card";
+
+<SheenCard tone="titanium" tilt={12}>
+  <span>Flick</span>
+  <p>•••• •••• 4242</p>
+</SheenCard>
+
+// tone: "titanium" | "gold" | "obsidian" | "glass"`,
+  },
+  "orbital-type": {
+    node: <OrbitalType rings={["Ideas in orbit"]} />,
+    usage: `import { OrbitalType } from "@/components/ui/orbital-type";
+
+// One phrase repeats from pole to pole
+<OrbitalType rings={["Ideas in orbit"]} />
+
+// Or mix lines, tint one, and tune it
+<OrbitalType
+  rings={["Design in motion", { text: "Springs and inertia", accent: true }, "Built by hand"]}
+  tilt={18}
+  density={1}
+  tone="dark"
+  autoSpin={14}
+  accent="#2563eb"
+/>`,
+  },
+  "glyph-lottery": {
+    node: <GlyphLottery text="FLICK" />,
+    usage: `import { GlyphLottery } from "@/components/ui/glyph-lottery";
+
+<GlyphLottery
+  text="WINNER"
+  trigger="view"
+  drawMs={420}
+  onComplete={() => console.log("drawn")}
+/>`,
+  },
+  "morph-status": {
+    node: <MorphDemo />,
+    usage: `import { MorphStatus } from "@/components/ui/morph-status";
+
+<MorphStatus
+  phrases={["Reading your files", "Finding the patterns", "Drafting the summary"]}
+  interval={2400}
+  done={finished}
+  doneText="Report ready"
+/>`,
+  },
+  "foil-testimonial": {
+    node: (
+      <FoilTestimonialDeck
+        autoPlay={7000}
+        items={[
+          {
+            avatar: "/demo/person-01.jpg",
+            company: "Hearth & Form",
+            metric: { label: "increase in repeat orders after the rebuild", suffix: "%", value: 212 },
+            name: "Priya Nair",
+            quote: "They rebuilt our funnel end to end. **Conversion doubled** and our repeat rate finally followed. Easiest agency decision we have made.",
+            role: "Founder",
+          },
+          {
+            avatar: "/demo/person-02.jpg",
+            company: "Northgate Labs",
+            metric: { label: "faster page loads across the site", suffix: "x", value: 3 },
+            name: "Tomas Herrera",
+            quote: "Pages that took **three seconds now load instantly**. Our support inbox went quiet the week it shipped.",
+            role: "Engineering lead",
+          },
+          {
+            avatar: "/demo/person-03.jpg",
+            company: "Kiln & Co",
+            metric: { label: "more enquiries from the new landing page", suffix: "%", value: 64 },
+            name: "Amara Osei",
+            quote: "Clear communication, honest estimates and nothing left half finished. We **hit our launch date** with room to spare.",
+            rating: 5,
+            role: "Director",
+          },
+          {
+            avatar: "/demo/person-04.jpg",
+            company: "Meridian",
+            metric: { label: "monthly readers on the new platform", prefix: "", suffix: "k", value: 400 },
+            name: "Daniel Reyes",
+            quote: "The rare team that designs and ships production code. **Every handoff was clean** and every deadline was met.",
+            rating: 4,
+            role: "Founder",
+          },
+        ]}
+      />
+    ),
+    usage: `import { FoilTestimonial, FoilTestimonialDeck } from "@/components/ui/foil-testimonial";
+
+// One card
+<FoilTestimonial
+  avatar="/priya.jpg"
+  name="Priya Nair"
+  role="Founder"
+  company="Hearth & Form"
+  quote="They rebuilt our funnel. **Conversion doubled** and repeat orders followed."
+  rating={5}
+  metric={{ value: 212, suffix: "%", label: "increase in repeat orders" }}
+/>
+
+// Several: flick, use the arrow keys, tap a side card or use the dots
+<FoilTestimonialDeck autoPlay={7000} items={testimonials} />`,
   },
   "tilted-card": {
     node: <TiltedCard alt="Misty pine forest" caption="Misty pine forest" src="/demo/nature-14.jpg" />,

@@ -521,5 +521,68 @@
     "description": "A print in a developing tray. Press Develop and the image slowly appears.",
     "category": "Photography",
     "dependencies": []
+  },
+  {
+    "slug": "foil-testimonial",
+    "title": "Foil Testimonial",
+    "description": "A testimonial printed on foil, plus a deck for several. It tilts to the pointer, a holographic edge follows the angle, the portrait develops from a halftone screen, and the result counts up. Click to flip it, flick the deck to move between people.",
+    "category": "Surfaces",
+    "dependencies": [
+      "motion"
+    ]
+  },
+  {
+    "slug": "morph-status",
+    "title": "Morph Status",
+    "description": "A status line instead of a spinner. It names each step, and the letters two steps share glide into place while the rest dissolve. Ends on a drawn check mark.",
+    "category": "Motion",
+    "dependencies": [
+      "motion"
+    ]
+  },
+  {
+    "slug": "glyph-lottery",
+    "title": "Glyph Lottery",
+    "description": "A lottery machine for words. Letter balls tumble in a glass globe under gravity, then are drawn one by one, roll down the chute and drop into a rack to spell your text.",
+    "category": "Motion",
+    "dependencies": [
+      "motion"
+    ]
+  },
+  {
+    "slug": "orbital-type",
+    "title": "Orbital Type",
+    "description": "A turning globe wrapped in rings of text you can spin by hand. Every letter sits on the sphere with real perspective, and the rings coast on their own pace after a flick.",
+    "category": "Motion",
+    "dependencies": [
+      "motion"
+    ]
+  },
+  {
+    "slug": "lamp-hero",
+    "title": "Lamp Hero",
+    "description": "A hero lit by a glowing tube. When it scrolls into view the tube warms up, the beam swings open like barn doors, dust drifts through the light and the heading rises into it.",
+    "category": "Effects",
+    "dependencies": [
+      "motion"
+    ]
+  },
+  {
+    "slug": "layer-stack",
+    "title": "Layer Stack",
+    "description": "Translucent design layers stacked in isometric view that fan apart on hover, with a layers panel to spotlight each one.",
+    "category": "Surfaces",
+    "dependencies": [
+      "motion"
+    ]
+  },
+  {
+    "slug": "sheen-card",
+    "title": "Sheen Card",
+    "description": "A polished metal or glass card whose streaks, specular band and hotspot slide across the surface as the pointer tilts it.",
+    "category": "Surfaces",
+    "dependencies": [
+      "motion"
+    ]
   }
 ]

@@ -5,6 +5,8 @@ import { motion, useMotionValue, useSpring } from "motion/react";
 import { useRef, useState } from "react";
 
 export interface RevealItem {
+  /** Where the row links to. Defaults to an anchor made from the title. */
+  href?: string;
   image?: string;
   meta: string;
   title: string;
@@ -22,11 +24,20 @@ const TONES = ["from-blue-700 to-slate-900", "from-sky-700 to-slate-900", "from-
 
 /** A list of big titles. Hovering a row shows its photo, which follows the cursor. */
 export default function HoverRevealList({
+  className = "mx-auto w-full max-w-[88rem] px-6 py-20 md:px-10",
   heading = "Where we go",
+  headingClassName = "mb-10 text-[clamp(2.25rem,1.2rem+4vw,4.5rem)] leading-none font-bold tracking-[-0.035em]",
   items = ITEMS,
+  titleClassName = "text-[clamp(2rem,1rem+5vw,5.5rem)] leading-none font-bold tracking-[-0.04em]",
 }: {
+  /** Classes for the section wrapper. */
+  className?: string;
+  /** Leave empty to hide the heading. */
   heading?: string;
+  headingClassName?: string;
   items?: RevealItem[];
+  /** Classes for each row title. */
+  titleClassName?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<number | null>(null);
@@ -36,10 +47,8 @@ export default function HoverRevealList({
   const y = useSpring(rawY, { damping: 30, stiffness: 240 });
 
   return (
-    <section className="mx-auto w-full max-w-[88rem] px-6 py-20 md:px-10">
-      <h2 className="mb-10 text-[clamp(2.25rem,1.2rem+4vw,4.5rem)] leading-none font-bold tracking-[-0.035em]">
-        {heading}
-      </h2>
+    <section className={className}>
+      {heading && <h2 className={headingClassName}>{heading}</h2>}
       <div
         className="relative"
         onPointerMove={(event) => {
@@ -79,13 +88,13 @@ export default function HoverRevealList({
             >
               <a
                 className="group flex items-center justify-between gap-6 py-6 outline-none focus-visible:bg-accent md:py-8"
-                href={`#${item.title.toLowerCase().replace(/\s+/g, "-")}`}
+                href={item.href ?? `#${item.title.toLowerCase().replace(/\s+/g, "-")}`}
                 onBlur={() => setActive(null)}
                 onFocus={() => setActive(index)}
                 onPointerEnter={() => setActive(index)}
                 onPointerLeave={() => setActive(null)}
               >
-                <span className="text-[clamp(2rem,1rem+5vw,5.5rem)] leading-none font-bold tracking-[-0.04em] transition-transform duration-500 ease-out group-hover:translate-x-4">
+                <span className={`${titleClassName} transition-transform duration-500 ease-out group-hover:translate-x-4`}>
                   {item.title}
                 </span>
                 <span className="flex items-center gap-4">

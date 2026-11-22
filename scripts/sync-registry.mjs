@@ -45,6 +45,7 @@ const items = [
     description: t.description,
     files: t.files.map((f) => ({ ...f, path: `registry/templates/${t.dir}/${f.path}` })),
     name: t.slug,
+    ...(t.registryDependencies ? { registryDependencies: t.registryDependencies.map((slug) => `${base}/r/${slug}.json`) } : {}),
     title: t.title,
     type: "registry:block",
   })),

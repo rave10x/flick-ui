@@ -1,0 +1,35 @@
+1:"$Sreact.fragment"
+2:"/previews/kern/_next/static/chunks/1e4xy-_1_iurn.js"
+3:I[29731,["$2"],"default"]
+4:I[83960,["$2"],"default"]
+6:"/previews/kern/_next/static/chunks/3hrs4reg_73bg.js"
+7:I[12158,["$2","$6"],"Nav"]
+8:I[16169,["$2","$6"],"Ruler"]
+9:I[34495,["$2","$6"],"Hero"]
+a:I[82234,["$2","$6"],"Proof"]
+b:I[21435,["$2","$6"],"Work"]
+c:I[34585,["$2","$6"],"Lab"]
+d:I[45,["$2","$6"],"Process"]
+e:I[75493,["$2","$6"],"Plans"]
+f:I[73546,["$2","$6"],"Notes"]
+10:I[73546,["$2","$6"],"Quotes"]
+11:I[65304,["$2","$6"],"Faq"]
+12:I[91779,["$2","$6"],"Contact"]
+13:I[91779,["$2","$6"],"Footer"]
+14:I[34674,["$2","$6"],"Dock"]
+15:I[29959,["$2"],"OutletBoundary"]
+16:"$Sreact.suspense"
+18:"ViewportBoundary"
+19:I[29959,["$2"],"$18"]
+1b:"MetadataBoundary"
+1c:I[29959,["$2"],"$1b"]
+1e:I[68181,["$2"],"default",1]
+:HL["/previews/kern/_next/static/chunks/0yga72jygh0m3.css","style"]
+:HL["/previews/kern/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/previews/kern/_next/static/media/ded494f396ddea9f-s.p.3j3x29wbycqkn.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+5:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"children":[["$","$L7",null,{}],["$","$L8",null,{}],["$","$L9",null,{}],["$","$La",null,{}],["$","$Lb",null,{}],["$","$Lc",null,{}],["$","$Ld",null,{}],["$","$Le",null,{}],["$","$Lf",null,{}],["$","$L10",null,{}],["$","$L11",null,{}],["$","$L12",null,{}],["$","$L13",null,{}],["$","$L14",null,{}]]}],[["$","script","script-0",{"src":"/previews/kern/_next/static/chunks/3hrs4reg_73bg.js","async":true,"nonce":"$undefined"}]],["$","$L15",null,{"children":["$","$16",null,{"name":"Next.MetadataOutlet","children":"$@17"}]}]]}],"p":false,"v":null}}]]
+0:{"P":null,"c":["",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/previews/kern/_next/static/chunks/0yga72jygh0m3.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/previews/kern/_next/static/chunks/1e4xy-_1_iurn.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"className":"_8khalq_variable Qd0yiW_variable antialiased","children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{var t=localStorage.getItem(\"kn-mode\");var d=t?t===\"dark\":matchMedia(\"(prefers-color-scheme: dark)\").matches;document.documentElement.classList.toggle(\"dark\",d);var a=localStorage.getItem(\"kn-accent\");if(a)document.documentElement.dataset.accent=a}catch(e){}"}}]}],["$","body",null,{"className":"min-h-[100dvh]","children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}]]}],"p":false,"v":null},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":"$L1a"}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":"$L1d"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$1e",[["$","link","0",{"rel":"stylesheet","href":"/previews/kern/_next/static/chunks/0yga72jygh0m3.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"3YOT3I2xbrgI3UgJkMGp1"}
+1a:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+1f:I[47089,["$2"],"IconMark"]
+17:null
+1d:[["$","title","0",{"children":"Kern: design engineer for product teams"}],["$","meta","1",{"name":"description","content":"Kern is an independent design engineering practice. I take interfaces from a Figma frame to production code, with the motion, states and details that usually get lost on the way."}],["$","link","2",{"rel":"icon","href":"/previews/kern/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L1f","3",{}]]
