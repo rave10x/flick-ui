@@ -1,0 +1,89 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+
+import { blockPreviews } from "@/components/site/block-previews";
+import { CodeBlock } from "@/components/site/code-block";
+import { CopyButton } from "@/components/site/copy-button";
+import { PreviewTabs } from "@/components/site/preview-tabs";
+import { REGISTRY_URL, blocks, components, getBlock } from "@/lib/registry";
+import { getBlockSource } from "@/lib/source";
+
+export const generateStaticParams = () => blocks.map((block) => ({ slug: block.slug }));
+
+export const generateMetadata = async ({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) => {
+  const { slug } = await params;
+  const block = getBlock(slug);
+  return block ? { description: block.description, title: `${block.title} | Flick UI` } : {};
+};
+
+const BlockContent = async ({ params }: { params: Promise<{ slug: string }> }) => {
+  const { slug } = await params;
+  const block = getBlock(slug);
+  const Preview = blockPreviews[slug];
+  if (!block || !Preview) {
+    notFound();
+  }
+  const source = await getBlockSource(slug);
+  const command = `npx shadcn@latest add ${REGISTRY_URL}/r/${slug}.json`;
+  const used = block.components
+    .map((item) => components.find((component) => component.slug === item))
+    .filter((item) => item !== undefined);
+
+  return (
+    <article className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-6 py-12">
+      <header className="flex flex-col gap-3">
+        <Link className="text-muted-foreground hover:text-foreground w-fit text-sm font-medium transition-colors" href="/blocks">
+          Blocks
+        </Link>
+        <h1 className="text-4xl font-bold tracking-tight">{block.title}</h1>
+        <p className="text-muted-foreground max-w-xl text-lg text-pretty">{block.description}</p>
+      </header>
+
+      <PreviewTabs
+        code={<CodeBlock code={source} />}
+        preview={
+          <div className="bg-background overflow-hidden rounded-2xl border">
+            <Preview />
+          </div>
+        }
+      />
+
+      <section className="flex flex-col gap-3">
+        <h2 className="text-xl font-semibold tracking-tight">Installation</h2>
+        <div className="bg-card flex items-center justify-between gap-2 rounded-xl border py-1.5 pr-1.5 pl-4">
+          <code className="text-muted-foreground truncate font-mono text-sm">{command}</code>
+          <CopyButton value={command} />
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-3">
+        <h2 className="text-xl font-semibold tracking-tight">Components used</h2>
+        <ul className="flex flex-wrap gap-2">
+          {used.map((item) => (
+            <li key={item.slug}>
+              <Link
+                className="bg-card hover:bg-accent inline-flex rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors"
+                href={`/components/${item.slug}`}
+              >
+                {item.title}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </article>
+  );
+};
+
+const BlockPage = ({ params }: { params: Promise<{ slug: string }> }) => (
+  <Suspense fallback={<div className="mx-auto w-full max-w-6xl px-6 py-12"><div className="bg-muted h-10 w-72 rounded-lg" /></div>}>
+    <BlockContent params={params} />
+  </Suspense>
+);
+
+export default BlockPage;

@@ -1,609 +1,780 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "flick-ui",
   "homepage": "http://localhost:3001",
   "items": [
     {
-      "name": "slide-to-confirm",
-      "type": "registry:ui",
-      "title": "Slide to Confirm",
-      "description": "A draggable handle that fills the track. Release past the end to confirm.",
+      "categories": [
+        "Controls"
+      ],
       "dependencies": [
         "motion",
         "lucide-react"
       ],
+      "description": "A draggable handle that fills the track. Release past the end to confirm.",
       "files": [
         {
           "path": "registry/flick/slide-to-confirm.tsx",
           "type": "registry:ui"
         }
       ],
-      "categories": [
-        "Controls"
-      ]
+      "name": "slide-to-confirm",
+      "title": "Slide to Confirm",
+      "type": "registry:ui"
     },
     {
-      "name": "knob",
-      "type": "registry:ui",
-      "title": "Knob",
-      "description": "A rotary control. Drag up or down, scroll, or use the arrow keys.",
+      "categories": [
+        "Controls"
+      ],
       "dependencies": [
         "motion"
       ],
+      "description": "A rotary control. Drag up or down, scroll, or use the arrow keys.",
       "files": [
         {
           "path": "registry/flick/knob.tsx",
           "type": "registry:ui"
         }
       ],
-      "categories": [
-        "Controls"
-      ]
+      "name": "knob",
+      "title": "Knob",
+      "type": "registry:ui"
     },
     {
-      "name": "ruler-picker",
-      "type": "registry:ui",
-      "title": "Ruler Picker",
-      "description": "A ruler you drag. It snaps to whole values and reads out the number.",
+      "categories": [
+        "Controls"
+      ],
       "dependencies": [
         "motion"
       ],
+      "description": "A ruler you drag. It snaps to whole values and reads out the number.",
       "files": [
         {
           "path": "registry/flick/ruler-picker.tsx",
           "type": "registry:ui"
         }
       ],
-      "categories": [
-        "Controls"
-      ]
+      "name": "ruler-picker",
+      "title": "Ruler Picker",
+      "type": "registry:ui"
     },
     {
-      "name": "directional-button",
-      "type": "registry:ui",
-      "title": "Directional Button",
-      "description": "The fill slides in from the side the pointer entered, and out the side it leaves.",
+      "categories": [
+        "Controls"
+      ],
       "dependencies": [
         "motion"
       ],
+      "description": "The fill slides in from the side the pointer entered, and out the side it leaves.",
       "files": [
         {
           "path": "registry/flick/directional-button.tsx",
           "type": "registry:ui"
         }
       ],
-      "categories": [
-        "Controls"
-      ]
+      "name": "directional-button",
+      "title": "Directional Button",
+      "type": "registry:ui"
     },
     {
-      "name": "key-cap",
-      "type": "registry:ui",
-      "title": "Key Cap",
-      "description": "A 3D keyboard key that presses down for real, on click or on its actual key.",
+      "categories": [
+        "Controls"
+      ],
       "dependencies": [
         "motion"
       ],
+      "description": "A 3D keyboard key that presses down for real, on click or on its actual key.",
       "files": [
         {
           "path": "registry/flick/key-cap.tsx",
           "type": "registry:ui"
         }
       ],
-      "categories": [
-        "Controls"
-      ]
+      "name": "key-cap",
+      "title": "Key Cap",
+      "type": "registry:ui"
     },
     {
-      "name": "dynamic-island",
-      "type": "registry:ui",
-      "title": "Dynamic Island",
-      "description": "A pill that morphs its size and content between states.",
+      "categories": [
+        "Surfaces"
+      ],
       "dependencies": [
         "motion"
       ],
+      "description": "A pill that morphs its size and content between states.",
       "files": [
         {
           "path": "registry/flick/dynamic-island.tsx",
           "type": "registry:ui"
         }
       ],
-      "categories": [
-        "Surfaces"
-      ]
+      "name": "dynamic-island",
+      "title": "Dynamic Island",
+      "type": "registry:ui"
     },
     {
-      "name": "morph-dialog",
-      "type": "registry:ui",
-      "title": "Morph Dialog",
-      "description": "A button that expands into a dialog, then collapses back.",
+      "categories": [
+        "Surfaces"
+      ],
       "dependencies": [
         "motion",
         "lucide-react"
       ],
+      "description": "A button that expands into a dialog, then collapses back.",
       "files": [
         {
           "path": "registry/flick/morph-dialog.tsx",
           "type": "registry:ui"
         }
       ],
-      "categories": [
-        "Surfaces"
-      ]
+      "name": "morph-dialog",
+      "title": "Morph Dialog",
+      "type": "registry:ui"
     },
     {
-      "name": "radial-menu",
-      "type": "registry:ui",
-      "title": "Radial Menu",
-      "description": "A button that fans its actions out along an arc.",
+      "categories": [
+        "Surfaces"
+      ],
       "dependencies": [
         "motion",
         "lucide-react"
       ],
+      "description": "A button that fans its actions out along an arc.",
       "files": [
         {
           "path": "registry/flick/radial-menu.tsx",
           "type": "registry:ui"
         }
       ],
-      "categories": [
-        "Surfaces"
-      ]
+      "name": "radial-menu",
+      "title": "Radial Menu",
+      "type": "registry:ui"
     },
     {
-      "name": "peel-card",
-      "type": "registry:ui",
-      "title": "Peel Card",
-      "description": "A card with a page-curl corner that peels back on hover or focus.",
+      "categories": [
+        "Surfaces"
+      ],
       "dependencies": [
         "motion"
       ],
+      "description": "A card with a page-curl corner that peels back on hover or focus.",
       "files": [
         {
           "path": "registry/flick/peel-card.tsx",
           "type": "registry:ui"
         }
       ],
-      "categories": [
-        "Surfaces"
-      ]
+      "name": "peel-card",
+      "title": "Peel Card",
+      "type": "registry:ui"
     },
     {
-      "name": "odometer",
-      "type": "registry:ui",
-      "title": "Odometer",
-      "description": "Digits that roll like a mechanical counter.",
+      "categories": [
+        "Data & media"
+      ],
       "dependencies": [
         "motion"
       ],
+      "description": "Digits that roll like a mechanical counter.",
       "files": [
         {
           "path": "registry/flick/odometer.tsx",
           "type": "registry:ui"
         }
       ],
-      "categories": [
-        "Data & media"
-      ]
+      "name": "odometer",
+      "title": "Odometer",
+      "type": "registry:ui"
     },
     {
-      "name": "avatar-fan",
-      "type": "registry:ui",
-      "title": "Avatar Fan",
-      "description": "Overlapping avatars that spread apart on hover, with a name tooltip.",
+      "categories": [
+        "Data & media"
+      ],
       "dependencies": [
         "motion"
       ],
+      "description": "Overlapping avatars that spread apart on hover, with a name tooltip.",
       "files": [
         {
           "path": "registry/flick/avatar-fan.tsx",
           "type": "registry:ui"
         }
       ],
-      "categories": [
-        "Data & media"
-      ]
+      "name": "avatar-fan",
+      "title": "Avatar Fan",
+      "type": "registry:ui"
     },
     {
-      "name": "loupe",
-      "type": "registry:ui",
-      "title": "Loupe",
-      "description": "A magnifying lens that follows the pointer over an image.",
+      "categories": [
+        "Data & media"
+      ],
       "dependencies": [
         "motion"
       ],
+      "description": "A magnifying lens that follows the pointer over an image.",
       "files": [
         {
           "path": "registry/flick/loupe.tsx",
           "type": "registry:ui"
         }
       ],
-      "categories": [
-        "Data & media"
-      ]
+      "name": "loupe",
+      "title": "Loupe",
+      "type": "registry:ui"
     },
     {
-      "name": "swipe-deck",
-      "type": "registry:ui",
-      "title": "Swipe Deck",
-      "description": "A stack of cards. Drag the top one away, or use the arrow keys.",
+      "categories": [
+        "Motion"
+      ],
       "dependencies": [
         "motion"
       ],
+      "description": "A stack of cards. Drag the top one away, or use the arrow keys.",
       "files": [
         {
           "path": "registry/flick/swipe-deck.tsx",
           "type": "registry:ui"
         }
       ],
-      "categories": [
-        "Motion"
-      ]
+      "name": "swipe-deck",
+      "title": "Swipe Deck",
+      "type": "registry:ui"
     },
     {
-      "name": "scroll-velocity-text",
-      "type": "registry:ui",
-      "title": "Scroll Velocity Text",
-      "description": "A text ticker that speeds up, reverses and skews with scroll velocity.",
+      "categories": [
+        "Motion"
+      ],
       "dependencies": [
         "motion"
       ],
+      "description": "A text ticker that speeds up, reverses and skews with scroll velocity.",
       "files": [
         {
           "path": "registry/flick/scroll-velocity-text.tsx",
           "type": "registry:ui"
         }
       ],
-      "categories": [
-        "Motion"
-      ]
+      "name": "scroll-velocity-text",
+      "title": "Scroll Velocity Text",
+      "type": "registry:ui"
     },
     {
-      "name": "toast",
-      "type": "registry:ui",
-      "title": "Toast",
-      "description": "Call toast() from anywhere. Stacks, swipes away, and pauses on hover.",
+      "categories": [
+        "Next.js kit"
+      ],
       "dependencies": [
         "motion",
         "lucide-react"
       ],
+      "description": "Call toast() from anywhere. Stacks, swipes away, and pauses on hover.",
       "files": [
         {
           "path": "registry/flick/toast.tsx",
           "type": "registry:ui"
         }
       ],
-      "categories": [
-        "Next.js kit"
-      ]
+      "name": "toast",
+      "title": "Toast",
+      "type": "registry:ui"
     },
     {
-      "name": "page-transition",
-      "type": "registry:ui",
-      "title": "Page Transition",
-      "description": "Fade and slide between pages. Drop into app/template.tsx.",
+      "categories": [
+        "Next.js kit"
+      ],
       "dependencies": [
         "motion"
       ],
+      "description": "Fade and slide between pages. Drop into app/template.tsx.",
       "files": [
         {
           "path": "registry/flick/page-transition.tsx",
           "type": "registry:ui"
         }
       ],
-      "categories": [
-        "Next.js kit"
-      ]
+      "name": "page-transition",
+      "title": "Page Transition",
+      "type": "registry:ui"
     },
     {
-      "name": "scroll-progress",
-      "type": "registry:ui",
-      "title": "Scroll Progress",
-      "description": "A spring-smoothed reading progress bar.",
+      "categories": [
+        "Next.js kit"
+      ],
       "dependencies": [
         "motion"
       ],
+      "description": "A spring-smoothed reading progress bar.",
       "files": [
         {
           "path": "registry/flick/scroll-progress.tsx",
           "type": "registry:ui"
         }
       ],
-      "categories": [
-        "Next.js kit"
-      ]
+      "name": "scroll-progress",
+      "title": "Scroll Progress",
+      "type": "registry:ui"
     },
     {
-      "name": "hold-button",
-      "type": "registry:ui",
-      "title": "Hold Button",
-      "description": "Press and hold to confirm. Release early and it springs back.",
+      "categories": [
+        "Controls"
+      ],
       "dependencies": [
         "motion"
       ],
+      "description": "Press and hold to confirm. Release early and it springs back.",
       "files": [
         {
           "path": "registry/flick/hold-button.tsx",
           "type": "registry:ui"
         }
       ],
-      "categories": [
-        "Controls"
-      ]
+      "name": "hold-button",
+      "title": "Hold Button",
+      "type": "registry:ui"
     },
     {
-      "name": "elastic-tabs",
-      "type": "registry:ui",
-      "title": "Elastic Tabs",
-      "description": "Tabs with an underline that stretches: the leading edge leaps, the trailing edge follows.",
+      "categories": [
+        "Controls"
+      ],
       "dependencies": [
         "motion"
       ],
+      "description": "Tabs with an underline that stretches: the leading edge leaps, the trailing edge follows.",
       "files": [
         {
           "path": "registry/flick/elastic-tabs.tsx",
           "type": "registry:ui"
         }
       ],
-      "categories": [
-        "Controls"
-      ]
+      "name": "elastic-tabs",
+      "title": "Elastic Tabs",
+      "type": "registry:ui"
     },
     {
-      "name": "date-strip",
-      "type": "registry:ui",
-      "title": "Date Strip",
-      "description": "A swipeable row of days with a pill that glides to the selection.",
+      "categories": [
+        "Controls"
+      ],
       "dependencies": [
         "motion"
       ],
+      "description": "A swipeable row of days with a pill that glides to the selection.",
       "files": [
         {
           "path": "registry/flick/date-strip.tsx",
           "type": "registry:ui"
         }
       ],
-      "categories": [
-        "Controls"
-      ]
+      "name": "date-strip",
+      "title": "Date Strip",
+      "type": "registry:ui"
     },
     {
-      "name": "notification-stack",
-      "type": "registry:ui",
-      "title": "Notification Stack",
-      "description": "A pile of notifications that fans out into a list on hover or focus.",
+      "categories": [
+        "Surfaces"
+      ],
       "dependencies": [
         "motion",
         "lucide-react"
       ],
+      "description": "A pile of notifications that fans out into a list on hover or focus.",
       "files": [
         {
           "path": "registry/flick/notification-stack.tsx",
           "type": "registry:ui"
         }
       ],
-      "categories": [
-        "Surfaces"
-      ]
+      "name": "notification-stack",
+      "title": "Notification Stack",
+      "type": "registry:ui"
     },
     {
-      "name": "tear-ticket",
-      "type": "registry:ui",
-      "title": "Tear Ticket",
-      "description": "A ticket with a perforated stub. Pull the stub to tear it off.",
+      "categories": [
+        "Surfaces"
+      ],
       "dependencies": [
         "motion"
       ],
+      "description": "A ticket with a perforated stub. Pull the stub to tear it off.",
       "files": [
         {
           "path": "registry/flick/tear-ticket.tsx",
           "type": "registry:ui"
         }
       ],
-      "categories": [
-        "Surfaces"
-      ]
+      "name": "tear-ticket",
+      "title": "Tear Ticket",
+      "type": "registry:ui"
     },
     {
-      "name": "split-flap",
-      "type": "registry:ui",
-      "title": "Split Flap",
-      "description": "An airport-board display. Characters flip through the alphabet to reach the new text.",
+      "categories": [
+        "Data & media"
+      ],
       "dependencies": [
         "motion"
       ],
+      "description": "An airport-board display. Characters flip through the alphabet to reach the new text.",
       "files": [
         {
           "path": "registry/flick/split-flap.tsx",
           "type": "registry:ui"
         }
       ],
-      "categories": [
-        "Data & media"
-      ]
+      "name": "split-flap",
+      "title": "Split Flap",
+      "type": "registry:ui"
     },
     {
-      "name": "gauge",
-      "type": "registry:ui",
-      "title": "Gauge",
-      "description": "A half-circle gauge with a sprung needle.",
+      "categories": [
+        "Data & media"
+      ],
       "dependencies": [
         "motion"
       ],
+      "description": "A half-circle gauge with a sprung needle.",
       "files": [
         {
           "path": "registry/flick/gauge.tsx",
           "type": "registry:ui"
         }
       ],
-      "categories": [
-        "Data & media"
-      ]
+      "name": "gauge",
+      "title": "Gauge",
+      "type": "registry:ui"
     },
     {
-      "name": "reorder-list",
-      "type": "registry:ui",
-      "title": "Reorder List",
-      "description": "A list you reorder by dragging, or with Alt and the arrow keys.",
+      "categories": [
+        "Motion"
+      ],
       "dependencies": [
         "motion",
         "lucide-react"
       ],
+      "description": "A list you reorder by dragging, or with Alt and the arrow keys.",
       "files": [
         {
           "path": "registry/flick/reorder-list.tsx",
           "type": "registry:ui"
         }
       ],
-      "categories": [
-        "Motion"
-      ]
+      "name": "reorder-list",
+      "title": "Reorder List",
+      "type": "registry:ui"
     },
     {
-      "name": "pull-cord",
-      "type": "registry:ui",
-      "title": "Pull Cord",
-      "description": "A hanging cord with a bead. Yank it down and it snaps back with a wobble.",
+      "categories": [
+        "Controls"
+      ],
       "dependencies": [
         "motion"
       ],
+      "description": "A hanging cord with a bead. Yank it down and it snaps back with a wobble.",
       "files": [
         {
           "path": "registry/flick/pull-cord.tsx",
           "type": "registry:ui"
         }
       ],
-      "categories": [
-        "Controls"
-      ]
+      "name": "pull-cord",
+      "title": "Pull Cord",
+      "type": "registry:ui"
     },
     {
-      "name": "rubber-slider",
-      "type": "registry:ui",
-      "title": "Rubber Slider",
-      "description": "A slider whose track stretches like a rubber band while you drag, then wobbles back.",
+      "categories": [
+        "Controls"
+      ],
       "dependencies": [
         "motion"
       ],
+      "description": "A slider whose track stretches like a rubber band while you drag, then wobbles back.",
       "files": [
         {
           "path": "registry/flick/rubber-slider.tsx",
           "type": "registry:ui"
         }
       ],
-      "categories": [
-        "Controls"
-      ]
+      "name": "rubber-slider",
+      "title": "Rubber Slider",
+      "type": "registry:ui"
     },
     {
-      "name": "combination-lock",
-      "type": "registry:ui",
-      "title": "Combination Lock",
-      "description": "Drag or arrow-key each wheel to the code and the lock opens.",
+      "categories": [
+        "Controls"
+      ],
       "dependencies": [
         "motion",
         "lucide-react"
       ],
+      "description": "Drag or arrow-key each wheel to the code and the lock opens.",
       "files": [
         {
           "path": "registry/flick/combination-lock.tsx",
           "type": "registry:ui"
         }
       ],
-      "categories": [
-        "Controls"
-      ]
+      "name": "combination-lock",
+      "title": "Combination Lock",
+      "type": "registry:ui"
     },
     {
-      "name": "fold-accordion",
-      "type": "registry:ui",
-      "title": "Fold Accordion",
-      "description": "An accordion whose panels unfold like folded paper.",
+      "categories": [
+        "Surfaces"
+      ],
       "dependencies": [
         "motion",
         "lucide-react"
       ],
+      "description": "An accordion whose panels unfold like folded paper.",
       "files": [
         {
           "path": "registry/flick/fold-accordion.tsx",
           "type": "registry:ui"
         }
       ],
-      "categories": [
-        "Surfaces"
-      ]
+      "name": "fold-accordion",
+      "title": "Fold Accordion",
+      "type": "registry:ui"
     },
     {
-      "name": "scratch-card",
-      "type": "registry:ui",
-      "title": "Scratch Card",
-      "description": "A foil you scratch away with the pointer to reveal what is underneath.",
+      "categories": [
+        "Surfaces"
+      ],
       "dependencies": [
         "motion"
       ],
+      "description": "A foil you scratch away with the pointer to reveal what is underneath.",
       "files": [
         {
           "path": "registry/flick/scratch-card.tsx",
           "type": "registry:ui"
         }
       ],
-      "categories": [
-        "Surfaces"
-      ]
+      "name": "scratch-card",
+      "title": "Scratch Card",
+      "type": "registry:ui"
     },
     {
-      "name": "liquid-level",
-      "type": "registry:ui",
-      "title": "Liquid Level",
-      "description": "A circle that fills with sloshing liquid.",
+      "categories": [
+        "Data & media"
+      ],
       "dependencies": [
         "motion"
       ],
+      "description": "A circle that fills with sloshing liquid.",
       "files": [
         {
           "path": "registry/flick/liquid-level.tsx",
           "type": "registry:ui"
         }
       ],
-      "categories": [
-        "Data & media"
-      ]
+      "name": "liquid-level",
+      "title": "Liquid Level",
+      "type": "registry:ui"
     },
     {
-      "name": "hourglass",
-      "type": "registry:ui",
-      "title": "Hourglass",
-      "description": "Click to flip it and the sand starts running.",
+      "categories": [
+        "Motion"
+      ],
       "dependencies": [
         "motion"
       ],
+      "description": "Click to flip it and the sand starts running.",
       "files": [
         {
           "path": "registry/flick/hourglass.tsx",
           "type": "registry:ui"
         }
       ],
-      "categories": [
-        "Motion"
-      ]
+      "name": "hourglass",
+      "title": "Hourglass",
+      "type": "registry:ui"
     },
     {
-      "name": "slot-reel",
-      "type": "registry:ui",
-      "title": "Slot Reel",
-      "description": "Reels spin with motion blur and stop one after another.",
+      "categories": [
+        "Motion"
+      ],
       "dependencies": [
         "motion"
       ],
+      "description": "Reels spin with motion blur and stop one after another.",
       "files": [
         {
           "path": "registry/flick/slot-reel.tsx",
           "type": "registry:ui"
         }
       ],
+      "name": "slot-reel",
+      "title": "Slot Reel",
+      "type": "registry:ui"
+    },
+    {
       "categories": [
-        "Motion"
-      ]
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "description": "A landing hero whose island morphs between a timer, music and a call.",
+      "files": [
+        {
+          "path": "registry/blocks/hero-island.tsx",
+          "target": "components/blocks/hero-island.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "hero-island",
+      "registryDependencies": [
+        "http://localhost:3001/r/directional-button.json",
+        "http://localhost:3001/r/dynamic-island.json"
+      ],
+      "title": "Hero with Dynamic Island",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "description": "Three plans with a monthly and yearly switch, rolling prices and a peel-back yearly discount.",
+      "files": [
+        {
+          "path": "registry/blocks/pricing-peel.tsx",
+          "target": "components/blocks/pricing-peel.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "pricing-peel",
+      "registryDependencies": [
+        "http://localhost:3001/r/elastic-tabs.json",
+        "http://localhost:3001/r/odometer.json",
+        "http://localhost:3001/r/peel-card.json"
+      ],
+      "title": "Pricing",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "description": "CPU gauge, storage level, a live request counter and an alert stack.",
+      "files": [
+        {
+          "path": "registry/blocks/ops-dashboard.tsx",
+          "target": "components/blocks/ops-dashboard.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "ops-dashboard",
+      "registryDependencies": [
+        "http://localhost:3001/r/gauge.json",
+        "http://localhost:3001/r/liquid-level.json",
+        "http://localhost:3001/r/notification-stack.json",
+        "http://localhost:3001/r/odometer.json"
+      ],
+      "title": "Operations dashboard",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "Pick a night, hold to book, and watch the ticket update.",
+      "files": [
+        {
+          "path": "registry/blocks/event-booking.tsx",
+          "target": "components/blocks/event-booking.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "event-booking",
+      "registryDependencies": [
+        "http://localhost:3001/r/date-strip.json",
+        "http://localhost:3001/r/hold-button.json",
+        "http://localhost:3001/r/tear-ticket.json"
+      ],
+      "title": "Event booking",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "description": "Dial the code to open a vault, then reorder the keys inside.",
+      "files": [
+        {
+          "path": "registry/blocks/vault-unlock.tsx",
+          "target": "components/blocks/vault-unlock.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "vault-unlock",
+      "registryDependencies": [
+        "http://localhost:3001/r/combination-lock.json",
+        "http://localhost:3001/r/reorder-list.json"
+      ],
+      "title": "Vault",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "description": "Frequently asked questions in an accordion that unfolds like paper.",
+      "files": [
+        {
+          "path": "registry/blocks/faq-fold.tsx",
+          "target": "components/blocks/faq-fold.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "faq-fold",
+      "registryDependencies": [
+        "http://localhost:3001/r/fold-accordion.json"
+      ],
+      "title": "FAQ",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "description": "An order summary with a rubber-band tip slider and slide to pay.",
+      "files": [
+        {
+          "path": "registry/blocks/checkout-card.tsx",
+          "target": "components/blocks/checkout-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "checkout-card",
+      "registryDependencies": [
+        "http://localhost:3001/r/odometer.json",
+        "http://localhost:3001/r/rubber-slider.json",
+        "http://localhost:3001/r/slide-to-confirm.json"
+      ],
+      "title": "Checkout",
+      "type": "registry:block"
     }
-  ]
+  ],
+  "name": "flick-ui"
 }

@@ -1,3 +1,4 @@
+import blockMeta from "@/registry/blocks/meta.json";
 import meta from "@/registry/meta.json";
 
 export interface ComponentMeta {
@@ -32,3 +33,15 @@ export const getNeighbours = (slug: string) => {
     previous: orderedComponents[index - 1],
   };
 };
+
+export interface BlockMeta {
+  components: string[];
+  dependencies: string[];
+  description: string;
+  slug: string;
+  title: string;
+}
+
+export const blocks: BlockMeta[] = blockMeta;
+
+export const getBlock = (slug: string) => blocks.find((item) => item.slug === slug);

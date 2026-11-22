@@ -1,0 +1,96 @@
+[
+  {
+    "slug": "hero-island",
+    "title": "Hero with Dynamic Island",
+    "description": "A landing hero whose island morphs between a timer, music and a call.",
+    "components": [
+      "directional-button",
+      "dynamic-island"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ]
+  },
+  {
+    "slug": "pricing-peel",
+    "title": "Pricing",
+    "description": "Three plans with a monthly and yearly switch, rolling prices and a peel-back yearly discount.",
+    "components": [
+      "elastic-tabs",
+      "odometer",
+      "peel-card"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ]
+  },
+  {
+    "slug": "ops-dashboard",
+    "title": "Operations dashboard",
+    "description": "CPU gauge, storage level, a live request counter and an alert stack.",
+    "components": [
+      "gauge",
+      "liquid-level",
+      "notification-stack",
+      "odometer"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ]
+  },
+  {
+    "slug": "event-booking",
+    "title": "Event booking",
+    "description": "Pick a night, hold to book, and watch the ticket update.",
+    "components": [
+      "date-strip",
+      "hold-button",
+      "tear-ticket"
+    ],
+    "dependencies": [
+      "motion"
+    ]
+  },
+  {
+    "slug": "vault-unlock",
+    "title": "Vault",
+    "description": "Dial the code to open a vault, then reorder the keys inside.",
+    "components": [
+      "combination-lock",
+      "reorder-list"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ]
+  },
+  {
+    "slug": "faq-fold",
+    "title": "FAQ",
+    "description": "Frequently asked questions in an accordion that unfolds like paper.",
+    "components": [
+      "fold-accordion"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ]
+  },
+  {
+    "slug": "checkout-card",
+    "title": "Checkout",
+    "description": "An order summary with a rubber-band tip slider and slide to pay.",
+    "components": [
+      "odometer",
+      "rubber-slider",
+      "slide-to-confirm"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ]
+  }
+]

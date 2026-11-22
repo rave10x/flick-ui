@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "faq-fold",
+  "title": "FAQ",
+  "description": "Frequently asked questions in an accordion that unfolds like paper.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3001/r/fold-accordion.json"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/faq-fold.tsx",
+      "content": "import { FoldAccordion } from \"@/components/ui/fold-accordion\";\n\nconst ITEMS = [\n  { content: \"Run one command per component. The file is copied into your project and you own it from then on.\", id: \"install\", title: \"How do I install a component?\" },\n  { content: \"Only Motion, plus lucide-react for a few icons. The command installs them for you.\", id: \"deps\", title: \"What does it depend on?\" },\n  { content: \"Yes. Components use your theme tokens for neutrals and Tailwind colours for the accent, so change them in one place.\", id: \"theme\", title: \"Can I change the colours?\" },\n  { content: \"Anything that moves a lot checks the reduced motion setting and tones itself down.\", id: \"a11y\", title: \"Does it respect reduced motion?\" },\n  { content: \"Yes, for personal and commercial projects. Keep a copy of the licence in your repo.\", id: \"licence\", title: \"Can I use it commercially?\" },\n];\n\nexport default function FaqFold() {\n  return (\n    <section className=\"mx-auto flex w-full max-w-2xl flex-col items-center gap-8 px-6 py-20\">\n      <h2 className=\"text-4xl font-bold tracking-tight text-balance\">Questions</h2>\n      <FoldAccordion className=\"max-w-2xl\" defaultOpen=\"install\" items={ITEMS} />\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/faq-fold.tsx"
+    }
+  ],
+  "categories": [
+    "Blocks"
+  ],
+  "type": "registry:block"
+}

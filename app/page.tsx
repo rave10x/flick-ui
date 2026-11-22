@@ -83,9 +83,9 @@ const Home = () => (
           </Link>
           <Link
             className="bg-card hover:bg-accent inline-flex h-12 items-center rounded-xl border px-6 text-sm font-semibold transition-colors"
-            href="/components/toast"
+            href="/blocks"
           >
-            Next.js kit
+            Blocks
           </Link>
         </div>
       </div>

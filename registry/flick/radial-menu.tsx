@@ -69,8 +69,8 @@ export const RadialMenu = ({
                 ? {
                     opacity: 1,
                     scale: 1,
-                    x: Math.cos(angle) * radius,
-                    y: Math.sin(angle) * radius,
+                    x: Math.round(Math.cos(angle) * radius * 100) / 100,
+                    y: Math.round(Math.sin(angle) * radius * 100) / 100,
                   }
                 : { opacity: 0, scale: 0.3, x: 0, y: 0 }
             }

@@ -9,3 +9,11 @@ export const getSource = async (slug: string) => {
     "utf8"
   );
 };
+
+export const getBlockSource = async (slug: string) => {
+  "use cache";
+  return readFile(
+    path.join(process.cwd(), "registry", "blocks", `${slug}.tsx`),
+    "utf8"
+  );
+};

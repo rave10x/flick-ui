@@ -21,11 +21,13 @@ const R = 56;
 const TICKS = Array.from({ length: 11 }, (_, i) => {
   const angle = Math.PI + (i / 10) * Math.PI;
   const inner = i % 5 === 0 ? 42 : 46;
+  // Rounded so server and browser render identical attributes.
+  const round = (value: number) => Math.round(value * 100) / 100;
   return {
-    x1: CX + Math.cos(angle) * inner,
-    x2: CX + Math.cos(angle) * 50,
-    y1: CY + Math.sin(angle) * inner,
-    y2: CY + Math.sin(angle) * 50,
+    x1: round(CX + Math.cos(angle) * inner),
+    x2: round(CX + Math.cos(angle) * 50),
+    y1: round(CY + Math.sin(angle) * inner),
+    y2: round(CY + Math.sin(angle) * 50),
   };
 });
 

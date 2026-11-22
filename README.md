@@ -12,6 +12,12 @@ Design: Blueprint palette (deep navy, one blue accent), DM Sans + Geist Mono, sp
 - **Motion:** swipe-deck, scroll-velocity-text, reorder-list, hourglass, slot-reel
 - **Next.js kit:** toast, page-transition, scroll-progress
 
+## Blocks (7)
+
+Page sections built from the components. Installing a block also installs every component it uses.
+
+hero-island, pricing-peel, ops-dashboard, event-booking, vault-unlock, faq-fold, checkout-card
+
 ## Run the docs site
 
 ```bash

@@ -15,6 +15,12 @@ export const SiteHeader = () => (
         >
           Components
         </Link>
+        <Link
+          className="hover:text-foreground transition-colors"
+          href="/blocks"
+        >
+          Blocks
+        </Link>
         <ThemeToggle />
       </nav>
     </div>

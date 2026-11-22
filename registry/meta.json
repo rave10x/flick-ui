@@ -3,198 +3,305 @@
     "slug": "slide-to-confirm",
     "title": "Slide to Confirm",
     "description": "A draggable handle that fills the track. Release past the end to confirm.",
-    "category": "Controls"
+    "category": "Controls",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ]
   },
   {
     "slug": "knob",
     "title": "Knob",
     "description": "A rotary control. Drag up or down, scroll, or use the arrow keys.",
-    "category": "Controls"
+    "category": "Controls",
+    "dependencies": [
+      "motion"
+    ]
   },
   {
     "slug": "ruler-picker",
     "title": "Ruler Picker",
     "description": "A ruler you drag. It snaps to whole values and reads out the number.",
-    "category": "Controls"
+    "category": "Controls",
+    "dependencies": [
+      "motion"
+    ]
   },
   {
     "slug": "directional-button",
     "title": "Directional Button",
     "description": "The fill slides in from the side the pointer entered, and out the side it leaves.",
-    "category": "Controls"
+    "category": "Controls",
+    "dependencies": [
+      "motion"
+    ]
   },
   {
     "slug": "key-cap",
     "title": "Key Cap",
     "description": "A 3D keyboard key that presses down for real, on click or on its actual key.",
-    "category": "Controls"
+    "category": "Controls",
+    "dependencies": [
+      "motion"
+    ]
   },
   {
     "slug": "dynamic-island",
     "title": "Dynamic Island",
     "description": "A pill that morphs its size and content between states.",
-    "category": "Surfaces"
+    "category": "Surfaces",
+    "dependencies": [
+      "motion"
+    ]
   },
   {
     "slug": "morph-dialog",
     "title": "Morph Dialog",
     "description": "A button that expands into a dialog, then collapses back.",
-    "category": "Surfaces"
+    "category": "Surfaces",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ]
   },
   {
     "slug": "radial-menu",
     "title": "Radial Menu",
     "description": "A button that fans its actions out along an arc.",
-    "category": "Surfaces"
+    "category": "Surfaces",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ]
   },
   {
     "slug": "peel-card",
     "title": "Peel Card",
     "description": "A card with a page-curl corner that peels back on hover or focus.",
-    "category": "Surfaces"
+    "category": "Surfaces",
+    "dependencies": [
+      "motion"
+    ]
   },
   {
     "slug": "odometer",
     "title": "Odometer",
     "description": "Digits that roll like a mechanical counter.",
-    "category": "Data & media"
+    "category": "Data & media",
+    "dependencies": [
+      "motion"
+    ]
   },
   {
     "slug": "avatar-fan",
     "title": "Avatar Fan",
     "description": "Overlapping avatars that spread apart on hover, with a name tooltip.",
-    "category": "Data & media"
+    "category": "Data & media",
+    "dependencies": [
+      "motion"
+    ]
   },
   {
     "slug": "loupe",
     "title": "Loupe",
     "description": "A magnifying lens that follows the pointer over an image.",
-    "category": "Data & media"
+    "category": "Data & media",
+    "dependencies": [
+      "motion"
+    ]
   },
   {
     "slug": "swipe-deck",
     "title": "Swipe Deck",
     "description": "A stack of cards. Drag the top one away, or use the arrow keys.",
-    "category": "Motion"
+    "category": "Motion",
+    "dependencies": [
+      "motion"
+    ]
   },
   {
     "slug": "scroll-velocity-text",
     "title": "Scroll Velocity Text",
     "description": "A text ticker that speeds up, reverses and skews with scroll velocity.",
-    "category": "Motion"
+    "category": "Motion",
+    "dependencies": [
+      "motion"
+    ]
   },
   {
     "slug": "toast",
     "title": "Toast",
     "description": "Call toast() from anywhere. Stacks, swipes away, and pauses on hover.",
-    "category": "Next.js kit"
+    "category": "Next.js kit",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ]
   },
   {
     "slug": "page-transition",
     "title": "Page Transition",
     "description": "Fade and slide between pages. Drop into app/template.tsx.",
-    "category": "Next.js kit"
+    "category": "Next.js kit",
+    "dependencies": [
+      "motion"
+    ]
   },
   {
     "slug": "scroll-progress",
     "title": "Scroll Progress",
     "description": "A spring-smoothed reading progress bar.",
-    "category": "Next.js kit"
+    "category": "Next.js kit",
+    "dependencies": [
+      "motion"
+    ]
   },
   {
     "slug": "hold-button",
     "title": "Hold Button",
     "description": "Press and hold to confirm. Release early and it springs back.",
-    "category": "Controls"
+    "category": "Controls",
+    "dependencies": [
+      "motion"
+    ]
   },
   {
     "slug": "elastic-tabs",
     "title": "Elastic Tabs",
     "description": "Tabs with an underline that stretches: the leading edge leaps, the trailing edge follows.",
-    "category": "Controls"
+    "category": "Controls",
+    "dependencies": [
+      "motion"
+    ]
   },
   {
     "slug": "date-strip",
     "title": "Date Strip",
     "description": "A swipeable row of days with a pill that glides to the selection.",
-    "category": "Controls"
+    "category": "Controls",
+    "dependencies": [
+      "motion"
+    ]
   },
   {
     "slug": "notification-stack",
     "title": "Notification Stack",
     "description": "A pile of notifications that fans out into a list on hover or focus.",
-    "category": "Surfaces"
+    "category": "Surfaces",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ]
   },
   {
     "slug": "tear-ticket",
     "title": "Tear Ticket",
     "description": "A ticket with a perforated stub. Pull the stub to tear it off.",
-    "category": "Surfaces"
+    "category": "Surfaces",
+    "dependencies": [
+      "motion"
+    ]
   },
   {
     "slug": "split-flap",
     "title": "Split Flap",
     "description": "An airport-board display. Characters flip through the alphabet to reach the new text.",
-    "category": "Data & media"
+    "category": "Data & media",
+    "dependencies": [
+      "motion"
+    ]
   },
   {
     "slug": "gauge",
     "title": "Gauge",
     "description": "A half-circle gauge with a sprung needle.",
-    "category": "Data & media"
+    "category": "Data & media",
+    "dependencies": [
+      "motion"
+    ]
   },
   {
     "slug": "reorder-list",
     "title": "Reorder List",
     "description": "A list you reorder by dragging, or with Alt and the arrow keys.",
-    "category": "Motion"
+    "category": "Motion",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ]
   },
   {
     "slug": "pull-cord",
     "title": "Pull Cord",
     "description": "A hanging cord with a bead. Yank it down and it snaps back with a wobble.",
-    "category": "Controls"
+    "category": "Controls",
+    "dependencies": [
+      "motion"
+    ]
   },
   {
     "slug": "rubber-slider",
     "title": "Rubber Slider",
     "description": "A slider whose track stretches like a rubber band while you drag, then wobbles back.",
-    "category": "Controls"
+    "category": "Controls",
+    "dependencies": [
+      "motion"
+    ]
   },
   {
     "slug": "combination-lock",
     "title": "Combination Lock",
     "description": "Drag or arrow-key each wheel to the code and the lock opens.",
-    "category": "Controls"
+    "category": "Controls",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ]
   },
   {
     "slug": "fold-accordion",
     "title": "Fold Accordion",
     "description": "An accordion whose panels unfold like folded paper.",
-    "category": "Surfaces"
+    "category": "Surfaces",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ]
   },
   {
     "slug": "scratch-card",
     "title": "Scratch Card",
     "description": "A foil you scratch away with the pointer to reveal what is underneath.",
-    "category": "Surfaces"
+    "category": "Surfaces",
+    "dependencies": [
+      "motion"
+    ]
   },
   {
     "slug": "liquid-level",
     "title": "Liquid Level",
     "description": "A circle that fills with sloshing liquid.",
-    "category": "Data & media"
+    "category": "Data & media",
+    "dependencies": [
+      "motion"
+    ]
   },
   {
     "slug": "hourglass",
     "title": "Hourglass",
     "description": "Click to flip it and the sand starts running.",
-    "category": "Motion"
+    "category": "Motion",
+    "dependencies": [
+      "motion"
+    ]
   },
   {
     "slug": "slot-reel",
     "title": "Slot Reel",
     "description": "Reels spin with motion blur and stop one after another.",
-    "category": "Motion"
+    "category": "Motion",
+    "dependencies": [
+      "motion"
+    ]
   }
 ]

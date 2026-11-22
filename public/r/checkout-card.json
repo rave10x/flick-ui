@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkout-card",
+  "title": "Checkout",
+  "description": "An order summary with a rubber-band tip slider and slide to pay.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3001/r/odometer.json",
+    "http://localhost:3001/r/rubber-slider.json",
+    "http://localhost:3001/r/slide-to-confirm.json"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/checkout-card.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\n\nimport { Odometer } from \"@/components/ui/odometer\";\nimport { RubberSlider } from \"@/components/ui/rubber-slider\";\nimport { SlideToConfirm } from \"@/components/ui/slide-to-confirm\";\n\nconst ITEMS = [\n  { name: \"Studio headphones\", price: 240 },\n  { name: \"Carry case\", price: 35 },\n];\n\nexport default function CheckoutCard() {\n  const [tip, setTip] = useState(5);\n  const [paid, setPaid] = useState(false);\n  const subtotal = ITEMS.reduce((sum, item) => sum + item.price, 0);\n\n  return (\n    <section className=\"mx-auto flex w-full max-w-md flex-col gap-6 px-6 py-20\">\n      <div className=\"bg-card flex flex-col gap-6 rounded-2xl border p-6 shadow-sm\">\n        <h2 className=\"text-xl font-semibold tracking-tight\">Order summary</h2>\n        <ul className=\"flex flex-col gap-3\">\n          {ITEMS.map((item) => (\n            <li className=\"flex justify-between text-sm\" key={item.name}>\n              <span>{item.name}</span>\n              <span className=\"font-mono tabular-nums\">${item.price}.00</span>\n            </li>\n          ))}\n        </ul>\n        <RubberSlider defaultValue={5} label=\"Delivery tip ($)\" max={30} min={0} onValueChange={setTip} />\n        <div className=\"flex items-baseline justify-between border-t pt-5\">\n          <span className=\"text-muted-foreground text-sm\">Total</span>\n          <Odometer className=\"text-3xl font-bold tracking-tight\" format={{ currency: \"USD\", style: \"currency\" }} value={subtotal + tip} />\n        </div>\n        <SlideToConfirm className=\"max-w-none\" onConfirm={() => setPaid(true)} />\n        <p aria-live=\"polite\" className=\"text-muted-foreground min-h-5 text-center text-sm\">\n          {paid ? \"Payment received. A receipt is on its way.\" : \"\"}\n        </p>\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/checkout-card.tsx"
+    }
+  ],
+  "categories": [
+    "Blocks"
+  ],
+  "type": "registry:block"
+}

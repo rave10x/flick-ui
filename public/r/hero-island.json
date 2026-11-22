@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hero-island",
+  "title": "Hero with Dynamic Island",
+  "description": "A landing hero whose island morphs between a timer, music and a call.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3001/r/directional-button.json",
+    "http://localhost:3001/r/dynamic-island.json"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/hero-island.tsx",
+      "content": "\"use client\";\n\nimport { ArrowRightIcon, PhoneOffIcon, PlayIcon, TimerIcon } from \"lucide-react\";\nimport { useEffect, useState } from \"react\";\n\nimport { DirectionalButton } from \"@/components/ui/directional-button\";\nimport { DynamicIsland } from \"@/components/ui/dynamic-island\";\nimport type { IslandView } from \"@/components/ui/dynamic-island\";\n\nconst VIEWS: Record<string, IslandView> = {\n  call: {\n    content: (\n      <div className=\"flex w-full items-center gap-3 px-3\">\n        <span className=\"flex size-9 shrink-0 items-center justify-center rounded-full bg-sky-700 text-xs font-semibold\">MO</span>\n        <span className=\"min-w-0 flex-1 leading-tight\">\n          <span className=\"block truncate text-sm font-medium\">Mira Okafor</span>\n          <span className=\"block text-xs text-white/60\">Calling</span>\n        </span>\n        <span className=\"flex size-9 shrink-0 items-center justify-center rounded-full bg-red-600\">\n          <PhoneOffIcon className=\"size-4\" />\n        </span>\n      </div>\n    ),\n    height: 60,\n    width: 290,\n  },\n  idle: {\n    content: <span className=\"w-full text-center text-xs font-medium text-white/70\">Ready</span>,\n    height: 36,\n    width: 128,\n  },\n  music: {\n    content: (\n      <div className=\"flex w-full flex-col gap-2.5 px-4\">\n        <div className=\"flex items-center gap-3\">\n          <span className=\"size-10 shrink-0 rounded-lg bg-gradient-to-br from-blue-500 to-sky-700\" />\n          <span className=\"min-w-0 flex-1 leading-tight\">\n            <span className=\"block truncate text-sm font-medium\">Low Tide</span>\n            <span className=\"block text-xs text-white/60\">Ana Ferreira</span>\n          </span>\n          <PlayIcon className=\"size-5 shrink-0 fill-white\" />\n        </div>\n        <div className=\"h-1 overflow-hidden rounded-full bg-white/15\">\n          <div className=\"h-full w-2/5 rounded-full bg-blue-400\" />\n        </div>\n      </div>\n    ),\n    height: 92,\n    width: 300,\n  },\n  timer: {\n    content: (\n      <div className=\"flex w-full items-center gap-3 px-4\">\n        <TimerIcon className=\"size-5 shrink-0 text-blue-400\" />\n        <span className=\"flex-1 text-sm font-medium\">Focus</span>\n        <span className=\"font-mono text-sm tabular-nums\">04:32</span>\n      </div>\n    ),\n    height: 52,\n    width: 220,\n  },\n};\n\nconst ORDER = [\"idle\", \"timer\", \"music\", \"call\"];\n\nexport default function HeroIsland() {\n  const [state, setState] = useState(\"timer\");\n\n  useEffect(() => {\n    const timer = setInterval(\n      () => setState((current) => ORDER[(ORDER.indexOf(current) + 1) % ORDER.length]),\n      2800\n    );\n    return () => clearInterval(timer);\n  }, []);\n\n  return (\n    <section className=\"mx-auto grid w-full max-w-6xl items-center gap-12 px-6 py-20 lg:grid-cols-[1.1fr_1fr]\">\n      <div className=\"flex flex-col items-start gap-6\">\n        <h1 className=\"text-5xl font-bold tracking-tight text-balance sm:text-6xl\">\n          Your product, with a pulse.\n        </h1>\n        <p className=\"text-muted-foreground max-w-md text-lg text-pretty\">\n          Interactions that make every tap, drag and hold feel intentional. Copy them in and ship.\n        </p>\n        <div className=\"flex flex-wrap items-center gap-4\">\n          <DirectionalButton>Get started</DirectionalButton>\n          <a\n            className=\"text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-sm font-medium transition-colors\"\n            href=\"#docs\"\n          >\n            Read the docs\n            <ArrowRightIcon className=\"size-4\" />\n          </a>\n        </div>\n      </div>\n      <div className=\"bg-card flex min-h-80 items-start justify-center rounded-2xl border p-8 [background-image:radial-gradient(color-mix(in_oklab,var(--foreground)_9%,transparent)_1px,transparent_1px)] [background-size:22px_22px]\">\n        <DynamicIsland value={state} views={VIEWS} />\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/hero-island.tsx"
+    }
+  ],
+  "categories": [
+    "Blocks"
+  ],
+  "type": "registry:block"
+}

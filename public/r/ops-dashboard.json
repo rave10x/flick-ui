@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ops-dashboard",
+  "title": "Operations dashboard",
+  "description": "CPU gauge, storage level, a live request counter and an alert stack.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3001/r/gauge.json",
+    "http://localhost:3001/r/liquid-level.json",
+    "http://localhost:3001/r/notification-stack.json",
+    "http://localhost:3001/r/odometer.json"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/ops-dashboard.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useState } from \"react\";\n\nimport { Gauge } from \"@/components/ui/gauge\";\nimport { LiquidLevel } from \"@/components/ui/liquid-level\";\nimport { NotificationStack } from \"@/components/ui/notification-stack\";\nimport { Odometer } from \"@/components/ui/odometer\";\n\nconst ALERTS = [\n  { body: \"api-eu-2 restarted after a health check.\", id: \"1\", time: \"2m\", title: \"Service restarted\" },\n  { body: \"Storage on db-primary passed 70%.\", id: \"2\", time: \"18m\", title: \"Storage warning\" },\n  { body: \"Deploy 4f2a91c finished in 41s.\", id: \"3\", time: \"1h\", title: \"Deploy finished\" },\n];\n\nconst clamp = (value: number) => Math.min(98, Math.max(12, value));\n\nexport default function OpsDashboard() {\n  const [cpu, setCpu] = useState(62);\n  const [requests, setRequests] = useState(1_284_300);\n\n  useEffect(() => {\n    const timer = setInterval(() => {\n      setCpu((value) => clamp(value + (Math.random() - 0.45) * 22));\n      setRequests((value) => value + Math.round(500 + Math.random() * 2500));\n    }, 2200);\n    return () => clearInterval(timer);\n  }, []);\n\n  return (\n    <section className=\"mx-auto w-full max-w-6xl px-6 py-20\">\n      <h2 className=\"mb-8 text-3xl font-bold tracking-tight\">Operations</h2>\n      <div className=\"grid gap-4 lg:grid-cols-3\">\n        <div className=\"bg-card flex flex-col items-center gap-2 rounded-2xl border p-6\">\n          <p className=\"self-start text-sm font-medium\">CPU</p>\n          <Gauge label=\"Average load\" value={cpu} />\n        </div>\n        <div className=\"bg-card flex flex-col items-center gap-4 rounded-2xl border p-6\">\n          <p className=\"self-start text-sm font-medium\">Storage</p>\n          <LiquidLevel label=\"Used\" size={150} value={72} />\n        </div>\n        <div className=\"bg-card flex flex-col justify-between gap-6 rounded-2xl border p-6\">\n          <p className=\"text-sm font-medium\">Requests today</p>\n          <Odometer className=\"text-4xl font-bold tracking-tight\" format={{ maximumFractionDigits: 0 }} value={requests} />\n          <p className=\"text-muted-foreground text-sm\">Updated every few seconds</p>\n        </div>\n        <div className=\"bg-card rounded-2xl border p-6 lg:col-span-3\">\n          <p className=\"mb-4 text-sm font-medium\">Alerts</p>\n          <NotificationStack className=\"max-w-none\" defaultItems={ALERTS} />\n        </div>\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/ops-dashboard.tsx"
+    }
+  ],
+  "categories": [
+    "Blocks"
+  ],
+  "type": "registry:block"
+}
