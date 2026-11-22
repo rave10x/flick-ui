@@ -458,6 +458,152 @@
       "categories": [
         "Motion"
       ]
+    },
+    {
+      "name": "pull-cord",
+      "type": "registry:ui",
+      "title": "Pull Cord",
+      "description": "A hanging cord with a bead. Yank it down and it snaps back with a wobble.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/flick/pull-cord.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Controls"
+      ]
+    },
+    {
+      "name": "rubber-slider",
+      "type": "registry:ui",
+      "title": "Rubber Slider",
+      "description": "A slider whose track stretches like a rubber band while you drag, then wobbles back.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/flick/rubber-slider.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Controls"
+      ]
+    },
+    {
+      "name": "combination-lock",
+      "type": "registry:ui",
+      "title": "Combination Lock",
+      "description": "Drag or arrow-key each wheel to the code and the lock opens.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/flick/combination-lock.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Controls"
+      ]
+    },
+    {
+      "name": "fold-accordion",
+      "type": "registry:ui",
+      "title": "Fold Accordion",
+      "description": "An accordion whose panels unfold like folded paper.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/flick/fold-accordion.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Surfaces"
+      ]
+    },
+    {
+      "name": "scratch-card",
+      "type": "registry:ui",
+      "title": "Scratch Card",
+      "description": "A foil you scratch away with the pointer to reveal what is underneath.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/flick/scratch-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Surfaces"
+      ]
+    },
+    {
+      "name": "liquid-level",
+      "type": "registry:ui",
+      "title": "Liquid Level",
+      "description": "A circle that fills with sloshing liquid.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/flick/liquid-level.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Data & media"
+      ]
+    },
+    {
+      "name": "hourglass",
+      "type": "registry:ui",
+      "title": "Hourglass",
+      "description": "Click to flip it and the sand starts running.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/flick/hourglass.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Motion"
+      ]
+    },
+    {
+      "name": "slot-reel",
+      "type": "registry:ui",
+      "title": "Slot Reel",
+      "description": "Reels spin with motion blur and stop one after another.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/flick/slot-reel.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Motion"
+      ]
     }
   ]
 }

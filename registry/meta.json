@@ -148,5 +148,53 @@
     "title": "Reorder List",
     "description": "A list you reorder by dragging, or with Alt and the arrow keys.",
     "category": "Motion"
+  },
+  {
+    "slug": "pull-cord",
+    "title": "Pull Cord",
+    "description": "A hanging cord with a bead. Yank it down and it snaps back with a wobble.",
+    "category": "Controls"
+  },
+  {
+    "slug": "rubber-slider",
+    "title": "Rubber Slider",
+    "description": "A slider whose track stretches like a rubber band while you drag, then wobbles back.",
+    "category": "Controls"
+  },
+  {
+    "slug": "combination-lock",
+    "title": "Combination Lock",
+    "description": "Drag or arrow-key each wheel to the code and the lock opens.",
+    "category": "Controls"
+  },
+  {
+    "slug": "fold-accordion",
+    "title": "Fold Accordion",
+    "description": "An accordion whose panels unfold like folded paper.",
+    "category": "Surfaces"
+  },
+  {
+    "slug": "scratch-card",
+    "title": "Scratch Card",
+    "description": "A foil you scratch away with the pointer to reveal what is underneath.",
+    "category": "Surfaces"
+  },
+  {
+    "slug": "liquid-level",
+    "title": "Liquid Level",
+    "description": "A circle that fills with sloshing liquid.",
+    "category": "Data & media"
+  },
+  {
+    "slug": "hourglass",
+    "title": "Hourglass",
+    "description": "Click to flip it and the sand starts running.",
+    "category": "Motion"
+  },
+  {
+    "slug": "slot-reel",
+    "title": "Slot Reel",
+    "description": "Reels spin with motion blur and stop one after another.",
+    "category": "Motion"
   }
 ]

@@ -6,14 +6,21 @@ import { FlapDemo } from "@/components/site/flap-demo";
 import { GaugeDemo } from "@/components/site/gauge-demo";
 import { HoldDemo } from "@/components/site/hold-demo";
 import { IslandDemo } from "@/components/site/island-demo";
+import { LampDemo } from "@/components/site/lamp-demo";
+import { LiquidDemo } from "@/components/site/liquid-demo";
+import { LockDemo } from "@/components/site/lock-demo";
 import { OdometerDemo } from "@/components/site/odometer-demo";
 import { RadialDemo } from "@/components/site/radial-demo";
+import { ScratchDemo } from "@/components/site/scratch-demo";
+import { SlotDemo } from "@/components/site/slot-demo";
 import { ToastDemo } from "@/components/site/toast-demo";
 import { BLUEPRINT_SRC } from "@/lib/blueprint";
 import { AvatarFan } from "@/registry/flick/avatar-fan";
 import { DirectionalButton } from "@/registry/flick/directional-button";
 import { DateStrip } from "@/registry/flick/date-strip";
 import { ElasticTabs } from "@/registry/flick/elastic-tabs";
+import { FoldAccordion } from "@/registry/flick/fold-accordion";
+import { Hourglass } from "@/registry/flick/hourglass";
 import { KeyCap } from "@/registry/flick/key-cap";
 import { Knob } from "@/registry/flick/knob";
 import { Loupe } from "@/registry/flick/loupe";
@@ -21,6 +28,7 @@ import { MorphDialog } from "@/registry/flick/morph-dialog";
 import { NotificationStack } from "@/registry/flick/notification-stack";
 import { PeelCard } from "@/registry/flick/peel-card";
 import { ReorderList } from "@/registry/flick/reorder-list";
+import { RubberSlider } from "@/registry/flick/rubber-slider";
 import { RulerPicker } from "@/registry/flick/ruler-picker";
 import { ScrollVelocityText } from "@/registry/flick/scroll-velocity-text";
 import { SlideToConfirm } from "@/registry/flick/slide-to-confirm";
@@ -51,6 +59,71 @@ const DeckCard = ({ title, note, tone }: { note: string; title: string; tone: st
 );
 
 export const demos: Record<string, Demo> = {
+  "combination-lock": {
+    node: <LockDemo />,
+    usage: `import { CombinationLock } from "@/components/ui/combination-lock";
+
+<CombinationLock code="2580" onUnlock={() => openVault()} />`,
+  },
+  "fold-accordion": {
+    node: (
+      <FoldAccordion
+        defaultOpen="shipping"
+        items={[
+          { content: "Orders ship within two working days from our warehouse.", id: "shipping", title: "Shipping" },
+          { content: "Return any item within 30 days for a full refund.", id: "returns", title: "Returns" },
+          { content: "Every product comes with a two year warranty.", id: "warranty", title: "Warranty" },
+        ]}
+      />
+    ),
+    usage: `import { FoldAccordion } from "@/components/ui/fold-accordion";
+
+<FoldAccordion
+  defaultOpen="shipping"
+  items={[{ id: "shipping", title: "Shipping", content: "Ships in two days." }]}
+/>`,
+  },
+  hourglass: {
+    node: <Hourglass duration={15} />,
+    usage: `import { Hourglass } from "@/components/ui/hourglass";
+
+<Hourglass duration={15} onComplete={() => console.log("done")} />`,
+  },
+  "liquid-level": {
+    node: <LiquidDemo />,
+    usage: `import { LiquidLevel } from "@/components/ui/liquid-level";
+
+<LiquidLevel value={64} label="Storage used" size={160} />`,
+  },
+  "pull-cord": {
+    node: <LampDemo />,
+    usage: `import { PullCord } from "@/components/ui/pull-cord";
+
+<PullCord length={64} onPull={() => setOn((value) => !value)} />`,
+  },
+  "rubber-slider": {
+    node: <RubberSlider defaultValue={40} label="Volume" />,
+    usage: `import { RubberSlider } from "@/components/ui/rubber-slider";
+
+<RubberSlider label="Volume" defaultValue={40} onValueChange={setVolume} />`,
+  },
+  "scratch-card": {
+    node: <ScratchDemo />,
+    usage: `import { ScratchCard } from "@/components/ui/scratch-card";
+
+<ScratchCard onReveal={() => claim()}>
+  <p>1 month free</p>
+</ScratchCard>`,
+  },
+  "slot-reel": {
+    node: <SlotDemo />,
+    usage: `import { SlotReel } from "@/components/ui/slot-reel";
+
+<SlotReel
+  symbols={[<StarIcon key="s" />, <HeartIcon key="h" />, <ZapIcon key="z" />]}
+  onResult={(indices) => console.log(indices)}
+/>`,
+  },
   "date-strip": {
     node: <DateStrip start="2026-11-22" />,
     usage: `import { DateStrip } from "@/components/ui/date-strip";
