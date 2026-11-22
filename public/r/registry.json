@@ -838,6 +838,114 @@
     },
     {
       "categories": [
+        "Anime"
+      ],
+      "dependencies": [
+        "animejs"
+      ],
+      "description": "A photo cut into tiles. Click it and the tiles flip in a wave to reveal the next photo.",
+      "files": [
+        {
+          "path": "registry/flick/mosaic-reveal.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "mosaic-reveal",
+      "title": "Mosaic Reveal",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Anime"
+      ],
+      "dependencies": [
+        "animejs"
+      ],
+      "description": "A photo seen through a shape that morphs smoothly into a new shape on every click.",
+      "files": [
+        {
+          "path": "registry/flick/morph-mask.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "morph-mask",
+      "title": "Morph Mask",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Anime"
+      ],
+      "dependencies": [
+        "animejs"
+      ],
+      "description": "A photo cut into tiles. Click and a ripple of shrinking, spinning tiles spreads from that spot.",
+      "files": [
+        {
+          "path": "registry/flick/ripple-grid.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "ripple-grid",
+      "title": "Ripple Grid",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Anime"
+      ],
+      "dependencies": [
+        "animejs"
+      ],
+      "description": "Moving the pointer leaves a trail of photos that pop in, drift and fade away.",
+      "files": [
+        {
+          "path": "registry/flick/image-trail.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "image-trail",
+      "title": "Image Trail",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Anime"
+      ],
+      "dependencies": [
+        "animejs"
+      ],
+      "description": "Drag a photo anywhere. On release it springs onto the nearest grid point.",
+      "files": [
+        {
+          "path": "registry/flick/pin-board.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "pin-board",
+      "title": "Pin Board",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Anime"
+      ],
+      "dependencies": [
+        "animejs"
+      ],
+      "description": "A photo grid with filter chips. Filtering makes the remaining photos glide to their new places.",
+      "files": [
+        {
+          "path": "registry/flick/filter-gallery.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "filter-gallery",
+      "title": "Filter Gallery",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
         "Blocks"
       ],
       "dependencies": [
@@ -1359,6 +1467,66 @@
       "name": "text-mask-hero",
       "registryDependencies": [],
       "title": "Text mask hero",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "animejs"
+      ],
+      "description": "A hero choreographed as one anime.js timeline: photo wipe, headline letters, copy, then buttons.",
+      "files": [
+        {
+          "path": "registry/blocks/anime-hero.tsx",
+          "target": "components/blocks/anime-hero.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "anime-hero",
+      "registryDependencies": [],
+      "title": "Anime hero",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "animejs"
+      ],
+      "description": "Photos fly in from every side and assemble into a collage as you scroll.",
+      "files": [
+        {
+          "path": "registry/blocks/scroll-collage.tsx",
+          "target": "components/blocks/scroll-collage.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "scroll-collage",
+      "registryDependencies": [],
+      "title": "Scroll collage",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "animejs"
+      ],
+      "description": "A route draws itself while a marker travels along it and a photo pops up at every stop.",
+      "files": [
+        {
+          "path": "registry/blocks/path-journey.tsx",
+          "target": "components/blocks/path-journey.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "path-journey",
+      "registryDependencies": [],
+      "title": "Path journey",
       "type": "registry:block"
     }
   ],

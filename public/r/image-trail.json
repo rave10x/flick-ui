@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "image-trail",
+  "title": "Image Trail",
+  "description": "Moving the pointer leaves a trail of photos that pop in, drift and fade away.",
+  "dependencies": [
+    "animejs"
+  ],
+  "files": [
+    {
+      "path": "registry/flick/image-trail.tsx",
+      "content": "\"use client\";\n\nimport { animate, utils } from \"animejs\";\nimport { useEffect, useRef } from \"react\";\nimport type { ReactNode } from \"react\";\n\nexport interface ImageTrailProps {\n  children?: ReactNode;\n  className?: string;\n  /** Photos used for the trail, in order. */\n  images: string[];\n  /** Pixels the pointer must move before the next photo drops. */\n  spacing?: number;\n}\n\n/** Moving the pointer leaves a trail of photos that pop in, drift and fade away. */\nexport const ImageTrail = ({ children, className, images, spacing = 90 }: ImageTrailProps) => {\n  const root = useRef<HTMLDivElement>(null);\n\n  useEffect(() => {\n    const node = root.current;\n    if (!node || window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches) {\n      return;\n    }\n    let last = { x: -999, y: -999 };\n    let count = 0;\n    const spawned = new Set<HTMLElement>();\n\n    const drop = (event: PointerEvent) => {\n      const rect = node.getBoundingClientRect();\n      const x = event.clientX - rect.left;\n      const y = event.clientY - rect.top;\n      if (Math.hypot(x - last.x, y - last.y) < spacing) {\n        return;\n      }\n      last = { x, y };\n      const img = document.createElement(\"img\");\n      img.src = images[count % images.length];\n      img.alt = \"\";\n      count += 1;\n      Object.assign(img.style, {\n        borderRadius: \"14px\",\n        height: \"150px\",\n        left: `${x - 55}px`,\n        objectFit: \"cover\",\n        pointerEvents: \"none\",\n        position: \"absolute\",\n        top: `${y - 75}px`,\n        width: \"110px\",\n        zIndex: String(count),\n      });\n      node.appendChild(img);\n      spawned.add(img);\n      animate(img, {\n        duration: 600,\n        ease: \"outExpo\",\n        opacity: [0, 1],\n        rotate: [utils.random(-14, 14), utils.random(-8, 8)],\n        scale: [0.4, 1],\n        translateY: [20, 0],\n      });\n      animate(img, {\n        delay: 700,\n        duration: 500,\n        ease: \"inQuad\",\n        onComplete: () => {\n          img.remove();\n          spawned.delete(img);\n        },\n        opacity: 0,\n        scale: 0.7,\n        translateY: -16,\n      });\n    };\n\n    node.addEventListener(\"pointermove\", drop);\n    return () => {\n      node.removeEventListener(\"pointermove\", drop);\n      for (const img of spawned) {\n        img.remove();\n      }\n    };\n  }, [images, spacing]);\n\n  return (\n    <div className={`relative isolate overflow-hidden ${className ?? \"\"}`} ref={root}>\n      {children}\n    </div>\n  );\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "Anime"
+  ],
+  "type": "registry:ui"
+}

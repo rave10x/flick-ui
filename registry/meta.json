@@ -418,5 +418,59 @@
     "description": "A grid of small lines that all swing to point at the cursor.",
     "category": "Effects",
     "dependencies": []
+  },
+  {
+    "slug": "mosaic-reveal",
+    "title": "Mosaic Reveal",
+    "description": "A photo cut into tiles. Click it and the tiles flip in a wave to reveal the next photo.",
+    "category": "Anime",
+    "dependencies": [
+      "animejs"
+    ]
+  },
+  {
+    "slug": "morph-mask",
+    "title": "Morph Mask",
+    "description": "A photo seen through a shape that morphs smoothly into a new shape on every click.",
+    "category": "Anime",
+    "dependencies": [
+      "animejs"
+    ]
+  },
+  {
+    "slug": "ripple-grid",
+    "title": "Ripple Grid",
+    "description": "A photo cut into tiles. Click and a ripple of shrinking, spinning tiles spreads from that spot.",
+    "category": "Anime",
+    "dependencies": [
+      "animejs"
+    ]
+  },
+  {
+    "slug": "image-trail",
+    "title": "Image Trail",
+    "description": "Moving the pointer leaves a trail of photos that pop in, drift and fade away.",
+    "category": "Anime",
+    "dependencies": [
+      "animejs"
+    ]
+  },
+  {
+    "slug": "pin-board",
+    "title": "Pin Board",
+    "description": "Drag a photo anywhere. On release it springs onto the nearest grid point.",
+    "category": "Anime",
+    "dependencies": [
+      "animejs"
+    ]
+  },
+  {
+    "slug": "filter-gallery",
+    "title": "Filter Gallery",
+    "description": "A photo grid with filter chips. Filtering makes the remaining photos glide to their new places.",
+    "category": "Anime",
+    "dependencies": [
+      "animejs"
+    ]
   }
 ]

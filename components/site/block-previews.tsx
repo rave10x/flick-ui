@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 
+import AnimeHero from "@/registry/blocks/anime-hero";
 import AccordionSlider from "@/registry/blocks/accordion-slider";
 import BentoGallery from "@/registry/blocks/bento-gallery";
 import CheckoutCard from "@/registry/blocks/checkout-card";
@@ -11,6 +12,7 @@ import HeroIsland from "@/registry/blocks/hero-island";
 import HorizontalRail from "@/registry/blocks/horizontal-rail";
 import HoverRevealList from "@/registry/blocks/hover-reveal-list";
 import JourneyPath from "@/registry/blocks/journey-path";
+import PathJourney from "@/registry/blocks/path-journey";
 import PhotoTable from "@/registry/blocks/photo-table";
 import RingGallery from "@/registry/blocks/ring-gallery";
 import TextMaskHero from "@/registry/blocks/text-mask-hero";
@@ -19,6 +21,7 @@ import OpsDashboard from "@/registry/blocks/ops-dashboard";
 import PackPicker from "@/registry/blocks/pack-picker";
 import PricingPeel from "@/registry/blocks/pricing-peel";
 import Scroll3dTour from "@/registry/blocks/scroll-3d-tour";
+import ScrollCollage from "@/registry/blocks/scroll-collage";
 import ScrollStory from "@/registry/blocks/scroll-story";
 import ShipmentTracker from "@/registry/blocks/shipment-tracker";
 import StackCards from "@/registry/blocks/stack-cards";
@@ -150,7 +153,29 @@ const JourneyDemo = () => (
 
 const MaskDemo = () => <TextMaskHero image={IMG("nature-00")} />;
 
+const AnimeHeroDemo = () => <AnimeHero image={IMG("travel-01")} />;
+
+const CollageDemo = () => (
+  <ScrollCollage
+    photos={["travel-01", "nature-03", "travel-06", "nature-04", "travel-09", "nature-16"].map((name) => ({ src: IMG(name) }))}
+  />
+);
+
+const PathDemo = () => (
+  <PathJourney
+    stops={[
+      { image: IMG("travel-07"), title: "Paris" },
+      { image: IMG("travel-09"), title: "Kyoto" },
+      { image: IMG("travel-11"), title: "Istanbul" },
+      { image: IMG("travel-15"), title: "Agra" },
+    ]}
+  />
+);
+
 export const blockPreviews: Record<string, ComponentType> = {
+  "anime-hero": AnimeHeroDemo,
+  "path-journey": PathDemo,
+  "scroll-collage": CollageDemo,
   "accordion-slider": AccordionDemo,
   "bento-gallery": BentoDemo,
   "compare-slider": CompareDemo,

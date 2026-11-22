@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "morph-mask",
+  "title": "Morph Mask",
+  "description": "A photo seen through a shape that morphs smoothly into a new shape on every click.",
+  "dependencies": [
+    "animejs"
+  ],
+  "files": [
+    {
+      "path": "registry/flick/morph-mask.tsx",
+      "content": "\"use client\";\n\nimport { animate, svg } from \"animejs\";\nimport { useId, useRef, useState } from \"react\";\n\nexport interface MorphMaskProps {\n  className?: string;\n  /** One or more photos. Each click morphs the shape and moves to the next photo. */\n  images: string[];\n}\n\nconst SHAPES = [\n  \"M200 50 C282.8 50 350 117.2 350 200 C350 282.8 282.8 350 200 350 C117.2 350 50 282.8 50 200 C50 117.2 117.2 50 200 50 Z\",\n  \"M200 40 C290 30 360 110 350 200 C340 290 270 360 190 350 C100 340 40 280 50 190 C60 100 120 50 200 40 Z\",\n  \"M110 50 C170 50 230 50 290 50 C323 50 350 77 350 110 C350 170 350 230 350 290 C350 323 323 350 290 350 C230 350 170 350 110 350 C77 350 50 323 50 290 C50 230 50 170 50 110 C50 77 77 50 110 50 Z\",\n  \"M200 40 C260 120 350 170 350 240 C350 310 290 360 200 360 C110 360 50 310 50 240 C50 170 140 120 200 40 Z\",\n];\n\n/** A photo seen through a shape that morphs smoothly into a new shape on every click. */\nexport const MorphMask = ({ className, images }: MorphMaskProps) => {\n  const id = useId().replace(/:/g, \"\");\n  const clip = useRef<SVGPathElement>(null);\n  const targets = useRef<(SVGPathElement | null)[]>([]);\n  const group = useRef<SVGGElement>(null);\n  const [index, setIndex] = useState(0);\n\n  const morph = () => {\n    const nextShape = (index + 1) % SHAPES.length;\n    const target = targets.current[nextShape];\n    if (clip.current && target) {\n      animate(clip.current, { d: svg.morphTo(target), duration: 900, ease: \"inOutExpo\" });\n    }\n    if (group.current) {\n      animate(group.current, { duration: 900, ease: \"inOutExpo\", rotate: `+=${nextShape % 2 === 0 ? 6 : -6}`, transformOrigin: \"200px 200px\" });\n    }\n    setIndex(nextShape);\n  };\n\n  const photo = index % images.length;\n\n  return (\n    <button\n      aria-label=\"Morph the shape\"\n      className={`block size-80 cursor-pointer rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${className ?? \"\"}`}\n      onClick={morph}\n      type=\"button\"\n    >\n      <svg className=\"size-full overflow-visible\" viewBox=\"0 0 400 400\">\n        <defs>\n          <clipPath id={`${id}-clip`}>\n            <path d={SHAPES[0]} ref={clip} />\n          </clipPath>\n        </defs>\n        <g aria-hidden=\"true\" style={{ visibility: \"hidden\" }}>\n          {SHAPES.map((d, shape) => (\n            <path\n              d={d}\n              key={d}\n              ref={(node) => {\n                targets.current[shape] = node;\n              }}\n            />\n          ))}\n        </g>\n        <g clipPath={`url(#${id}-clip)`}>\n          <g ref={group}>\n            {images.map((src, i) => (\n              <image\n                height=\"400\"\n                href={src}\n                key={src}\n                preserveAspectRatio=\"xMidYMid slice\"\n                style={{ opacity: i === photo ? 1 : 0, transition: \"opacity 700ms ease\" }}\n                width=\"400\"\n              />\n            ))}\n          </g>\n        </g>\n      </svg>\n    </button>\n  );\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "Anime"
+  ],
+  "type": "registry:ui"
+}

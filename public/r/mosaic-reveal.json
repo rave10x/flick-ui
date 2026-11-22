@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "mosaic-reveal",
+  "title": "Mosaic Reveal",
+  "description": "A photo cut into tiles. Click it and the tiles flip in a wave to reveal the next photo.",
+  "dependencies": [
+    "animejs"
+  ],
+  "files": [
+    {
+      "path": "registry/flick/mosaic-reveal.tsx",
+      "content": "\"use client\";\n\nimport { animate, stagger, utils } from \"animejs\";\nimport { useRef, useState } from \"react\";\nimport { flushSync } from \"react-dom\";\nimport type { KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent } from \"react\";\n\nexport interface MosaicRevealProps {\n  className?: string;\n  cols?: number;\n  /** At least two photos. Each click flips the tiles to the next one. */\n  images: string[];\n  rows?: number;\n}\n\n/** A photo cut into tiles. Click it and the tiles flip over in a wave to reveal the next photo. */\nexport const MosaicReveal = ({ className, cols = 8, images, rows = 5 }: MosaicRevealProps) => {\n  const root = useRef<HTMLDivElement>(null);\n  const busy = useRef(false);\n  const [current, setCurrent] = useState(0);\n  const next = (current + 1) % images.length;\n\n  const flip = (origin: number) => {\n    const cards = root.current?.querySelectorAll<HTMLElement>(\"[data-card]\");\n    if (!cards || busy.current) {\n      return;\n    }\n    busy.current = true;\n    animate(cards, {\n      delay: stagger(60, { from: origin, grid: [cols, rows] }),\n      duration: 800,\n      ease: \"inOutQuart\",\n      onComplete: () => {\n        flushSync(() => setCurrent((value) => (value + 1) % images.length));\n        utils.set(cards, { rotateY: 0 });\n        busy.current = false;\n      },\n      rotateY: [0, 180],\n    });\n  };\n\n  const fromPointer = (event: ReactMouseEvent<HTMLDivElement>) => {\n    const rect = event.currentTarget.getBoundingClientRect();\n    const col = Math.min(cols - 1, Math.floor(((event.clientX - rect.left) / rect.width) * cols));\n    const row = Math.min(rows - 1, Math.floor(((event.clientY - rect.top) / rect.height) * rows));\n    flip(row * cols + col);\n  };\n\n  const face = (src: string, col: number, row: number) => ({\n    backgroundImage: `url(${src})`,\n    backgroundPosition: `${cols > 1 ? (col / (cols - 1)) * 100 : 0}% ${rows > 1 ? (row / (rows - 1)) * 100 : 0}%`,\n    backgroundSize: `${cols * 100}% ${rows * 100}%`,\n  });\n\n  return (\n    <div\n      aria-label=\"Photo mosaic. Press to reveal the next photo.\"\n      className={`relative aspect-[16/10] w-full max-w-2xl cursor-pointer overflow-hidden rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${className ?? \"\"}`}\n      onClick={fromPointer}\n      onKeyDown={(event: ReactKeyboardEvent) => {\n        if (event.key === \"Enter\" || event.key === \" \") {\n          event.preventDefault();\n          flip(Math.floor((rows * cols) / 2));\n        }\n      }}\n      ref={root}\n      role=\"button\"\n      style={{ display: \"grid\", gridTemplateColumns: `repeat(${cols}, 1fr)`, gridTemplateRows: `repeat(${rows}, 1fr)` }}\n      tabIndex={0}\n    >\n      {Array.from({ length: rows * cols }, (_, index) => {\n        const col = index % cols;\n        const row = Math.floor(index / cols);\n        return (\n          <div className=\"relative\" key={index} style={{ perspective: 700 }}>\n            <div className=\"absolute inset-0\" data-card style={{ transformStyle: \"preserve-3d\" }}>\n              <div className=\"absolute -inset-px [backface-visibility:hidden]\" style={face(images[current], col, row)} />\n              <div\n                className=\"absolute -inset-px [backface-visibility:hidden]\"\n                style={{ ...face(images[next], col, row), transform: \"rotateY(180deg)\" }}\n              />\n            </div>\n          </div>\n        );\n      })}\n    </div>\n  );\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "Anime"
+  ],
+  "type": "registry:ui"
+}

@@ -8,7 +8,7 @@ export interface ComponentMeta {
   title: string;
 }
 
-const CATEGORY_ORDER = ["Effects", "Controls", "Surfaces", "Data & media", "Motion", "Next.js kit"];
+const CATEGORY_ORDER = ["Anime", "Effects", "Controls", "Surfaces", "Data & media", "Motion", "Next.js kit"];
 
 /** Base URL the install commands point at. Set NEXT_PUBLIC_REGISTRY_URL when you deploy. */
 export const REGISTRY_URL =

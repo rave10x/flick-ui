@@ -29,6 +29,12 @@ import { ShinyText } from "@/registry/flick/shiny-text";
 import { SplitText } from "@/registry/flick/split-text";
 import { StarBorder } from "@/registry/flick/star-border";
 import { TiltedCard } from "@/registry/flick/tilted-card";
+import { FilterGallery } from "@/registry/flick/filter-gallery";
+import { ImageTrail } from "@/registry/flick/image-trail";
+import { MorphMask } from "@/registry/flick/morph-mask";
+import { MosaicReveal } from "@/registry/flick/mosaic-reveal";
+import { PinBoard } from "@/registry/flick/pin-board";
+import { RippleGrid } from "@/registry/flick/ripple-grid";
 import { AvatarFan } from "@/registry/flick/avatar-fan";
 import { DirectionalButton } from "@/registry/flick/directional-button";
 import { DateStrip } from "@/registry/flick/date-strip";
@@ -73,6 +79,81 @@ const DeckCard = ({ title, note, tone }: { note: string; title: string; tone: st
 );
 
 export const demos: Record<string, Demo> = {
+  "filter-gallery": {
+    node: (
+      <FilterGallery
+        photos={[
+          { category: "Travel", src: "/demo/travel-09.jpg", title: "Kyoto" },
+          { category: "Nature", src: "/demo/nature-04.jpg", title: "Turquoise lake" },
+          { category: "Coffee", src: "/demo/food-18.jpg", title: "Pour-over" },
+          { category: "Travel", src: "/demo/travel-07.jpg", title: "Paris" },
+          { category: "Nature", src: "/demo/nature-14.jpg", title: "Misty pines" },
+          { category: "Coffee", src: "/demo/food-17.jpg", title: "Cappuccino" },
+          { category: "Travel", src: "/demo/travel-15.jpg", title: "Agra" },
+          { category: "Nature", src: "/demo/nature-06.jpg", title: "Beach sunset" },
+        ]}
+      />
+    ),
+    usage: `import { FilterGallery } from "@/components/ui/filter-gallery";
+
+<FilterGallery
+  photos={[
+    { category: "Travel", src: "/kyoto.jpg", title: "Kyoto" },
+    { category: "Nature", src: "/lake.jpg", title: "Lake" },
+  ]}
+/>`,
+  },
+  "image-trail": {
+    bleed: true,
+    node: (
+      <ImageTrail
+        className="flex h-[22rem] w-full items-center justify-center"
+        images={["travel-01", "travel-09", "travel-06", "nature-04", "travel-15", "nature-14"].map((name) => `/demo/${name}.jpg`)}
+      >
+        <p className="text-muted-foreground relative z-0 text-lg font-medium select-none">Move your cursor around</p>
+      </ImageTrail>
+    ),
+    usage: `import { ImageTrail } from "@/components/ui/image-trail";
+
+<ImageTrail images={["/a.jpg", "/b.jpg", "/c.jpg"]} spacing={90}>
+  <p>Move your cursor around</p>
+</ImageTrail>`,
+  },
+  "morph-mask": {
+    node: <MorphMask images={["travel-15", "nature-14", "food-18", "travel-01"].map((name) => `/demo/${name}.jpg`)} />,
+    usage: `import { MorphMask } from "@/components/ui/morph-mask";
+
+<MorphMask images={["/a.jpg", "/b.jpg", "/c.jpg"]} />`,
+  },
+  "mosaic-reveal": {
+    node: <MosaicReveal images={["travel-09", "nature-04", "hotel-02"].map((name) => `/demo/${name}.jpg`)} />,
+    usage: `import { MosaicReveal } from "@/components/ui/mosaic-reveal";
+
+<MosaicReveal images={["/a.jpg", "/b.jpg", "/c.jpg"]} cols={8} rows={5} />`,
+  },
+  "pin-board": {
+    node: (
+      <PinBoard
+        photos={[
+          { caption: "Packing day", src: "/demo/travel-00.jpg" },
+          { caption: "Green cliffs", src: "/demo/nature-03.jpg" },
+          { caption: "The falls", src: "/demo/nature-11.jpg" },
+          { caption: "Sunset, 6 pm", src: "/demo/nature-16.jpg" },
+          { caption: "Up the ridge", src: "/demo/travel-13.jpg" },
+          { caption: "City light", src: "/demo/travel-04.jpg" },
+        ]}
+      />
+    ),
+    usage: `import { PinBoard } from "@/components/ui/pin-board";
+
+<PinBoard grid={24} photos={[{ src: "/a.jpg", caption: "Packing day" }]} />`,
+  },
+  "ripple-grid": {
+    node: <RippleGrid image="/demo/nature-00.jpg" />,
+    usage: `import { RippleGrid } from "@/components/ui/ripple-grid";
+
+<RippleGrid image="/valley.jpg" cols={10} rows={6} />`,
+  },
   "blur-text": {
     node: (
       <Replay>

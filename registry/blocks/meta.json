@@ -307,5 +307,38 @@
     ],
     "group": "Creative",
     "live": false
+  },
+  {
+    "slug": "anime-hero",
+    "title": "Anime hero",
+    "description": "A hero choreographed as one anime.js timeline: photo wipe, headline letters, copy, then buttons.",
+    "components": [],
+    "dependencies": [
+      "animejs"
+    ],
+    "group": "Anime",
+    "live": true
+  },
+  {
+    "slug": "scroll-collage",
+    "title": "Scroll collage",
+    "description": "Photos fly in from every side and assemble into a collage as you scroll.",
+    "components": [],
+    "dependencies": [
+      "animejs"
+    ],
+    "group": "Anime",
+    "live": false
+  },
+  {
+    "slug": "path-journey",
+    "title": "Path journey",
+    "description": "A route draws itself while a marker travels along it and a photo pops up at every stop.",
+    "components": [],
+    "dependencies": [
+      "animejs"
+    ],
+    "group": "Anime",
+    "live": false
   }
 ]

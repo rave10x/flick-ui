@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "anime-hero",
+  "title": "Anime hero",
+  "description": "A hero choreographed as one anime.js timeline: photo wipe, headline letters, copy, then buttons.",
+  "dependencies": [
+    "animejs"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/blocks/anime-hero.tsx",
+      "content": "\"use client\";\n\nimport { createScope, createTimeline, splitText, stagger } from \"animejs\";\nimport { useEffect, useRef } from \"react\";\n\ninterface AnimeHeroProps {\n  /** Photo shown on the right. Falls back to a gradient. */\n  image?: string;\n  primary?: string;\n  secondary?: string;\n  text?: string;\n  title?: string;\n}\n\n/** A hero choreographed as one anime.js timeline: photo wipe, headline letters, copy, then buttons. */\nexport default function AnimeHero({\n  image,\n  primary = \"Start exploring\",\n  secondary = \"See how it works\",\n  text = \"One timeline, four moves, and everything lands exactly when it should.\",\n  title = \"Move with intent.\",\n}: AnimeHeroProps) {\n  const root = useRef<HTMLElement>(null);\n\n  useEffect(() => {\n    if (window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches) {\n      return;\n    }\n    const scope = createScope({ root }).add(() => {\n      const heading = root.current?.querySelector<HTMLElement>(\"[data-title]\");\n      const copy = root.current?.querySelector<HTMLElement>(\"[data-copy]\");\n      if (!heading || !copy) {\n        return;\n      }\n      const letters = splitText(heading, { chars: { wrap: \"clip\" } });\n      const words = splitText(copy, { words: true });\n      const tl = createTimeline({ defaults: { ease: \"outExpo\" } });\n      tl.add(\"[data-photo]\", { clipPath: [\"inset(0 0 0 100%)\", \"inset(0 0 0 0%)\"], duration: 1300 }, 0)\n        .add(\"[data-photo] img, [data-photo] [data-fallback]\", { duration: 1800, scale: [1.25, 1] }, 0)\n        .add(letters.chars, { delay: stagger(28), duration: 900, translateY: [\"105%\", \"0%\"] }, 250)\n        .add(words.words, { delay: stagger(40), duration: 700, opacity: [0, 1], translateY: [\"0.6em\", \"0em\"] }, 800)\n        .add(\"[data-cta] > *\", { delay: stagger(110), duration: 900, ease: \"outBack\", opacity: [0, 1], scale: [0.7, 1] }, 1250);\n    });\n    return () => scope.revert();\n  }, []);\n\n  return (\n    <section className=\"relative isolate overflow-hidden bg-slate-950 text-white\" ref={root}>\n      <div className=\"mx-auto grid min-h-[max(34rem,100svh)] w-full max-w-[88rem] items-center gap-10 px-6 py-20 md:px-10 lg:grid-cols-[1.05fr_1fr]\">\n        <div className=\"flex flex-col items-start gap-6\">\n          <h1\n            className=\"text-[clamp(2.75rem,1rem+6.5vw,7rem)] leading-[0.95] font-bold tracking-[-0.04em] text-balance\"\n            data-title\n          >\n            {title}\n          </h1>\n          <p className=\"max-w-md text-lg text-white/75\" data-copy>\n            {text}\n          </p>\n          <div className=\"flex flex-wrap gap-3\" data-cta>\n            <a className=\"inline-flex h-12 items-center rounded-full bg-white px-7 text-sm font-semibold text-slate-950 transition-colors hover:bg-sky-100\" href=\"#start\">\n              {primary}\n            </a>\n            <a className=\"inline-flex h-12 items-center rounded-full border border-white/40 px-7 text-sm font-semibold transition-colors hover:bg-white/10\" href=\"#how\">\n              {secondary}\n            </a>\n          </div>\n        </div>\n        <div className=\"aspect-[4/5] max-h-[70svh] w-full overflow-hidden rounded-[1.75rem]\" data-photo style={{ clipPath: \"inset(0 0 0 0%)\" }}>\n          {image ? (\n            // eslint-disable-next-line @next/next/no-img-element\n            <img alt=\"\" className=\"size-full object-cover\" src={image} />\n          ) : (\n            <div className=\"size-full bg-gradient-to-br from-blue-600 to-sky-900\" data-fallback />\n          )}\n        </div>\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/anime-hero.tsx"
+    }
+  ],
+  "categories": [
+    "Blocks"
+  ],
+  "type": "registry:block"
+}

@@ -4,8 +4,9 @@ Pre-styled, animated React components you copy into your project. A shadcn-style
 
 Design: Blueprint palette (deep navy, one blue accent), DM Sans + Geist Mono, spring physics.
 
-## Components (46)
+## Components (52)
 
+- **Anime (anime.js):** mosaic-reveal, morph-mask, ripple-grid, image-trail, pin-board, filter-gallery
 - **Effects:** split-text, blur-text, shiny-text, scroll-float, scroll-reveal, star-border, glare-hover, click-spark, bounce-cards, card-swap, flowing-menu, tilted-card, magnet-lines
 - **Controls:** slide-to-confirm, knob, ruler-picker, directional-button, key-cap, hold-button, elastic-tabs, date-strip, pull-cord, rubber-slider, combination-lock
 - **Surfaces:** dynamic-island, morph-dialog, radial-menu, peel-card, notification-stack, tear-ticket, fold-accordion, scratch-card
@@ -13,10 +14,11 @@ Design: Blueprint palette (deep navy, one blue accent), DM Sans + Geist Mono, sp
 - **Motion:** swipe-deck, scroll-velocity-text, reorder-list, hourglass, slot-reel
 - **Next.js kit:** toast, page-transition, scroll-progress
 
-## Blocks (24)
+## Blocks (27)
 
 Page sections built from the components. Installing a block also installs every component it uses.
 
+- **Anime (anime.js):** anime-hero, scroll-collage, path-journey
 - **Creative:** hover-reveal-list, accordion-slider, horizontal-rail, zoom-parallax, ring-gallery, photo-table, compare-slider, journey-path, text-mask-hero
 - **Editorial:** editorial-hero, scroll-story, bento-gallery, stack-cards, stats-band, pack-picker
 - **Cinematic:** scroll-3d-tour (WebGL, needs `three` and `@react-three/fiber`), shipment-tracker

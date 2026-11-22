@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ripple-grid",
+  "title": "Ripple Grid",
+  "description": "A photo cut into tiles. Click and a ripple of shrinking, spinning tiles spreads from that spot.",
+  "dependencies": [
+    "animejs"
+  ],
+  "files": [
+    {
+      "path": "registry/flick/ripple-grid.tsx",
+      "content": "\"use client\";\n\nimport { animate, stagger } from \"animejs\";\nimport { useEffect, useRef } from \"react\";\n\nexport interface RippleGridProps {\n  className?: string;\n  cols?: number;\n  image: string;\n  rows?: number;\n}\n\n/** A photo cut into tiles. Click anywhere and a ripple of shrinking, spinning tiles spreads from that spot. */\nexport const RippleGrid = ({ className, cols = 10, image, rows = 6 }: RippleGridProps) => {\n  const root = useRef<HTMLDivElement>(null);\n  const playing = useRef(false);\n\n  const ripple = (origin: number) => {\n    const tiles = root.current?.querySelectorAll<HTMLElement>(\"[data-tile]\");\n    if (!tiles || playing.current) {\n      return;\n    }\n    playing.current = true;\n    animate(tiles, {\n      delay: stagger(45, { from: origin, grid: [cols, rows] }),\n      duration: 900,\n      ease: \"inOutQuad\",\n      onComplete: () => {\n        playing.current = false;\n      },\n      opacity: [1, 0.2, 1],\n      rotate: [0, 90, 0],\n      scale: [1, 0.25, 1],\n    });\n  };\n\n  useEffect(() => {\n    const timer = setTimeout(() => ripple(Math.floor((rows * cols) / 2)), 400);\n    return () => clearTimeout(timer);\n    // Play one intro ripple on mount.\n  }, []); // eslint-disable-line react-hooks/exhaustive-deps\n\n  return (\n    <div\n      aria-label=\"Photo grid. Click to send a ripple through it.\"\n      className={`aspect-[16/10] w-full max-w-2xl cursor-pointer overflow-hidden rounded-2xl bg-slate-950 outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${className ?? \"\"}`}\n      onClick={(event) => {\n        const rect = event.currentTarget.getBoundingClientRect();\n        const col = Math.min(cols - 1, Math.floor(((event.clientX - rect.left) / rect.width) * cols));\n        const row = Math.min(rows - 1, Math.floor(((event.clientY - rect.top) / rect.height) * rows));\n        ripple(row * cols + col);\n      }}\n      onKeyDown={(event) => {\n        if (event.key === \"Enter\" || event.key === \" \") {\n          event.preventDefault();\n          ripple(Math.floor((rows * cols) / 2));\n        }\n      }}\n      ref={root}\n      role=\"button\"\n      style={{ display: \"grid\", gridTemplateColumns: `repeat(${cols}, 1fr)`, gridTemplateRows: `repeat(${rows}, 1fr)` }}\n      tabIndex={0}\n    >\n      {Array.from({ length: rows * cols }, (_, index) => {\n        const col = index % cols;\n        const row = Math.floor(index / cols);\n        return (\n          <div\n            data-tile\n            key={index}\n            style={{\n              backgroundImage: `url(${image})`,\n              backgroundPosition: `${(col / (cols - 1)) * 100}% ${(row / (rows - 1)) * 100}%`,\n              backgroundSize: `${cols * 100}% ${rows * 100}%`,\n            }}\n          />\n        );\n      })}\n    </div>\n  );\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "Anime"
+  ],
+  "type": "registry:ui"
+}
