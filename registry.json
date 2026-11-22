@@ -774,6 +774,179 @@
       ],
       "title": "Checkout",
       "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "description": "A full-screen hero with a parallax photo, a huge letter-by-letter headline and magnetic buttons.",
+      "files": [
+        {
+          "path": "registry/blocks/editorial-hero.tsx",
+          "target": "components/blocks/editorial-hero.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "editorial-hero",
+      "registryDependencies": [],
+      "title": "Editorial hero",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A pinned story. The section stays on screen while chapters and photos change as you scroll.",
+      "files": [
+        {
+          "path": "registry/blocks/scroll-story.tsx",
+          "target": "components/blocks/scroll-story.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "scroll-story",
+      "registryDependencies": [],
+      "title": "Scroll story",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "description": "Five photo tiles of different sizes that fill the grid exactly, with hover zoom.",
+      "files": [
+        {
+          "path": "registry/blocks/bento-gallery.tsx",
+          "target": "components/blocks/bento-gallery.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "bento-gallery",
+      "registryDependencies": [],
+      "title": "Bento gallery",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "Cards that stack as you scroll, each shrinking slightly as the next one arrives.",
+      "files": [
+        {
+          "path": "registry/blocks/stack-cards.tsx",
+          "target": "components/blocks/stack-cards.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "stack-cards",
+      "registryDependencies": [],
+      "title": "Stack cards",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A dark band of figures that roll up when scrolled into view.",
+      "files": [
+        {
+          "path": "registry/blocks/stats-band.tsx",
+          "target": "components/blocks/stats-band.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "stats-band",
+      "registryDependencies": [
+        "http://localhost:3001/r/odometer.json"
+      ],
+      "title": "Stats band",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "description": "A product buy box with size cards, a rolling price and a quantity stepper.",
+      "files": [
+        {
+          "path": "registry/blocks/pack-picker.tsx",
+          "target": "components/blocks/pack-picker.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "pack-picker",
+      "registryDependencies": [
+        "http://localhost:3001/r/directional-button.json",
+        "http://localhost:3001/r/odometer.json"
+      ],
+      "title": "Pack picker",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion",
+        "three",
+        "@react-three/fiber"
+      ],
+      "description": "A real WebGL scene driven by scroll. The camera flies from a truck through a port and an airfield to a globe of routes.",
+      "devDependencies": [
+        "@types/three"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/scroll-3d-tour.tsx",
+          "target": "components/blocks/scroll-3d-tour.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "scroll-3d-tour",
+      "registryDependencies": [],
+      "title": "Scroll 3D tour",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "description": "Enter a tracking number and the route draws itself, with a marker travelling to the current stage.",
+      "files": [
+        {
+          "path": "registry/blocks/shipment-tracker.tsx",
+          "target": "components/blocks/shipment-tracker.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "shipment-tracker",
+      "registryDependencies": [],
+      "title": "Shipment tracker",
+      "type": "registry:block"
     }
   ],
   "name": "flick-ui"

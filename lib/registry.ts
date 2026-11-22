@@ -36,8 +36,11 @@ export const getNeighbours = (slug: string) => {
 
 export interface BlockMeta {
   components: string[];
+  group: string;
+  live: boolean;
   dependencies: string[];
   description: string;
+  devDependencies?: string[];
   slug: string;
   title: string;
 }

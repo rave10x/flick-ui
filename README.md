@@ -12,11 +12,17 @@ Design: Blueprint palette (deep navy, one blue accent), DM Sans + Geist Mono, sp
 - **Motion:** swipe-deck, scroll-velocity-text, reorder-list, hourglass, slot-reel
 - **Next.js kit:** toast, page-transition, scroll-progress
 
-## Blocks (7)
+## Blocks (15)
 
 Page sections built from the components. Installing a block also installs every component it uses.
 
-hero-island, pricing-peel, ops-dashboard, event-booking, vault-unlock, faq-fold, checkout-card
+- **Editorial:** editorial-hero, scroll-story, bento-gallery, stack-cards, stats-band, pack-picker
+- **Cinematic:** scroll-3d-tour (WebGL, needs `three` and `@react-three/fiber`), shipment-tracker
+- **Sections:** hero-island, pricing-peel, ops-dashboard, event-booking, vault-unlock, faq-fold, checkout-card
+
+Scroll-pinned blocks read an optional `--flick-sticky-top` CSS variable if you have a sticky header.
+
+The photos in `public/demo` come from a personal project and are only used by the docs site demos. Replace them before publishing this repo.
 
 ## Run the docs site
 

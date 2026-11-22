@@ -19,6 +19,7 @@ const items = [
     categories: ["Blocks"],
     dependencies: b.dependencies,
     description: b.description,
+    ...(b.devDependencies ? { devDependencies: b.devDependencies } : {}),
     files: [
       {
         path: `registry/blocks/${b.slug}.tsx`,

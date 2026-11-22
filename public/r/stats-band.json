@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stats-band",
+  "title": "Stats band",
+  "description": "A dark band of figures that roll up when scrolled into view.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "http://localhost:3001/r/odometer.json"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/stats-band.tsx",
+      "content": "\"use client\";\n\nimport { useInView } from \"motion/react\";\nimport { useRef } from \"react\";\n\nimport { Odometer } from \"@/components/ui/odometer\";\n\nexport interface Stat {\n  label: string;\n  suffix?: string;\n  value: number;\n}\n\n// Sample figures. Replace with your own.\nconst STATS: Stat[] = [\n  { label: \"Cities delivered to\", value: 48 },\n  { label: \"Orders shipped\", suffix: \"+\", value: 12400 },\n  { label: \"Average delivery\", suffix: \" days\", value: 4 },\n  { label: \"Partner hubs\", value: 27 },\n];\n\nconst Item = ({ stat }: { stat: Stat }) => {\n  const ref = useRef<HTMLDivElement>(null);\n  const inView = useInView(ref, { amount: 0.6, once: true });\n\n  return (\n    <div className=\"flex flex-col gap-2 px-6 py-8 md:px-8\" ref={ref}>\n      <div className=\"flex items-baseline text-5xl font-bold tracking-tight md:text-6xl\">\n        <Odometer format={{ maximumFractionDigits: 0 }} value={inView ? stat.value : 0} />\n        {stat.suffix && <span className=\"text-sky-400\">{stat.suffix}</span>}\n      </div>\n      <p className=\"text-sm text-white/70\">{stat.label}</p>\n    </div>\n  );\n};\n\n/** A dark band of figures that roll up when scrolled into view. */\nexport default function StatsBand({ stats = STATS }: { stats?: Stat[] }) {\n  return (\n    <section className=\"bg-slate-950 text-white\">\n      <div className=\"mx-auto grid max-w-[88rem] grid-cols-2 divide-white/10 px-0 md:px-6 lg:grid-cols-4 lg:divide-x\">\n        {stats.map((stat) => (\n          <Item key={stat.label} stat={stat} />\n        ))}\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/stats-band.tsx"
+    }
+  ],
+  "categories": [
+    "Blocks"
+  ],
+  "type": "registry:block"
+}

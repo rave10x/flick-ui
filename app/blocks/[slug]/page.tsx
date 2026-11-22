@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import type { CSSProperties } from "react";
 
 import { blockPreviews } from "@/components/site/block-previews";
 import { CodeBlock } from "@/components/site/code-block";
@@ -47,7 +48,7 @@ const BlockContent = async ({ params }: { params: Promise<{ slug: string }> }) =
       <PreviewTabs
         code={<CodeBlock code={source} />}
         preview={
-          <div className="bg-background overflow-hidden rounded-2xl border">
+          <div className="bg-background overflow-clip rounded-2xl border" style={{ "--flick-sticky-top": "3.5rem" } as CSSProperties}>
             <Preview />
           </div>
         }
@@ -61,6 +62,7 @@ const BlockContent = async ({ params }: { params: Promise<{ slug: string }> }) =
         </div>
       </section>
 
+      {used.length > 0 && (
       <section className="flex flex-col gap-3">
         <h2 className="text-xl font-semibold tracking-tight">Components used</h2>
         <ul className="flex flex-wrap gap-2">
@@ -76,6 +78,7 @@ const BlockContent = async ({ params }: { params: Promise<{ slug: string }> }) =
           ))}
         </ul>
       </section>
+      )}
     </article>
   );
 };

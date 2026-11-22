@@ -10,7 +10,9 @@
     "dependencies": [
       "motion",
       "lucide-react"
-    ]
+    ],
+    "group": "Sections",
+    "live": true
   },
   {
     "slug": "pricing-peel",
@@ -24,7 +26,9 @@
     "dependencies": [
       "motion",
       "lucide-react"
-    ]
+    ],
+    "group": "Sections",
+    "live": true
   },
   {
     "slug": "ops-dashboard",
@@ -39,7 +43,9 @@
     "dependencies": [
       "motion",
       "lucide-react"
-    ]
+    ],
+    "group": "Sections",
+    "live": true
   },
   {
     "slug": "event-booking",
@@ -52,7 +58,9 @@
     ],
     "dependencies": [
       "motion"
-    ]
+    ],
+    "group": "Sections",
+    "live": true
   },
   {
     "slug": "vault-unlock",
@@ -65,7 +73,9 @@
     "dependencies": [
       "motion",
       "lucide-react"
-    ]
+    ],
+    "group": "Sections",
+    "live": true
   },
   {
     "slug": "faq-fold",
@@ -77,7 +87,9 @@
     "dependencies": [
       "motion",
       "lucide-react"
-    ]
+    ],
+    "group": "Sections",
+    "live": true
   },
   {
     "slug": "checkout-card",
@@ -91,6 +103,109 @@
     "dependencies": [
       "motion",
       "lucide-react"
+    ],
+    "group": "Sections",
+    "live": true
+  },
+  {
+    "slug": "editorial-hero",
+    "title": "Editorial hero",
+    "description": "A full-screen hero with a parallax photo, a huge letter-by-letter headline and magnetic buttons.",
+    "components": [],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "group": "Editorial",
+    "live": true
+  },
+  {
+    "slug": "scroll-story",
+    "title": "Scroll story",
+    "description": "A pinned story. The section stays on screen while chapters and photos change as you scroll.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Editorial",
+    "live": false
+  },
+  {
+    "slug": "bento-gallery",
+    "title": "Bento gallery",
+    "description": "Five photo tiles of different sizes that fill the grid exactly, with hover zoom.",
+    "components": [],
+    "dependencies": [
+      "lucide-react"
+    ],
+    "group": "Editorial",
+    "live": true
+  },
+  {
+    "slug": "stack-cards",
+    "title": "Stack cards",
+    "description": "Cards that stack as you scroll, each shrinking slightly as the next one arrives.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Editorial",
+    "live": false
+  },
+  {
+    "slug": "stats-band",
+    "title": "Stats band",
+    "description": "A dark band of figures that roll up when scrolled into view.",
+    "components": [
+      "odometer"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Editorial",
+    "live": true
+  },
+  {
+    "slug": "pack-picker",
+    "title": "Pack picker",
+    "description": "A product buy box with size cards, a rolling price and a quantity stepper.",
+    "components": [
+      "directional-button",
+      "odometer"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "group": "Editorial",
+    "live": true
+  },
+  {
+    "slug": "scroll-3d-tour",
+    "title": "Scroll 3D tour",
+    "description": "A real WebGL scene driven by scroll. The camera flies from a truck through a port and an airfield to a globe of routes.",
+    "components": [],
+    "dependencies": [
+      "motion",
+      "three",
+      "@react-three/fiber"
+    ],
+    "group": "Cinematic",
+    "live": false,
+    "devDependencies": [
+      "@types/three"
     ]
+  },
+  {
+    "slug": "shipment-tracker",
+    "title": "Shipment tracker",
+    "description": "Enter a tracking number and the route draws itself, with a marker travelling to the current stage.",
+    "components": [],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "group": "Cinematic",
+    "live": true
   }
 ]
