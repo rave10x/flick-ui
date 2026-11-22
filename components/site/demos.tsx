@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { FlapDemo } from "@/components/site/flap-demo";
 import { GaugeDemo } from "@/components/site/gauge-demo";
 import { HoldDemo } from "@/components/site/hold-demo";
+import { Replay } from "@/components/site/replay";
 import { IslandDemo } from "@/components/site/island-demo";
 import { LampDemo } from "@/components/site/lamp-demo";
 import { LiquidDemo } from "@/components/site/liquid-demo";
@@ -15,6 +16,19 @@ import { ScratchDemo } from "@/components/site/scratch-demo";
 import { SlotDemo } from "@/components/site/slot-demo";
 import { ToastDemo } from "@/components/site/toast-demo";
 import { BLUEPRINT_SRC } from "@/lib/blueprint";
+import { BlurText } from "@/registry/flick/blur-text";
+import { BounceCards } from "@/registry/flick/bounce-cards";
+import { CardSwap } from "@/registry/flick/card-swap";
+import { ClickSpark } from "@/registry/flick/click-spark";
+import { FlowingMenu } from "@/registry/flick/flowing-menu";
+import { GlareHover } from "@/registry/flick/glare-hover";
+import { MagnetLines } from "@/registry/flick/magnet-lines";
+import { ScrollFloat } from "@/registry/flick/scroll-float";
+import { ScrollReveal } from "@/registry/flick/scroll-reveal";
+import { ShinyText } from "@/registry/flick/shiny-text";
+import { SplitText } from "@/registry/flick/split-text";
+import { StarBorder } from "@/registry/flick/star-border";
+import { TiltedCard } from "@/registry/flick/tilted-card";
 import { AvatarFan } from "@/registry/flick/avatar-fan";
 import { DirectionalButton } from "@/registry/flick/directional-button";
 import { DateStrip } from "@/registry/flick/date-strip";
@@ -59,6 +73,149 @@ const DeckCard = ({ title, note, tone }: { note: string; title: string; tone: st
 );
 
 export const demos: Record<string, Demo> = {
+  "blur-text": {
+    node: (
+      <Replay>
+        <BlurText className="justify-center text-4xl font-semibold tracking-tight" text="Isn't this so cool?!" />
+      </Replay>
+    ),
+    usage: `import { BlurText } from "@/components/ui/blur-text";
+
+<BlurText text="Isn't this so cool?!" by="word" direction="top" delay={120} />`,
+  },
+  "bounce-cards": {
+    node: (
+      <BounceCards
+        images={["travel-01", "travel-09", "travel-06", "nature-04", "travel-15"].map((name) => ({ src: `/demo/${name}.jpg` }))}
+      />
+    ),
+    usage: `import { BounceCards } from "@/components/ui/bounce-cards";
+
+<BounceCards images={[{ src: "/a.jpg" }, { src: "/b.jpg" }, { src: "/c.jpg" }]} />`,
+  },
+  "card-swap": {
+    node: (
+      <CardSwap
+        cards={[
+          ["nature-14", "Forest"],
+          ["nature-04", "Lake"],
+          ["nature-10", "Desert"],
+          ["nature-17", "Alps"],
+        ].map(([name, title]) => (
+          <div className="relative size-full" key={name}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img alt="" className="size-full object-cover" src={`/demo/${name}.jpg`} />
+            <span className="absolute bottom-3 left-3 rounded-full bg-slate-950/70 px-3 py-1 text-sm font-medium text-white backdrop-blur">
+              {title}
+            </span>
+          </div>
+        ))}
+      />
+    ),
+    usage: `import { CardSwap } from "@/components/ui/card-swap";
+
+<CardSwap interval={3200} cards={[<Card key="a" />, <Card key="b" />, <Card key="c" />]} />`,
+  },
+  "click-spark": {
+    node: (
+      <ClickSpark className="flex h-56 w-full max-w-sm cursor-pointer items-center justify-center rounded-2xl border border-dashed">
+        <p className="text-muted-foreground text-sm select-none">Click anywhere in this box</p>
+      </ClickSpark>
+    ),
+    usage: `import { ClickSpark } from "@/components/ui/click-spark";
+
+<ClickSpark color="#38bdf8" count={8} radius={26}>
+  <button>Click me</button>
+</ClickSpark>`,
+  },
+  "flowing-menu": {
+    bleed: true,
+    node: (
+      <div className="w-full">
+        <FlowingMenu
+          items={[
+            { image: "/demo/travel-09.jpg", text: "Travel" },
+            { image: "/demo/nature-14.jpg", text: "Nature" },
+            { image: "/demo/food-18.jpg", text: "Coffee" },
+            { image: "/demo/home-02.jpg", text: "Interiors" },
+          ]}
+        />
+      </div>
+    ),
+    usage: `import { FlowingMenu } from "@/components/ui/flowing-menu";
+
+<FlowingMenu
+  items={[
+    { text: "Travel", image: "/travel.jpg", href: "/travel" },
+    { text: "Nature", image: "/nature.jpg", href: "/nature" },
+  ]}
+/>`,
+  },
+  "glare-hover": {
+    node: (
+      <GlareHover className="rounded-2xl">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img alt="A turquoise lake with a boat" className="h-64 w-80 object-cover" src="/demo/nature-04.jpg" />
+      </GlareHover>
+    ),
+    usage: `import { GlareHover } from "@/components/ui/glare-hover";
+
+<GlareHover className="rounded-2xl">
+  <img src="/photo.jpg" alt="" />
+</GlareHover>`,
+  },
+  "magnet-lines": {
+    node: <MagnetLines />,
+    usage: `import { MagnetLines } from "@/components/ui/magnet-lines";
+
+<MagnetLines rows={9} columns={9} lineHeight={34} baseAngle={-10} />`,
+  },
+  "scroll-float": {
+    node: <ScrollFloat className="text-6xl font-bold tracking-tight">Scroll float</ScrollFloat>,
+    usage: `import { ScrollFloat } from "@/components/ui/scroll-float";
+
+<ScrollFloat className="text-6xl font-bold">Scroll float</ScrollFloat>`,
+  },
+  "scroll-reveal": {
+    node: (
+      <ScrollReveal className="max-w-xl text-3xl leading-snug font-semibold tracking-tight">
+        Words sharpen one by one as you scroll through this paragraph, so the eye follows the story.
+      </ScrollReveal>
+    ),
+    usage: `import { ScrollReveal } from "@/components/ui/scroll-reveal";
+
+<ScrollReveal className="text-3xl font-semibold">
+  Words sharpen one by one as you scroll through this paragraph.
+</ScrollReveal>`,
+  },
+  "shiny-text": {
+    node: <ShinyText className="text-4xl font-bold tracking-tight" text="Just some shiny text!" />,
+    usage: `import { ShinyText } from "@/components/ui/shiny-text";
+
+<ShinyText text="Just some shiny text!" speed={2.5} pauseOnHover />`,
+  },
+  "split-text": {
+    node: (
+      <Replay>
+        <SplitText className="text-6xl font-bold tracking-tight" text="Hello, Flick!" />
+      </Replay>
+    ),
+    usage: `import { SplitText } from "@/components/ui/split-text";
+
+<SplitText text="Hello, Flick!" by="char" delay={30} trigger="view" />`,
+  },
+  "star-border": {
+    node: <StarBorder>Get started</StarBorder>,
+    usage: `import { StarBorder } from "@/components/ui/star-border";
+
+<StarBorder color="#38bdf8" speed={5}>Get started</StarBorder>`,
+  },
+  "tilted-card": {
+    node: <TiltedCard alt="Misty pine forest" caption="Misty pine forest" src="/demo/nature-14.jpg" />,
+    usage: `import { TiltedCard } from "@/components/ui/tilted-card";
+
+<TiltedCard src="/photo.jpg" alt="" caption="Misty pine forest" maxTilt={14} />`,
+  },
   "combination-lock": {
     node: <LockDemo />,
     usage: `import { CombinationLock } from "@/components/ui/combination-lock";

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accordion-slider",
+  "title": "Accordion slider",
+  "description": "Photo strips. The one you hover or focus opens wide and the rest narrow.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/blocks/accordion-slider.tsx",
+      "content": "\"use client\";\n\nimport { motion } from \"motion/react\";\nimport { useState } from \"react\";\n\nexport interface Slide {\n  image?: string;\n  text: string;\n  title: string;\n}\n\nconst SLIDES: Slide[] = [\n  { text: \"Quiet paths and tall trees\", title: \"Forest\" },\n  { text: \"Still water, clear sky\", title: \"Lake\" },\n  { text: \"Long roads and red rock\", title: \"Desert\" },\n  { text: \"Thin air, wide views\", title: \"Alps\" },\n  { text: \"Salt, wind and a low sun\", title: \"Coast\" },\n];\n\nconst TONES = [\"from-teal-800 to-slate-900\", \"from-sky-700 to-slate-900\", \"from-blue-800 to-slate-900\", \"from-slate-600 to-slate-900\", \"from-blue-700 to-sky-900\"];\n\n/** Photo strips. The one you hover or focus opens wide and the rest narrow. */\nexport default function AccordionSlider({ slides = SLIDES }: { slides?: Slide[] }) {\n  const [active, setActive] = useState(0);\n\n  return (\n    <section className=\"mx-auto w-full max-w-[88rem] px-6 py-20 md:px-10\">\n      <div className=\"flex h-[34rem] flex-col gap-3 md:flex-row\">\n        {slides.map((slide, index) => {\n          const open = active === index;\n          return (\n            <motion.button\n              animate={{ flexGrow: open ? 5 : 1 }}\n              aria-expanded={open}\n              className=\"group relative isolate min-h-0 min-w-0 basis-0 cursor-pointer overflow-hidden rounded-[1.75rem] text-left text-white outline-none focus-visible:ring-2 focus-visible:ring-sky-400\"\n              initial={false}\n              key={slide.title}\n              onClick={() => setActive(index)}\n              onFocus={() => setActive(index)}\n              onPointerEnter={() => setActive(index)}\n              transition={{ damping: 34, stiffness: 240, type: \"spring\" }}\n              type=\"button\"\n            >\n              {slide.image ? (\n                // eslint-disable-next-line @next/next/no-img-element\n                <img alt=\"\" className=\"absolute inset-0 -z-20 size-full object-cover\" loading=\"lazy\" src={slide.image} />\n              ) : (\n                <div className={`absolute inset-0 -z-20 bg-gradient-to-br ${TONES[index % TONES.length]}`} />\n              )}\n              <div className=\"absolute inset-0 -z-10 bg-gradient-to-t from-slate-950/80 via-slate-950/10 to-transparent\" />\n              <div className=\"absolute inset-x-0 bottom-0 p-6\">\n                <h3 className=\"text-2xl font-semibold whitespace-nowrap\">{slide.title}</h3>\n                <motion.p\n                  animate={{ height: open ? \"auto\" : 0, opacity: open ? 1 : 0 }}\n                  className=\"overflow-hidden text-sm whitespace-nowrap text-white/80\"\n                  initial={false}\n                  transition={{ duration: 0.3 }}\n                >\n                  {slide.text}\n                </motion.p>\n              </div>\n            </motion.button>\n          );\n        })}\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/accordion-slider.tsx"
+    }
+  ],
+  "categories": [
+    "Blocks"
+  ],
+  "type": "registry:block"
+}

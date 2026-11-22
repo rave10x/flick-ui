@@ -110,7 +110,7 @@
   {
     "slug": "editorial-hero",
     "title": "Editorial hero",
-    "description": "A full-screen hero with a parallax photo, a huge letter-by-letter headline and magnetic buttons.",
+    "description": "A full-screen hero with a parallax photo, a letter-by-letter headline and magnetic buttons.",
     "components": [],
     "dependencies": [
       "motion",
@@ -207,5 +207,105 @@
     ],
     "group": "Cinematic",
     "live": true
+  },
+  {
+    "slug": "hover-reveal-list",
+    "title": "Hover reveal list",
+    "description": "Big titles in a list. Hovering a row shows its photo, which follows the cursor.",
+    "components": [],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "group": "Creative",
+    "live": true
+  },
+  {
+    "slug": "accordion-slider",
+    "title": "Accordion slider",
+    "description": "Photo strips. The one you hover or focus opens wide and the rest narrow.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Creative",
+    "live": true
+  },
+  {
+    "slug": "horizontal-rail",
+    "title": "Horizontal rail",
+    "description": "Vertical scroll pans a row of tall photo cards sideways while the section stays pinned.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Creative",
+    "live": false
+  },
+  {
+    "slug": "zoom-parallax",
+    "title": "Zoom parallax",
+    "description": "Scrolling zooms the centre photo outward so the surrounding photos sweep past.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Creative",
+    "live": false
+  },
+  {
+    "slug": "ring-gallery",
+    "title": "Ring gallery",
+    "description": "Photos around a 3D ring. Drag to spin it and let it coast.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Creative",
+    "live": true
+  },
+  {
+    "slug": "photo-table",
+    "title": "Photo table",
+    "description": "Photos scattered like prints on a table. Drag any of them and it comes to the front.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Creative",
+    "live": true
+  },
+  {
+    "slug": "compare-slider",
+    "title": "Compare slider",
+    "description": "Drag the divider to compare a photo before and after an edit.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Creative",
+    "live": true
+  },
+  {
+    "slug": "journey-path",
+    "title": "Journey path",
+    "description": "A route draws itself down the page as you scroll, with a stop and a photo at each turn.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Creative",
+    "live": false
+  },
+  {
+    "slug": "text-mask-hero",
+    "title": "Text mask hero",
+    "description": "Giant letters filled with a photo. Scrolling zooms in until the photo fills the screen.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Creative",
+    "live": false
   }
 ]

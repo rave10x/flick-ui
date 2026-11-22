@@ -11,10 +11,10 @@ export interface StackCard {
 }
 
 const CARDS: StackCard[] = [
-  { text: "Every pouch is sealed dry, so the crunch is still there when it reaches you.", title: "Sealed for crunch" },
-  { text: "Pick 250 g, 500 g or 1 kg. Each size has its own price and stock.", title: "Three pack sizes" },
-  { text: "Order on WhatsApp or pay on delivery. We confirm every order personally.", title: "Order your way" },
-  { text: "Tell us the occasion and we pack it as a gift, with a note.", title: "Packed as a gift" },
+  { text: "Beans leave the roastery within days, not weeks.", title: "Roasted weekly" },
+  { text: "Light, medium and dark, each with its own tasting notes.", title: "Three roast levels" },
+  { text: "Subscriptions flex around how much you actually drink.", title: "Pause or skip anytime" },
+  { text: "Add a note and we ship it in a gift box.", title: "Packed as a gift" },
 ];
 
 const TONES = ["bg-blue-950", "bg-sky-950", "bg-teal-950", "bg-slate-900"];
@@ -68,7 +68,7 @@ export default function StackCards({ cards = CARDS }: { cards?: StackCard[] }) {
   return (
     <section className="mx-auto w-full max-w-[88rem] px-6 py-20 md:px-10" ref={ref}>
       <h2 className="mb-10 text-[clamp(2.25rem,1.2rem+4vw,4.5rem)] leading-none font-bold tracking-[-0.035em]">
-        Why people reorder
+        Why people come back
       </h2>
       <div className="flex flex-col gap-[14svh]">
         {cards.map((card, index) => (

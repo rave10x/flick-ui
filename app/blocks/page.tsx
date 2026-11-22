@@ -8,7 +8,7 @@ export const metadata = {
   title: "Blocks | Flick UI",
 };
 
-const GROUPS = ["Editorial", "Cinematic", "Sections"];
+const GROUPS = ["Creative", "Editorial", "Cinematic", "Sections"];
 
 const BlocksPage = () => (
   <main className="mx-auto w-full max-w-[90rem] flex-1 px-6 py-14">

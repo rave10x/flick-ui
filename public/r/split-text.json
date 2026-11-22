@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "split-text",
+  "title": "Split Text",
+  "description": "Text that rises into place one character or word at a time.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/flick/split-text.tsx",
+      "content": "\"use client\";\n\nimport { motion, useInView, useReducedMotion } from \"motion/react\";\nimport { useRef } from \"react\";\n\nexport interface SplitTextProps {\n  /** Split into \"char\" or \"word\" units. */\n  by?: \"char\" | \"word\";\n  className?: string;\n  /** Milliseconds between units. */\n  delay?: number;\n  duration?: number;\n  /** Start on \"load\" or when scrolled into \"view\". */\n  trigger?: \"load\" | \"view\";\n  text: string;\n}\n\n/** Text that rises into place one character or word at a time. */\nexport const SplitText = ({\n  by = \"char\",\n  className,\n  delay = 30,\n  duration = 0.7,\n  text,\n  trigger = \"load\",\n}: SplitTextProps) => {\n  const ref = useRef<HTMLSpanElement>(null);\n  const inView = useInView(ref, { margin: \"-10% 0px\", once: true });\n  const reduceMotion = useReducedMotion();\n  const start = trigger === \"load\" || inView;\n  let count = 0;\n\n  return (\n    <span aria-label={text} className={className} ref={ref}>\n      {text.split(\" \").map((word, wordIndex, words) => (\n        <span className=\"inline-block whitespace-nowrap\" key={`${word}-${wordIndex}`}>\n          {(by === \"char\" ? Array.from(word) : [word]).map((unit) => {\n            const index = count;\n            count += 1;\n            return (\n              <motion.span\n                animate={start || reduceMotion ? { opacity: 1, y: 0 } : undefined}\n                aria-hidden=\"true\"\n                className=\"inline-block\"\n                initial={reduceMotion ? false : { opacity: 0, y: 40 }}\n                key={index}\n                transition={{ delay: (index * delay) / 1000, duration, ease: [0.22, 1, 0.36, 1] }}\n              >\n                {unit}\n              </motion.span>\n            );\n          })}\n          {wordIndex < words.length - 1 ? \" \" : \"\"}\n        </span>\n      ))}\n    </span>\n  );\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "Effects"
+  ],
+  "type": "registry:ui"
+}

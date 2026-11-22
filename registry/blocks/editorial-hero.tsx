@@ -82,10 +82,10 @@ const Line = ({ delay, text }: { delay: number; text: string }) => {
 
 export default function EditorialHero({
   image,
-  lines = ["Grown in still water,", "packed for your bowl."],
-  primary = "Shop now",
+  lines = ["Roasted slowly,", "poured carefully."],
+  primary = "Shop coffee",
   secondary = "Our story",
-  text = "Light, crunchy fox nuts from the ponds of Mithila, in three pack sizes.",
+  text = "Small-batch coffee from three family farms, roasted every week and shipped fresh.",
 }: EditorialHeroProps) {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ offset: ["start start", "end start"], target: ref });

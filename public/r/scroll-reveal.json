@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-reveal",
+  "title": "Scroll Reveal",
+  "description": "A paragraph that sharpens word by word as you scroll through it.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/flick/scroll-reveal.tsx",
+      "content": "\"use client\";\n\nimport { motion, useScroll, useTransform } from \"motion/react\";\nimport type { MotionValue } from \"motion/react\";\nimport { useRef } from \"react\";\n\nexport interface ScrollRevealProps {\n  children: string;\n  className?: string;\n}\n\nconst Word = ({\n  count,\n  index,\n  progress,\n  word,\n}: {\n  count: number;\n  index: number;\n  progress: MotionValue<number>;\n  word: string;\n}) => {\n  const start = index / count;\n  const end = (index + 1) / count;\n  const opacity = useTransform(progress, [start, end], [0.12, 1]);\n  const filter = useTransform(progress, [start, end], [\"blur(5px)\", \"blur(0px)\"]);\n\n  return (\n    <motion.span className=\"inline-block\" style={{ filter, opacity }}>\n      {word}\n    </motion.span>\n  );\n};\n\n/** A paragraph that sharpens word by word as you scroll through it. */\nexport const ScrollReveal = ({ children, className }: ScrollRevealProps) => {\n  const ref = useRef<HTMLParagraphElement>(null);\n  const { scrollYProgress } = useScroll({ offset: [\"start 85%\", \"end 50%\"], target: ref });\n  const words = children.split(\" \");\n\n  return (\n    <p aria-label={children} className={className} ref={ref}>\n      {words.map((word, index) => (\n        <span key={index}>\n          <Word count={words.length} index={index} progress={scrollYProgress} word={word} />\n          {index < words.length - 1 ? \" \" : \"\"}\n        </span>\n      ))}\n    </p>\n  );\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "Effects"
+  ],
+  "type": "registry:ui"
+}

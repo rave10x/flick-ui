@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "flowing-menu",
+  "title": "Flowing Menu",
+  "description": "A full-width menu. Hover a row and a scrolling band slides in from the side you entered.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/flick/flowing-menu.tsx",
+      "content": "\"use client\";\n\nimport { motion } from \"motion/react\";\nimport { useState } from \"react\";\nimport type { PointerEvent as ReactPointerEvent } from \"react\";\n\nexport interface FlowingMenuItem {\n  href?: string;\n  image?: string;\n  text: string;\n}\n\nexport interface FlowingMenuProps {\n  className?: string;\n  items: FlowingMenuItem[];\n}\n\ntype Edge = \"top\" | \"bottom\";\n\nconst edgeOf = (event: ReactPointerEvent<HTMLElement>): Edge => {\n  const rect = event.currentTarget.getBoundingClientRect();\n  return event.clientY - rect.top < rect.height / 2 ? \"top\" : \"bottom\";\n};\n\nconst Row = ({ item }: { item: FlowingMenuItem }) => {\n  const [state, setState] = useState<{ edge: Edge; open: boolean }>({ edge: \"top\", open: false });\n  const hidden = state.edge === \"top\" ? \"-101%\" : \"101%\";\n\n  return (\n    <div\n      className=\"relative h-24 overflow-hidden border-t last:border-b md:h-28\"\n      onPointerEnter={(event) => setState({ edge: edgeOf(event), open: true })}\n      onPointerLeave={(event) => setState({ edge: edgeOf(event), open: false })}\n    >\n      <a\n        className=\"text-foreground hover:text-foreground/60 flex size-full items-center justify-center text-3xl font-bold tracking-tight uppercase outline-none focus-visible:bg-accent md:text-5xl\"\n        href={item.href ?? \"#\"}\n        onBlur={() => setState((current) => ({ ...current, open: false }))}\n        onFocus={() => setState({ edge: \"top\", open: true })}\n      >\n        {item.text}\n      </a>\n      <motion.div\n        animate={{ y: state.open ? \"0%\" : hidden }}\n        aria-hidden=\"true\"\n        className=\"bg-foreground text-background pointer-events-none absolute inset-0 overflow-hidden\"\n        initial={{ y: \"-101%\" }}\n        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}\n      >\n        <motion.div\n          animate={{ x: [\"0%\", \"-50%\"] }}\n          className=\"flex h-full w-max items-center\"\n          transition={{ duration: 14, ease: \"linear\", repeat: Infinity }}\n        >\n          {Array.from({ length: 2 }, (_, copy) => (\n            <div className=\"flex shrink-0 items-center\" key={copy}>\n              {Array.from({ length: 5 }, (_, index) => (\n                <span className=\"flex items-center\" key={index}>\n                  <span className=\"px-8 text-3xl font-bold tracking-tight whitespace-nowrap uppercase md:text-5xl\">\n                    {item.text}\n                  </span>\n                  {item.image && (\n                    // eslint-disable-next-line @next/next/no-img-element\n                    <img alt=\"\" className=\"mx-4 h-14 w-28 rounded-full object-cover md:h-16 md:w-32\" src={item.image} />\n                  )}\n                </span>\n              ))}\n            </div>\n          ))}\n        </motion.div>\n      </motion.div>\n    </div>\n  );\n};\n\n/** A full-width menu. Hover a row and a scrolling band of its name and photo slides in from the side you entered. */\nexport const FlowingMenu = ({ className, items }: FlowingMenuProps) => (\n  <nav aria-label=\"Menu\" className={`w-full ${className ?? \"\"}`}>\n    {items.map((item) => (\n      <Row item={item} key={item.text} />\n    ))}\n  </nav>\n);\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "Effects"
+  ],
+  "type": "registry:ui"
+}

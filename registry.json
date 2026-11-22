@@ -606,6 +606,238 @@
     },
     {
       "categories": [
+        "Effects"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "Text that rises into place one character or word at a time.",
+      "files": [
+        {
+          "path": "registry/flick/split-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "split-text",
+      "title": "Split Text",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Effects"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "Words come into focus, blurred and faded at first, then sharp.",
+      "files": [
+        {
+          "path": "registry/flick/blur-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "blur-text",
+      "title": "Blur Text",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Effects"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "Text with a bright shine that sweeps across it.",
+      "files": [
+        {
+          "path": "registry/flick/shiny-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "shiny-text",
+      "title": "Shiny Text",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Effects"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "Characters float up from below and un-stretch as the heading scrolls into view.",
+      "files": [
+        {
+          "path": "registry/flick/scroll-float.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "scroll-float",
+      "title": "Scroll Float",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Effects"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A paragraph that sharpens word by word as you scroll through it.",
+      "files": [
+        {
+          "path": "registry/flick/scroll-reveal.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "scroll-reveal",
+      "title": "Scroll Reveal",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Effects"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A pill with a glowing star that travels along its top and bottom edges.",
+      "files": [
+        {
+          "path": "registry/flick/star-border.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "star-border",
+      "title": "Star Border",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Effects"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "Wrap anything. A diagonal band of light sweeps across it on hover.",
+      "files": [
+        {
+          "path": "registry/flick/glare-hover.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "glare-hover",
+      "title": "Glare Hover",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Effects"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "Wrap anything. Every click throws a small burst of sparks from the pointer.",
+      "files": [
+        {
+          "path": "registry/flick/click-spark.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "click-spark",
+      "title": "Click Spark",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Effects"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "Photos bounce in as a fanned pile. Hover one and it rises while the others step aside.",
+      "files": [
+        {
+          "path": "registry/flick/bounce-cards.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "bounce-cards",
+      "title": "Bounce Cards",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Effects"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A stack of cards in 3D. The front card drops away and slides to the back on a timer.",
+      "files": [
+        {
+          "path": "registry/flick/card-swap.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "card-swap",
+      "title": "Card Swap",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Effects"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A full-width menu. Hover a row and a scrolling band slides in from the side you entered.",
+      "files": [
+        {
+          "path": "registry/flick/flowing-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "flowing-menu",
+      "title": "Flowing Menu",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Effects"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A photo that tilts toward the pointer, with a small caption that follows it.",
+      "files": [
+        {
+          "path": "registry/flick/tilted-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "tilted-card",
+      "title": "Tilted Card",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Effects"
+      ],
+      "dependencies": [],
+      "description": "A grid of small lines that all swing to point at the cursor.",
+      "files": [
+        {
+          "path": "registry/flick/magnet-lines.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "magnet-lines",
+      "title": "Magnet Lines",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
         "Blocks"
       ],
       "dependencies": [
@@ -783,7 +1015,7 @@
         "motion",
         "lucide-react"
       ],
-      "description": "A full-screen hero with a parallax photo, a huge letter-by-letter headline and magnetic buttons.",
+      "description": "A full-screen hero with a parallax photo, a letter-by-letter headline and magnetic buttons.",
       "files": [
         {
           "path": "registry/blocks/editorial-hero.tsx",
@@ -946,6 +1178,187 @@
       "name": "shipment-tracker",
       "registryDependencies": [],
       "title": "Shipment tracker",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "description": "Big titles in a list. Hovering a row shows its photo, which follows the cursor.",
+      "files": [
+        {
+          "path": "registry/blocks/hover-reveal-list.tsx",
+          "target": "components/blocks/hover-reveal-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "hover-reveal-list",
+      "registryDependencies": [],
+      "title": "Hover reveal list",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "Photo strips. The one you hover or focus opens wide and the rest narrow.",
+      "files": [
+        {
+          "path": "registry/blocks/accordion-slider.tsx",
+          "target": "components/blocks/accordion-slider.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "accordion-slider",
+      "registryDependencies": [],
+      "title": "Accordion slider",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "Vertical scroll pans a row of tall photo cards sideways while the section stays pinned.",
+      "files": [
+        {
+          "path": "registry/blocks/horizontal-rail.tsx",
+          "target": "components/blocks/horizontal-rail.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "horizontal-rail",
+      "registryDependencies": [],
+      "title": "Horizontal rail",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "Scrolling zooms the centre photo outward so the surrounding photos sweep past.",
+      "files": [
+        {
+          "path": "registry/blocks/zoom-parallax.tsx",
+          "target": "components/blocks/zoom-parallax.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "zoom-parallax",
+      "registryDependencies": [],
+      "title": "Zoom parallax",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "Photos around a 3D ring. Drag to spin it and let it coast.",
+      "files": [
+        {
+          "path": "registry/blocks/ring-gallery.tsx",
+          "target": "components/blocks/ring-gallery.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "ring-gallery",
+      "registryDependencies": [],
+      "title": "Ring gallery",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "Photos scattered like prints on a table. Drag any of them and it comes to the front.",
+      "files": [
+        {
+          "path": "registry/blocks/photo-table.tsx",
+          "target": "components/blocks/photo-table.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "photo-table",
+      "registryDependencies": [],
+      "title": "Photo table",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "Drag the divider to compare a photo before and after an edit.",
+      "files": [
+        {
+          "path": "registry/blocks/compare-slider.tsx",
+          "target": "components/blocks/compare-slider.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "compare-slider",
+      "registryDependencies": [],
+      "title": "Compare slider",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A route draws itself down the page as you scroll, with a stop and a photo at each turn.",
+      "files": [
+        {
+          "path": "registry/blocks/journey-path.tsx",
+          "target": "components/blocks/journey-path.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "journey-path",
+      "registryDependencies": [],
+      "title": "Journey path",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "Giant letters filled with a photo. Scrolling zooms in until the photo fills the screen.",
+      "files": [
+        {
+          "path": "registry/blocks/text-mask-hero.tsx",
+          "target": "components/blocks/text-mask-hero.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "text-mask-hero",
+      "registryDependencies": [],
+      "title": "Text mask hero",
       "type": "registry:block"
     }
   ],

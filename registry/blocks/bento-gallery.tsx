@@ -9,11 +9,11 @@ export interface BentoTile {
 }
 
 const TILES: BentoTile[] = [
-  { size: "big", text: "Light and crunchy, from the pouch", title: "As a snack" },
-  { size: "small", text: "Low heat, ghee, a pinch of salt", title: "Roasted with ghee" },
-  { size: "tall", text: "Roast, then simmer in milk", title: "Kheer" },
-  { size: "small", text: "Toss with roasted nuts and seeds", title: "Trail mix" },
-  { size: "wide", text: "Ask us about gift orders", title: "Gifting" },
+  { size: "big", text: "Clean and bright, ready in four minutes", title: "Pour-over" },
+  { size: "small", text: "Dense, sweet and milky", title: "Cappuccino" },
+  { size: "tall", text: "Smooth, with a little art", title: "Latte" },
+  { size: "small", text: "Pairs with anything baked", title: "Brunch" },
+  { size: "wide", text: "Visit the roastery bar", title: "At the café" },
 ];
 
 const SPANS = {

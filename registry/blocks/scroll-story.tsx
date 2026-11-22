@@ -10,10 +10,10 @@ export interface StoryStep {
 }
 
 const STEPS: StoryStep[] = [
-  { text: "The seed grows in still, shallow ponds, where the plant flowers and fruits above the water.", title: "Grown in still water" },
-  { text: "Seeds are gathered from the pond bed by hand once the fruit has ripened and dropped.", title: "Gathered from the pond" },
-  { text: "Dried seeds are heated until the hard shell cracks and the kernel puffs into a light, white nut.", title: "Roasted and popped" },
-  { text: "Popped makhana is kept dry and packed in 250 g, 500 g and 1 kg pouches.", title: "Packed to ship" },
+  { text: "Arabica ripens slowly on high, misty slopes, which concentrates its sweetness.", title: "Grown at altitude" },
+  { text: "Only the ripe red cherries are chosen, then washed and dried on raised beds.", title: "Picked by hand" },
+  { text: "Every batch is roasted to a profile and cupped before it is released.", title: "Roasted in small batches" },
+  { text: "Fresh beans, filtered water and a steady hand. That is the whole secret.", title: "Poured with care" },
 ];
 
 const TONES = [

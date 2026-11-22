@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "star-border",
+  "title": "Star Border",
+  "description": "A pill with a glowing star that travels along its top and bottom edges.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/flick/star-border.tsx",
+      "content": "\"use client\";\n\nimport { motion, useReducedMotion } from \"motion/react\";\nimport type { ReactNode } from \"react\";\n\nexport interface StarBorderProps {\n  children: ReactNode;\n  className?: string;\n  /** Colour of the travelling glow. */\n  color?: string;\n  /** Seconds for one lap. */\n  speed?: number;\n}\n\n/** A pill with a glowing star that travels along its top and bottom edges. */\nexport const StarBorder = ({\n  children,\n  className,\n  color = \"#38bdf8\",\n  speed = 5,\n}: StarBorderProps) => {\n  const reduceMotion = useReducedMotion();\n  const glow = `radial-gradient(circle, ${color}, transparent 14%)`;\n\n  return (\n    <span className={`relative inline-block overflow-hidden rounded-full p-[2px] ${className ?? \"\"}`}>\n      <motion.span\n        animate={reduceMotion ? undefined : { x: [\"0%\", \"-100%\"] }}\n        aria-hidden=\"true\"\n        className=\"absolute right-[-250%] bottom-[-11px] z-0 h-1/2 w-[300%] rounded-full\"\n        style={{ background: glow }}\n        transition={{ duration: speed, ease: \"linear\", repeat: Infinity }}\n      />\n      <motion.span\n        animate={reduceMotion ? undefined : { x: [\"0%\", \"100%\"] }}\n        aria-hidden=\"true\"\n        className=\"absolute top-[-10px] left-[-250%] z-0 h-1/2 w-[300%] rounded-full\"\n        style={{ background: glow }}\n        transition={{ duration: speed, ease: \"linear\", repeat: Infinity }}\n      />\n      <span className=\"bg-background text-foreground relative z-10 flex h-12 items-center justify-center rounded-full border px-7 text-sm font-semibold\">\n        {children}\n      </span>\n    </span>\n  );\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "Effects"
+  ],
+  "type": "registry:ui"
+}

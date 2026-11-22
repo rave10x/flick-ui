@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-swap",
+  "title": "Card Swap",
+  "description": "A stack of cards in 3D. The front card drops away and slides to the back on a timer.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/flick/card-swap.tsx",
+      "content": "\"use client\";\n\nimport { motion } from \"motion/react\";\nimport { useEffect, useState } from \"react\";\nimport type { ReactNode } from \"react\";\n\nexport interface CardSwapProps {\n  cards: ReactNode[];\n  className?: string;\n  /** Milliseconds between swaps. */\n  interval?: number;\n}\n\nconst DEPTH = 46;\nconst SPRING = { damping: 17, stiffness: 120, type: \"spring\" } as const;\n\n/** A stack of cards in 3D. The front card drops away and slides to the back on a timer. */\nexport const CardSwap = ({ cards, className, interval = 3200 }: CardSwapProps) => {\n  const [order, setOrder] = useState(() => cards.map((_, index) => index));\n  const [dropping, setDropping] = useState(false);\n  const [paused, setPaused] = useState(false);\n\n  useEffect(() => {\n    if (paused) {\n      return;\n    }\n    const drop = setTimeout(() => setDropping(true), interval);\n    return () => clearTimeout(drop);\n  }, [interval, order, paused]);\n\n  useEffect(() => {\n    if (!dropping) {\n      return;\n    }\n    const settle = setTimeout(() => {\n      setOrder((current) => [...current.slice(1), current[0]]);\n      setDropping(false);\n    }, 650);\n    return () => clearTimeout(settle);\n  }, [dropping]);\n\n  return (\n    <div\n      className={`relative mx-auto h-80 w-full max-w-md [perspective:1100px] ${className ?? \"\"}`}\n      onPointerEnter={() => setPaused(true)}\n      onPointerLeave={() => setPaused(false)}\n    >\n      {cards.map((card, index) => {\n        const rank = order.indexOf(index);\n        const isFront = rank === 0;\n        const falling = isFront && dropping;\n        return (\n          <motion.div\n            animate={{\n              opacity: 1,\n              rotateX: 0,\n              scale: 1 - rank * 0.05,\n              x: rank * DEPTH,\n              y: falling ? 420 : -rank * DEPTH * 0.7,\n            }}\n            className=\"bg-card absolute inset-x-8 top-10 h-56 overflow-hidden rounded-2xl border shadow-2xl\"\n            initial={false}\n            key={index}\n            style={{ transformStyle: \"preserve-3d\", zIndex: falling ? 99 : cards.length - rank }}\n            transition={falling ? { duration: 0.6, ease: [0.5, 0, 0.9, 0.4] } : SPRING}\n          >\n            {card}\n          </motion.div>\n        );\n      })}\n    </div>\n  );\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "Effects"
+  ],
+  "type": "registry:ui"
+}

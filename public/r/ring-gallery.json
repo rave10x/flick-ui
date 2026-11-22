@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ring-gallery",
+  "title": "Ring gallery",
+  "description": "Photos around a 3D ring. Drag to spin it and let it coast.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/blocks/ring-gallery.tsx",
+      "content": "\"use client\";\n\nimport { animate, motion, useAnimationFrame, useMotionValue, useReducedMotion } from \"motion/react\";\nimport { useRef } from \"react\";\n\nexport interface RingPhoto {\n  alt?: string;\n  src?: string;\n  title: string;\n}\n\nconst PHOTOS: RingPhoto[] = [\n  { title: \"Cappadocia\" },\n  { title: \"Over the wing\" },\n  { title: \"Paris\" },\n  { title: \"Kyoto\" },\n  { title: \"Istanbul\" },\n  { title: \"Agra\" },\n  { title: \"Chicago\" },\n  { title: \"The trail\" },\n];\n\nconst CARD = 220;\nconst TONES = [\"from-blue-700 to-slate-900\", \"from-sky-700 to-slate-900\", \"from-teal-700 to-slate-900\", \"from-slate-600 to-slate-900\"];\n\n/** Photos around a 3D ring. Drag to spin it, release to let it coast. */\nexport default function RingGallery({ photos = PHOTOS }: { photos?: RingPhoto[] }) {\n  const reduceMotion = useReducedMotion();\n  const rotation = useMotionValue(0);\n  const dragging = useRef(false);\n  const step = 360 / photos.length;\n  const radius = Math.round(CARD / 2 / Math.tan(Math.PI / photos.length)) + 24;\n\n  useAnimationFrame((_, delta) => {\n    if (!dragging.current && !reduceMotion) {\n      rotation.set(rotation.get() - delta * 0.008);\n    }\n  });\n\n  return (\n    <section className=\"overflow-hidden bg-slate-950 py-20 text-white\">\n      <h2 className=\"mb-6 px-6 text-center text-[clamp(2.25rem,1.2rem+4vw,4.5rem)] leading-none font-bold tracking-[-0.035em]\">\n        Around the world\n      </h2>\n      <motion.div\n        aria-label=\"Photo ring. Drag, or use the arrow keys.\"\n        className=\"relative mx-auto flex h-[26rem] cursor-grab touch-pan-y items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-sky-400 active:cursor-grabbing\"\n        onKeyDown={(event) => {\n          if (event.key === \"ArrowLeft\" || event.key === \"ArrowRight\") {\n            event.preventDefault();\n            animate(rotation, rotation.get() + (event.key === \"ArrowLeft\" ? step : -step), {\n              damping: 24,\n              stiffness: 120,\n              type: \"spring\",\n            });\n          }\n        }}\n        onPan={(_, info) => rotation.set(rotation.get() + info.delta.x * 0.35)}\n        onPanEnd={(_, info) => {\n          dragging.current = false;\n          animate(rotation, rotation.get() + info.velocity.x * 0.08, { duration: 1.2, ease: \"easeOut\" });\n        }}\n        onPanStart={() => {\n          dragging.current = true;\n        }}\n        role=\"group\"\n        style={{ perspective: 1400 }}\n        tabIndex={0}\n      >\n        <motion.div className=\"relative\" style={{ height: 300, rotateY: rotation, transformStyle: \"preserve-3d\", width: CARD }}>\n          {photos.map((photo, index) => (\n            <figure\n              className=\"absolute inset-0 overflow-hidden rounded-2xl shadow-2xl [backface-visibility:hidden]\"\n              key={photo.title}\n              style={{ transform: `rotateY(${index * step}deg) translateZ(${radius}px)` }}\n            >\n              {photo.src ? (\n                // eslint-disable-next-line @next/next/no-img-element\n                <img alt={photo.alt ?? photo.title} className=\"size-full object-cover\" draggable={false} loading=\"lazy\" src={photo.src} />\n              ) : (\n                <div className={`size-full bg-gradient-to-br ${TONES[index % TONES.length]}`} />\n              )}\n              <figcaption className=\"absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 to-transparent p-3 text-sm font-medium\">\n                {photo.title}\n              </figcaption>\n            </figure>\n          ))}\n        </motion.div>\n      </motion.div>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/ring-gallery.tsx"
+    }
+  ],
+  "categories": [
+    "Blocks"
+  ],
+  "type": "registry:block"
+}

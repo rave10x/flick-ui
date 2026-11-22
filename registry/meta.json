@@ -303,5 +303,120 @@
     "dependencies": [
       "motion"
     ]
+  },
+  {
+    "slug": "split-text",
+    "title": "Split Text",
+    "description": "Text that rises into place one character or word at a time.",
+    "category": "Effects",
+    "dependencies": [
+      "motion"
+    ]
+  },
+  {
+    "slug": "blur-text",
+    "title": "Blur Text",
+    "description": "Words come into focus, blurred and faded at first, then sharp.",
+    "category": "Effects",
+    "dependencies": [
+      "motion"
+    ]
+  },
+  {
+    "slug": "shiny-text",
+    "title": "Shiny Text",
+    "description": "Text with a bright shine that sweeps across it.",
+    "category": "Effects",
+    "dependencies": [
+      "motion"
+    ]
+  },
+  {
+    "slug": "scroll-float",
+    "title": "Scroll Float",
+    "description": "Characters float up from below and un-stretch as the heading scrolls into view.",
+    "category": "Effects",
+    "dependencies": [
+      "motion"
+    ]
+  },
+  {
+    "slug": "scroll-reveal",
+    "title": "Scroll Reveal",
+    "description": "A paragraph that sharpens word by word as you scroll through it.",
+    "category": "Effects",
+    "dependencies": [
+      "motion"
+    ]
+  },
+  {
+    "slug": "star-border",
+    "title": "Star Border",
+    "description": "A pill with a glowing star that travels along its top and bottom edges.",
+    "category": "Effects",
+    "dependencies": [
+      "motion"
+    ]
+  },
+  {
+    "slug": "glare-hover",
+    "title": "Glare Hover",
+    "description": "Wrap anything. A diagonal band of light sweeps across it on hover.",
+    "category": "Effects",
+    "dependencies": [
+      "motion"
+    ]
+  },
+  {
+    "slug": "click-spark",
+    "title": "Click Spark",
+    "description": "Wrap anything. Every click throws a small burst of sparks from the pointer.",
+    "category": "Effects",
+    "dependencies": [
+      "motion"
+    ]
+  },
+  {
+    "slug": "bounce-cards",
+    "title": "Bounce Cards",
+    "description": "Photos bounce in as a fanned pile. Hover one and it rises while the others step aside.",
+    "category": "Effects",
+    "dependencies": [
+      "motion"
+    ]
+  },
+  {
+    "slug": "card-swap",
+    "title": "Card Swap",
+    "description": "A stack of cards in 3D. The front card drops away and slides to the back on a timer.",
+    "category": "Effects",
+    "dependencies": [
+      "motion"
+    ]
+  },
+  {
+    "slug": "flowing-menu",
+    "title": "Flowing Menu",
+    "description": "A full-width menu. Hover a row and a scrolling band slides in from the side you entered.",
+    "category": "Effects",
+    "dependencies": [
+      "motion"
+    ]
+  },
+  {
+    "slug": "tilted-card",
+    "title": "Tilted Card",
+    "description": "A photo that tilts toward the pointer, with a small caption that follows it.",
+    "category": "Effects",
+    "dependencies": [
+      "motion"
+    ]
+  },
+  {
+    "slug": "magnet-lines",
+    "title": "Magnet Lines",
+    "description": "A grid of small lines that all swing to point at the cursor.",
+    "category": "Effects",
+    "dependencies": []
   }
 ]

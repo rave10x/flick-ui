@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "zoom-parallax",
+  "title": "Zoom parallax",
+  "description": "Scrolling zooms the centre photo outward so the surrounding photos sweep past.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/blocks/zoom-parallax.tsx",
+      "content": "\"use client\";\n\nimport { motion, useScroll, useTransform } from \"motion/react\";\nimport type { MotionValue } from \"motion/react\";\nimport { useRef } from \"react\";\n\nexport interface ZoomImage {\n  alt?: string;\n  src?: string;\n}\n\nconst LAYOUT = [\n  { box: \"h-[25vh] w-[25vw]\", scale: 4 },\n  { box: \"-top-[30vh] left-[5vw] h-[30vh] w-[35vw]\", scale: 5 },\n  { box: \"-top-[10vh] -left-[25vw] h-[45vh] w-[20vw]\", scale: 6 },\n  { box: \"left-[27.5vw] h-[25vh] w-[25vw]\", scale: 5 },\n  { box: \"top-[27.5vh] left-[5vw] h-[25vh] w-[20vw]\", scale: 6 },\n  { box: \"top-[27.5vh] -left-[22.5vw] h-[25vh] w-[30vw]\", scale: 8 },\n  { box: \"top-[22.5vh] left-[25vw] h-[15vh] w-[15vw]\", scale: 9 },\n];\n\nconst TONES = [\"from-blue-700 to-slate-900\", \"from-sky-700 to-slate-900\", \"from-teal-700 to-slate-900\", \"from-slate-600 to-slate-900\"];\n\nconst Layer = ({\n  image,\n  index,\n  progress,\n}: {\n  image?: ZoomImage;\n  index: number;\n  progress: MotionValue<number>;\n}) => {\n  const { box, scale: target } = LAYOUT[index];\n  const scale = useTransform(progress, [0, 1], [1, target]);\n\n  return (\n    <motion.div className=\"absolute top-0 flex size-full items-center justify-center\" style={{ scale }}>\n      <div className={`relative overflow-hidden rounded-xl ${box}`}>\n        {image?.src ? (\n          // eslint-disable-next-line @next/next/no-img-element\n          <img alt={image.alt ?? \"\"} className=\"size-full object-cover\" loading=\"lazy\" src={image.src} />\n        ) : (\n          <div className={`size-full bg-gradient-to-br ${TONES[index % TONES.length]}`} />\n        )}\n      </div>\n    </motion.div>\n  );\n};\n\n/** Scrolling zooms the centre photo outward, so the surrounding photos sweep past the viewer. */\nexport default function ZoomParallax({ images = [] }: { images?: ZoomImage[] }) {\n  const ref = useRef<HTMLElement>(null);\n  const { scrollYProgress } = useScroll({ offset: [\"start start\", \"end end\"], target: ref });\n\n  return (\n    <section className=\"relative h-[300svh] bg-slate-950\" ref={ref}>\n      <div className=\"sticky top-(--flick-sticky-top,0px) h-[calc(100svh-var(--flick-sticky-top,0px))] overflow-hidden\">\n        {LAYOUT.map((_, index) => (\n          <Layer image={images[index]} index={index} key={index} progress={scrollYProgress} />\n        ))}\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/zoom-parallax.tsx"
+    }
+  ],
+  "categories": [
+    "Blocks"
+  ],
+  "type": "registry:block"
+}

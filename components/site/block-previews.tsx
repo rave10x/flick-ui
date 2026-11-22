@@ -1,11 +1,20 @@
 import type { ComponentType } from "react";
 
+import AccordionSlider from "@/registry/blocks/accordion-slider";
 import BentoGallery from "@/registry/blocks/bento-gallery";
 import CheckoutCard from "@/registry/blocks/checkout-card";
+import CompareSlider from "@/registry/blocks/compare-slider";
 import EditorialHero from "@/registry/blocks/editorial-hero";
 import EventBooking from "@/registry/blocks/event-booking";
 import FaqFold from "@/registry/blocks/faq-fold";
 import HeroIsland from "@/registry/blocks/hero-island";
+import HorizontalRail from "@/registry/blocks/horizontal-rail";
+import HoverRevealList from "@/registry/blocks/hover-reveal-list";
+import JourneyPath from "@/registry/blocks/journey-path";
+import PhotoTable from "@/registry/blocks/photo-table";
+import RingGallery from "@/registry/blocks/ring-gallery";
+import TextMaskHero from "@/registry/blocks/text-mask-hero";
+import ZoomParallax from "@/registry/blocks/zoom-parallax";
 import OpsDashboard from "@/registry/blocks/ops-dashboard";
 import PackPicker from "@/registry/blocks/pack-picker";
 import PricingPeel from "@/registry/blocks/pricing-peel";
@@ -16,17 +25,17 @@ import StackCards from "@/registry/blocks/stack-cards";
 import StatsBand from "@/registry/blocks/stats-band";
 import VaultUnlock from "@/registry/blocks/vault-unlock";
 
-const IMG = (name: string) => `/demo/${name}.webp`;
+const IMG = (name: string) => `/demo/${name}.jpg`;
 
-const EditorialHeroDemo = () => <EditorialHero image={IMG("hero")} />;
+const EditorialHeroDemo = () => <EditorialHero image={IMG("food-18")} />;
 
 const ScrollStoryDemo = () => (
   <ScrollStory
     steps={[
-      { image: IMG("pond"), text: "The seed grows in still, shallow ponds, where the plant flowers and fruits above the water.", title: "Grown in still water" },
-      { image: IMG("story-1"), text: "Seeds are gathered from the pond bed by hand once the fruit has ripened and dropped.", title: "Gathered from the pond" },
-      { image: IMG("story-3"), text: "Dried seeds are heated until the hard shell cracks and the kernel puffs into a light, white nut.", title: "Roasted and popped" },
-      { image: IMG("story-4"), text: "Popped makhana is kept dry and packed in 250 g, 500 g and 1 kg pouches.", title: "Packed to ship" },
+      { image: IMG("nature-14"), text: "Arabica ripens slowly on high, misty slopes, which concentrates its sweetness.", title: "Grown at altitude" },
+      { image: IMG("food-19"), text: "Only the ripe red cherries are chosen, then washed and dried on raised beds.", title: "Picked by hand" },
+      { image: IMG("food-18"), text: "Every batch is roasted to a profile and cupped before it is released.", title: "Roasted in small batches" },
+      { image: IMG("food-16"), text: "Fresh beans, filtered water and a steady hand. That is the whole secret.", title: "Poured with care" },
     ]}
   />
 );
@@ -34,11 +43,11 @@ const ScrollStoryDemo = () => (
 const BentoDemo = () => (
   <BentoGallery
     tiles={[
-      { image: IMG("story-3"), size: "big", text: "Light and crunchy, from the pouch", title: "As a snack" },
-      { image: IMG("recipe-2"), size: "small", text: "Low heat, ghee, a pinch of salt", title: "Roasted with ghee" },
-      { image: IMG("recipe-1"), size: "tall", text: "Roast, then simmer in milk", title: "Kheer" },
-      { image: IMG("recipe-3"), size: "small", text: "Toss with roasted nuts and seeds", title: "Trail mix" },
-      { image: IMG("gifting"), size: "wide", text: "Ask us about gift orders", title: "Gifting" },
+      { image: IMG("food-18"), size: "big", text: "Clean and bright, ready in four minutes", title: "Pour-over" },
+      { image: IMG("food-17"), size: "small", text: "Dense, sweet and milky", title: "Cappuccino" },
+      { image: IMG("food-16"), size: "tall", text: "Smooth, with a little art", title: "Latte" },
+      { image: IMG("food-24"), size: "small", text: "Pairs with anything baked", title: "Brunch" },
+      { image: IMG("food-21"), size: "wide", text: "Visit the roastery bar", title: "At the café" },
     ]}
   />
 );
@@ -46,18 +55,112 @@ const BentoDemo = () => (
 const StackDemo = () => (
   <StackCards
     cards={[
-      { image: IMG("story-2"), text: "Every pouch is sealed dry, so the crunch is still there when it reaches you.", title: "Sealed for crunch" },
-      { image: IMG("pod-1"), text: "Pick 250 g, 500 g or 1 kg. Each size has its own price and stock.", title: "Three pack sizes" },
-      { image: IMG("recipe-2"), text: "Order on WhatsApp or pay on delivery. We confirm every order personally.", title: "Order your way" },
-      { image: IMG("gifting"), text: "Tell us the occasion and we pack it as a gift, with a note.", title: "Packed as a gift" },
+      { image: IMG("food-19"), text: "Beans leave the roastery within days, not weeks.", title: "Roasted weekly" },
+      { image: IMG("food-17"), text: "Light, medium and dark, each with its own tasting notes.", title: "Three roast levels" },
+      { image: IMG("food-24"), text: "Subscriptions flex around how much you actually drink.", title: "Pause or skip anytime" },
+      { image: IMG("food-16"), text: "Add a note and we ship it in a gift box.", title: "Packed as a gift" },
     ]}
   />
 );
 
-const PackDemo = () => <PackPicker image={IMG("hero")} />;
+const PackDemo = () => <PackPicker image={IMG("food-19")} />;
+
+const RevealDemo = () => (
+  <HoverRevealList
+    items={[
+      { image: IMG("travel-09"), meta: "Japan", title: "Kyoto" },
+      { image: IMG("travel-07"), meta: "France", title: "Paris" },
+      { image: IMG("travel-11"), meta: "Turkey", title: "Istanbul" },
+      { image: IMG("travel-04"), meta: "United States", title: "New York" },
+      { image: IMG("travel-15"), meta: "India", title: "Agra" },
+    ]}
+  />
+);
+
+const AccordionDemo = () => (
+  <AccordionSlider
+    slides={[
+      { image: IMG("nature-14"), text: "Quiet paths and tall trees", title: "Forest" },
+      { image: IMG("nature-04"), text: "Still water, clear sky", title: "Lake" },
+      { image: IMG("nature-10"), text: "Long roads and red rock", title: "Desert" },
+      { image: IMG("nature-17"), text: "Thin air, wide views", title: "Alps" },
+      { image: IMG("nature-06"), text: "Salt, wind and a low sun", title: "Coast" },
+    ]}
+  />
+);
+
+const RailDemo = () => (
+  <HorizontalRail
+    cards={[
+      { image: IMG("home-02"), text: "Soft light and a deep green sofa", title: "The reading room" },
+      { image: IMG("home-03"), text: "Air, space and one good lamp", title: "The quiet corner" },
+      { image: IMG("home-04"), text: "Warm tones and natural fibre", title: "The slow morning" },
+      { image: IMG("home-09"), text: "Art on every wall", title: "The gallery wall" },
+      { image: IMG("home-13"), text: "Open shelves, wooden worktops", title: "The working kitchen" },
+    ]}
+  />
+);
+
+const ZoomDemo = () => (
+  <ZoomParallax
+    images={["hotel-02", "hotel-00", "hotel-01", "hotel-03", "hotel-04", "hotel-05", "travel-02"].map((name) => ({ src: IMG(name) }))}
+  />
+);
+
+const RingDemo = () => (
+  <RingGallery
+    photos={[
+      { src: IMG("travel-01"), title: "Cappadocia" },
+      { src: IMG("travel-02"), title: "Over the wing" },
+      { src: IMG("travel-06"), title: "Paris" },
+      { src: IMG("travel-09"), title: "Kyoto" },
+      { src: IMG("travel-11"), title: "Istanbul" },
+      { src: IMG("travel-15"), title: "Agra" },
+      { src: IMG("travel-03"), title: "Chicago" },
+      { src: IMG("travel-13"), title: "The trail" },
+    ]}
+  />
+);
+
+const TableDemo = () => (
+  <PhotoTable
+    photos={[
+      { caption: "Packing day", src: IMG("travel-00") },
+      { caption: "Green cliffs", src: IMG("nature-03") },
+      { caption: "The falls", src: IMG("nature-11") },
+      { caption: "Sunset, 6 pm", src: IMG("nature-16") },
+      { caption: "Up the ridge", src: IMG("travel-13") },
+      { caption: "City light", src: IMG("travel-04") },
+    ]}
+  />
+);
+
+const CompareDemo = () => <CompareSlider after={IMG("nature-03")} alt="Green cliffs at sunset" />;
+
+const JourneyDemo = () => (
+  <JourneyPath
+    stops={[
+      { image: IMG("travel-07"), text: "Land early, drop the bags and walk the river before the crowds.", title: "Paris" },
+      { image: IMG("travel-09"), text: "Temples at sunrise, then a long lunch in the old town.", title: "Kyoto" },
+      { image: IMG("travel-11"), text: "Rooftops, ferries and tea on the Bosphorus.", title: "Istanbul" },
+      { image: IMG("travel-15"), text: "The last stop, timed for the light on the marble.", title: "Agra" },
+    ]}
+  />
+);
+
+const MaskDemo = () => <TextMaskHero image={IMG("nature-00")} />;
 
 export const blockPreviews: Record<string, ComponentType> = {
+  "accordion-slider": AccordionDemo,
   "bento-gallery": BentoDemo,
+  "compare-slider": CompareDemo,
+  "horizontal-rail": RailDemo,
+  "hover-reveal-list": RevealDemo,
+  "journey-path": JourneyDemo,
+  "photo-table": TableDemo,
+  "ring-gallery": RingDemo,
+  "text-mask-hero": MaskDemo,
+  "zoom-parallax": ZoomDemo,
   "checkout-card": CheckoutCard,
   "editorial-hero": EditorialHeroDemo,
   "event-booking": EventBooking,

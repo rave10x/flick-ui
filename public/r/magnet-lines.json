@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "magnet-lines",
+  "title": "Magnet Lines",
+  "description": "A grid of small lines that all swing to point at the cursor.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "registry/flick/magnet-lines.tsx",
+      "content": "\"use client\";\n\nimport { useRef } from \"react\";\nimport type { PointerEvent as ReactPointerEvent } from \"react\";\n\nexport interface MagnetLinesProps {\n  /** Resting angle in degrees. */\n  baseAngle?: number;\n  className?: string;\n  columns?: number;\n  lineHeight?: number;\n  rows?: number;\n}\n\n/** A grid of small lines that all swing to point at the cursor. */\nexport const MagnetLines = ({\n  baseAngle = -10,\n  className,\n  columns = 9,\n  lineHeight = 34,\n  rows = 9,\n}: MagnetLinesProps) => {\n  const lines = useRef<(HTMLSpanElement | null)[]>([]);\n\n  const aim = (event: ReactPointerEvent<HTMLDivElement>) => {\n    const rect = event.currentTarget.getBoundingClientRect();\n    const cellW = rect.width / columns;\n    const cellH = rect.height / rows;\n    lines.current.forEach((line, index) => {\n      if (!line) {\n        return;\n      }\n      const cx = rect.left + (index % columns + 0.5) * cellW;\n      const cy = rect.top + (Math.floor(index / columns) + 0.5) * cellH;\n      const angle = (Math.atan2(event.clientY - cy, event.clientX - cx) * 180) / Math.PI;\n      line.style.transform = `rotate(${angle + 90}deg)`;\n    });\n  };\n\n  const reset = () => {\n    for (const line of lines.current) {\n      if (line) {\n        line.style.transform = `rotate(${baseAngle}deg)`;\n      }\n    }\n  };\n\n  return (\n    <div\n      aria-hidden=\"true\"\n      className={`grid size-96 max-w-full ${className ?? \"\"}`}\n      onPointerLeave={reset}\n      onPointerMove={aim}\n      style={{ gridTemplateColumns: `repeat(${columns}, 1fr)`, gridTemplateRows: `repeat(${rows}, 1fr)` }}\n    >\n      {Array.from({ length: rows * columns }, (_, index) => (\n        <span className=\"flex items-center justify-center\" key={index}>\n          <span\n            className=\"bg-foreground/70 block w-0.5 rounded-full transition-transform duration-200 ease-out\"\n            ref={(node) => {\n              lines.current[index] = node;\n            }}\n            style={{ height: lineHeight, transform: `rotate(${baseAngle}deg)` }}\n          />\n        </span>\n      ))}\n    </div>\n  );\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "Effects"
+  ],
+  "type": "registry:ui"
+}

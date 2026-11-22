@@ -15,13 +15,13 @@ export interface Pack {
 }
 
 const PACKS: Pack[] = [
-  { id: "250", label: "250 g", price: 249, tag: "Try it" },
-  { id: "500", label: "500 g", price: 449, tag: "Share it" },
-  { id: "1000", label: "1 kg", price: 849, tag: "Stock up" },
+  { id: "250", label: "250 g", price: 14, tag: "Try it" },
+  { id: "500", label: "500 g", price: 26, tag: "Share it" },
+  { id: "1000", label: "1 kg", price: 48, tag: "Stock up" },
 ];
 
 const SCALE: Record<string, number> = { "250": 0.72, "500": 0.88, "1000": 1.05 };
-const FORMAT = { currency: "INR", maximumFractionDigits: 0, style: "currency" } as const;
+const FORMAT = { currency: "USD", maximumFractionDigits: 0, style: "currency" } as const;
 
 interface PackPickerProps {
   image?: string;
@@ -29,7 +29,7 @@ interface PackPickerProps {
   packs?: Pack[];
 }
 
-export default function PackPicker({ image, name = "Roasted makhana", packs = PACKS }: PackPickerProps) {
+export default function PackPicker({ image, name = "House blend", packs = PACKS }: PackPickerProps) {
   const [selected, setSelected] = useState(packs[1]?.id ?? packs[0].id);
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
