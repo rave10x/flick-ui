@@ -2,13 +2,14 @@
 
 import { XIcon } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import * as React from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import type { ReactNode } from "react";
 import { createPortal } from "react-dom";
 
 import { cn } from "@/lib/utils";
 
 export interface MorphDialogProps {
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
   description?: string;
   title: string;
@@ -27,16 +28,16 @@ export const MorphDialog = ({
   title,
   trigger,
 }: MorphDialogProps) => {
-  const [open, setOpen] = React.useState(false);
-  const id = React.useId();
-  const panelRef = React.useRef<HTMLDivElement>(null);
-  const mounted = React.useSyncExternalStore(
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  const panelRef = useRef<HTMLDivElement>(null);
+  const mounted = useSyncExternalStore(
     subscribe,
     () => true,
     () => false
   );
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (!open) {
       return;
     }

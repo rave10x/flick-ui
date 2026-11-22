@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "motion/react";
-import * as React from "react";
+import { useId, useState } from "react";
+import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -9,11 +10,11 @@ export const PreviewTabs = ({
   code,
   preview,
 }: {
-  code: React.ReactNode;
-  preview: React.ReactNode;
+  code: ReactNode;
+  preview: ReactNode;
 }) => {
-  const [tab, setTab] = React.useState<"preview" | "code">("preview");
-  const id = React.useId();
+  const [tab, setTab] = useState<"preview" | "code">("preview");
+  const id = useId();
 
   return (
     <div className="flex flex-col gap-3">

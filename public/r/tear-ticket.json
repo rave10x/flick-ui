@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tear-ticket",
+  "title": "Tear Ticket",
+  "description": "A ticket with a perforated stub. Pull the stub to tear it off.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/flick/tear-ticket.tsx",
+      "content": "\"use client\";\n\nimport { animate, motion, useMotionValue, useTransform } from \"motion/react\";\nimport { useState } from \"react\";\nimport type { ReactNode } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport interface TearTicketProps {\n  children: ReactNode;\n  className?: string;\n  onTear?: () => void;\n  /** Reset after this many milliseconds. Use 0 to stay torn. */\n  resetAfter?: number;\n  /** What the stub shows. */\n  stub: ReactNode;\n}\n\nconst NOTCH = \"10px\";\nconst MAIN_MASK = `radial-gradient(${NOTCH} at 100% 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(${NOTCH} at 100% 100%, #0000 98%, #000) bottom / 100% 51% no-repeat`;\nconst STUB_MASK = `radial-gradient(${NOTCH} at 0 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(${NOTCH} at 0 100%, #0000 98%, #000) bottom / 100% 51% no-repeat`;\nconst TEAR_DISTANCE = 70;\n\n/** A ticket with a perforated stub. Pull the stub to tear it off. */\nexport const TearTicket = ({\n  children,\n  className,\n  onTear,\n  resetAfter = 2400,\n  stub,\n}: TearTicketProps) => {\n  const x = useMotionValue(0);\n  const y = useTransform(x, [0, 120], [0, 10]);\n  const rotate = useTransform(x, [0, 140], [0, 9]);\n  const [torn, setTorn] = useState(false);\n\n  const tear = async () => {\n    setTorn(true);\n    onTear?.();\n    await animate(x, 320, { duration: 0.35, ease: [0.32, 0.72, 0, 1] });\n    if (resetAfter > 0) {\n      setTimeout(() => {\n        x.set(0);\n        setTorn(false);\n      }, resetAfter);\n    }\n  };\n\n  return (\n    <div className={cn(\"drop-shadow-md\", className)}>\n      <div className=\"flex h-36 w-full max-w-md\">\n        <div\n          className=\"bg-secondary text-secondary-foreground flex flex-1 flex-col justify-center rounded-l-2xl px-6\"\n          style={{ mask: MAIN_MASK, WebkitMask: MAIN_MASK }}\n        >\n          {children}\n        </div>\n        <motion.div\n          animate={{ opacity: torn ? 0 : 1 }}\n          className=\"relative w-28 shrink-0 cursor-grab touch-none active:cursor-grabbing\"\n          drag={torn ? false : \"x\"}\n          dragConstraints={{ left: 0, right: 0 }}\n          dragElastic={{ left: 0, right: 0.7 }}\n          onDragEnd={(_, info) => {\n            if (x.get() > TEAR_DISTANCE || info.velocity.x > 500) {\n              tear();\n            } else {\n              animate(x, 0, { damping: 20, stiffness: 300, type: \"spring\" });\n            }\n          }}\n          style={{ rotate, x, y }}\n          transition={{ duration: 0.25 }}\n        >\n          <div\n            className=\"flex size-full items-center justify-center rounded-r-2xl bg-blue-600 px-4 text-center text-white\"\n            style={{ mask: STUB_MASK, WebkitMask: STUB_MASK }}\n          >\n            {stub}\n          </div>\n          <span\n            aria-hidden=\"true\"\n            className=\"pointer-events-none absolute inset-y-3 left-0 border-l-2 border-dashed border-white/40\"\n          />\n        </motion.div>\n      </div>\n    </div>\n  );\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "Surfaces"
+  ],
+  "type": "registry:ui"
+}

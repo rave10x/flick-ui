@@ -1,10 +1,10 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import * as React from "react";
+import type { ReactNode } from "react";
 
 export interface PageTransitionProps {
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
   /** Vertical offset in pixels the page slides up from. */
   offset?: number;
@@ -17,7 +17,7 @@ export interface PageTransitionProps {
  * layouts do not):
  *
  *   import { PageTransition } from "@/components/ui/page-transition";
- *   export default function Template({ children }: { children: React.ReactNode }) {
+ *   export default function Template({ children }: { children: ReactNode }) {
  *     return <PageTransition>{children}</PageTransition>;
  *   }
  */

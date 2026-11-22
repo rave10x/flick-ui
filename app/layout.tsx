@@ -6,6 +6,7 @@ import "./globals.css";
 import { SiteHeader } from "@/components/site/site-header";
 import { ScrollProgress } from "@/registry/flick/scroll-progress";
 import { Toaster } from "@/registry/flick/toast";
+import type { ReactNode } from "react";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
   title: "Flick UI",
 };
 
-const RootLayout = ({ children }: { children: React.ReactNode }) => (
+const RootLayout = ({ children }: { children: ReactNode }) => (
   <html
     className={`${dmSans.variable} ${geistMono.variable} h-full antialiased`}
     lang="en"

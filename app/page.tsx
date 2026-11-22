@@ -11,6 +11,7 @@ import { KeyCap } from "@/registry/flick/key-cap";
 import { Knob } from "@/registry/flick/knob";
 import { ScrollVelocityText } from "@/registry/flick/scroll-velocity-text";
 import { SlideToConfirm } from "@/registry/flick/slide-to-confirm";
+import type { ReactNode } from "react";
 
 const GRID =
   "[background-image:radial-gradient(color-mix(in_oklab,var(--foreground)_9%,transparent)_1px,transparent_1px)] [background-size:22px_22px]";
@@ -22,7 +23,7 @@ const Tile = ({
   tone = "card",
 }: {
   category: string;
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
   tone?: "card" | "accent";
 }) => {

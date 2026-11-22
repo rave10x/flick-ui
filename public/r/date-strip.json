@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-strip",
+  "title": "Date Strip",
+  "description": "A swipeable row of days with a pill that glides to the selection.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/flick/date-strip.tsx",
+      "content": "\"use client\";\n\nimport { motion } from \"motion/react\";\nimport { useId, useMemo, useState } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport interface DateStripProps {\n  className?: string;\n  /** Number of days to show. */\n  days?: number;\n  defaultValue?: string;\n  onValueChange?: (value: string) => void;\n  /** First day, as YYYY-MM-DD. */\n  start: string;\n}\n\nconst iso = (date: Date) =>\n  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, \"0\")}-${String(date.getDate()).padStart(2, \"0\")}`;\n\n/** A swipeable row of days with a pill that glides to the selection. */\nexport const DateStrip = ({\n  className,\n  days = 21,\n  defaultValue,\n  onValueChange,\n  start,\n}: DateStripProps) => {\n  const id = useId();\n  const dates = useMemo(\n    () =>\n      Array.from({ length: days }, (_, index) => {\n        const date = new Date(`${start}T00:00:00`);\n        date.setDate(date.getDate() + index);\n        return date;\n      }),\n    [days, start]\n  );\n  const [value, setValue] = useState(defaultValue ?? iso(dates[0]));\n  const weekday = new Intl.DateTimeFormat(\"en-US\", { weekday: \"short\" });\n  const month = new Intl.DateTimeFormat(\"en-US\", { month: \"long\", year: \"numeric\" });\n  const selected = dates.find((date) => iso(date) === value) ?? dates[0];\n\n  const select = (date: Date, node: HTMLElement) => {\n    setValue(iso(date));\n    onValueChange?.(iso(date));\n    node.scrollIntoView({ behavior: \"smooth\", block: \"nearest\", inline: \"center\" });\n  };\n\n  return (\n    <div className={cn(\"flex w-full max-w-sm flex-col gap-3\", className)}>\n      <p className=\"text-sm font-semibold\">{month.format(selected)}</p>\n      <div\n        aria-label=\"Choose a day\"\n        className=\"flex snap-x gap-1.5 overflow-x-auto py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden\"\n        role=\"radiogroup\"\n      >\n        {dates.map((date) => {\n          const key = iso(date);\n          const active = key === value;\n          return (\n            <button\n              aria-checked={active}\n              className={cn(\n                \"relative flex w-14 shrink-0 snap-center cursor-pointer flex-col items-center gap-1 rounded-xl px-2 py-2.5 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-blue-500\",\n                active ? \"text-white\" : \"text-muted-foreground hover:text-foreground\"\n              )}\n              key={key}\n              onClick={(event) => select(date, event.currentTarget)}\n              role=\"radio\"\n              type=\"button\"\n            >\n              {active && (\n                <motion.span\n                  className=\"absolute inset-0 rounded-xl bg-blue-600 shadow-[0_8px_18px_-6px_rgb(37_99_235/0.6)]\"\n                  layoutId={`${id}-pill`}\n                  transition={{ damping: 30, stiffness: 420, type: \"spring\" }}\n                />\n              )}\n              <span className=\"relative text-xs font-medium\">{weekday.format(date)}</span>\n              <span className=\"relative text-lg font-semibold tabular-nums\">\n                {date.getDate()}\n              </span>\n            </button>\n          );\n        })}\n      </div>\n    </div>\n  );\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "Controls"
+  ],
+  "type": "registry:ui"
+}

@@ -1,14 +1,15 @@
 "use client";
 
 import { motion } from "motion/react";
-import * as React from "react";
+import { useEffect, useState } from "react";
+import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
 export interface KeyCapProps {
   className?: string;
   /** What the key shows, e.g. "⌘" or "K". */
-  label: React.ReactNode;
+  label: ReactNode;
   /** KeyboardEvent.key that presses this cap, e.g. "k" or "Meta". */
   keyName?: string;
   onPress?: () => void;
@@ -27,9 +28,9 @@ export const KeyCap = ({
   onPress,
   span = 1,
 }: KeyCapProps) => {
-  const [pressed, setPressed] = React.useState(false);
+  const [pressed, setPressed] = useState(false);
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (!keyName) {
       return;
     }

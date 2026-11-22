@@ -1,8 +1,9 @@
 import { Suspense } from "react";
 
 import { MobileNav, Sidebar } from "@/components/site/sidebar";
+import type { ReactNode } from "react";
 
-const ComponentsLayout = ({ children }: { children: React.ReactNode }) => (
+const ComponentsLayout = ({ children }: { children: ReactNode }) => (
   <>
     <Suspense fallback={null}>
       <MobileNav />

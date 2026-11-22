@@ -1,7 +1,7 @@
 "use client";
 
 import { PhoneOffIcon, PlayIcon, TimerIcon } from "lucide-react";
-import * as React from "react";
+import { useEffect, useState } from "react";
 
 import { cn } from "@/lib/utils";
 import { DynamicIsland } from "@/registry/flick/dynamic-island";
@@ -77,9 +77,9 @@ export const IslandDemo = ({
   auto?: boolean;
   controls?: boolean;
 }) => {
-  const [value, setValue] = React.useState("timer");
+  const [value, setValue] = useState("timer");
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (!auto) {
       return;
     }

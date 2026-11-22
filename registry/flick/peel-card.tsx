@@ -6,15 +6,15 @@ import {
   useMotionTemplate,
   useMotionValue,
 } from "motion/react";
-import * as React from "react";
+import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
 export interface PeelCardProps {
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
   /** Shown underneath when the corner peels back. */
-  reveal: React.ReactNode;
+  reveal: ReactNode;
   /** How far the corner peels, in pixels. */
   size?: number;
 }

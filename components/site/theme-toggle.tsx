@@ -2,7 +2,7 @@
 
 import { MoonIcon, SunIcon } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import * as React from "react";
+import { useSyncExternalStore } from "react";
 
 const subscribe = (callback: () => void) => {
   const observer = new MutationObserver(callback);
@@ -16,7 +16,7 @@ const getSnapshot = () => document.documentElement.classList.contains("dark");
 const getServerSnapshot = () => false;
 
 export const ThemeToggle = () => {
-  const dark = React.useSyncExternalStore(
+  const dark = useSyncExternalStore(
     subscribe,
     getSnapshot,
     getServerSnapshot

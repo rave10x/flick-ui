@@ -2,7 +2,7 @@
 
 import { ArrowRightIcon, CheckIcon } from "lucide-react";
 import { animate, motion, useMotionValue, useTransform } from "motion/react";
-import * as React from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -24,12 +24,12 @@ export const SlideToConfirm = ({
   onConfirm,
   successLabel = "Payment sent",
 }: SlideToConfirmProps) => {
-  const trackRef = React.useRef<HTMLDivElement>(null);
-  const [max, setMax] = React.useState(0);
-  const [done, setDone] = React.useState(false);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [max, setMax] = useState(0);
+  const [done, setDone] = useState(false);
   const x = useMotionValue(0);
 
-  React.useEffect(() => {
+  useEffect(() => {
     const track = trackRef.current;
     if (!track) {
       return;

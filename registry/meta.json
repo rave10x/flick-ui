@@ -100,5 +100,53 @@
     "title": "Scroll Progress",
     "description": "A spring-smoothed reading progress bar.",
     "category": "Next.js kit"
+  },
+  {
+    "slug": "hold-button",
+    "title": "Hold Button",
+    "description": "Press and hold to confirm. Release early and it springs back.",
+    "category": "Controls"
+  },
+  {
+    "slug": "elastic-tabs",
+    "title": "Elastic Tabs",
+    "description": "Tabs with an underline that stretches: the leading edge leaps, the trailing edge follows.",
+    "category": "Controls"
+  },
+  {
+    "slug": "date-strip",
+    "title": "Date Strip",
+    "description": "A swipeable row of days with a pill that glides to the selection.",
+    "category": "Controls"
+  },
+  {
+    "slug": "notification-stack",
+    "title": "Notification Stack",
+    "description": "A pile of notifications that fans out into a list on hover or focus.",
+    "category": "Surfaces"
+  },
+  {
+    "slug": "tear-ticket",
+    "title": "Tear Ticket",
+    "description": "A ticket with a perforated stub. Pull the stub to tear it off.",
+    "category": "Surfaces"
+  },
+  {
+    "slug": "split-flap",
+    "title": "Split Flap",
+    "description": "An airport-board display. Characters flip through the alphabet to reach the new text.",
+    "category": "Data & media"
+  },
+  {
+    "slug": "gauge",
+    "title": "Gauge",
+    "description": "A half-circle gauge with a sprung needle.",
+    "category": "Data & media"
+  },
+  {
+    "slug": "reorder-list",
+    "title": "Reorder List",
+    "description": "A list you reorder by dragging, or with Alt and the arrow keys.",
+    "category": "Motion"
   }
 ]

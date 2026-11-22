@@ -10,14 +10,15 @@ import {
   useTransform,
   useVelocity,
 } from "motion/react";
-import * as React from "react";
+import { useRef } from "react";
+import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
 export interface ScrollVelocityTextProps {
   /** Resting speed in percent per second. Negative moves left. */
   baseVelocity?: number;
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
 }
 
@@ -41,7 +42,7 @@ export const ScrollVelocityText = ({
   const factor = useTransform(smooth, [0, 1000], [0, 5], { clamp: false });
   const skewX = useTransform(smooth, [-1500, 0, 1500], [-10, 0, 10]);
   const x = useTransform(baseX, (value) => `${wrap(-100 / COPIES, 0, value)}%`);
-  const direction = React.useRef(1);
+  const direction = useRef(1);
 
   useAnimationFrame((_, delta) => {
     if (reduceMotion) {

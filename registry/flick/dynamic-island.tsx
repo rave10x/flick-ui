@@ -1,13 +1,13 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import * as React from "react";
+import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
 export interface IslandView {
   /** Content rendered inside the pill. */
-  content: React.ReactNode;
+  content: ReactNode;
   height: number;
   width: number;
 }

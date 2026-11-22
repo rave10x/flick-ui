@@ -6,7 +6,7 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import * as React from "react";
+import { useCallback, useRef, useState } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -36,7 +36,7 @@ export const Knob = ({
   onValueChange,
   step = 1,
 }: KnobProps) => {
-  const [value, setValue] = React.useState(defaultValue);
+  const [value, setValue] = useState(defaultValue);
   const ratio = useMotionValue((defaultValue - min) / (max - min));
   const smooth = useSpring(ratio, { damping: 24, stiffness: 300 });
   const rotate = useTransform(smooth, (r) => START + r * SWEEP);
@@ -44,9 +44,9 @@ export const Knob = ({
     smooth,
     (r) => `${(SWEEP / 360) * r * CIRCUMFERENCE} ${CIRCUMFERENCE}`
   );
-  const drag = React.useRef<{ startRatio: number; startY: number } | null>(null);
+  const drag = useRef<{ startRatio: number; startY: number } | null>(null);
 
-  const commit = React.useCallback(
+  const commit = useCallback(
     (next: number) => {
       const clamped = Math.min(max, Math.max(min, Math.round(next / step) * step));
       setValue(clamped);

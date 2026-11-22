@@ -312,6 +312,152 @@
       "categories": [
         "Next.js kit"
       ]
+    },
+    {
+      "name": "hold-button",
+      "type": "registry:ui",
+      "title": "Hold Button",
+      "description": "Press and hold to confirm. Release early and it springs back.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/flick/hold-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Controls"
+      ]
+    },
+    {
+      "name": "elastic-tabs",
+      "type": "registry:ui",
+      "title": "Elastic Tabs",
+      "description": "Tabs with an underline that stretches: the leading edge leaps, the trailing edge follows.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/flick/elastic-tabs.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Controls"
+      ]
+    },
+    {
+      "name": "date-strip",
+      "type": "registry:ui",
+      "title": "Date Strip",
+      "description": "A swipeable row of days with a pill that glides to the selection.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/flick/date-strip.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Controls"
+      ]
+    },
+    {
+      "name": "notification-stack",
+      "type": "registry:ui",
+      "title": "Notification Stack",
+      "description": "A pile of notifications that fans out into a list on hover or focus.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/flick/notification-stack.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Surfaces"
+      ]
+    },
+    {
+      "name": "tear-ticket",
+      "type": "registry:ui",
+      "title": "Tear Ticket",
+      "description": "A ticket with a perforated stub. Pull the stub to tear it off.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/flick/tear-ticket.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Surfaces"
+      ]
+    },
+    {
+      "name": "split-flap",
+      "type": "registry:ui",
+      "title": "Split Flap",
+      "description": "An airport-board display. Characters flip through the alphabet to reach the new text.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/flick/split-flap.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Data & media"
+      ]
+    },
+    {
+      "name": "gauge",
+      "type": "registry:ui",
+      "title": "Gauge",
+      "description": "A half-circle gauge with a sprung needle.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/flick/gauge.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Data & media"
+      ]
+    },
+    {
+      "name": "reorder-list",
+      "type": "registry:ui",
+      "title": "Reorder List",
+      "description": "A list you reorder by dragging, or with Alt and the arrow keys.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/flick/reorder-list.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Motion"
+      ]
     }
   ]
 }

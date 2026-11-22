@@ -2,12 +2,13 @@
 
 import { PlusIcon } from "lucide-react";
 import { motion } from "motion/react";
-import * as React from "react";
+import { useEffect, useRef, useState } from "react";
+import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
 export interface RadialMenuItem {
-  icon: React.ReactNode;
+  icon: ReactNode;
   label: string;
   onSelect?: () => void;
 }
@@ -29,10 +30,10 @@ export const RadialMenu = ({
   items,
   radius = 92,
 }: RadialMenuProps) => {
-  const [open, setOpen] = React.useState(false);
-  const rootRef = React.useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (!open) {
       return;
     }

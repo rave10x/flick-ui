@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reorder-list",
+  "title": "Reorder List",
+  "description": "A list you reorder by dragging, or with Alt and the arrow keys.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "registry/flick/reorder-list.tsx",
+      "content": "\"use client\";\n\nimport { GripVerticalIcon } from \"lucide-react\";\nimport { Reorder } from \"motion/react\";\nimport { useState } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport interface ReorderItem {\n  id: string;\n  label: string;\n  note?: string;\n}\n\nexport interface ReorderListProps {\n  className?: string;\n  defaultItems: ReorderItem[];\n  onChange?: (items: ReorderItem[]) => void;\n}\n\n/** A list you reorder by dragging. Focus a row and press Alt with the up or down arrow to move it. */\nexport const ReorderList = ({\n  className,\n  defaultItems,\n  onChange,\n}: ReorderListProps) => {\n  const [items, setItems] = useState(defaultItems);\n\n  const update = (next: ReorderItem[]) => {\n    setItems(next);\n    onChange?.(next);\n  };\n\n  const move = (index: number, offset: number) => {\n    const target = index + offset;\n    if (target < 0 || target >= items.length) {\n      return;\n    }\n    const next = [...items];\n    [next[index], next[target]] = [next[target], next[index]];\n    update(next);\n  };\n\n  return (\n    <Reorder.Group\n      axis=\"y\"\n      className={cn(\"flex w-full max-w-sm flex-col gap-2\", className)}\n      onReorder={update}\n      values={items}\n    >\n      {items.map((item, index) => (\n        <Reorder.Item\n          className=\"bg-card relative flex cursor-grab items-center gap-3 rounded-xl border px-3 py-3 outline-none focus-visible:ring-2 focus-visible:ring-blue-500 active:cursor-grabbing\"\n          key={item.id}\n          onKeyDown={(event) => {\n            if (event.altKey && event.key === \"ArrowUp\") {\n              event.preventDefault();\n              move(index, -1);\n            } else if (event.altKey && event.key === \"ArrowDown\") {\n              event.preventDefault();\n              move(index, 1);\n            }\n          }}\n          tabIndex={0}\n          value={item}\n          whileDrag={{\n            boxShadow: \"0 18px 32px -10px rgb(0 0 0 / 0.35)\",\n            scale: 1.03,\n            zIndex: 10,\n          }}\n        >\n          <GripVerticalIcon className=\"text-muted-foreground size-4 shrink-0\" />\n          <span className=\"min-w-0 flex-1 leading-snug\">\n            <span className=\"block truncate text-sm font-medium\">{item.label}</span>\n            {item.note && (\n              <span className=\"text-muted-foreground block truncate text-xs\">{item.note}</span>\n            )}\n          </span>\n          <span className=\"text-muted-foreground font-mono text-xs tabular-nums\">\n            {index + 1}\n          </span>\n        </Reorder.Item>\n      ))}\n    </Reorder.Group>\n  );\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "Motion"
+  ],
+  "type": "registry:ui"
+}

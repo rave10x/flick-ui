@@ -9,7 +9,8 @@ import {
   useReducedMotion,
 } from "motion/react";
 import type { AnimationPlaybackControlsWithThen } from "motion/react";
-import * as React from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
+import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -80,7 +81,7 @@ const ICONS = {
   default: <InfoIcon className="size-5 text-blue-500" />,
   error: <XCircleIcon className="size-5 text-rose-500" />,
   success: <CheckCircle2Icon className="size-5 text-emerald-500" />,
-} satisfies Record<ToastType, React.ReactNode>;
+} satisfies Record<ToastType, ReactNode>;
 
 const BAR_COLORS = {
   default: "bg-blue-500",
@@ -91,10 +92,10 @@ const BAR_COLORS = {
 const ToastCard = ({ item }: { item: ToastItem }) => {
   const reduceMotion = useReducedMotion();
   const remaining = useMotionValue(1);
-  const controls = React.useRef<AnimationPlaybackControlsWithThen | null>(null);
+  const controls = useRef<AnimationPlaybackControlsWithThen | null>(null);
   const duration = item.duration ?? DEFAULT_DURATION;
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (duration <= 0) {
       return;
     }
@@ -173,7 +174,7 @@ export const Toaster = ({
   className,
   position = "bottom-right",
 }: ToasterProps) => {
-  const items = React.useSyncExternalStore(
+  const items = useSyncExternalStore(
     subscribe,
     getSnapshot,
     getServerSnapshot

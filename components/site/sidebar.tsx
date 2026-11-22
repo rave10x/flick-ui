@@ -4,7 +4,7 @@ import { MenuIcon, XIcon } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import * as React from "react";
+import { useState } from "react";
 
 import { groups } from "@/lib/registry";
 import { cn } from "@/lib/utils";
@@ -62,7 +62,7 @@ export const Sidebar = () => (
 );
 
 export const MobileNav = () => {
-  const [open, setOpen] = React.useState(false);
+  const [open, setOpen] = useState(false);
 
   return (
     <div className="lg:hidden">

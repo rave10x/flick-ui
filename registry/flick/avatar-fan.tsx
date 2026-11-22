@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import * as React from "react";
+import { useState } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -35,8 +35,8 @@ const initials = (name: string) =>
 
 /** Overlapping avatars that spread apart on hover, with a name tooltip. */
 export const AvatarFan = ({ className, people, size = 44 }: AvatarFanProps) => {
-  const [spread, setSpread] = React.useState(false);
-  const [active, setActive] = React.useState<number | null>(null);
+  const [spread, setSpread] = useState(false);
+  const [active, setActive] = useState<number | null>(null);
 
   return (
     <div

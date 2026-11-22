@@ -7,13 +7,14 @@ import {
   useReducedMotion,
   useTransform,
 } from "motion/react";
-import * as React from "react";
+import { useCallback, useEffect, useState } from "react";
+import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
 export interface SwipeDeckProps {
   className?: string;
-  items: React.ReactNode[];
+  items: ReactNode[];
   /** Called after a card leaves. direction is -1 (left) or 1 (right). */
   onSwipe?: (index: number, direction: -1 | 1) => void;
 }
@@ -32,7 +33,7 @@ const TopCard = ({
   fling,
   onDismiss,
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
   fling: Fling | null;
   onDismiss: (direction: -1 | 1) => void;
 }) => {
@@ -41,7 +42,7 @@ const TopCard = ({
   const rotate = useTransform(x, [-240, 0, 240], [-12, 0, 12]);
   const stamp = useTransform(x, [-120, -30, 30, 120], [1, 0, 0, 1]);
 
-  const dismiss = React.useCallback(
+  const dismiss = useCallback(
     async (direction: -1 | 1) => {
       await animate(x, direction * 520, {
         duration: reduceMotion ? 0.01 : 0.28,
@@ -52,7 +53,7 @@ const TopCard = ({
     [onDismiss, reduceMotion, x]
   );
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (fling) {
       dismiss(fling.direction);
     }
@@ -89,11 +90,11 @@ const TopCard = ({
 
 /** A stack of cards. Drag the top one away, or use the arrow keys. */
 export const SwipeDeck = ({ className, items, onSwipe }: SwipeDeckProps) => {
-  const [index, setIndex] = React.useState(0);
-  const [fling, setFling] = React.useState<Fling | null>(null);
+  const [index, setIndex] = useState(0);
+  const [fling, setFling] = useState<Fling | null>(null);
   const count = items.length;
 
-  const handleDismiss = React.useCallback(
+  const handleDismiss = useCallback(
     (direction: -1 | 1) => {
       onSwipe?.(index % count, direction);
       setIndex((current) => current + 1);

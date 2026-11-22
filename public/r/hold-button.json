@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hold-button",
+  "title": "Hold Button",
+  "description": "Press and hold to confirm. Release early and it springs back.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/flick/hold-button.tsx",
+      "content": "\"use client\";\n\nimport {\n  animate,\n  motion,\n  useMotionTemplate,\n  useMotionValue,\n  useTransform,\n} from \"motion/react\";\nimport { useRef } from \"react\";\nimport type { ReactNode } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport interface HoldButtonProps {\n  children: ReactNode;\n  className?: string;\n  /** Milliseconds the button must be held. */\n  duration?: number;\n  onComplete?: () => void;\n  /** Use the red status colour for destructive actions. */\n  destructive?: boolean;\n}\n\n/** Press and hold to confirm. Release early and it springs back. */\nexport const HoldButton = ({\n  children,\n  className,\n  destructive = false,\n  duration = 1200,\n  onComplete,\n}: HoldButtonProps) => {\n  const progress = useMotionValue(0);\n  const controls = useRef<ReturnType<typeof animate> | null>(null);\n  const holding = useRef(false);\n  const clip = useMotionTemplate`inset(0 ${useTransform(progress, (p) => `${(1 - p) * 100}%`)} 0 0)`;\n\n  const start = () => {\n    if (holding.current) {\n      return;\n    }\n    holding.current = true;\n    controls.current = animate(progress, 1, {\n      duration: duration / 1000,\n      ease: \"linear\",\n      onComplete: () => {\n        holding.current = false;\n        onComplete?.();\n        animate(progress, 0, { delay: 0.5, duration: 0.4 });\n      },\n    });\n  };\n\n  const cancel = () => {\n    if (!holding.current) {\n      return;\n    }\n    holding.current = false;\n    controls.current?.stop();\n    animate(progress, 0, { damping: 22, stiffness: 260, type: \"spring\" });\n  };\n\n  const base = destructive ? \"text-red-700 dark:text-red-300\" : \"text-blue-700 dark:text-blue-200\";\n  const fill = destructive ? \"bg-red-600\" : \"bg-blue-600\";\n\n  return (\n    <motion.button\n      className={cn(\n        \"relative h-12 cursor-pointer touch-none overflow-hidden rounded-xl border px-7 text-sm font-semibold outline-none select-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2\",\n        destructive ? \"border-red-500/30 bg-red-500/10\" : \"border-blue-500/30 bg-blue-500/10\",\n        base,\n        className\n      )}\n      onKeyDown={(event) => {\n        if ((event.key === \" \" || event.key === \"Enter\") && !event.repeat) {\n          event.preventDefault();\n          start();\n        }\n      }}\n      onKeyUp={cancel}\n      onPointerCancel={cancel}\n      onPointerDown={start}\n      onPointerLeave={cancel}\n      onPointerUp={cancel}\n      type=\"button\"\n      whileTap={{ scale: 0.97 }}\n    >\n      <span className=\"relative\">{children}</span>\n      <motion.span\n        aria-hidden=\"true\"\n        className={cn(\"absolute inset-0 flex items-center justify-center text-white\", fill)}\n        style={{ clipPath: clip }}\n      >\n        {children}\n      </motion.span>\n    </motion.button>\n  );\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "Controls"
+  ],
+  "type": "registry:ui"
+}

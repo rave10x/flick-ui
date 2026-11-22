@@ -1,7 +1,8 @@
 "use client";
 
 import { animate, motion, useMotionValue } from "motion/react";
-import * as React from "react";
+import { useState } from "react";
+import type { ComponentProps, PointerEvent as ReactPointerEvent } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -14,7 +15,7 @@ const OFFSETS: Record<Side, { x: string; y: string }> = {
   top: { x: "0%", y: "-101%" },
 };
 
-const nearestSide = (event: React.PointerEvent<HTMLElement>): Side => {
+const nearestSide = (event: ReactPointerEvent<HTMLElement>): Side => {
   const rect = event.currentTarget.getBoundingClientRect();
   const dx = (event.clientX - rect.left) / rect.width - 0.5;
   const dy = (event.clientY - rect.top) / rect.height - 0.5;
@@ -29,13 +30,13 @@ export const DirectionalButton = ({
   children,
   className,
   ...props
-}: React.ComponentProps<"button">) => {
+}: ComponentProps<"button">) => {
   const x = useMotionValue("-101%");
   const y = useMotionValue("0%");
-  const [active, setActive] = React.useState(false);
+  const [active, setActive] = useState(false);
   const transition = { duration: 0.32, ease: [0.23, 1, 0.32, 1] } as const;
 
-  const enter = (event: React.PointerEvent<HTMLButtonElement>) => {
+  const enter = (event: ReactPointerEvent<HTMLButtonElement>) => {
     const offset = OFFSETS[nearestSide(event)];
     x.jump(offset.x);
     y.jump(offset.y);
@@ -44,7 +45,7 @@ export const DirectionalButton = ({
     setActive(true);
   };
 
-  const leave = (event: React.PointerEvent<HTMLButtonElement>) => {
+  const leave = (event: ReactPointerEvent<HTMLButtonElement>) => {
     const offset = OFFSETS[nearestSide(event)];
     animate(x, offset.x, transition);
     animate(y, offset.y, transition);

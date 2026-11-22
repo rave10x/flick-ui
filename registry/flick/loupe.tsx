@@ -6,7 +6,7 @@ import {
   useMotionValue,
   useSpring,
 } from "motion/react";
-import * as React from "react";
+import type { PointerEvent as ReactPointerEvent } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -35,7 +35,7 @@ export const Loupe = ({
   const bgPosition = useMotionTemplate`${bgX}px ${bgY}px`;
   const scale = useSpring(0, { damping: 22, stiffness: 340 });
 
-  const handleMove = (event: React.PointerEvent<HTMLDivElement>) => {
+  const handleMove = (event: ReactPointerEvent<HTMLDivElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
     const px = event.clientX - rect.left;
     const py = event.clientY - rect.top;

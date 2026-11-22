@@ -1,7 +1,10 @@
 import { ArrowRightIcon } from "lucide-react";
 import Link from "next/link";
-import type * as React from "react";
+import type { ReactNode } from "react";
 
+import { FlapDemo } from "@/components/site/flap-demo";
+import { GaugeDemo } from "@/components/site/gauge-demo";
+import { HoldDemo } from "@/components/site/hold-demo";
 import { IslandDemo } from "@/components/site/island-demo";
 import { OdometerDemo } from "@/components/site/odometer-demo";
 import { RadialDemo } from "@/components/site/radial-demo";
@@ -9,19 +12,24 @@ import { ToastDemo } from "@/components/site/toast-demo";
 import { BLUEPRINT_SRC } from "@/lib/blueprint";
 import { AvatarFan } from "@/registry/flick/avatar-fan";
 import { DirectionalButton } from "@/registry/flick/directional-button";
+import { DateStrip } from "@/registry/flick/date-strip";
+import { ElasticTabs } from "@/registry/flick/elastic-tabs";
 import { KeyCap } from "@/registry/flick/key-cap";
 import { Knob } from "@/registry/flick/knob";
 import { Loupe } from "@/registry/flick/loupe";
 import { MorphDialog } from "@/registry/flick/morph-dialog";
+import { NotificationStack } from "@/registry/flick/notification-stack";
 import { PeelCard } from "@/registry/flick/peel-card";
+import { ReorderList } from "@/registry/flick/reorder-list";
 import { RulerPicker } from "@/registry/flick/ruler-picker";
 import { ScrollVelocityText } from "@/registry/flick/scroll-velocity-text";
 import { SlideToConfirm } from "@/registry/flick/slide-to-confirm";
 import { SwipeDeck } from "@/registry/flick/swipe-deck";
+import { TearTicket } from "@/registry/flick/tear-ticket";
 
 export interface Demo {
   bleed?: boolean;
-  node: React.ReactNode;
+  node: ReactNode;
   usage: string;
 }
 
@@ -43,6 +51,109 @@ const DeckCard = ({ title, note, tone }: { note: string; title: string; tone: st
 );
 
 export const demos: Record<string, Demo> = {
+  "date-strip": {
+    node: <DateStrip start="2026-11-22" />,
+    usage: `import { DateStrip } from "@/components/ui/date-strip";
+
+<DateStrip start="2026-11-22" days={21} onValueChange={setDay} />`,
+  },
+  "elastic-tabs": {
+    node: (
+      <ElasticTabs
+        tabs={[
+          { label: "Overview", value: "overview" },
+          { label: "Activity", value: "activity" },
+          { label: "Billing", value: "billing" },
+          { label: "Settings", value: "settings" },
+        ]}
+      />
+    ),
+    usage: `import { ElasticTabs } from "@/components/ui/elastic-tabs";
+
+<ElasticTabs
+  tabs={[
+    { label: "Overview", value: "overview" },
+    { label: "Billing", value: "billing" },
+  ]}
+  onValueChange={setTab}
+/>`,
+  },
+  gauge: {
+    node: <GaugeDemo />,
+    usage: `import { Gauge } from "@/components/ui/gauge";
+
+<Gauge value={62} label="CPU load" warnAt={85} />`,
+  },
+  "hold-button": {
+    node: <HoldDemo />,
+    usage: `import { HoldButton } from "@/components/ui/hold-button";
+
+<HoldButton duration={1200} onComplete={() => placeOrder()}>
+  Hold to confirm
+</HoldButton>
+<HoldButton destructive onComplete={() => remove()}>
+  Hold to delete
+</HoldButton>`,
+  },
+  "notification-stack": {
+    node: (
+      <NotificationStack
+        defaultItems={[
+          { body: "Maya approved the Q4 budget.", id: "1", time: "2m", title: "Budget approved" },
+          { body: "3 new comments on Landing page.", id: "2", time: "14m", title: "New comments" },
+          { body: "Deploy to production succeeded.", id: "3", time: "1h", title: "Deploy finished" },
+          { body: "Your export is ready to download.", id: "4", time: "3h", title: "Export ready" },
+        ]}
+      />
+    ),
+    usage: `import { NotificationStack } from "@/components/ui/notification-stack";
+
+<NotificationStack
+  defaultItems={[
+    { id: "1", title: "Budget approved", body: "Maya approved Q4.", time: "2m" },
+  ]}
+/>`,
+  },
+  "reorder-list": {
+    node: (
+      <ReorderList
+        defaultItems={[
+          { id: "a", label: "Design review", note: "Tuesday, 10:00" },
+          { id: "b", label: "Sprint planning", note: "Wednesday, 14:00" },
+          { id: "c", label: "Customer call", note: "Thursday, 09:30" },
+          { id: "d", label: "Retro", note: "Friday, 16:00" },
+        ]}
+      />
+    ),
+    usage: `import { ReorderList } from "@/components/ui/reorder-list";
+
+<ReorderList
+  defaultItems={[{ id: "a", label: "Design review", note: "Tuesday" }]}
+  onChange={(items) => save(items)}
+/>`,
+  },
+  "split-flap": {
+    node: <FlapDemo />,
+    usage: `import { SplitFlap } from "@/components/ui/split-flap";
+
+<SplitFlap value="LONDON" length={6} />`,
+  },
+  "tear-ticket": {
+    node: (
+      <TearTicket
+        stub={<span className="text-xs font-semibold tracking-wide">ADMIT ONE</span>}
+      >
+        <p className="text-muted-foreground text-xs font-medium">Saturday, 14 March</p>
+        <p className="mt-1 text-lg font-semibold">Harbor Jazz Night</p>
+        <p className="text-muted-foreground mt-1 text-sm">Gate B, 19:30</p>
+      </TearTicket>
+    ),
+    usage: `import { TearTicket } from "@/components/ui/tear-ticket";
+
+<TearTicket stub={<span>ADMIT ONE</span>} onTear={() => redeem()}>
+  <p>Harbor Jazz Night</p>
+</TearTicket>`,
+  },
   "avatar-fan": {
     node: (
       <div className="pt-8">
@@ -279,6 +390,7 @@ import { Toaster } from "@/components/ui/toast";
 
 // anywhere in a client component
 import { toast } from "@/components/ui/toast";
+import type { ReactNode } from "react";
 
 toast.success("Saved", { description: "All changes synced." });`,
   },

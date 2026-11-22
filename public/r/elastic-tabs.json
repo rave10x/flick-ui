@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "elastic-tabs",
+  "title": "Elastic Tabs",
+  "description": "Tabs with an underline that stretches: the leading edge leaps, the trailing edge follows.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/flick/elastic-tabs.tsx",
+      "content": "\"use client\";\n\nimport { animate, motion, useMotionValue, useTransform } from \"motion/react\";\nimport { useCallback, useEffect, useRef, useState } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport interface ElasticTab {\n  label: string;\n  value: string;\n}\n\nexport interface ElasticTabsProps {\n  className?: string;\n  defaultValue?: string;\n  onValueChange?: (value: string) => void;\n  tabs: ElasticTab[];\n}\n\nconst FAST = { damping: 26, stiffness: 520, type: \"spring\" } as const;\nconst SLOW = { damping: 24, stiffness: 150, type: \"spring\" } as const;\n\n/** Tabs with an underline that stretches: the leading edge leaps, the trailing edge follows. */\nexport const ElasticTabs = ({\n  className,\n  defaultValue,\n  onValueChange,\n  tabs,\n}: ElasticTabsProps) => {\n  const [value, setValue] = useState(defaultValue ?? tabs[0]?.value);\n  const refs = useRef<Record<string, HTMLButtonElement | null>>({});\n  const left = useMotionValue(0);\n  const right = useMotionValue(0);\n  const width = useTransform([left, right], ([l, r]: number[]) => Math.max(0, r - l));\n  const ready = useRef(false);\n\n  const place = useCallback(\n    (next: string, instant: boolean) => {\n      const node = refs.current[next];\n      if (!node) {\n        return;\n      }\n      const l = node.offsetLeft;\n      const r = l + node.offsetWidth;\n      if (instant) {\n        left.set(l);\n        right.set(r);\n        return;\n      }\n      const movingRight = l > left.get();\n      animate(left, l, movingRight ? SLOW : FAST);\n      animate(right, r, movingRight ? FAST : SLOW);\n    },\n    [left, right]\n  );\n\n  useEffect(() => {\n    place(value, !ready.current);\n    ready.current = true;\n  }, [place, value]);\n\n  return (\n    <div\n      aria-label=\"Tabs\"\n      className={cn(\"relative flex w-fit gap-1 border-b\", className)}\n      role=\"tablist\"\n    >\n      {tabs.map((tab) => (\n        <button\n          aria-selected={value === tab.value}\n          className={cn(\n            \"relative cursor-pointer px-4 py-3 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-blue-500\",\n            value === tab.value\n              ? \"text-foreground\"\n              : \"text-muted-foreground hover:text-foreground\"\n          )}\n          key={tab.value}\n          onClick={() => {\n            setValue(tab.value);\n            onValueChange?.(tab.value);\n          }}\n          ref={(node) => {\n            refs.current[tab.value] = node;\n          }}\n          role=\"tab\"\n          type=\"button\"\n        >\n          {tab.label}\n        </button>\n      ))}\n      <motion.span\n        aria-hidden=\"true\"\n        className=\"absolute -bottom-px h-0.5 rounded-full bg-blue-600\"\n        style={{ left, width }}\n      />\n    </div>\n  );\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "Controls"
+  ],
+  "type": "registry:ui"
+}

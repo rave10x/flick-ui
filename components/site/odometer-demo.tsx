@@ -1,13 +1,13 @@
 "use client";
 
-import * as React from "react";
+import { useState } from "react";
 
 import { Odometer } from "@/registry/flick/odometer";
 
 const FORMAT = { currency: "USD", style: "currency" } as const;
 
 export const OdometerDemo = ({ controls = true }: { controls?: boolean }) => {
-  const [value, setValue] = React.useState(12_480.5);
+  const [value, setValue] = useState(12_480.5);
 
   return (
     <div className="flex flex-col items-center gap-5">

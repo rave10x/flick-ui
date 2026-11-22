@@ -6,7 +6,7 @@ import {
   useMotionValue,
   useMotionValueEvent,
 } from "motion/react";
-import * as React from "react";
+import { useState } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -32,7 +32,7 @@ export const RulerPicker = ({
 }: RulerPickerProps) => {
   const count = max - min;
   const x = useMotionValue(-(defaultValue - min) * GAP);
-  const [value, setValue] = React.useState(defaultValue);
+  const [value, setValue] = useState(defaultValue);
 
   useMotionValueEvent(x, "change", (latest) => {
     const next = Math.min(max, Math.max(min, min + Math.round(-latest / GAP)));
