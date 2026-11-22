@@ -1,7 +1,11 @@
 // Generates registry.json from registry/meta.json (components) and registry/blocks/meta.json (blocks).
 import { readFileSync, writeFileSync } from "node:fs";
 
-const base = process.env.NEXT_PUBLIC_REGISTRY_URL ?? "http://localhost:3001";
+const base =
+  process.env.NEXT_PUBLIC_REGISTRY_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3001");
 const components = JSON.parse(readFileSync("registry/meta.json", "utf8"));
 const blocks = JSON.parse(readFileSync("registry/blocks/meta.json", "utf8"));
 
