@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-transition",
+  "title": "Page Transition",
+  "description": "Fade and slide between pages. Drop into app/template.tsx.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "registry/flick/page-transition.tsx",
+      "content": "\"use client\";\n\nimport { motion, useReducedMotion } from \"motion/react\";\nimport * as React from \"react\";\n\nexport interface PageTransitionProps {\n  children: React.ReactNode;\n  className?: string;\n  /** Vertical offset in pixels the page slides up from. */\n  offset?: number;\n}\n\n/**\n * Fades and slides each page in on navigation.\n *\n * Use it in `app/template.tsx` (templates re-mount on every navigation,\n * layouts do not):\n *\n *   import { PageTransition } from \"@/components/ui/page-transition\";\n *   export default function Template({ children }: { children: React.ReactNode }) {\n *     return <PageTransition>{children}</PageTransition>;\n *   }\n */\nexport const PageTransition = ({\n  children,\n  className,\n  offset = 12,\n}: PageTransitionProps) => {\n  const reduceMotion = useReducedMotion();\n\n  return (\n    <motion.div\n      animate={{ opacity: 1, y: 0 }}\n      className={className}\n      initial={reduceMotion ? false : { opacity: 0, y: offset }}\n      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}\n    >\n      {children}\n    </motion.div>\n  );\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "Next.js kit"
+  ],
+  "type": "registry:ui"
+}

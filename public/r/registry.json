@@ -253,6 +253,61 @@
       "categories": [
         "Feedback & loaders"
       ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Call toast() from anywhere. Stacks, swipes away, and pauses on hover.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/flick/toast.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Next.js kit"
+      ]
+    },
+    {
+      "name": "page-transition",
+      "type": "registry:ui",
+      "title": "Page Transition",
+      "description": "Fade and slide between pages. Drop into app/template.tsx.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/flick/page-transition.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Next.js kit"
+      ]
+    },
+    {
+      "name": "scroll-progress",
+      "type": "registry:ui",
+      "title": "Scroll Progress",
+      "description": "A spring-smoothed reading progress bar.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/flick/scroll-progress.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "categories": [
+        "Next.js kit"
+      ]
     }
   ]
 }

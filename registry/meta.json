@@ -82,5 +82,23 @@
     "title": "Stateful Button",
     "description": "Button that morphs idle, loading, success and error.",
     "category": "Feedback & loaders"
+  },
+  {
+    "slug": "toast",
+    "title": "Toast",
+    "description": "Call toast() from anywhere. Stacks, swipes away, and pauses on hover.",
+    "category": "Next.js kit"
+  },
+  {
+    "slug": "page-transition",
+    "title": "Page Transition",
+    "description": "Fade and slide between pages. Drop into app/template.tsx.",
+    "category": "Next.js kit"
+  },
+  {
+    "slug": "scroll-progress",
+    "title": "Scroll Progress",
+    "description": "A spring-smoothed reading progress bar.",
+    "category": "Next.js kit"
   }
 ]

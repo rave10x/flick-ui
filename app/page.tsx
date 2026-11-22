@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { DemoCard } from "@/components/site/demo-card";
 import { ThemeToggle } from "@/components/site/theme-toggle";
 import { AnimatedCheckbox } from "@/registry/flick/animated-checkbox";
@@ -38,7 +40,12 @@ const Home = () => (
     <header className="bg-background/80 sticky top-0 z-20 border-b backdrop-blur">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
         <span className="font-semibold tracking-tight">Flick UI</span>
-        <ThemeToggle />
+        <div className="flex items-center gap-4">
+          <Link className="text-muted-foreground hover:text-foreground text-sm transition-colors" href="/next">
+            Next.js kit
+          </Link>
+          <ThemeToggle />
+        </div>
       </div>
     </header>
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-16 px-6 py-16">
