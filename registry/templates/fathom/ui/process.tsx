@@ -53,7 +53,7 @@ function DesignMock() {
 function LaptopMock() {
   return (
     <div className="grid h-full place-items-center">
-      <div className="w-[300px]">
+      <div className="w-full max-w-[300px]">
         <div className="rounded-t-xl border border-border bg-card p-2 shadow-[var(--shadow-soft)]">
           <div className="space-y-2 rounded-md bg-surface p-3">
             <div className="flex items-center justify-between">
@@ -195,7 +195,7 @@ function ChatMock() {
 }
 
 function Cell({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <div className={`checker flex min-h-[340px] items-center justify-center p-6 md:p-9 ${className}`}>{children}</div>;
+  return <div className={`checker flex min-h-[340px] min-w-0 items-center justify-center overflow-hidden p-4 sm:p-6 md:p-9 ${className}`}>{children}</div>;
 }
 
 function Label({ n, bold, rest, tone }: { n: number; bold: string; rest: string; tone: "brand" | "ink" }) {

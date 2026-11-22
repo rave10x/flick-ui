@@ -1,0 +1,84 @@
+{
+  "cssVars": {
+    "theme": {
+      "color-surface": "var(--surface)",
+      "color-pop": "var(--pop)",
+      "color-pop-ink": "var(--pop-ink)"
+    }
+  },
+  "css": {
+    ":root": {
+      "--background": "#f3f3f1",
+      "--foreground": "#131415",
+      "--muted-foreground": "#5a5c60",
+      "--border": "#dcdcd7",
+      "--card": "#fbfbfa",
+      "--surface": "#eaeae6",
+      "--pop": "#ffc21a",
+      "--pop-ink": "#1a1400",
+      "--shadow-soft": "0 1px 2px rgb(19 20 21 / 0.05), 0 22px 44px -22px rgb(19 20 21 / 0.28)"
+    },
+    ".dark": {
+      "--background": "#101112",
+      "--foreground": "#f2f2ef",
+      "--muted-foreground": "#a3a5a9",
+      "--border": "#27292c",
+      "--card": "#17181a",
+      "--surface": "#141517",
+      "--shadow-soft": "0 1px 2px rgb(0 0 0 / 0.5), 0 24px 48px -22px rgb(0 0 0 / 0.85)"
+    },
+    "[data-accent=\"sky\"]": {
+      "--pop": "#6fb7ff",
+      "--pop-ink": "#04162b"
+    },
+    "[data-accent=\"mint\"]": {
+      "--pop": "#4ade9a",
+      "--pop-ink": "#03190f"
+    },
+    "[data-accent=\"blush\"]": {
+      "--pop": "#ff9ec4",
+      "--pop-ink": "#2a0a17"
+    },
+    "html": {
+      "scroll-behavior": "smooth"
+    },
+    "body": {
+      "background": "var(--background)",
+      "color": "var(--foreground)",
+      "font-family": "var(--font-figtree), ui-sans-serif, system-ui, sans-serif"
+    },
+    ".cw-display": {
+      "font-family": "var(--font-bricolage), ui-sans-serif, system-ui, sans-serif",
+      "font-weight": "700",
+      "letter-spacing": "-0.035em"
+    },
+    ".cw-mark": {
+      "background": "var(--pop)",
+      "color": "var(--pop-ink)",
+      "padding": "0 0.14em",
+      "border-radius": "0.16em",
+      "box-decoration-break": "clone",
+      "-webkit-box-decoration-break": "clone"
+    },
+    ".cw-stripes": {
+      "background-image": "repeating-linear-gradient(135deg, color-mix(in oklab, var(--foreground) 14%, transparent) 0 1px, transparent 1px 6px)"
+    },
+    "@media (prefers-reduced-motion: reduce)": {
+      "*": {
+        "animation-duration": "0.001ms !important",
+        "animation-iteration-count": "1 !important",
+        "transition-duration": "0.001ms !important"
+      }
+    },
+    "::view-transition-old(root), ::view-transition-new(root)": {
+      "animation": "none",
+      "mix-blend-mode": "normal"
+    },
+    "::view-transition-old(root)": {
+      "z-index": "0"
+    },
+    "::view-transition-new(root)": {
+      "z-index": "1"
+    }
+  }
+}

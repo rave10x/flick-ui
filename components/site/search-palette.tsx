@@ -19,7 +19,7 @@ const ITEMS: Item[] = [
   ...templateMeta.map((item) => ({
     group: "Template",
     href: `/templates/${item.slug.replace("-template", "")}`,
-    label: item.title.split(" — ")[0],
+    label: item.title.split(/\s[—-]\s/)[0],
   })),
   ...meta.map((item) => ({ group: item.category, href: `/components/${item.slug}`, label: item.title })),
   ...blockMeta.map((item) => ({ group: "Block", href: `/blocks/${item.slug}`, label: item.title })),

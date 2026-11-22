@@ -28,6 +28,12 @@ const EXTRAS: Record<string, Pick<TemplateInfo, "kind" | "mode" | "preview" | "t
     preview: "/templates/folio.jpg",
     tags: ["Command palette", "Cursor preview", "Bento about"],
   },
+  "joist-template": {
+    kind: "Coworking space",
+    mode: "Light + dark, 4 accents",
+    preview: "/templates/joist-1.jpg",
+    tags: ["Desk booking panel", "Interactive floor plan", "Room availability grid"],
+  },
   "tidemark-template": {
     kind: "Marketing agency",
     mode: "Light + dark, 4 accents",
@@ -36,7 +42,7 @@ const EXTRAS: Record<string, Pick<TemplateInfo, "kind" | "mode" | "preview" | "t
   },
 };
 
-const ORDER = ["fathom-template", "tidemark-template", "folio-template"];
+const ORDER = ["fathom-template", "tidemark-template", "folio-template", "joist-template"];
 
 export const templates: TemplateInfo[] = ORDER.flatMap((slug) => {
   const base = templateMeta.find((item) => item.slug === slug);
@@ -44,7 +50,7 @@ export const templates: TemplateInfo[] = ORDER.flatMap((slug) => {
   if (!(base && extra)) {
     return [];
   }
-  const [name, rest = ""] = base.title.split(" — ");
+  const [name, rest = ""] = base.title.split(/\s[—-]\s/);
   const subtitle = rest.charAt(0).toUpperCase() + rest.slice(1);
   const id = slug.replace("-template", "");
   return [

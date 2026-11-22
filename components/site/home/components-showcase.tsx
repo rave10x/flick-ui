@@ -34,9 +34,9 @@ export const ComponentsShowcase = () => {
         <div className="grid gap-5 px-6 pb-8 sm:grid-cols-2 md:px-10 lg:grid-cols-3">
           {items.map(({ demo, meta }, index) => (
             <Reveal delay={(index % 3) * 0.07} key={meta.slug}>
-              <article className="bg-card group hover:border-blue-500/50 flex h-full flex-col overflow-hidden rounded-3xl border p-2 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-30px_color-mix(in_oklab,var(--primary)_60%,transparent)]">
+              <article className="bg-card group hover:border-blue-500/50 flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border p-2 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-30px_color-mix(in_oklab,var(--primary)_60%,transparent)]">
                 <div className={`bg-muted/50 relative grid h-72 place-items-center overflow-hidden rounded-2xl border ${DOTS}`}>
-                  <div className="flex size-full items-center justify-center p-4">{demo.node}</div>
+                  <div className="flex size-full min-w-0 items-center justify-center overflow-hidden p-4">{demo.node}</div>
                 </div>
                 <div className="flex flex-1 flex-col gap-1.5 p-5">
                   <div className="flex items-center justify-between gap-3">

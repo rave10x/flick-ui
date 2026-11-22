@@ -49,7 +49,7 @@ const TemplatesPage = () => (
             key={template.slug}
           >
             <Reveal>
-              <div className="bg-muted rounded-2xl border p-3 pb-0 shadow-[0_30px_80px_-40px_color-mix(in_oklab,var(--primary)_50%,transparent)]">
+              <div className="bg-muted min-w-0 rounded-2xl border p-3 pb-0 shadow-[0_30px_80px_-40px_color-mix(in_oklab,var(--primary)_50%,transparent)]">
                 <div className="mb-2 flex items-center gap-1.5 px-1">
                   {[0, 1, 2].map((dot) => (
                     <span className="bg-foreground/15 size-2 rounded-full" key={dot} />
@@ -69,7 +69,7 @@ const TemplatesPage = () => (
               </div>
             </Reveal>
             <Reveal delay={0.08}>
-              <div className="flex flex-col gap-5">
+              <div className="flex min-w-0 flex-col gap-5">
                 <span className="w-fit rounded-full bg-blue-600/10 px-2.5 py-0.5 text-xs font-semibold text-blue-600 dark:text-blue-400">
                   {template.kind}
                 </span>

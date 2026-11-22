@@ -13,7 +13,7 @@ export const Reveal = ({
   delay?: number;
 }) => (
   <motion.div
-    className={className}
+    className={`min-w-0 ${className ?? ""}`}
     initial={{ opacity: 0, y: 22 }}
     transition={{ delay, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
     viewport={{ margin: "-60px", once: true }}

@@ -41,6 +41,12 @@
       "@/lib/folio-theme": [
         "./registry/templates/folio/lib/folio-theme.ts"
       ],
+      "@/components/joist/*": [
+        "./registry/templates/joist/ui/*"
+      ],
+      "@/lib/joist-theme": [
+        "./registry/templates/joist/lib/joist-theme.ts"
+      ],
       "@/lib/fathom-theme": [
         "./registry/templates/fathom/lib/fathom-theme.ts"
       ],

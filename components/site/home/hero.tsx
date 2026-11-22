@@ -50,6 +50,8 @@ const buildWall = (): WallItem[] => {
     pane("folio", 3, "Bento about", "Template"),
     pane("fathom", 2, "Interactive process", "Template"),
     pane("tidemark", 2, "Services list", "Template"),
+    pane("joist", 1, "Coworking landing page", "Template"),
+    pane("joist", 2, "Interactive floor plan", "Template"),
   ];
 };
 
@@ -70,8 +72,8 @@ export const Hero = () => (
               <SparklesIcon className="size-3" />
               New
             </span>
-            <span className="font-medium">Full-page templates</span>
-            <span className="text-muted-foreground">with live preview</span>
+            <span className="font-medium whitespace-nowrap">Full-page templates</span>
+            <span className="text-muted-foreground hidden sm:inline">with live preview</span>
             <ArrowRightIcon className="text-muted-foreground size-3.5 transition-transform group-hover:translate-x-0.5" />
           </Link>
         </Reveal>

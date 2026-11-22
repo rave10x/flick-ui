@@ -17,7 +17,7 @@ export const InstallCommand = ({ url }: { url: string }) => {
   const command = `${current.prefix} ${url}`;
 
   return (
-    <div className="bg-card w-full max-w-xl overflow-hidden rounded-xl border shadow-sm">
+    <div className="bg-card w-full max-w-xl min-w-0 overflow-hidden rounded-xl border shadow-sm">
       <div className="flex items-center justify-between border-b px-3 py-2">
         <div className="bg-muted relative flex rounded-lg p-0.5 text-xs" role="tablist">
           {MANAGERS.map((item) => (

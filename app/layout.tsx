@@ -19,7 +19,7 @@ const geistMono = Geist_Mono({
 });
 
 const THEME_SCRIPT =
-  "try{var t=localStorage.getItem('flick-theme');if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')}catch(e){}";
+  "try{if(localStorage.getItem('flick-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}";
 
 export const metadata: Metadata = {
   description:

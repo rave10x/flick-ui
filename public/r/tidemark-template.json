@@ -27,7 +27,7 @@
     },
     {
       "path": "registry/templates/tidemark/ui/fx.tsx",
-      "content": "\"use client\";\n\nimport { animate, motion, useInView, useMotionValue, useMotionValueEvent, useSpring } from \"motion/react\";\nimport { useEffect, useRef, useState } from \"react\";\nimport type { MouseEvent, ReactNode } from \"react\";\n\n/** Fade and rise into view once. */\nexport function Reveal({ children, delay = 0, className = \"\", y = 22 }: { children: ReactNode; delay?: number; className?: string; y?: number }) {\n  return (\n    <motion.div\n      className={className}\n      initial={{ opacity: 0, y }}\n      whileInView={{ opacity: 1, y: 0 }}\n      viewport={{ once: true, margin: \"-70px\" }}\n      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}\n    >\n      {children}\n    </motion.div>\n  );\n}\n\n/** Number that counts up when it scrolls into view. */\nexport function CountUp({ to, prefix = \"\", suffix = \"\", decimals = 0, duration = 1.6 }: { to: number; prefix?: string; suffix?: string; decimals?: number; duration?: number }) {\n  const ref = useRef<HTMLSpanElement>(null);\n  const inView = useInView(ref, { once: true, margin: \"-40px\" });\n  const [v, setV] = useState(0);\n  useEffect(() => {\n    if (!inView) return;\n    const c = animate(0, to, { duration, ease: [0.22, 1, 0.36, 1], onUpdate: setV });\n    return () => c.stop();\n  }, [inView, to, duration]);\n  return (\n    <span ref={ref} className=\"tabular-nums\">\n      {prefix}\n      {v.toLocaleString(\"en-US\", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}\n      {suffix}\n    </span>\n  );\n}\n\n/** Pulls its child toward the cursor a few pixels. */\nexport function Magnetic({ children, strength = 0.28, className = \"\" }: { children: ReactNode; strength?: number; className?: string }) {\n  const ref = useRef<HTMLDivElement>(null);\n  const x = useSpring(useMotionValue(0), { stiffness: 220, damping: 16, mass: 0.4 });\n  const y = useSpring(useMotionValue(0), { stiffness: 220, damping: 16, mass: 0.4 });\n  const move = (e: MouseEvent) => {\n    const r = ref.current?.getBoundingClientRect();\n    if (!r) return;\n    x.set((e.clientX - (r.left + r.width / 2)) * strength);\n    y.set((e.clientY - (r.top + r.height / 2)) * strength);\n  };\n  const leave = () => { x.set(0); y.set(0); };\n  return (\n    <motion.div ref={ref} style={{ x, y }} onMouseMove={move} onMouseLeave={leave} className={`inline-block ${className}`}>\n      {children}\n    </motion.div>\n  );\n}\n\n/** Card with a soft light that follows the pointer. */\nexport function Spotlight({ children, className = \"\" }: { children: ReactNode; className?: string }) {\n  const ref = useRef<HTMLDivElement>(null);\n  const move = (e: MouseEvent) => {\n    const el = ref.current;\n    if (!el) return;\n    const r = el.getBoundingClientRect();\n    el.style.setProperty(\"--mx\", `${e.clientX - r.left}px`);\n    el.style.setProperty(\"--my\", `${e.clientY - r.top}px`);\n  };\n  return (\n    <div ref={ref} onMouseMove={move} className={`group/spot relative overflow-hidden ${className}`}>\n      <div\n        aria-hidden\n        className=\"pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-300 group-hover/spot:opacity-100\"\n        style={{ background: \"radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--signal) 22%, transparent), transparent 70%)\" }}\n      />\n      {children}\n    </div>\n  );\n}\n\n/** Pill button with a press squish and a sliding arrow. */\nexport function PillLink({ href, children, variant = \"solid\" }: { href: string; children: ReactNode; variant?: \"solid\" | \"ghost\" | \"accent\" }) {\n  const styles = {\n    solid: \"bg-foreground text-background\",\n    ghost: \"border border-foreground/20 bg-transparent text-foreground hover:bg-foreground/5\",\n    accent: \"bg-signal text-signal-ink\",\n  }[variant];\n  return (\n    <motion.a\n      href={href}\n      whileTap={{ scale: 0.96 }}\n      className={`group inline-flex items-center gap-2.5 rounded-full px-6 py-3.5 text-[15px] font-medium ${styles}`}\n    >\n      {children}\n      <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" className=\"transition-transform duration-300 group-hover:translate-x-1\" aria-hidden>\n        <path d=\"M5 12h14M13 6l6 6-6 6\" />\n      </svg>\n    </motion.a>\n  );\n}\n\n/** Number that glides to its new value whenever it changes. */\nexport function LiveNumber({ value, prefix = \"\" }: { value: number; prefix?: string }) {\n  const mv = useSpring(value, { stiffness: 110, damping: 22 });\n  const [v, setV] = useState(value);\n  useEffect(() => { mv.set(value); }, [value, mv]);\n  useMotionValueEvent(mv, \"change\", (l) => setV(Math.round(l)));\n  return <span className=\"tabular-nums\">{prefix}{v.toLocaleString(\"en-US\")}</span>;\n}\n",
+      "content": "\"use client\";\n\nimport { animate, motion, useInView, useMotionValue, useMotionValueEvent, useSpring } from \"motion/react\";\nimport { useEffect, useRef, useState } from \"react\";\nimport type { MouseEvent, ReactNode } from \"react\";\n\n/** Fade and rise into view once. */\nexport function Reveal({ children, delay = 0, className = \"\", y = 22 }: { children: ReactNode; delay?: number; className?: string; y?: number }) {\n  return (\n    <motion.div\n      className={`min-w-0 ${className}`}\n      initial={{ opacity: 0, y }}\n      whileInView={{ opacity: 1, y: 0 }}\n      viewport={{ once: true, margin: \"-70px\" }}\n      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}\n    >\n      {children}\n    </motion.div>\n  );\n}\n\n/** Number that counts up when it scrolls into view. */\nexport function CountUp({ to, prefix = \"\", suffix = \"\", decimals = 0, duration = 1.6 }: { to: number; prefix?: string; suffix?: string; decimals?: number; duration?: number }) {\n  const ref = useRef<HTMLSpanElement>(null);\n  const inView = useInView(ref, { once: true, margin: \"-40px\" });\n  const [v, setV] = useState(0);\n  useEffect(() => {\n    if (!inView) return;\n    const c = animate(0, to, { duration, ease: [0.22, 1, 0.36, 1], onUpdate: setV });\n    return () => c.stop();\n  }, [inView, to, duration]);\n  return (\n    <span ref={ref} className=\"tabular-nums\">\n      {prefix}\n      {v.toLocaleString(\"en-US\", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}\n      {suffix}\n    </span>\n  );\n}\n\n/** Pulls its child toward the cursor a few pixels. */\nexport function Magnetic({ children, strength = 0.28, className = \"\" }: { children: ReactNode; strength?: number; className?: string }) {\n  const ref = useRef<HTMLDivElement>(null);\n  const x = useSpring(useMotionValue(0), { stiffness: 220, damping: 16, mass: 0.4 });\n  const y = useSpring(useMotionValue(0), { stiffness: 220, damping: 16, mass: 0.4 });\n  const move = (e: MouseEvent) => {\n    const r = ref.current?.getBoundingClientRect();\n    if (!r) return;\n    x.set((e.clientX - (r.left + r.width / 2)) * strength);\n    y.set((e.clientY - (r.top + r.height / 2)) * strength);\n  };\n  const leave = () => { x.set(0); y.set(0); };\n  return (\n    <motion.div ref={ref} style={{ x, y }} onMouseMove={move} onMouseLeave={leave} className={`inline-block ${className}`}>\n      {children}\n    </motion.div>\n  );\n}\n\n/** Card with a soft light that follows the pointer. */\nexport function Spotlight({ children, className = \"\" }: { children: ReactNode; className?: string }) {\n  const ref = useRef<HTMLDivElement>(null);\n  const move = (e: MouseEvent) => {\n    const el = ref.current;\n    if (!el) return;\n    const r = el.getBoundingClientRect();\n    el.style.setProperty(\"--mx\", `${e.clientX - r.left}px`);\n    el.style.setProperty(\"--my\", `${e.clientY - r.top}px`);\n  };\n  return (\n    <div ref={ref} onMouseMove={move} className={`group/spot relative overflow-hidden ${className}`}>\n      <div\n        aria-hidden\n        className=\"pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-300 group-hover/spot:opacity-100\"\n        style={{ background: \"radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--signal) 22%, transparent), transparent 70%)\" }}\n      />\n      {children}\n    </div>\n  );\n}\n\n/** Pill button with a press squish and a sliding arrow. */\nexport function PillLink({ href, children, variant = \"solid\" }: { href: string; children: ReactNode; variant?: \"solid\" | \"ghost\" | \"accent\" }) {\n  const styles = {\n    solid: \"bg-foreground text-background\",\n    ghost: \"border border-foreground/20 bg-transparent text-foreground hover:bg-foreground/5\",\n    accent: \"bg-signal text-signal-ink\",\n  }[variant];\n  return (\n    <motion.a\n      href={href}\n      whileTap={{ scale: 0.96 }}\n      className={`group inline-flex items-center gap-2.5 rounded-full px-6 py-3.5 text-[15px] font-medium ${styles}`}\n    >\n      {children}\n      <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" className=\"transition-transform duration-300 group-hover:translate-x-1\" aria-hidden>\n        <path d=\"M5 12h14M13 6l6 6-6 6\" />\n      </svg>\n    </motion.a>\n  );\n}\n\n/** Number that glides to its new value whenever it changes. */\nexport function LiveNumber({ value, prefix = \"\" }: { value: number; prefix?: string }) {\n  const mv = useSpring(value, { stiffness: 110, damping: 22 });\n  const [v, setV] = useState(value);\n  useEffect(() => { mv.set(value); }, [value, mv]);\n  useMotionValueEvent(mv, \"change\", (l) => setV(Math.round(l)));\n  return <span className=\"tabular-nums\">{prefix}{v.toLocaleString(\"en-US\")}</span>;\n}\n",
       "type": "registry:component",
       "target": "components/tidemark/fx.tsx"
     },
@@ -117,35 +117,35 @@
       "color-signal-ink": "var(--signal-ink)",
       "color-deep": "var(--deep)",
       "color-deep-ink": "var(--deep-ink)"
-    },
-    "light": {
-      "background": "#f6f3ec",
-      "foreground": "#111815",
-      "muted-foreground": "#5e665f",
-      "border": "#ddd8cb",
-      "card": "#ffffff",
-      "surface": "#efebe0",
-      "signal": "#c6f135",
-      "signal-ink": "#111815",
-      "deep": "#0f3d2e",
-      "deep-ink": "#f4f1e8",
-      "shadow-soft": "0 1px 2px rgb(17 24 21 / 0.06), 0 18px 40px -18px rgb(17 24 21 / 0.25)"
-    },
-    "dark": {
-      "background": "#0b100e",
-      "foreground": "#f2efe6",
-      "muted-foreground": "#98a39b",
-      "border": "#1f2a25",
-      "card": "#121a16",
-      "surface": "#0f1613",
-      "signal": "#c6f135",
-      "signal-ink": "#0b100e",
-      "deep": "#0f2a20",
-      "deep-ink": "#f2efe6",
-      "shadow-soft": "0 1px 2px rgb(0 0 0 / 0.5), 0 20px 44px -18px rgb(0 0 0 / 0.8)"
     }
   },
   "css": {
+    ":root": {
+      "--background": "#f6f3ec",
+      "--foreground": "#111815",
+      "--muted-foreground": "#5e665f",
+      "--border": "#ddd8cb",
+      "--card": "#ffffff",
+      "--surface": "#efebe0",
+      "--signal": "#c6f135",
+      "--signal-ink": "#111815",
+      "--deep": "#0f3d2e",
+      "--deep-ink": "#f4f1e8",
+      "--shadow-soft": "0 1px 2px rgb(17 24 21 / 0.06), 0 18px 40px -18px rgb(17 24 21 / 0.25)"
+    },
+    ".dark": {
+      "--background": "#0b100e",
+      "--foreground": "#f2efe6",
+      "--muted-foreground": "#98a39b",
+      "--border": "#1f2a25",
+      "--card": "#121a16",
+      "--surface": "#0f1613",
+      "--signal": "#c6f135",
+      "--signal-ink": "#0b100e",
+      "--deep": "#0f2a20",
+      "--deep-ink": "#f2efe6",
+      "--shadow-soft": "0 1px 2px rgb(0 0 0 / 0.5), 0 20px 44px -18px rgb(0 0 0 / 0.8)"
+    },
     "[data-accent=\"sky\"]": {
       "--signal": "#8fd0ff"
     },

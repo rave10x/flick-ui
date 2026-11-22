@@ -1653,33 +1653,33 @@
           "color-rail": "var(--rail)",
           "color-brand": "var(--brand)",
           "color-brand-ink": "var(--brand-ink)"
-        },
-        "light": {
-          "background": "#ffffff",
-          "foreground": "#0b1b3a",
-          "muted-foreground": "#5b6b85",
-          "border": "#dde4ef",
-          "surface": "#f3f6fb",
-          "rail": "#b9c4d6",
-          "brand": "#1f5fff",
-          "brand-ink": "#ffffff",
-          "card": "#ffffff",
-          "shadow-soft": "0 1px 2px rgb(11 27 58 / 0.06), 0 12px 32px -12px rgb(11 27 58 / 0.18)"
-        },
-        "dark": {
-          "background": "#060d1c",
-          "foreground": "#eaf0fb",
-          "muted-foreground": "#93a3bf",
-          "border": "#1c2a47",
-          "surface": "#0b1630",
-          "rail": "#2b3a5c",
-          "brand": "#4c86ff",
-          "brand-ink": "#04102a",
-          "card": "#0d1933",
-          "shadow-soft": "0 1px 2px rgb(0 0 0 / 0.4), 0 16px 36px -14px rgb(0 0 0 / 0.7)"
         }
       },
       "css": {
+        ":root": {
+          "--background": "#ffffff",
+          "--foreground": "#0b1b3a",
+          "--muted-foreground": "#5b6b85",
+          "--border": "#dde4ef",
+          "--surface": "#f3f6fb",
+          "--rail": "#b9c4d6",
+          "--brand": "#1f5fff",
+          "--brand-ink": "#ffffff",
+          "--card": "#ffffff",
+          "--shadow-soft": "0 1px 2px rgb(11 27 58 / 0.06), 0 12px 32px -12px rgb(11 27 58 / 0.18)"
+        },
+        ".dark": {
+          "--background": "#060d1c",
+          "--foreground": "#eaf0fb",
+          "--muted-foreground": "#93a3bf",
+          "--border": "#1c2a47",
+          "--surface": "#0b1630",
+          "--rail": "#2b3a5c",
+          "--brand": "#4c86ff",
+          "--brand-ink": "#04102a",
+          "--card": "#0d1933",
+          "--shadow-soft": "0 1px 2px rgb(0 0 0 / 0.4), 0 16px 36px -14px rgb(0 0 0 / 0.7)"
+        },
         "[data-theme=\"emerald\"]": {
           "--brand": "#0f9d6b",
           "--brand-ink": "#ffffff"
@@ -1834,35 +1834,35 @@
           "color-signal-ink": "var(--signal-ink)",
           "color-deep": "var(--deep)",
           "color-deep-ink": "var(--deep-ink)"
-        },
-        "light": {
-          "background": "#f6f3ec",
-          "foreground": "#111815",
-          "muted-foreground": "#5e665f",
-          "border": "#ddd8cb",
-          "card": "#ffffff",
-          "surface": "#efebe0",
-          "signal": "#c6f135",
-          "signal-ink": "#111815",
-          "deep": "#0f3d2e",
-          "deep-ink": "#f4f1e8",
-          "shadow-soft": "0 1px 2px rgb(17 24 21 / 0.06), 0 18px 40px -18px rgb(17 24 21 / 0.25)"
-        },
-        "dark": {
-          "background": "#0b100e",
-          "foreground": "#f2efe6",
-          "muted-foreground": "#98a39b",
-          "border": "#1f2a25",
-          "card": "#121a16",
-          "surface": "#0f1613",
-          "signal": "#c6f135",
-          "signal-ink": "#0b100e",
-          "deep": "#0f2a20",
-          "deep-ink": "#f2efe6",
-          "shadow-soft": "0 1px 2px rgb(0 0 0 / 0.5), 0 20px 44px -18px rgb(0 0 0 / 0.8)"
         }
       },
       "css": {
+        ":root": {
+          "--background": "#f6f3ec",
+          "--foreground": "#111815",
+          "--muted-foreground": "#5e665f",
+          "--border": "#ddd8cb",
+          "--card": "#ffffff",
+          "--surface": "#efebe0",
+          "--signal": "#c6f135",
+          "--signal-ink": "#111815",
+          "--deep": "#0f3d2e",
+          "--deep-ink": "#f4f1e8",
+          "--shadow-soft": "0 1px 2px rgb(17 24 21 / 0.06), 0 18px 40px -18px rgb(17 24 21 / 0.25)"
+        },
+        ".dark": {
+          "--background": "#0b100e",
+          "--foreground": "#f2efe6",
+          "--muted-foreground": "#98a39b",
+          "--border": "#1f2a25",
+          "--card": "#121a16",
+          "--surface": "#0f1613",
+          "--signal": "#c6f135",
+          "--signal-ink": "#0b100e",
+          "--deep": "#0f2a20",
+          "--deep-ink": "#f2efe6",
+          "--shadow-soft": "0 1px 2px rgb(0 0 0 / 0.5), 0 20px 44px -18px rgb(0 0 0 / 0.8)"
+        },
         "[data-accent=\"sky\"]": {
           "--signal": "#8fd0ff"
         },
@@ -2039,31 +2039,31 @@
           "color-surface": "var(--surface)",
           "color-pulse": "var(--pulse)",
           "color-pulse-ink": "var(--pulse-ink)"
-        },
-        "light": {
-          "background": "#f7f7f8",
-          "foreground": "#0c0c0e",
-          "muted-foreground": "#62626d",
-          "border": "#e3e3e8",
-          "card": "#ffffff",
-          "surface": "#eeeef2",
-          "pulse": "#22d3ee",
-          "pulse-ink": "#04141a",
-          "shadow-soft": "0 1px 2px rgb(12 12 14 / 0.05), 0 18px 40px -20px rgb(12 12 14 / 0.25)"
-        },
-        "dark": {
-          "background": "#09090b",
-          "foreground": "#f4f4f5",
-          "muted-foreground": "#8f8f9a",
-          "border": "#212126",
-          "card": "#101013",
-          "surface": "#0d0d10",
-          "pulse": "#22d3ee",
-          "pulse-ink": "#04141a",
-          "shadow-soft": "0 1px 2px rgb(0 0 0 / 0.5), 0 20px 44px -20px rgb(0 0 0 / 0.85)"
         }
       },
       "css": {
+        ":root": {
+          "--background": "#f7f7f8",
+          "--foreground": "#0c0c0e",
+          "--muted-foreground": "#62626d",
+          "--border": "#e3e3e8",
+          "--card": "#ffffff",
+          "--surface": "#eeeef2",
+          "--pulse": "#22d3ee",
+          "--pulse-ink": "#04141a",
+          "--shadow-soft": "0 1px 2px rgb(12 12 14 / 0.05), 0 18px 40px -20px rgb(12 12 14 / 0.25)"
+        },
+        ".dark": {
+          "--background": "#09090b",
+          "--foreground": "#f4f4f5",
+          "--muted-foreground": "#8f8f9a",
+          "--border": "#212126",
+          "--card": "#101013",
+          "--surface": "#0d0d10",
+          "--pulse": "#22d3ee",
+          "--pulse-ink": "#04141a",
+          "--shadow-soft": "0 1px 2px rgb(0 0 0 / 0.5), 0 20px 44px -20px rgb(0 0 0 / 0.85)"
+        },
         "[data-accent=\"lime\"]": {
           "--pulse": "#b5f23d",
           "--pulse-ink": "#121a02"
@@ -2235,6 +2235,183 @@
       ],
       "name": "folio-template",
       "title": "Folio — developer & designer portfolio",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Templates"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-surface": "var(--surface)",
+          "color-pop": "var(--pop)",
+          "color-pop-ink": "var(--pop-ink)"
+        }
+      },
+      "css": {
+        ":root": {
+          "--background": "#f3f3f1",
+          "--foreground": "#131415",
+          "--muted-foreground": "#5a5c60",
+          "--border": "#dcdcd7",
+          "--card": "#fbfbfa",
+          "--surface": "#eaeae6",
+          "--pop": "#ffc21a",
+          "--pop-ink": "#1a1400",
+          "--shadow-soft": "0 1px 2px rgb(19 20 21 / 0.05), 0 22px 44px -22px rgb(19 20 21 / 0.28)"
+        },
+        ".dark": {
+          "--background": "#101112",
+          "--foreground": "#f2f2ef",
+          "--muted-foreground": "#a3a5a9",
+          "--border": "#27292c",
+          "--card": "#17181a",
+          "--surface": "#141517",
+          "--shadow-soft": "0 1px 2px rgb(0 0 0 / 0.5), 0 24px 48px -22px rgb(0 0 0 / 0.85)"
+        },
+        "[data-accent=\"sky\"]": {
+          "--pop": "#6fb7ff",
+          "--pop-ink": "#04162b"
+        },
+        "[data-accent=\"mint\"]": {
+          "--pop": "#4ade9a",
+          "--pop-ink": "#03190f"
+        },
+        "[data-accent=\"blush\"]": {
+          "--pop": "#ff9ec4",
+          "--pop-ink": "#2a0a17"
+        },
+        "html": {
+          "scroll-behavior": "smooth"
+        },
+        "body": {
+          "background": "var(--background)",
+          "color": "var(--foreground)",
+          "font-family": "var(--font-figtree), ui-sans-serif, system-ui, sans-serif"
+        },
+        ".cw-display": {
+          "font-family": "var(--font-bricolage), ui-sans-serif, system-ui, sans-serif",
+          "font-weight": "700",
+          "letter-spacing": "-0.035em"
+        },
+        ".cw-mark": {
+          "background": "var(--pop)",
+          "color": "var(--pop-ink)",
+          "padding": "0 0.14em",
+          "border-radius": "0.16em",
+          "box-decoration-break": "clone",
+          "-webkit-box-decoration-break": "clone"
+        },
+        ".cw-stripes": {
+          "background-image": "repeating-linear-gradient(135deg, color-mix(in oklab, var(--foreground) 14%, transparent) 0 1px, transparent 1px 6px)"
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          "*": {
+            "animation-duration": "0.001ms !important",
+            "animation-iteration-count": "1 !important",
+            "transition-duration": "0.001ms !important"
+          }
+        },
+        "::view-transition-old(root), ::view-transition-new(root)": {
+          "animation": "none",
+          "mix-blend-mode": "normal"
+        },
+        "::view-transition-old(root)": {
+          "z-index": "0"
+        },
+        "::view-transition-new(root)": {
+          "z-index": "1"
+        }
+      },
+      "dependencies": [
+        "motion",
+        "@phosphor-icons/react"
+      ],
+      "description": "A coworking space landing page with a working desk-booking panel, an interactive floor plan, a meeting-room availability grid, event RSVPs and a tour request form. Light and dark mode plus four accent colours that spread from the corner. All content lives in one site.ts file.",
+      "files": [
+        {
+          "path": "registry/templates/joist/page.tsx",
+          "target": "app/page.tsx",
+          "type": "registry:page"
+        },
+        {
+          "path": "registry/templates/joist/layout.tsx",
+          "target": "app/layout.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "registry/templates/joist/lib/joist-theme.ts",
+          "target": "lib/joist-theme.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/templates/joist/ui/fx.tsx",
+          "target": "components/joist/fx.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/joist/ui/nav.tsx",
+          "target": "components/joist/nav.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/joist/ui/hero.tsx",
+          "target": "components/joist/hero.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/joist/ui/stats.tsx",
+          "target": "components/joist/stats.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/joist/ui/spaces.tsx",
+          "target": "components/joist/spaces.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/joist/ui/rooms.tsx",
+          "target": "components/joist/rooms.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/joist/ui/amenities.tsx",
+          "target": "components/joist/amenities.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/joist/ui/pricing.tsx",
+          "target": "components/joist/pricing.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/joist/ui/community.tsx",
+          "target": "components/joist/community.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/joist/ui/visit.tsx",
+          "target": "components/joist/visit.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/joist/ui/theme-toggle.tsx",
+          "target": "components/joist/theme-toggle.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/joist/ui/site.ts",
+          "target": "components/joist/site.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/joist/ui/photos.ts",
+          "target": "components/joist/photos.ts",
+          "type": "registry:component"
+        }
+      ],
+      "name": "joist-template",
+      "title": "Joist - coworking space landing page",
       "type": "registry:block"
     }
   ],

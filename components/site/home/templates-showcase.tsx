@@ -85,14 +85,14 @@ const Row = ({ row }: { row: TemplateRow }) => {
         <Link className="grid gap-3 sm:grid-cols-3" href={`/templates/${row.id}`}>
           {row.panes.map((pane, index) => (
             <motion.div
-              className="group bg-muted relative aspect-[16/10] overflow-hidden rounded-2xl border"
+              className="group bg-muted relative aspect-[1.85/1] overflow-hidden rounded-2xl border"
               key={pane}
               style={{ y: shifts[index] }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 alt={`${row.name} preview ${index + 1}`}
-                className="size-full scale-[1.06] object-cover object-top transition-transform duration-700 group-hover:scale-[1.12]"
+                className="size-full scale-[1.02] object-cover object-top transition-transform duration-700 group-hover:scale-[1.08]"
                 height={655}
                 loading="lazy"
                 src={pane}

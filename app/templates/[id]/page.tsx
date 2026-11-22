@@ -33,7 +33,7 @@ const Content = async ({ params }: { params: Promise<{ id: string }> }) => {
       <TemplateViewer name={template.name} url={template.previewUrl} />
 
       <section className="mx-auto grid w-full max-w-[90rem] gap-12 px-6 py-16 lg:grid-cols-[1fr_1fr]">
-        <div className="flex flex-col gap-5">
+        <div className="flex min-w-0 flex-col gap-5">
           <Link className="text-muted-foreground hover:text-foreground w-fit text-sm font-medium transition-colors" href="/templates">
             ← All templates
           </Link>
@@ -57,13 +57,13 @@ const Content = async ({ params }: { params: Promise<{ id: string }> }) => {
           </p>
         </div>
 
-        <div className="bg-card rounded-2xl border p-7">
+        <div className="bg-card min-w-0 rounded-2xl border p-7">
           <h2 className="font-semibold tracking-tight">Files this template adds</h2>
           <ul className="mt-4 grid gap-2 font-mono text-[13px] sm:grid-cols-2">
             {files.map((file) => (
-              <li className="text-muted-foreground flex items-center gap-2" key={file}>
+              <li className="text-muted-foreground flex min-w-0 items-center gap-2" key={file}>
                 <CheckIcon className="size-3.5 shrink-0 text-emerald-500" />
-                <span className="truncate">{file}</span>
+                <span className="min-w-0 truncate">{file}</span>
               </li>
             ))}
           </ul>
