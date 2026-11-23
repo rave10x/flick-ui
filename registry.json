@@ -2621,6 +2621,106 @@
     },
     {
       "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "Fridge-magnet letters you drag around a board, shake loose, or line up into a sentence.",
+      "files": [
+        {
+          "path": "registry/blocks/magnetic-letters.tsx",
+          "target": "components/blocks/magnetic-letters.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "magnetic-letters",
+      "registryDependencies": [],
+      "title": "Magnetic letters",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A scratch-off ticket: rub the foil away and the prize lands with confetti.",
+      "files": [
+        {
+          "path": "registry/blocks/scratch-card.tsx",
+          "target": "components/blocks/scratch-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "scratch-card",
+      "registryDependencies": [],
+      "title": "Scratch card",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A cork board of pinned photos on red string. Drag one and every thread tied to it sags and pulls.",
+      "files": [
+        {
+          "path": "registry/blocks/string-board.tsx",
+          "target": "components/blocks/string-board.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "string-board",
+      "registryDependencies": [],
+      "title": "String board",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "Torn paper cut-outs that drift at different depths, lift when held and come to the front.",
+      "files": [
+        {
+          "path": "registry/blocks/cutout-collage.tsx",
+          "target": "components/blocks/cutout-collage.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "cutout-collage",
+      "registryDependencies": [],
+      "title": "Cut-out collage",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A giant word on a rotary dial: turn it and the letters stretch, wave and tip while the colour warms.",
+      "files": [
+        {
+          "path": "registry/blocks/type-dial-poster.tsx",
+          "target": "components/blocks/type-dial-poster.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "type-dial-poster",
+      "registryDependencies": [],
+      "title": "Type dial poster",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
         "Templates"
       ],
       "cssVars": {

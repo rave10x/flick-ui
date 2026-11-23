@@ -24,6 +24,11 @@ import GiftShopSection from "@/registry/blocks/gift-shop-section";
 import MusicAppHero from "@/registry/blocks/music-app-hero";
 import PhotoStudioSection from "@/registry/blocks/photo-studio-section";
 import FoldOutLeaflet from "@/registry/blocks/fold-out-leaflet";
+import MagneticLetters from "@/registry/blocks/magnetic-letters";
+import ScratchCard from "@/registry/blocks/scratch-card";
+import StringBoard from "@/registry/blocks/string-board";
+import CutoutCollage from "@/registry/blocks/cutout-collage";
+import TypeDialPoster from "@/registry/blocks/type-dial-poster";
 import ImageTypeHero from "@/registry/blocks/image-type-hero";
 import KineticMarqueePoster from "@/registry/blocks/kinetic-marquee-poster";
 import TornPaperReveal from "@/registry/blocks/torn-paper-reveal";
@@ -297,6 +302,9 @@ const XrayDemo = () => <XrayPoster image={IMG("person-02")} />;
 const MarqueeDemo2 = () => <KineticMarqueePoster images={["travel-01", "travel-09", "nature-04", "travel-11", "hotel-02", "travel-06"].map(IMG)} />;
 const TornDemo = () => <TornPaperReveal image={IMG("travel-01")} />;
 const LeafletDemo = () => <FoldOutLeaflet images={["travel-09", "hotel-02"].map(IMG)} />;
+const ScratchDemo = () => <ScratchCard image={IMG("person-02")} />;
+const StringDemo = () => <StringBoard images={["travel-01", "travel-09", "nature-04", "travel-11", "hotel-02"].map(IMG)} />;
+const CutoutDemo = () => <CutoutCollage images={["travel-06", "nature-14", "travel-09", "person-02"].map(IMG)} />;
 const ChatDemo = () => <ChatMockup avatar={IMG("person-02")} />;
 
 export const blockPreviews: Record<string, ComponentType> = {
@@ -325,6 +333,11 @@ export const blockPreviews: Record<string, ComponentType> = {
   "kinetic-marquee-poster": MarqueeDemo2,
   "torn-paper-reveal": TornDemo,
   "fold-out-leaflet": LeafletDemo,
+  "magnetic-letters": MagneticLetters,
+  "scratch-card": ScratchDemo,
+  "string-board": StringDemo,
+  "cutout-collage": CutoutDemo,
+  "type-dial-poster": TypeDialPoster,
   "coffee-cup-mockup": CoffeeCupMockup,
   "music-app-hero": MusicHeroDemo,
   "gift-shop-section": GiftShopDemo,

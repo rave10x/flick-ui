@@ -814,5 +814,60 @@
     ],
     "group": "Creative",
     "live": true
+  },
+  {
+    "slug": "magnetic-letters",
+    "title": "Magnetic letters",
+    "description": "Fridge-magnet letters you drag around a board, shake loose, or line up into a sentence.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Creative",
+    "live": true
+  },
+  {
+    "slug": "scratch-card",
+    "title": "Scratch card",
+    "description": "A scratch-off ticket: rub the foil away and the prize lands with confetti.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Creative",
+    "live": true
+  },
+  {
+    "slug": "string-board",
+    "title": "String board",
+    "description": "A cork board of pinned photos on red string. Drag one and every thread tied to it sags and pulls.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Creative",
+    "live": true
+  },
+  {
+    "slug": "cutout-collage",
+    "title": "Cut-out collage",
+    "description": "Torn paper cut-outs that drift at different depths, lift when held and come to the front.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Creative",
+    "live": true
+  },
+  {
+    "slug": "type-dial-poster",
+    "title": "Type dial poster",
+    "description": "A giant word on a rotary dial: turn it and the letters stretch, wave and tip while the colour warms.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Creative",
+    "live": true
   }
 ]
