@@ -461,5 +461,358 @@
     ],
     "group": "Mockups",
     "live": true
+  },
+  {
+    "slug": "kanban-mockup",
+    "title": "Kanban mock-up",
+    "description": "A project board with draggable cards. The column under the card lights up and the progress bar updates.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Mockups",
+    "live": true
+  },
+  {
+    "slug": "booking-calendar",
+    "title": "Booking calendar",
+    "description": "Pick a day and a time, confirm, and a ticket prints with the details.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Mockups",
+    "live": true
+  },
+  {
+    "slug": "terminal-mockup",
+    "title": "Terminal mock-up",
+    "description": "A terminal you can type into, with typed-out input, a progress bar and tidy output.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Mockups",
+    "live": true
+  },
+  {
+    "slug": "settings-preview",
+    "title": "Settings preview",
+    "description": "Change accent, radius, density and dark mode and a live card follows.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Mockups",
+    "live": true
+  },
+  {
+    "slug": "watch-mockup",
+    "title": "Watch mock-up",
+    "description": "A smartwatch with activity rings, a live heart rate and a photo face. Turn the crown to switch.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Mockups",
+    "live": true
+  },
+  {
+    "slug": "scramble-hero",
+    "title": "Scramble hero",
+    "description": "A headline whose key word scrambles into place while a photo wipes in behind it.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Motion",
+    "live": true
+  },
+  {
+    "slug": "laptop-scroll-mockup",
+    "title": "Laptop scroll mock-up",
+    "description": "A laptop showing a studio portfolio that scrolls itself, pausing on each section while photos drift slower than the page.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Mockups",
+    "live": true
+  },
+  {
+    "slug": "cursor-demo-mockup",
+    "title": "Cursor demo mock-up",
+    "description": "A moodboard app that demos itself: a cursor drags photos onto the board, then shares it.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Mockups",
+    "live": true
+  },
+  {
+    "slug": "floating-ui-cluster",
+    "title": "Floating UI cluster",
+    "description": "A hero collage of small interface cards floating at different depths that shift with the pointer.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Mockups",
+    "live": true
+  },
+  {
+    "slug": "phone-story",
+    "title": "Phone story",
+    "description": "A phone that walks through browse, book and board on its own, with steps beside it.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Mockups",
+    "live": true
+  },
+  {
+    "slug": "book-mockup",
+    "title": "Book mock-up",
+    "description": "A hardcover book you click open. The cover swings out and every page turns in 3D.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Objects",
+    "live": true
+  },
+  {
+    "slug": "envelope-mockup",
+    "title": "Envelope mock-up",
+    "description": "A sealed invitation: click the wax seal and the flap opens in 3D while the letter slides out.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Objects",
+    "live": true
+  },
+  {
+    "slug": "notebook-mockup",
+    "title": "Notebook mock-up",
+    "description": "A spiral notebook that flips each sheet over the rings while the next page is written in ink.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Objects",
+    "live": true
+  },
+  {
+    "slug": "vinyl-sleeve-mockup",
+    "title": "Vinyl sleeve mock-up",
+    "description": "A record sleeve you click: the record slides out and starts to spin.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Objects",
+    "live": true
+  },
+  {
+    "slug": "instant-camera-mockup",
+    "title": "Instant camera mock-up",
+    "description": "An instant camera: the lens blinks, the flash fires and a print slides out and slowly develops. Drag prints onto the table.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Objects",
+    "live": true
+  },
+  {
+    "slug": "gift-box-mockup",
+    "title": "Gift box mock-up",
+    "description": "A wrapped present that wiggles on hover. Click and the lid flies off, confetti bursts and a card rises out.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Objects",
+    "live": true
+  },
+  {
+    "slug": "lock-screen-mockup",
+    "title": "Lock screen mock-up",
+    "description": "A phone you can unlock: swipe notifications away, expand one, use the torch, drag the bar up to open the home screen.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Objects",
+    "live": true
+  },
+  {
+    "slug": "cassette-mockup",
+    "title": "Cassette mock-up",
+    "description": "A cassette deck with physical keys. Reels, tape and counter react to play, fast-forward and rewind, and eject swaps the tape.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Objects",
+    "live": true
+  },
+  {
+    "slug": "sticky-notes-mockup",
+    "title": "Sticky notes mock-up",
+    "description": "A board of draggable sticky notes. Edit, add in any colour and drop a note on the bin.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Objects",
+    "live": true
+  },
+  {
+    "slug": "coffee-cup-mockup",
+    "title": "Coffee cup mock-up",
+    "description": "A cup you build: size raises the coffee with a wave, milk blends the colour, shots roll the price.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Mockups",
+    "live": true
+  },
+  {
+    "slug": "music-app-hero",
+    "title": "Music app hero",
+    "description": "A landing hero for a music app with count-up stats and a player that really plays.",
+    "components": [
+      "music-player-mockup"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Sections",
+    "live": true
+  },
+  {
+    "slug": "gift-shop-section",
+    "title": "Gift shop section",
+    "description": "A shop section: pick a wrap size, add to basket, and open the gift on the right.",
+    "components": [
+      "gift-box-mockup"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Sections",
+    "live": true
+  },
+  {
+    "slug": "photo-studio-section",
+    "title": "Photo studio section",
+    "description": "Booking packages with rolling prices beside a working instant camera.",
+    "components": [
+      "instant-camera-mockup"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Sections",
+    "live": true
+  },
+  {
+    "slug": "app-callouts-section",
+    "title": "App callouts section",
+    "description": "A working lock-screen phone with feature callouts joined to it by lines that draw in.",
+    "components": [
+      "lock-screen-mockup"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Sections",
+    "live": true
+  },
+  {
+    "slug": "author-book-section",
+    "title": "Author book section",
+    "description": "A book you can open, a rating you can set and a sign-up button that goes idle, sending, done.",
+    "components": [
+      "book-mockup"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Sections",
+    "live": true
+  },
+  {
+    "slug": "espresso-menu-section",
+    "title": "Espresso menu section",
+    "description": "A cafe menu with a sliding highlight beside a cup you can build.",
+    "components": [
+      "coffee-cup-mockup"
+    ],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Sections",
+    "live": true
+  },
+  {
+    "slug": "image-type-hero",
+    "title": "Image type hero",
+    "description": "A poster headline where every letter is a window onto a different photo that drifts with the pointer.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Creative",
+    "live": true
+  },
+  {
+    "slug": "xray-poster",
+    "title": "X-ray poster",
+    "description": "A quiet poster with a loud one underneath, seen through a round lens that follows the pointer.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Creative",
+    "live": true
+  },
+  {
+    "slug": "kinetic-marquee-poster",
+    "title": "Kinetic marquee poster",
+    "description": "Poster-size words that drift, lean into the pointer's speed and stop when you rest on a row.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Creative",
+    "live": true
+  },
+  {
+    "slug": "torn-paper-reveal",
+    "title": "Torn paper reveal",
+    "description": "Drag the ragged edge and a sheet of paper tears away from a photograph.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Creative",
+    "live": true
+  },
+  {
+    "slug": "fold-out-leaflet",
+    "title": "Fold-out leaflet",
+    "description": "A pocket leaflet that unfolds in a zig-zag, one panel hanging off the crease of the last.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Creative",
+    "live": true
   }
 ]

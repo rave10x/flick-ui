@@ -3,6 +3,37 @@ import type { ComponentType } from "react";
 import BrowserMockup from "@/registry/blocks/browser-mockup";
 import DeviceSwitcher from "@/registry/blocks/device-switcher";
 import OrbitSkills from "@/registry/blocks/orbit-skills";
+import CursorDemoMockup from "@/registry/blocks/cursor-demo-mockup";
+import FloatingUiCluster from "@/registry/blocks/floating-ui-cluster";
+import LaptopScrollMockup from "@/registry/blocks/laptop-scroll-mockup";
+import PhoneStory from "@/registry/blocks/phone-story";
+import BookMockup from "@/registry/blocks/book-mockup";
+import EnvelopeMockup from "@/registry/blocks/envelope-mockup";
+import NotebookMockup from "@/registry/blocks/notebook-mockup";
+import VinylSleeveMockup from "@/registry/blocks/vinyl-sleeve-mockup";
+import CassetteMockup from "@/registry/blocks/cassette-mockup";
+import GiftBoxMockup from "@/registry/blocks/gift-box-mockup";
+import InstantCameraMockup from "@/registry/blocks/instant-camera-mockup";
+import LockScreenMockup from "@/registry/blocks/lock-screen-mockup";
+import StickyNotesMockup from "@/registry/blocks/sticky-notes-mockup";
+import AppCalloutsSection from "@/registry/blocks/app-callouts-section";
+import AuthorBookSection from "@/registry/blocks/author-book-section";
+import CoffeeCupMockup from "@/registry/blocks/coffee-cup-mockup";
+import EspressoMenuSection from "@/registry/blocks/espresso-menu-section";
+import GiftShopSection from "@/registry/blocks/gift-shop-section";
+import MusicAppHero from "@/registry/blocks/music-app-hero";
+import PhotoStudioSection from "@/registry/blocks/photo-studio-section";
+import FoldOutLeaflet from "@/registry/blocks/fold-out-leaflet";
+import ImageTypeHero from "@/registry/blocks/image-type-hero";
+import KineticMarqueePoster from "@/registry/blocks/kinetic-marquee-poster";
+import TornPaperReveal from "@/registry/blocks/torn-paper-reveal";
+import XrayPoster from "@/registry/blocks/xray-poster";
+import ScrambleHero from "@/registry/blocks/scramble-hero";
+import SettingsPreview from "@/registry/blocks/settings-preview";
+import TerminalMockup from "@/registry/blocks/terminal-mockup";
+import WatchMockup from "@/registry/blocks/watch-mockup";
+import BookingCalendar from "@/registry/blocks/booking-calendar";
+import KanbanMockup from "@/registry/blocks/kanban-mockup";
 import ChatMockup from "@/registry/blocks/chat-mockup";
 import MusicPlayerMockup from "@/registry/blocks/music-player-mockup";
 import PhoneMockup from "@/registry/blocks/phone-mockup";
@@ -228,12 +259,44 @@ const SpotlightDemo = () => <SpotlightGrid photos={["travel-01", "travel-02", "t
 const MusicDemo = () => (
   <MusicPlayerMockup
     tracks={[
-      { artist: "Nora Lindqvist", length: 214, src: IMG("travel-01"), title: "Slow Light" },
-      { artist: "The Paper Kites", length: 187, src: IMG("travel-11"), title: "Window Seat" },
-      { artist: "Marlow", length: 241, src: IMG("nature-04"), title: "Low Tide" },
+      { artist: "Nora Lindqvist", cover: IMG("travel-01"), length: 214, title: "Slow Light" },
+      { artist: "The Paper Kites", cover: IMG("travel-11"), length: 187, title: "Window Seat" },
+      { artist: "Marlow", cover: IMG("nature-04"), length: 241, title: "Low Tide" },
     ]}
   />
 );
+const KanbanDemo = () => <KanbanMockup owners={["person-01", "person-02", "person-03", "person-04"].map(IMG)} />;
+const SettingsDemo = () => <SettingsPreview avatar={IMG("person-03")} />;
+const ScrambleDemo = () => <ScrambleHero images={["travel-01", "travel-09", "nature-04"].map(IMG)} />;
+const WatchDemo = () => <WatchMockup face={IMG("nature-14")} />;
+const LaptopDemo = () => <LaptopScrollMockup images={["hotel-02", "food-18", "travel-01"].map(IMG)} />;
+const CursorDemo = () => <CursorDemoMockup images={["travel-01", "travel-09", "nature-04"].map(IMG)} />;
+const ClusterDemo = () => <FloatingUiCluster images={["person-04", "travel-11", "person-01", "person-02", "person-03"].map(IMG)} />;
+const StoryDemo = () => <PhoneStory images={["travel-09", "travel-06", "travel-01"].map(IMG)} />;
+const BookDemo = () => <BookMockup images={["travel-01", "travel-09", "nature-04"].map(IMG)} />;
+const EnvelopeDemo = () => <EnvelopeMockup image={IMG("hotel-02")} />;
+const VinylDemo = () => <VinylSleeveMockup cover={IMG("nature-14")} label={IMG("travel-01")} />;
+const CameraDemo = () => <InstantCameraMockup images={["travel-01", "travel-09", "nature-04", "travel-11", "travel-06"].map(IMG)} />;
+const GiftDemo = () => <GiftBoxMockup image={IMG("travel-02")} />;
+const LockDemo2 = () => <LockScreenMockup wallpaper={IMG("nature-14")} />;
+const MusicHeroDemo = () => (
+  <MusicAppHero
+    tracks={[
+      { artist: "Nora Lindqvist", cover: IMG("travel-01"), length: 214, title: "Slow Light" },
+      { artist: "The Paper Kites", cover: IMG("travel-11"), length: 187, title: "Window Seat" },
+      { artist: "Marlow", cover: IMG("nature-04"), length: 241, title: "Low Tide" },
+    ]}
+  />
+);
+const GiftShopDemo = () => <GiftShopSection image={IMG("travel-02")} />;
+const PhotoStudioDemo = () => <PhotoStudioSection images={["travel-01", "travel-09", "nature-04", "travel-11", "travel-06"].map(IMG)} />;
+const CalloutsDemo = () => <AppCalloutsSection wallpaper={IMG("nature-14")} />;
+const AuthorDemo = () => <AuthorBookSection images={["travel-01", "travel-09", "nature-04"].map(IMG)} />;
+const TypeHeroDemo = () => <ImageTypeHero images={["travel-01", "nature-04", "travel-09", "hotel-02", "nature-14", "travel-11"].map(IMG)} />;
+const XrayDemo = () => <XrayPoster image={IMG("person-02")} />;
+const MarqueeDemo2 = () => <KineticMarqueePoster images={["travel-01", "travel-09", "nature-04", "travel-11", "hotel-02", "travel-06"].map(IMG)} />;
+const TornDemo = () => <TornPaperReveal image={IMG("travel-01")} />;
+const LeafletDemo = () => <FoldOutLeaflet images={["travel-09", "hotel-02"].map(IMG)} />;
 const ChatDemo = () => <ChatMockup avatar={IMG("person-02")} />;
 
 export const blockPreviews: Record<string, ComponentType> = {
@@ -254,6 +317,37 @@ export const blockPreviews: Record<string, ComponentType> = {
   "phone-mockup": PhoneDemo,
   "music-player-mockup": MusicDemo,
   "chat-mockup": ChatDemo,
+  "kanban-mockup": KanbanDemo,
+  "booking-calendar": BookingCalendar,
+  "terminal-mockup": TerminalMockup,
+  "image-type-hero": TypeHeroDemo,
+  "xray-poster": XrayDemo,
+  "kinetic-marquee-poster": MarqueeDemo2,
+  "torn-paper-reveal": TornDemo,
+  "fold-out-leaflet": LeafletDemo,
+  "coffee-cup-mockup": CoffeeCupMockup,
+  "music-app-hero": MusicHeroDemo,
+  "gift-shop-section": GiftShopDemo,
+  "photo-studio-section": PhotoStudioDemo,
+  "app-callouts-section": CalloutsDemo,
+  "author-book-section": AuthorDemo,
+  "espresso-menu-section": EspressoMenuSection,
+  "instant-camera-mockup": CameraDemo,
+  "gift-box-mockup": GiftDemo,
+  "lock-screen-mockup": LockDemo2,
+  "cassette-mockup": CassetteMockup,
+  "sticky-notes-mockup": StickyNotesMockup,
+  "book-mockup": BookDemo,
+  "envelope-mockup": EnvelopeDemo,
+  "notebook-mockup": NotebookMockup,
+  "vinyl-sleeve-mockup": VinylDemo,
+  "laptop-scroll-mockup": LaptopDemo,
+  "cursor-demo-mockup": CursorDemo,
+  "floating-ui-cluster": ClusterDemo,
+  "phone-story": StoryDemo,
+  "settings-preview": SettingsDemo,
+  "watch-mockup": WatchDemo,
+  "scramble-hero": ScrambleDemo,
   "browser-mockup": BrowserDemo,
   "device-switcher": DeviceDemo,
   "orbit-skills": OrbitDemo,

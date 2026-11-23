@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "espresso-menu-section",
+  "title": "Espresso menu section",
+  "description": "A cafe menu with a sliding highlight beside a cup you can build.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "http://localhost:3001/r/coffee-cup-mockup.json"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/espresso-menu-section.tsx",
+      "content": "\"use client\";\n\nimport { motion } from \"motion/react\";\nimport { useState } from \"react\";\n\nimport CoffeeCupMockup from \"./coffee-cup-mockup\";\n\nconst MENU = [\n  { name: \"Espresso\", note: \"Rich, short and bright\", tag: \"House\" },\n  { name: \"Flat white\", note: \"Velvet milk, double shot\", tag: \"Favourite\" },\n  { name: \"Cold brew\", note: \"Steeped for eighteen hours\", tag: \"Iced\" },\n  { name: \"Cortado\", note: \"Equal parts milk and shot\", tag: \"Classic\" },\n];\n\n/** A cafe section: a menu on one side, and on the other a cup you can build that changes level, colour and price as you go. */\nexport default function EspressoMenuSection() {\n  const [active, setActive] = useState(1);\n  return (\n    <section className=\"overflow-hidden bg-[#f6efe6] px-6 py-20 text-[#3b2417] sm:py-28\">\n      <div className=\"mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1fr_1fr] [&>*]:min-w-0\">\n        <div>\n          <p className=\"font-mono text-xs tracking-[0.18em] text-amber-800 uppercase\">Kiln Coffee · Since 2019</p>\n          <h2 className=\"mt-4 font-serif text-[clamp(2.25rem,1.4rem+4vw,4rem)] leading-[1.02] text-balance\">Made the way you like it</h2>\n          <ul className=\"mt-8 divide-y divide-[#3b2417]/10 border-y border-[#3b2417]/10\">\n            {MENU.map((item, index) => (\n              <li key={item.name}>\n                <button className=\"group relative flex w-full cursor-pointer items-center justify-between gap-4 py-4 text-left\" onClick={() => setActive(index)} onPointerEnter={() => setActive(index)} type=\"button\">\n                  <motion.span animate={{ scaleX: active === index ? 1 : 0 }} className=\"absolute inset-y-0 -inset-x-3 origin-left rounded-xl bg-[#3b2417]/6\" initial={false} transition={{ damping: 30, stiffness: 300, type: \"spring\" }} />\n                  <span className=\"relative\">\n                    <span className=\"block font-serif text-2xl\">{item.name}</span>\n                    <span className=\"block text-sm text-[#3b2417]/55\">{item.note}</span>\n                  </span>\n                  <span className=\"relative flex items-center gap-3\">\n                    <span className=\"rounded-full border border-[#3b2417]/20 px-2.5 py-0.5 text-xs\">{item.tag}</span>\n                    <motion.span animate={{ opacity: active === index ? 1 : 0, x: active === index ? 0 : -6 }}>→</motion.span>\n                  </span>\n                </button>\n              </li>\n            ))}\n          </ul>\n          <p className=\"mt-5 text-sm text-[#3b2417]/60\">Open daily, 7 am to 6 pm · Hartwell Street</p>\n        </div>\n\n        <CoffeeCupMockup bare />\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/espresso-menu-section.tsx"
+    }
+  ],
+  "categories": [
+    "Blocks"
+  ],
+  "type": "registry:block"
+}

@@ -1989,6 +1989,638 @@
     },
     {
       "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A project board with draggable cards. The column under the card lights up and the progress bar updates.",
+      "files": [
+        {
+          "path": "registry/blocks/kanban-mockup.tsx",
+          "target": "components/blocks/kanban-mockup.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "kanban-mockup",
+      "registryDependencies": [],
+      "title": "Kanban mock-up",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "Pick a day and a time, confirm, and a ticket prints with the details.",
+      "files": [
+        {
+          "path": "registry/blocks/booking-calendar.tsx",
+          "target": "components/blocks/booking-calendar.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "booking-calendar",
+      "registryDependencies": [],
+      "title": "Booking calendar",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A terminal you can type into, with typed-out input, a progress bar and tidy output.",
+      "files": [
+        {
+          "path": "registry/blocks/terminal-mockup.tsx",
+          "target": "components/blocks/terminal-mockup.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "terminal-mockup",
+      "registryDependencies": [],
+      "title": "Terminal mock-up",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "Change accent, radius, density and dark mode and a live card follows.",
+      "files": [
+        {
+          "path": "registry/blocks/settings-preview.tsx",
+          "target": "components/blocks/settings-preview.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "settings-preview",
+      "registryDependencies": [],
+      "title": "Settings preview",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A smartwatch with activity rings, a live heart rate and a photo face. Turn the crown to switch.",
+      "files": [
+        {
+          "path": "registry/blocks/watch-mockup.tsx",
+          "target": "components/blocks/watch-mockup.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "watch-mockup",
+      "registryDependencies": [],
+      "title": "Watch mock-up",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A headline whose key word scrambles into place while a photo wipes in behind it.",
+      "files": [
+        {
+          "path": "registry/blocks/scramble-hero.tsx",
+          "target": "components/blocks/scramble-hero.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "scramble-hero",
+      "registryDependencies": [],
+      "title": "Scramble hero",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A laptop showing a studio portfolio that scrolls itself, pausing on each section while photos drift slower than the page.",
+      "files": [
+        {
+          "path": "registry/blocks/laptop-scroll-mockup.tsx",
+          "target": "components/blocks/laptop-scroll-mockup.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "laptop-scroll-mockup",
+      "registryDependencies": [],
+      "title": "Laptop scroll mock-up",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A moodboard app that demos itself: a cursor drags photos onto the board, then shares it.",
+      "files": [
+        {
+          "path": "registry/blocks/cursor-demo-mockup.tsx",
+          "target": "components/blocks/cursor-demo-mockup.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "cursor-demo-mockup",
+      "registryDependencies": [],
+      "title": "Cursor demo mock-up",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A hero collage of small interface cards floating at different depths that shift with the pointer.",
+      "files": [
+        {
+          "path": "registry/blocks/floating-ui-cluster.tsx",
+          "target": "components/blocks/floating-ui-cluster.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "floating-ui-cluster",
+      "registryDependencies": [],
+      "title": "Floating UI cluster",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A phone that walks through browse, book and board on its own, with steps beside it.",
+      "files": [
+        {
+          "path": "registry/blocks/phone-story.tsx",
+          "target": "components/blocks/phone-story.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "phone-story",
+      "registryDependencies": [],
+      "title": "Phone story",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A hardcover book you click open. The cover swings out and every page turns in 3D.",
+      "files": [
+        {
+          "path": "registry/blocks/book-mockup.tsx",
+          "target": "components/blocks/book-mockup.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "book-mockup",
+      "registryDependencies": [],
+      "title": "Book mock-up",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A sealed invitation: click the wax seal and the flap opens in 3D while the letter slides out.",
+      "files": [
+        {
+          "path": "registry/blocks/envelope-mockup.tsx",
+          "target": "components/blocks/envelope-mockup.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "envelope-mockup",
+      "registryDependencies": [],
+      "title": "Envelope mock-up",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A spiral notebook that flips each sheet over the rings while the next page is written in ink.",
+      "files": [
+        {
+          "path": "registry/blocks/notebook-mockup.tsx",
+          "target": "components/blocks/notebook-mockup.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "notebook-mockup",
+      "registryDependencies": [],
+      "title": "Notebook mock-up",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A record sleeve you click: the record slides out and starts to spin.",
+      "files": [
+        {
+          "path": "registry/blocks/vinyl-sleeve-mockup.tsx",
+          "target": "components/blocks/vinyl-sleeve-mockup.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "vinyl-sleeve-mockup",
+      "registryDependencies": [],
+      "title": "Vinyl sleeve mock-up",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "An instant camera: the lens blinks, the flash fires and a print slides out and slowly develops. Drag prints onto the table.",
+      "files": [
+        {
+          "path": "registry/blocks/instant-camera-mockup.tsx",
+          "target": "components/blocks/instant-camera-mockup.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "instant-camera-mockup",
+      "registryDependencies": [],
+      "title": "Instant camera mock-up",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A wrapped present that wiggles on hover. Click and the lid flies off, confetti bursts and a card rises out.",
+      "files": [
+        {
+          "path": "registry/blocks/gift-box-mockup.tsx",
+          "target": "components/blocks/gift-box-mockup.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "gift-box-mockup",
+      "registryDependencies": [],
+      "title": "Gift box mock-up",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A phone you can unlock: swipe notifications away, expand one, use the torch, drag the bar up to open the home screen.",
+      "files": [
+        {
+          "path": "registry/blocks/lock-screen-mockup.tsx",
+          "target": "components/blocks/lock-screen-mockup.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "lock-screen-mockup",
+      "registryDependencies": [],
+      "title": "Lock screen mock-up",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A cassette deck with physical keys. Reels, tape and counter react to play, fast-forward and rewind, and eject swaps the tape.",
+      "files": [
+        {
+          "path": "registry/blocks/cassette-mockup.tsx",
+          "target": "components/blocks/cassette-mockup.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "cassette-mockup",
+      "registryDependencies": [],
+      "title": "Cassette mock-up",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A board of draggable sticky notes. Edit, add in any colour and drop a note on the bin.",
+      "files": [
+        {
+          "path": "registry/blocks/sticky-notes-mockup.tsx",
+          "target": "components/blocks/sticky-notes-mockup.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "sticky-notes-mockup",
+      "registryDependencies": [],
+      "title": "Sticky notes mock-up",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A cup you build: size raises the coffee with a wave, milk blends the colour, shots roll the price.",
+      "files": [
+        {
+          "path": "registry/blocks/coffee-cup-mockup.tsx",
+          "target": "components/blocks/coffee-cup-mockup.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "coffee-cup-mockup",
+      "registryDependencies": [],
+      "title": "Coffee cup mock-up",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A landing hero for a music app with count-up stats and a player that really plays.",
+      "files": [
+        {
+          "path": "registry/blocks/music-app-hero.tsx",
+          "target": "components/blocks/music-app-hero.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "music-app-hero",
+      "registryDependencies": [
+        "http://localhost:3001/r/music-player-mockup.json"
+      ],
+      "title": "Music app hero",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A shop section: pick a wrap size, add to basket, and open the gift on the right.",
+      "files": [
+        {
+          "path": "registry/blocks/gift-shop-section.tsx",
+          "target": "components/blocks/gift-shop-section.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "gift-shop-section",
+      "registryDependencies": [
+        "http://localhost:3001/r/gift-box-mockup.json"
+      ],
+      "title": "Gift shop section",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "Booking packages with rolling prices beside a working instant camera.",
+      "files": [
+        {
+          "path": "registry/blocks/photo-studio-section.tsx",
+          "target": "components/blocks/photo-studio-section.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "photo-studio-section",
+      "registryDependencies": [
+        "http://localhost:3001/r/instant-camera-mockup.json"
+      ],
+      "title": "Photo studio section",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A working lock-screen phone with feature callouts joined to it by lines that draw in.",
+      "files": [
+        {
+          "path": "registry/blocks/app-callouts-section.tsx",
+          "target": "components/blocks/app-callouts-section.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "app-callouts-section",
+      "registryDependencies": [
+        "http://localhost:3001/r/lock-screen-mockup.json"
+      ],
+      "title": "App callouts section",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A book you can open, a rating you can set and a sign-up button that goes idle, sending, done.",
+      "files": [
+        {
+          "path": "registry/blocks/author-book-section.tsx",
+          "target": "components/blocks/author-book-section.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "author-book-section",
+      "registryDependencies": [
+        "http://localhost:3001/r/book-mockup.json"
+      ],
+      "title": "Author book section",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A cafe menu with a sliding highlight beside a cup you can build.",
+      "files": [
+        {
+          "path": "registry/blocks/espresso-menu-section.tsx",
+          "target": "components/blocks/espresso-menu-section.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "espresso-menu-section",
+      "registryDependencies": [
+        "http://localhost:3001/r/coffee-cup-mockup.json"
+      ],
+      "title": "Espresso menu section",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A poster headline where every letter is a window onto a different photo that drifts with the pointer.",
+      "files": [
+        {
+          "path": "registry/blocks/image-type-hero.tsx",
+          "target": "components/blocks/image-type-hero.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "image-type-hero",
+      "registryDependencies": [],
+      "title": "Image type hero",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A quiet poster with a loud one underneath, seen through a round lens that follows the pointer.",
+      "files": [
+        {
+          "path": "registry/blocks/xray-poster.tsx",
+          "target": "components/blocks/xray-poster.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "xray-poster",
+      "registryDependencies": [],
+      "title": "X-ray poster",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "Poster-size words that drift, lean into the pointer's speed and stop when you rest on a row.",
+      "files": [
+        {
+          "path": "registry/blocks/kinetic-marquee-poster.tsx",
+          "target": "components/blocks/kinetic-marquee-poster.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "kinetic-marquee-poster",
+      "registryDependencies": [],
+      "title": "Kinetic marquee poster",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "Drag the ragged edge and a sheet of paper tears away from a photograph.",
+      "files": [
+        {
+          "path": "registry/blocks/torn-paper-reveal.tsx",
+          "target": "components/blocks/torn-paper-reveal.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "torn-paper-reveal",
+      "registryDependencies": [],
+      "title": "Torn paper reveal",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A pocket leaflet that unfolds in a zig-zag, one panel hanging off the crease of the last.",
+      "files": [
+        {
+          "path": "registry/blocks/fold-out-leaflet.tsx",
+          "target": "components/blocks/fold-out-leaflet.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "fold-out-leaflet",
+      "registryDependencies": [],
+      "title": "Fold-out leaflet",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
         "Templates"
       ],
       "cssVars": {
