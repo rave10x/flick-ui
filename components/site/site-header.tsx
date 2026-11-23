@@ -46,7 +46,7 @@ export const SiteHeader = () => (
         <SearchPalette />
         <ThemeToggle />
         <Link
-          className="hidden h-9 items-center rounded-lg bg-blue-600 px-4 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_6px_16px_-6px_rgb(37_99_235/0.6)] transition-colors hover:bg-blue-500 sm:inline-flex"
+          className="hidden h-9 items-center rounded-md bg-foreground text-background px-4 text-sm font-medium transition-opacity hover:opacity-85 sm:inline-flex"
           href="/components/slide-to-confirm"
         >
           Get started

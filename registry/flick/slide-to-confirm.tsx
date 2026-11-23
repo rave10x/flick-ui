@@ -1,7 +1,7 @@
 "use client";
 
-import { ArrowRightIcon, CheckIcon } from "lucide-react";
-import { animate, motion, useMotionValue, useTransform } from "motion/react";
+import { ArrowRightIcon } from "lucide-react";
+import { AnimatePresence, animate, motion, useMotionValue, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
 import { cn } from "@/lib/utils";
@@ -80,6 +80,14 @@ export const SlideToConfirm = ({
         className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-blue-600 to-sky-500"
         style={{ opacity: fillOpacity, width: fillWidth }}
       />
+      <motion.div
+        aria-hidden="true"
+        animate={{ opacity: done ? 1 : 0 }}
+        className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-400"
+        initial={false}
+        style={{ width: fillWidth }}
+        transition={{ duration: 0.35 }}
+      />
       <motion.span
         aria-hidden={done}
         className="text-muted-foreground absolute inset-0 flex items-center justify-center pl-8 text-sm font-medium select-none"
@@ -89,12 +97,20 @@ export const SlideToConfirm = ({
       </motion.span>
       <span
         aria-live="polite"
-        className={cn(
-          "absolute inset-0 flex items-center justify-center text-sm font-semibold text-white transition-opacity duration-300",
-          done ? "opacity-100" : "opacity-0"
-        )}
+        className="absolute inset-0 flex items-center justify-center overflow-hidden pl-8 text-sm font-semibold text-white"
       >
-        {done ? successLabel : ""}
+        <AnimatePresence>
+          {done && (
+            <motion.span
+              animate={{ filter: "blur(0px)", opacity: 1, y: 0 }}
+              initial={{ filter: "blur(4px)", opacity: 0, y: 14 }}
+              key="success"
+              transition={{ damping: 22, delay: 0.12, stiffness: 260, type: "spring" }}
+            >
+              {successLabel}
+            </motion.span>
+          )}
+        </AnimatePresence>
       </span>
       <motion.button
         aria-label={label}
@@ -114,10 +130,38 @@ export const SlideToConfirm = ({
         type="button"
         whileTap={{ scale: 0.96 }}
       >
-        {done ? (
-          <CheckIcon className="size-5" />
-        ) : (
-          <ArrowRightIcon className="size-5" />
+        <AnimatePresence initial={false} mode="popLayout">
+          {done ? (
+            <motion.span
+              animate={{ scale: 1 }}
+              className="text-emerald-600"
+              initial={{ scale: 0.4 }}
+              key="check"
+              transition={{ damping: 12, stiffness: 420, type: "spring" }}
+            >
+              <svg fill="none" height="22" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" viewBox="0 0 24 24" width="22">
+                <motion.path
+                  animate={{ pathLength: 1 }}
+                  d="M5 12.5l4.5 4.5L19 7.5"
+                  initial={{ pathLength: 0 }}
+                  transition={{ delay: 0.08, duration: 0.35, ease: "easeOut" }}
+                />
+              </svg>
+            </motion.span>
+          ) : (
+            <motion.span exit={{ opacity: 0, scale: 0.6 }} key="arrow">
+              <ArrowRightIcon className="size-5" />
+            </motion.span>
+          )}
+        </AnimatePresence>
+        {done && (
+          <motion.span
+            animate={{ opacity: 0, scale: 1.9 }}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-full border-2 border-white"
+            initial={{ opacity: 0.8, scale: 1 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+          />
         )}
       </motion.button>
     </div>

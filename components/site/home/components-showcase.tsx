@@ -1,4 +1,4 @@
-import { ArrowRightIcon } from "lucide-react";
+import { ArrowRightIcon, ArrowUpRightIcon } from "lucide-react";
 import Link from "next/link";
 
 import { Reveal } from "@/components/site/home/reveal";
@@ -31,33 +31,33 @@ export const ComponentsShowcase = () => {
             </>
           }
         />
-        <div className="grid gap-5 px-6 pb-8 sm:grid-cols-2 md:px-10 lg:grid-cols-3">
-          {items.map(({ demo, meta }, index) => (
-            <Reveal delay={(index % 3) * 0.07} key={meta.slug}>
-              <article className="bg-card group hover:border-blue-500/50 flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border p-2 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-30px_color-mix(in_oklab,var(--primary)_60%,transparent)]">
-                <div className={`bg-muted/50 relative grid h-72 place-items-center overflow-hidden rounded-2xl border ${DOTS}`}>
-                  <div className="flex size-full min-w-0 items-center justify-center overflow-hidden p-4">{demo.node}</div>
-                </div>
-                <div className="flex flex-1 flex-col gap-1.5 p-5">
-                  <div className="flex items-center justify-between gap-3">
-                    <h3 className="text-lg font-semibold tracking-tight">{meta.title}</h3>
-                    <Link
-                      aria-label={`Open ${meta.title}`}
-                      className="text-muted-foreground hover:text-foreground grid size-8 place-items-center rounded-full border transition-all group-hover:border-blue-500 group-hover:bg-blue-600 group-hover:text-white"
-                      href={`/components/${meta.slug}`}
-                    >
-                      <ArrowRightIcon className="size-4" />
-                    </Link>
+        <div className="px-6 pb-10 md:px-10">
+          <div className="bg-border grid gap-px overflow-hidden rounded-2xl border sm:grid-cols-2 lg:grid-cols-3">
+            {items.map(({ demo, meta }, index) => (
+              <Reveal className="bg-background" delay={(index % 3) * 0.07} key={meta.slug}>
+                <article className="group hover:bg-muted/40 flex h-full min-w-0 flex-col gap-4 p-4 transition-colors focus-within:ring-2 focus-within:ring-ring focus-within:ring-inset">
+                  <div className={`bg-muted/50 relative grid h-64 place-items-center overflow-hidden rounded-xl border ${DOTS}`}>
+                    <div className="flex size-full min-w-0 items-center justify-center overflow-hidden p-4">{demo.node}</div>
                   </div>
-                  <p className="text-muted-foreground text-sm text-pretty">{meta.description}</p>
-                </div>
-              </article>
-            </Reveal>
-          ))}
+                  <div className="relative flex flex-1 flex-col gap-1.5 px-1 pb-1">
+                    <div className="flex items-center justify-between gap-3">
+                      <h3 className="font-semibold tracking-tight">
+                        <Link className="outline-none after:absolute after:inset-0" href={`/components/${meta.slug}`}>
+                          {meta.title}
+                        </Link>
+                      </h3>
+                      <ArrowUpRightIcon className="text-muted-foreground size-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </div>
+                    <p className="text-muted-foreground text-sm text-pretty">{meta.description}</p>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
         </div>
         <Reveal className="flex justify-center px-6 pb-20 md:px-10">
           <Link
-            className="bg-foreground text-background inline-flex h-12 items-center gap-2 rounded-xl px-6 text-sm font-semibold transition-all hover:-translate-y-0.5 hover:opacity-90"
+            className="bg-foreground text-background inline-flex h-11 items-center gap-2 rounded-md px-5 text-sm font-medium transition-opacity hover:opacity-85"
             href="/components/blur-text"
           >
             Browse all {components.length} components

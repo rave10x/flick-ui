@@ -2,6 +2,7 @@
 
 import { CheckIcon, CopyIcon, EyeIcon } from "lucide-react";
 import { motion, useScroll, useTransform } from "motion/react";
+import type { MotionValue } from "motion/react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
@@ -29,7 +30,7 @@ const CopyCommand = ({ command }: { command: string }) => {
   }, [done]);
   return (
     <button
-      className="bg-card hover:bg-accent inline-flex h-11 cursor-pointer items-center gap-2 rounded-xl border px-4 text-sm font-semibold transition-colors"
+      className="bg-background hover:bg-accent inline-flex h-10 cursor-pointer items-center gap-2 rounded-md border px-4 text-sm font-medium transition-colors"
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(command);
@@ -41,69 +42,115 @@ const CopyCommand = ({ command }: { command: string }) => {
       type="button"
     >
       {done ? <CheckIcon className="size-4 text-emerald-500" /> : <CopyIcon className="size-4" />}
-      {done ? "Copied" : "Copy install command"}
+      {done ? "Copied" : <><span className="max-sm:hidden">Copy install command</span><span className="sm:hidden">Copy command</span></>}
     </button>
   );
 };
 
-const Row = ({ row }: { row: TemplateRow }) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ offset: ["start end", "end start"], target: ref });
-  const up = useTransform(scrollYProgress, [0, 1], [34, -34]);
-  const down = useTransform(scrollYProgress, [0, 1], [-18, 18]);
-  const shifts = [up, down, up];
+/** Each card sticks a little lower than the last, so on phones they pile up like a deck. */
+const STICK = ["max-md:top-[4.5rem]", "max-md:top-[5.25rem]", "max-md:top-[6rem]", "max-md:top-[6.75rem]", "max-md:top-[7.5rem]"];
 
+const useIsMobile = () => {
+  const [mobile, setMobile] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 767px)");
+    const update = () => setMobile(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+  return mobile;
+};
+
+const Row = ({
+  index,
+  mobile,
+  progress,
+  row,
+  total,
+}: {
+  index: number;
+  mobile: boolean;
+  progress: MotionValue<number>;
+  row: TemplateRow;
+  total: number;
+}) => {
+  // Once the next card starts covering this one, it sinks back and dims slightly.
+  const start = (index + 0.4) / total;
+  const end = Math.min(1, (index + 1.4) / total);
+  const scale = useTransform(progress, [start, end], [1, 0.94]);
+  const dim = useTransform(progress, [start, end], ["brightness(1)", "brightness(0.9)"]);
+  const last = index === total - 1;
   return (
-    <Reveal>
-      <div className="bg-card/60 rounded-3xl border p-3 backdrop-blur sm:p-5" ref={ref}>
-        <div className="flex flex-wrap items-start justify-between gap-5 px-2 pt-2 pb-5 sm:px-3">
-          <div className="max-w-xl">
-            <div className="flex items-center gap-3">
-              <h3 className="text-2xl font-bold tracking-tight">{row.name}</h3>
-              <span className="rounded-md bg-blue-600/10 px-2 py-0.5 text-xs font-semibold text-blue-600 dark:text-blue-400">{row.kind}</span>
-            </div>
-            <p className="text-muted-foreground mt-2 text-sm text-pretty">{row.description}</p>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {row.tags.map((tag) => (
-                <li className="rounded-md border px-2 py-0.5 text-xs" key={tag}>
-                  {tag}
-                </li>
-              ))}
-            </ul>
+  <Reveal className={`max-md:sticky ${STICK[index % STICK.length]}`}>
+    <motion.article
+      className="bg-background group/row origin-top overflow-hidden rounded-2xl border shadow-[0_40px_80px_-56px_rgb(15_23_42/0.4)]"
+      style={mobile && !last ? { filter: dim, scale } : undefined}
+    >
+      <div className="flex flex-col gap-4 p-5 sm:gap-6 sm:p-7 lg:flex-row lg:items-start lg:justify-between">
+        <div className="max-w-2xl">
+          <div className="flex items-center gap-3">
+            <h3 className="text-2xl font-semibold tracking-[-0.03em]">{row.name}</h3>
+            <span className="text-muted-foreground rounded-full border px-2.5 py-0.5 font-mono text-[11px]">{row.kind}</span>
           </div>
-          <div className="flex flex-wrap gap-2.5">
-            <Link
-              className="inline-flex h-11 items-center gap-2 rounded-xl bg-blue-600 px-5 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_8px_20px_-8px_rgb(37_99_235/0.6)] transition-all hover:-translate-y-0.5 hover:bg-blue-500"
-              href={`/templates/${row.id}`}
-            >
-              <EyeIcon className="size-4" />
-              Live preview
-            </Link>
-            <CopyCommand command={row.command} />
-          </div>
+          <p className="text-muted-foreground mt-3 text-[15px] leading-relaxed text-pretty max-md:line-clamp-3">{row.description}</p>
+          <ul className="mt-4 flex flex-wrap gap-1.5 max-md:hidden">
+            {row.tags.map((tag) => (
+              <li className="text-muted-foreground rounded-md border px-2 py-0.5 font-mono text-[11px]" key={tag}>
+                {tag}
+              </li>
+            ))}
+          </ul>
         </div>
-        <Link className="grid gap-3 sm:grid-cols-3" href={`/templates/${row.id}`}>
+        <div className="flex shrink-0 gap-2.5">
+          <Link
+            className="bg-foreground text-background inline-flex h-10 items-center gap-2 rounded-md px-4 text-sm font-medium transition-opacity hover:opacity-85"
+            href={`/templates/${row.id}`}
+          >
+            <EyeIcon className="size-4" />
+            Live preview
+          </Link>
+          <CopyCommand command={row.command} />
+        </div>
+      </div>
+      <Link
+        className="bg-muted/50 relative block border-t px-4 pt-4 sm:px-7 sm:pt-6"
+        href={`/templates/${row.id}`}
+      >
+        <div className="grid gap-3 sm:grid-cols-3 sm:gap-4">
           {row.panes.map((pane, index) => (
-            <motion.div
-              className="group bg-muted relative aspect-[1.85/1] overflow-hidden rounded-2xl border"
+            <div
+              className={`bg-background relative aspect-[1.85/1] overflow-hidden rounded-t-xl border border-b-0 shadow-[0_20px_40px_-28px_rgb(15_23_42/0.45)] ${index > 0 ? "max-sm:hidden" : ""}`}
               key={pane}
-              style={{ y: shifts[index] }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 alt={`${row.name} preview ${index + 1}`}
-                className="size-full scale-[1.02] object-cover object-top transition-transform duration-700 group-hover:scale-[1.08]"
+                className="size-full object-cover object-top transition-transform duration-700 ease-out group-hover/row:scale-[1.04]"
                 height={655}
                 loading="lazy"
                 src={pane}
                 width={1176}
               />
-              <div className="from-background/30 absolute inset-0 bg-gradient-to-t to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-            </motion.div>
+            </div>
           ))}
-        </Link>
-      </div>
-    </Reveal>
+        </div>
+      </Link>
+    </motion.article>
+  </Reveal>
+  );
+};
+
+const TemplateList = ({ rows }: { rows: TemplateRow[] }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const mobile = useIsMobile();
+  const { scrollYProgress } = useScroll({ offset: ["start start", "end end"], target: ref });
+  return (
+    <div className="flex flex-col gap-6 px-4 pb-20 sm:px-8 md:px-10" ref={ref}>
+      {rows.map((row, index) => (
+        <Row index={index} key={row.id} mobile={mobile} progress={scrollYProgress} row={row} total={rows.length} />
+      ))}
+    </div>
   );
 };
 
@@ -121,11 +168,7 @@ export const TemplatesShowcase = ({ rows }: { rows: TemplateRow[] }) => (
           </>
         }
       />
-      <div className="flex flex-col gap-8 px-4 pb-20 sm:px-8 md:px-10">
-        {rows.map((row) => (
-          <Row key={row.id} row={row} />
-        ))}
-      </div>
+      <TemplateList rows={rows} />
     </Frame>
   </section>
 );

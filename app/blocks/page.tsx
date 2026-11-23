@@ -1,6 +1,9 @@
+import { ArrowUpRightIcon } from "lucide-react";
 import Link from "next/link";
 
 import { blockPreviews } from "@/components/site/block-previews";
+import { Reveal } from "@/components/site/home/reveal";
+import { PageHeader } from "@/components/site/page-header";
 import { blocks } from "@/lib/registry";
 
 export const metadata = {
@@ -11,51 +14,85 @@ export const metadata = {
 const GROUPS = ["Anime", "Creative", "Editorial", "Cinematic", "Sections"];
 
 const BlocksPage = () => (
-  <main className="mx-auto w-full max-w-[90rem] flex-1 px-6 py-14">
-    <header className="mb-10 flex max-w-2xl flex-col gap-3">
-      <h1 className="text-4xl font-bold tracking-tight">Blocks</h1>
-      <p className="text-muted-foreground text-lg text-pretty">
-        Complete page sections built from Flick components. Install one and it brings every component it needs.
-      </p>
-    </header>
-    <div className="flex flex-col gap-14">
-      {GROUPS.map((group) => (
-        <section key={group}>
-          <h2 className="mb-5 text-xl font-semibold tracking-tight">{group}</h2>
-          <div className="grid gap-6 md:grid-cols-2">
-            {blocks
-              .filter((block) => block.group === group)
-              .map((block) => {
+  <main className="flex-1">
+    <PageHeader
+      count={`${blocks.length} blocks`}
+      description="Complete page sections built from Flick components. Install one and it brings every component it needs."
+      eyebrow="Blocks"
+      title="Sections you can ship today"
+    >
+      <nav aria-label="Block categories" className="flex flex-wrap justify-center gap-2 pt-2">
+        {GROUPS.map((group) => (
+          <a
+            className="bg-background hover:bg-accent rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors"
+            href={`#${group.toLowerCase()}`}
+            key={group}
+          >
+            {group}
+            <span className="text-muted-foreground ml-1.5 font-mono text-xs">
+              {blocks.filter((block) => block.group === group).length}
+            </span>
+          </a>
+        ))}
+      </nav>
+    </PageHeader>
+
+    <div className="mx-auto flex w-full max-w-[1080px] flex-col gap-16 px-4 py-14 sm:px-6">
+      {GROUPS.map((group) => {
+        const items = blocks.filter((block) => block.group === group);
+        if (items.length === 0) {
+          return null;
+        }
+        return (
+          <section className="scroll-mt-24" id={group.toLowerCase()} key={group}>
+            <div className="mb-5 flex items-baseline justify-between border-b pb-3">
+              <h2 className="text-2xl font-semibold tracking-[-0.03em]">{group}</h2>
+              <span className="text-muted-foreground font-mono text-xs">{items.length} blocks</span>
+            </div>
+            <div className="bg-border grid gap-px overflow-hidden rounded-2xl border md:grid-cols-2">
+              {items.map((block, index) => {
                 const Preview = blockPreviews[block.slug];
                 return (
-                  <article
-                    className="bg-card group relative flex flex-col overflow-hidden rounded-2xl border transition-shadow focus-within:ring-2 focus-within:ring-blue-500 hover:shadow-lg"
-                    key={block.slug}
-                  >
-                    <div className="bg-background relative h-80 overflow-hidden border-b">
-                      {block.live ? (
-                        <div className="pointer-events-none absolute top-0 left-0 w-[250%] origin-top-left scale-[0.4]" inert>
-                          <Preview />
+                  <Reveal className="bg-background" delay={(index % 2) * 0.05} key={block.slug}>
+                    <article className="group relative flex h-full flex-col gap-4 p-4 focus-within:ring-2 focus-within:ring-ring focus-within:ring-inset">
+                      <div className="bg-muted relative h-72 overflow-hidden rounded-xl border">
+                        {block.live ? (
+                          <div
+                            className="pointer-events-none absolute top-0 left-0 w-[250%] origin-top-left scale-[0.4] transition-transform duration-500 ease-out group-hover:scale-[0.41]"
+                            inert
+                          >
+                            <Preview />
+                          </div>
+                        ) : (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            alt=""
+                            className="size-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                            loading="lazy"
+                            src={`/blocks/${block.slug}.jpg`}
+                          />
+                        )}
+                      </div>
+                      <div className="flex items-start justify-between gap-4 px-1 pb-1">
+                        <div>
+                          <h3 className="font-semibold tracking-tight">
+                            <Link className="outline-none after:absolute after:inset-0" href={`/blocks/${block.slug}`}>
+                              {block.title}
+                            </Link>
+                          </h3>
+                          <p className="text-muted-foreground mt-1 text-sm text-pretty">{block.description}</p>
                         </div>
-                      ) : (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img alt="" className="size-full object-cover object-top" loading="lazy" src={`/blocks/${block.slug}.jpg`} />
-                      )}
-                    </div>
-                    <div className="p-5">
-                      <h3 className="font-semibold">
-                        <Link className="outline-none after:absolute after:inset-0" href={`/blocks/${block.slug}`}>
-                          {block.title}
-                        </Link>
-                      </h3>
-                      <p className="text-muted-foreground mt-1 text-sm">{block.description}</p>
-                    </div>
-                  </article>
+                        <ArrowUpRightIcon className="text-muted-foreground mt-1 size-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </div>
+                    </article>
+                  </Reveal>
                 );
               })}
-          </div>
-        </section>
-      ))}
+              {items.length % 2 === 1 && <div aria-hidden className="bg-background hidden md:block" />}
+            </div>
+          </section>
+        );
+      })}
     </div>
   </main>
 );

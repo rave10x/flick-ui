@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import type { CollageItem } from "@/components/site/home/collage-art";
 
 const STAGE_W = 1100;
-const STAGE_H = 540;
+const STAGE_H = 430;
 
 const Card = ({
   canDrag,
@@ -59,7 +59,7 @@ const Card = ({
       transition={{ damping: 22, delay: 0.15 + index * 0.08, stiffness: 140, type: "spring" }}
     >
       <motion.div
-        animate={reduce ? undefined : { y: [0, -5, 0] }}
+        animate={reduce || item.depth < 0.5 ? undefined : { y: [0, -4, 0] }}
         className="size-full"
         transition={{ delay: index * 0.5, duration: 6 + index * 0.7, ease: "easeInOut", repeat: Number.POSITIVE_INFINITY }}
       >

@@ -42,7 +42,7 @@ export const Select = ({ children }: { children: ReactNode }) => (
 
 /** Small pill that labels a section, with an optional count. */
 export const SectionBadge = ({ count, label }: { count?: string; label: string }) => (
-  <p className="bg-muted/70 inline-flex w-fit items-center overflow-hidden rounded-lg border text-xs font-medium">
+  <p className="bg-muted/60 inline-flex w-fit items-center overflow-hidden rounded-full border font-mono text-xs">
     <span className="px-2.5 py-1">{label}</span>
     {count && <span className="text-muted-foreground border-l px-2.5 py-1">{count}</span>}
   </p>
@@ -61,7 +61,7 @@ export const SectionTitle = ({
 }) => (
   <div className="flex flex-col items-start gap-5 px-6 pt-20 pb-12 md:px-10">
     <SectionBadge count={count} label={badge} />
-    <h2 className="max-w-3xl text-3xl leading-[1.1] font-bold tracking-tight text-balance sm:text-5xl">{title}</h2>
-    {text && <p className="text-muted-foreground max-w-xl text-lg text-pretty">{text}</p>}
+    <h2 className="max-w-3xl text-3xl leading-[1.08] font-semibold tracking-[-0.04em] text-balance sm:text-5xl">{title}</h2>
+    {text && <p className="text-muted-foreground max-w-xl text-[17px] leading-relaxed text-pretty">{text}</p>}
   </div>
 );

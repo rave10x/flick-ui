@@ -1,6 +1,7 @@
-import { ArrowRightIcon } from "lucide-react";
+import { ArrowRightIcon, ArrowUpRightIcon } from "lucide-react";
 import Link from "next/link";
 
+import { blockPreviews } from "@/components/site/block-previews";
 import { Reveal } from "@/components/site/home/reveal";
 import { DashedRule, Frame, Select, SectionTitle } from "@/components/site/home/ui";
 import { blocks } from "@/lib/registry";
@@ -23,28 +24,49 @@ export const BlocksSection = () => {
             </>
           }
         />
-        <div className="grid gap-5 px-6 pb-8 sm:grid-cols-2 md:px-10 lg:grid-cols-3">
-          {featured.map((block, index) => (
-            <Reveal delay={(index % 3) * 0.06} key={block.slug}>
-              <Link
-                className="group bg-card relative flex h-full flex-col gap-3 overflow-hidden rounded-2xl border p-6 transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/50"
-                href={`/blocks/${block.slug}`}
-              >
-                <div aria-hidden className="absolute -top-16 -right-16 size-40 rounded-full bg-blue-500/10 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
-                <span className="text-muted-foreground relative font-mono text-xs tracking-[0.14em] uppercase">{block.group}</span>
-                <h3 className="relative text-lg font-semibold tracking-tight">{block.title}</h3>
-                <p className="text-muted-foreground relative text-sm text-pretty">{block.description}</p>
-                <span className="relative mt-auto inline-flex items-center gap-1.5 pt-2 text-sm font-medium text-blue-600 dark:text-blue-400">
-                  View block
-                  <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" />
-                </span>
-              </Link>
-            </Reveal>
-          ))}
+        <div className="px-6 pb-10 md:px-10">
+          <div className="bg-border grid gap-px overflow-hidden rounded-2xl border sm:grid-cols-2 lg:grid-cols-3">
+            {featured.map((block, index) => {
+              const Preview = blockPreviews[block.slug];
+              return (
+                <Reveal className="bg-background" delay={(index % 3) * 0.06} key={block.slug}>
+                  <article className="group hover:bg-muted/40 relative flex h-full flex-col gap-4 p-4 transition-colors focus-within:ring-2 focus-within:ring-ring focus-within:ring-inset">
+                    <div className="bg-muted relative h-44 overflow-hidden rounded-xl border">
+                      {block.live ? (
+                        <div
+                          className="pointer-events-none absolute top-0 left-0 w-[300%] origin-top-left scale-[0.34] transition-transform duration-500 ease-out group-hover:scale-[0.355]"
+                          inert
+                        >
+                          <Preview />
+                        </div>
+                      ) : (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img alt="" className="size-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]" loading="lazy" src={`/blocks/${block.slug}.jpg`} />
+                      )}
+                      <span className="bg-background/90 text-muted-foreground absolute top-2.5 left-2.5 rounded-full border px-2 py-0.5 font-mono text-[10px] tracking-wide backdrop-blur">
+                        {block.group}
+                      </span>
+                    </div>
+                    <div className="flex flex-1 flex-col gap-1.5 px-1 pb-1">
+                      <div className="flex items-center justify-between gap-3">
+                        <h3 className="font-semibold tracking-tight">
+                          <Link className="outline-none after:absolute after:inset-0" href={`/blocks/${block.slug}`}>
+                            {block.title}
+                          </Link>
+                        </h3>
+                        <ArrowUpRightIcon className="text-muted-foreground size-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </div>
+                      <p className="text-muted-foreground text-sm text-pretty">{block.description}</p>
+                    </div>
+                  </article>
+                </Reveal>
+              );
+            })}
+          </div>
         </div>
         <Reveal className="flex justify-center px-6 pb-20 md:px-10">
           <Link
-            className="bg-card hover:bg-accent inline-flex h-12 items-center gap-2 rounded-xl border px-6 text-sm font-semibold transition-colors"
+            className="bg-foreground text-background inline-flex h-11 items-center gap-2 rounded-md px-5 text-sm font-medium transition-opacity hover:opacity-85"
             href="/blocks"
           >
             Browse all {blocks.length} blocks
