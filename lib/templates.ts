@@ -24,7 +24,7 @@ const EXTRAS: Record<string, Pick<TemplateInfo, "kind" | "mode" | "preview" | "t
   },
   "folio-template": {
     kind: "Portfolio",
-    mode: "Dark first, 4 accents",
+    mode: "Light + dark, 4 accents",
     preview: "/templates/folio.jpg",
     tags: ["Command palette", "Cursor preview", "Bento about"],
   },

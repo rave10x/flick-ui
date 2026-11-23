@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     "Tidemark is a marketing agency for ecommerce and SaaS brands. Paid media, SEO and lifecycle in one plan, reported against your own revenue.",
 };
 
-const themeScript = `try{var t=localStorage.getItem("tm-mode");var d=t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",d);var a=localStorage.getItem("tm-accent");if(a)document.documentElement.dataset.accent=a}catch(e){}`;
+const themeScript = `try{var t=localStorage.getItem("tm-mode");var d=t==="dark";document.documentElement.classList.toggle("dark",d);var a=localStorage.getItem("tm-accent");if(a)document.documentElement.dataset.accent=a}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

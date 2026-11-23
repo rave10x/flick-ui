@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description: SITE.bio,
 };
 
-const themeScript = `try{var t=localStorage.getItem("pf-mode");var d=t?t==="dark":true;document.documentElement.classList.toggle("dark",d);var a=localStorage.getItem("pf-accent");if(a)document.documentElement.dataset.accent=a}catch(e){}`;
+const themeScript = `try{var t=localStorage.getItem("pf-mode");var d=t==="dark";document.documentElement.classList.toggle("dark",d);var a=localStorage.getItem("pf-accent");if(a)document.documentElement.dataset.accent=a}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

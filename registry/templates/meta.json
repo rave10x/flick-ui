@@ -164,7 +164,7 @@
   {
     "slug": "folio-template",
     "title": "Folio \u2014 developer & designer portfolio",
-    "description": "A dark-first portfolio with a command palette (Cmd+K), cursor-following project previews, a bento about grid with a contribution heatmap, an experience timeline, and light/dark mode with four accent colours that spread from the corner. All content lives in one site.ts file.",
+    "description": "A portfolio with a command palette (Cmd+K), cursor-following project previews, a bento about grid with a contribution heatmap, an experience timeline, and light/dark mode with four accent colours that spread from the corner. All content lives in one site.ts file.",
     "dependencies": [
       "motion"
     ],

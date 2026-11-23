@@ -1769,6 +1769,226 @@
     },
     {
       "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "Three rows of photos drifting in opposite directions that ease to a stop when you hover.",
+      "files": [
+        {
+          "path": "registry/blocks/marquee-wall.tsx",
+          "target": "components/blocks/marquee-wall.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "marquee-wall",
+      "registryDependencies": [],
+      "title": "Marquee wall",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A hero whose photo sits inside a morphing SVG blob, with chips floating around it.",
+      "files": [
+        {
+          "path": "registry/blocks/blob-hero.tsx",
+          "target": "components/blocks/blob-hero.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "blob-hero",
+      "registryDependencies": [],
+      "title": "Blob hero",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A revenue line that draws itself in, then follows the pointer while the number rolls.",
+      "files": [
+        {
+          "path": "registry/blocks/draw-chart.tsx",
+          "target": "components/blocks/draw-chart.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "draw-chart",
+      "registryDependencies": [],
+      "title": "Draw chart",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "Instant prints that drop onto a table. Drag any one to the top of the pile.",
+      "files": [
+        {
+          "path": "registry/blocks/polaroid-pile.tsx",
+          "target": "components/blocks/polaroid-pile.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "polaroid-pile",
+      "registryDependencies": [],
+      "title": "Polaroid pile",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A phone running a tiny food-ordering app: add dishes, edit the cart and place the order.",
+      "files": [
+        {
+          "path": "registry/blocks/phone-mockup.tsx",
+          "target": "components/blocks/phone-mockup.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "phone-mockup",
+      "registryDependencies": [],
+      "title": "Phone mock-up",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A browser window whose tabs switch real pages, with a typing address bar and a load bar.",
+      "files": [
+        {
+          "path": "registry/blocks/browser-mockup.tsx",
+          "target": "components/blocks/browser-mockup.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "browser-mockup",
+      "registryDependencies": [],
+      "title": "Browser mock-up",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "One site in a phone, tablet and desktop frame. The frame resizes and the layout reflows.",
+      "files": [
+        {
+          "path": "registry/blocks/device-switcher.tsx",
+          "target": "components/blocks/device-switcher.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "device-switcher",
+      "registryDependencies": [],
+      "title": "Device switcher",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "Photos orbiting a centre on three rings. Point at one and its ring slows to a stop.",
+      "files": [
+        {
+          "path": "registry/blocks/orbit-skills.tsx",
+          "target": "components/blocks/orbit-skills.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "orbit-skills",
+      "registryDependencies": [],
+      "title": "Orbit",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A dim grey photo grid that lights up in colour under a soft spotlight.",
+      "files": [
+        {
+          "path": "registry/blocks/spotlight-grid.tsx",
+          "target": "components/blocks/spotlight-grid.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "spotlight-grid",
+      "registryDependencies": [],
+      "title": "Spotlight grid",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A player that plays: the record spins, the tonearm drops, the waveform fills and you can scrub it.",
+      "files": [
+        {
+          "path": "registry/blocks/music-player-mockup.tsx",
+          "target": "components/blocks/music-player-mockup.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "music-player-mockup",
+      "registryDependencies": [],
+      "title": "Music player mock-up",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A support chat that answers. Tap a suggestion or type, and watch the typing dots before the reply.",
+      "files": [
+        {
+          "path": "registry/blocks/chat-mockup.tsx",
+          "target": "components/blocks/chat-mockup.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "chat-mockup",
+      "registryDependencies": [],
+      "title": "Chat mock-up",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
         "Templates"
       ],
       "cssVars": {
@@ -2276,7 +2496,7 @@
       "dependencies": [
         "motion"
       ],
-      "description": "A dark-first portfolio with a command palette (Cmd+K), cursor-following project previews, a bento about grid with a contribution heatmap, an experience timeline, and light/dark mode with four accent colours that spread from the corner. All content lives in one site.ts file.",
+      "description": "A portfolio with a command palette (Cmd+K), cursor-following project previews, a bento about grid with a contribution heatmap, an experience timeline, and light/dark mode with four accent colours that spread from the corner. All content lives in one site.ts file.",
       "files": [
         {
           "path": "registry/templates/folio/page.tsx",

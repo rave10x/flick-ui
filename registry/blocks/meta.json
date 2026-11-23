@@ -340,5 +340,126 @@
     ],
     "group": "Anime",
     "live": false
+  },
+  {
+    "slug": "marquee-wall",
+    "title": "Marquee wall",
+    "description": "Three rows of photos drifting in opposite directions that ease to a stop when you hover.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Motion",
+    "live": true
+  },
+  {
+    "slug": "blob-hero",
+    "title": "Blob hero",
+    "description": "A hero whose photo sits inside a morphing SVG blob, with chips floating around it.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Motion",
+    "live": true
+  },
+  {
+    "slug": "draw-chart",
+    "title": "Draw chart",
+    "description": "A revenue line that draws itself in, then follows the pointer while the number rolls.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Motion",
+    "live": true
+  },
+  {
+    "slug": "polaroid-pile",
+    "title": "Polaroid pile",
+    "description": "Instant prints that drop onto a table. Drag any one to the top of the pile.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Motion",
+    "live": true
+  },
+  {
+    "slug": "phone-mockup",
+    "title": "Phone mock-up",
+    "description": "A phone running a tiny food-ordering app: add dishes, edit the cart and place the order.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Mockups",
+    "live": true
+  },
+  {
+    "slug": "browser-mockup",
+    "title": "Browser mock-up",
+    "description": "A browser window whose tabs switch real pages, with a typing address bar and a load bar.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Mockups",
+    "live": true
+  },
+  {
+    "slug": "device-switcher",
+    "title": "Device switcher",
+    "description": "One site in a phone, tablet and desktop frame. The frame resizes and the layout reflows.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Mockups",
+    "live": true
+  },
+  {
+    "slug": "orbit-skills",
+    "title": "Orbit",
+    "description": "Photos orbiting a centre on three rings. Point at one and its ring slows to a stop.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Motion",
+    "live": true
+  },
+  {
+    "slug": "spotlight-grid",
+    "title": "Spotlight grid",
+    "description": "A dim grey photo grid that lights up in colour under a soft spotlight.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Motion",
+    "live": true
+  },
+  {
+    "slug": "music-player-mockup",
+    "title": "Music player mock-up",
+    "description": "A player that plays: the record spins, the tonearm drops, the waveform fills and you can scrub it.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Mockups",
+    "live": true
+  },
+  {
+    "slug": "chat-mockup",
+    "title": "Chat mock-up",
+    "description": "A support chat that answers. Tap a suggestion or type, and watch the typing dots before the reply.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Mockups",
+    "live": true
   }
 ]

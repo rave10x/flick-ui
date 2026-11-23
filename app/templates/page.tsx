@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 const INCLUDES = [
   "Layouts that stack into one column on small screens",
-  "Light and dark mode that follows the system setting",
+  "Light mode by default, with a dark mode toggle",
   "Theme changes that spread from the corner of the screen",
   "Free Unsplash photos, easy to swap in one file",
 ];

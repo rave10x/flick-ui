@@ -1,5 +1,16 @@
 import type { ComponentType } from "react";
 
+import BrowserMockup from "@/registry/blocks/browser-mockup";
+import DeviceSwitcher from "@/registry/blocks/device-switcher";
+import OrbitSkills from "@/registry/blocks/orbit-skills";
+import ChatMockup from "@/registry/blocks/chat-mockup";
+import MusicPlayerMockup from "@/registry/blocks/music-player-mockup";
+import PhoneMockup from "@/registry/blocks/phone-mockup";
+import SpotlightGrid from "@/registry/blocks/spotlight-grid";
+import BlobHero from "@/registry/blocks/blob-hero";
+import DrawChart from "@/registry/blocks/draw-chart";
+import MarqueeWall from "@/registry/blocks/marquee-wall";
+import PolaroidPile from "@/registry/blocks/polaroid-pile";
 import AnimeHero from "@/registry/blocks/anime-hero";
 import AccordionSlider from "@/registry/blocks/accordion-slider";
 import BentoGallery from "@/registry/blocks/bento-gallery";
@@ -172,6 +183,59 @@ const PathDemo = () => (
   />
 );
 
+const TRAVEL = ["travel-01", "travel-02", "travel-06", "travel-09", "travel-11", "travel-15"];
+const WALL_TITLES = ["Cappadocia", "Over the wing", "Paris", "Kyoto", "Istanbul", "Agra"];
+
+const MarqueeDemo = () => <MarqueeWall photos={TRAVEL.map((name, index) => ({ src: IMG(name), title: WALL_TITLES[index] }))} />;
+const BlobDemo = () => <BlobHero image={IMG("travel-01")} />;
+const PolaroidDemo = () => (
+  <PolaroidPile
+    photos={[
+      { caption: "Cappadocia, 6am", src: IMG("travel-01") },
+      { caption: "Over the wing", src: IMG("travel-02") },
+      { caption: "Kyoto, back street", src: IMG("travel-09") },
+      { caption: "Golden hour", src: IMG("travel-11") },
+      { caption: "Istanbul rooftops", src: IMG("travel-06") },
+    ]}
+  />
+);
+
+const FOOD = ["food-16", "food-17", "food-19", "food-21"];
+const PhoneDemo = () => (
+  <PhoneMockup
+    items={[
+      { id: "bowl", name: "Harvest bowl", note: "Roasted squash, farro", price: 12, src: IMG(FOOD[0]) },
+      { id: "toast", name: "Ricotta toast", note: "Honey, thyme", price: 9, src: IMG(FOOD[1]) },
+      { id: "pasta", name: "Lemon pasta", note: "Basil, parmesan", price: 14, src: IMG(FOOD[2]) },
+      { id: "tart", name: "Berry tart", note: "Vanilla cream", price: 7, src: IMG(FOOD[3]) },
+    ]}
+  />
+);
+const BrowserDemo = () => <BrowserMockup images={["hotel-02", "travel-01", "travel-09", "nature-04", "travel-11"].map(IMG)} />;
+const DeviceDemo = () => <DeviceSwitcher images={TRAVEL.map(IMG)} />;
+const OrbitDemo = () => (
+  <OrbitSkills
+    centre={IMG("person-01")}
+    rings={[
+      { duration: 28, planets: [{ label: "Kyoto", src: IMG("travel-09") }, { label: "Paris", src: IMG("travel-06") }], radius: 96 },
+      { duration: 44, planets: [{ label: "Agra", src: IMG("travel-15") }, { label: "Istanbul", src: IMG("travel-11") }, { label: "Chicago", src: IMG("travel-03") }], radius: 156 },
+      { duration: 64, planets: [{ label: "Cappadocia", src: IMG("travel-01") }, { label: "The trail", src: IMG("travel-13") }, { label: "Over the wing", src: IMG("travel-02") }, { label: "Lake", src: IMG("nature-04") }], radius: 216 },
+    ]}
+  />
+);
+const SpotlightDemo = () => <SpotlightGrid photos={["travel-01", "travel-02", "travel-06", "travel-09", "travel-11", "travel-15", "nature-04", "nature-14"].map((name) => ({ src: IMG(name) }))} />;
+
+const MusicDemo = () => (
+  <MusicPlayerMockup
+    tracks={[
+      { artist: "Nora Lindqvist", length: 214, src: IMG("travel-01"), title: "Slow Light" },
+      { artist: "The Paper Kites", length: 187, src: IMG("travel-11"), title: "Window Seat" },
+      { artist: "Marlow", length: 241, src: IMG("nature-04"), title: "Low Tide" },
+    ]}
+  />
+);
+const ChatDemo = () => <ChatMockup avatar={IMG("person-02")} />;
+
 export const blockPreviews: Record<string, ComponentType> = {
   "anime-hero": AnimeHeroDemo,
   "path-journey": PathDemo,
@@ -184,6 +248,17 @@ export const blockPreviews: Record<string, ComponentType> = {
   "journey-path": JourneyDemo,
   "photo-table": TableDemo,
   "ring-gallery": RingDemo,
+  "marquee-wall": MarqueeDemo,
+  "blob-hero": BlobDemo,
+  "draw-chart": DrawChart,
+  "phone-mockup": PhoneDemo,
+  "music-player-mockup": MusicDemo,
+  "chat-mockup": ChatDemo,
+  "browser-mockup": BrowserDemo,
+  "device-switcher": DeviceDemo,
+  "orbit-skills": OrbitDemo,
+  "spotlight-grid": SpotlightDemo,
+  "polaroid-pile": PolaroidDemo,
   "text-mask-hero": MaskDemo,
   "zoom-parallax": ZoomDemo,
   "checkout-card": CheckoutCard,
