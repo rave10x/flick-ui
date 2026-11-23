@@ -29,6 +29,12 @@ import ScratchCard from "@/registry/blocks/scratch-card";
 import StringBoard from "@/registry/blocks/string-board";
 import CutoutCollage from "@/registry/blocks/cutout-collage";
 import TypeDialPoster from "@/registry/blocks/type-dial-poster";
+import GooglyEyes from "@/registry/blocks/googly-eyes";
+import FortuneCookie from "@/registry/blocks/fortune-cookie";
+import BalloonPop from "@/registry/blocks/balloon-pop";
+import PitchSlotMachine from "@/registry/blocks/pitch-slot-machine";
+import StickerBomb from "@/registry/blocks/sticker-bomb";
+import WeddingInvitation from "@/registry/blocks/wedding-invitation";
 import ImageTypeHero from "@/registry/blocks/image-type-hero";
 import KineticMarqueePoster from "@/registry/blocks/kinetic-marquee-poster";
 import TornPaperReveal from "@/registry/blocks/torn-paper-reveal";
@@ -305,6 +311,7 @@ const LeafletDemo = () => <FoldOutLeaflet images={["travel-09", "hotel-02"].map(
 const ScratchDemo = () => <ScratchCard image={IMG("person-02")} />;
 const StringDemo = () => <StringBoard images={["travel-01", "travel-09", "nature-04", "travel-11", "hotel-02"].map(IMG)} />;
 const CutoutDemo = () => <CutoutCollage images={["travel-06", "nature-14", "travel-09", "person-02"].map(IMG)} />;
+const WeddingDemo = () => <WeddingInvitation images={["travel-01", "travel-09", "nature-04", "travel-11", "hotel-02"].map(IMG)} />;
 const ChatDemo = () => <ChatMockup avatar={IMG("person-02")} />;
 
 export const blockPreviews: Record<string, ComponentType> = {
@@ -338,6 +345,12 @@ export const blockPreviews: Record<string, ComponentType> = {
   "string-board": StringDemo,
   "cutout-collage": CutoutDemo,
   "type-dial-poster": TypeDialPoster,
+  "googly-eyes": GooglyEyes,
+  "fortune-cookie": FortuneCookie,
+  "balloon-pop": BalloonPop,
+  "pitch-slot-machine": PitchSlotMachine,
+  "sticker-bomb": StickerBomb,
+  "wedding-invitation": WeddingDemo,
   "coffee-cup-mockup": CoffeeCupMockup,
   "music-app-hero": MusicHeroDemo,
   "gift-shop-section": GiftShopDemo,

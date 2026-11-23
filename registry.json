@@ -2721,6 +2721,126 @@
     },
     {
       "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A crowd of blobs whose pupils slosh after your pointer; poke one and it blinks and squishes.",
+      "files": [
+        {
+          "path": "registry/blocks/googly-eyes.tsx",
+          "target": "components/blocks/googly-eyes.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "googly-eyes",
+      "registryDependencies": [],
+      "title": "Googly eyes",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "Crack a fortune cookie: the shell splits and a paper slip slides out with a very specific prophecy.",
+      "files": [
+        {
+          "path": "registry/blocks/fortune-cookie.tsx",
+          "target": "components/blocks/fortune-cookie.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "fortune-cookie",
+      "registryDependencies": [],
+      "title": "Fortune cookie",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A sky of rising balloons to pop for bursts of words, with a party that unlocks at ten.",
+      "files": [
+        {
+          "path": "registry/blocks/balloon-pop.tsx",
+          "target": "components/blocks/balloon-pop.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "balloon-pop",
+      "registryDependencies": [],
+      "title": "Balloon pop",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A slot machine that pitches your next startup. Pull the lever, hold the reels you like.",
+      "files": [
+        {
+          "path": "registry/blocks/pitch-slot-machine.tsx",
+          "target": "components/blocks/pitch-slot-machine.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "pitch-slot-machine",
+      "registryDependencies": [],
+      "title": "Pitch slot machine",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A laptop lid to cover: tap stickers on, drag them around, double-click to peel.",
+      "files": [
+        {
+          "path": "registry/blocks/sticker-bomb.tsx",
+          "target": "components/blocks/sticker-bomb.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "sticker-bomb",
+      "registryDependencies": [],
+      "title": "Sticker bomb",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A wedding invitation as a flight: split-flap departures board, a boarding pass personalised with the guest's name, a stub you tear off to RSVP, and a flight-path itinerary.",
+      "files": [
+        {
+          "path": "registry/blocks/wedding-invitation.tsx",
+          "target": "components/blocks/wedding-invitation.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "wedding-invitation",
+      "registryDependencies": [],
+      "title": "Boarding-pass wedding invitation",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
         "Templates"
       ],
       "cssVars": {

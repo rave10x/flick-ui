@@ -869,5 +869,71 @@
     ],
     "group": "Creative",
     "live": true
+  },
+  {
+    "slug": "googly-eyes",
+    "title": "Googly eyes",
+    "description": "A crowd of blobs whose pupils slosh after your pointer; poke one and it blinks and squishes.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Creative",
+    "live": true
+  },
+  {
+    "slug": "fortune-cookie",
+    "title": "Fortune cookie",
+    "description": "Crack a fortune cookie: the shell splits and a paper slip slides out with a very specific prophecy.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Creative",
+    "live": true
+  },
+  {
+    "slug": "balloon-pop",
+    "title": "Balloon pop",
+    "description": "A sky of rising balloons to pop for bursts of words, with a party that unlocks at ten.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Creative",
+    "live": true
+  },
+  {
+    "slug": "pitch-slot-machine",
+    "title": "Pitch slot machine",
+    "description": "A slot machine that pitches your next startup. Pull the lever, hold the reels you like.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Creative",
+    "live": true
+  },
+  {
+    "slug": "sticker-bomb",
+    "title": "Sticker bomb",
+    "description": "A laptop lid to cover: tap stickers on, drag them around, double-click to peel.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Creative",
+    "live": true
+  },
+  {
+    "slug": "wedding-invitation",
+    "title": "Boarding-pass wedding invitation",
+    "description": "A wedding invitation as a flight: split-flap departures board, a boarding pass personalised with the guest's name, a stub you tear off to RSVP, and a flight-path itinerary.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Sections",
+    "live": true
   }
 ]
