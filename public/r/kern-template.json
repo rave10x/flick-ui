@@ -8,9 +8,9 @@
     "@phosphor-icons/react"
   ],
   "registryDependencies": [
-    "http://localhost:3001/r/stats-band.json",
-    "http://localhost:3001/r/hover-reveal-list.json",
-    "http://localhost:3001/r/faq-fold.json"
+    "https://flick-ui.vercel.app/r/stats-band.json",
+    "https://flick-ui.vercel.app/r/hover-reveal-list.json",
+    "https://flick-ui.vercel.app/r/faq-fold.json"
   ],
   "files": [
     {

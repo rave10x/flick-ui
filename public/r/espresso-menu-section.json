@@ -7,7 +7,7 @@
     "motion"
   ],
   "registryDependencies": [
-    "http://localhost:3001/r/coffee-cup-mockup.json"
+    "https://flick-ui.vercel.app/r/coffee-cup-mockup.json"
   ],
   "files": [
     {

@@ -7,7 +7,7 @@
     "motion"
   ],
   "registryDependencies": [
-    "http://localhost:3001/r/music-player-mockup.json"
+    "https://flick-ui.vercel.app/r/music-player-mockup.json"
   ],
   "files": [
     {

@@ -25,7 +25,7 @@ import MusicAppHero from "@/registry/blocks/music-app-hero";
 import PhotoStudioSection from "@/registry/blocks/photo-studio-section";
 import FoldOutLeaflet from "@/registry/blocks/fold-out-leaflet";
 import MagneticLetters from "@/registry/blocks/magnetic-letters";
-import ScratchCard from "@/registry/blocks/scratch-card";
+import ScratchTicket from "@/registry/blocks/scratch-ticket";
 import StringBoard from "@/registry/blocks/string-board";
 import CutoutCollage from "@/registry/blocks/cutout-collage";
 import TypeDialPoster from "@/registry/blocks/type-dial-poster";
@@ -35,6 +35,11 @@ import BalloonPop from "@/registry/blocks/balloon-pop";
 import PitchSlotMachine from "@/registry/blocks/pitch-slot-machine";
 import StickerBomb from "@/registry/blocks/sticker-bomb";
 import WeddingInvitation from "@/registry/blocks/wedding-invitation";
+import ContactSheet from "@/registry/blocks/contact-sheet";
+import GooBlobs from "@/registry/blocks/goo-blobs";
+import PaperPlaneToss from "@/registry/blocks/paper-plane-toss";
+import ZipperReveal from "@/registry/blocks/zipper-reveal";
+import PullChainLamp from "@/registry/blocks/pull-chain-lamp";
 import ImageTypeHero from "@/registry/blocks/image-type-hero";
 import KineticMarqueePoster from "@/registry/blocks/kinetic-marquee-poster";
 import TornPaperReveal from "@/registry/blocks/torn-paper-reveal";
@@ -308,10 +313,13 @@ const XrayDemo = () => <XrayPoster image={IMG("person-02")} />;
 const MarqueeDemo2 = () => <KineticMarqueePoster images={["travel-01", "travel-09", "nature-04", "travel-11", "hotel-02", "travel-06"].map(IMG)} />;
 const TornDemo = () => <TornPaperReveal image={IMG("travel-01")} />;
 const LeafletDemo = () => <FoldOutLeaflet images={["travel-09", "hotel-02"].map(IMG)} />;
-const ScratchDemo = () => <ScratchCard image={IMG("person-02")} />;
+const ScratchDemo = () => <ScratchTicket image={IMG("person-02")} />;
 const StringDemo = () => <StringBoard images={["travel-01", "travel-09", "nature-04", "travel-11", "hotel-02"].map(IMG)} />;
 const CutoutDemo = () => <CutoutCollage images={["travel-06", "nature-14", "travel-09", "person-02"].map(IMG)} />;
 const WeddingDemo = () => <WeddingInvitation images={["travel-01", "travel-09", "nature-04", "travel-11", "hotel-02"].map(IMG)} />;
+const ContactDemo = () => <ContactSheet images={["travel-01", "travel-09", "nature-04", "travel-11", "hotel-02", "nature-14", "travel-06", "person-02"].map(IMG)} />;
+const ZipperDemo = () => <ZipperReveal image={IMG("travel-02")} />;
+const LampDemo = () => <PullChainLamp image={IMG("travel-09")} />;
 const ChatDemo = () => <ChatMockup avatar={IMG("person-02")} />;
 
 export const blockPreviews: Record<string, ComponentType> = {
@@ -341,7 +349,7 @@ export const blockPreviews: Record<string, ComponentType> = {
   "torn-paper-reveal": TornDemo,
   "fold-out-leaflet": LeafletDemo,
   "magnetic-letters": MagneticLetters,
-  "scratch-card": ScratchDemo,
+  "scratch-ticket": ScratchDemo,
   "string-board": StringDemo,
   "cutout-collage": CutoutDemo,
   "type-dial-poster": TypeDialPoster,
@@ -351,6 +359,11 @@ export const blockPreviews: Record<string, ComponentType> = {
   "pitch-slot-machine": PitchSlotMachine,
   "sticker-bomb": StickerBomb,
   "wedding-invitation": WeddingDemo,
+  "contact-sheet": ContactDemo,
+  "goo-blobs": GooBlobs,
+  "paper-plane-toss": PaperPlaneToss,
+  "zipper-reveal": ZipperDemo,
+  "pull-chain-lamp": LampDemo,
   "coffee-cup-mockup": CoffeeCupMockup,
   "music-app-hero": MusicHeroDemo,
   "gift-shop-section": GiftShopDemo,

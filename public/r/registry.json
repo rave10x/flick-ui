@@ -1,6 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "homepage": "http://localhost:3001",
+  "homepage": "https://flick-ui.vercel.app",
   "items": [
     {
       "categories": [
@@ -1200,8 +1200,8 @@
       ],
       "name": "hero-island",
       "registryDependencies": [
-        "http://localhost:3001/r/directional-button.json",
-        "http://localhost:3001/r/dynamic-island.json"
+        "https://flick-ui.vercel.app/r/directional-button.json",
+        "https://flick-ui.vercel.app/r/dynamic-island.json"
       ],
       "title": "Hero with Dynamic Island",
       "type": "registry:block"
@@ -1224,9 +1224,9 @@
       ],
       "name": "pricing-peel",
       "registryDependencies": [
-        "http://localhost:3001/r/elastic-tabs.json",
-        "http://localhost:3001/r/odometer.json",
-        "http://localhost:3001/r/peel-card.json"
+        "https://flick-ui.vercel.app/r/elastic-tabs.json",
+        "https://flick-ui.vercel.app/r/odometer.json",
+        "https://flick-ui.vercel.app/r/peel-card.json"
       ],
       "title": "Pricing",
       "type": "registry:block"
@@ -1249,10 +1249,10 @@
       ],
       "name": "ops-dashboard",
       "registryDependencies": [
-        "http://localhost:3001/r/gauge.json",
-        "http://localhost:3001/r/liquid-level.json",
-        "http://localhost:3001/r/notification-stack.json",
-        "http://localhost:3001/r/odometer.json"
+        "https://flick-ui.vercel.app/r/gauge.json",
+        "https://flick-ui.vercel.app/r/liquid-level.json",
+        "https://flick-ui.vercel.app/r/notification-stack.json",
+        "https://flick-ui.vercel.app/r/odometer.json"
       ],
       "title": "Operations dashboard",
       "type": "registry:block"
@@ -1274,9 +1274,9 @@
       ],
       "name": "event-booking",
       "registryDependencies": [
-        "http://localhost:3001/r/date-strip.json",
-        "http://localhost:3001/r/hold-button.json",
-        "http://localhost:3001/r/tear-ticket.json"
+        "https://flick-ui.vercel.app/r/date-strip.json",
+        "https://flick-ui.vercel.app/r/hold-button.json",
+        "https://flick-ui.vercel.app/r/tear-ticket.json"
       ],
       "title": "Event booking",
       "type": "registry:block"
@@ -1299,8 +1299,8 @@
       ],
       "name": "vault-unlock",
       "registryDependencies": [
-        "http://localhost:3001/r/combination-lock.json",
-        "http://localhost:3001/r/reorder-list.json"
+        "https://flick-ui.vercel.app/r/combination-lock.json",
+        "https://flick-ui.vercel.app/r/reorder-list.json"
       ],
       "title": "Vault",
       "type": "registry:block"
@@ -1323,7 +1323,7 @@
       ],
       "name": "faq-fold",
       "registryDependencies": [
-        "http://localhost:3001/r/fold-accordion.json"
+        "https://flick-ui.vercel.app/r/fold-accordion.json"
       ],
       "title": "FAQ",
       "type": "registry:block"
@@ -1346,9 +1346,9 @@
       ],
       "name": "checkout-card",
       "registryDependencies": [
-        "http://localhost:3001/r/odometer.json",
-        "http://localhost:3001/r/rubber-slider.json",
-        "http://localhost:3001/r/slide-to-confirm.json"
+        "https://flick-ui.vercel.app/r/odometer.json",
+        "https://flick-ui.vercel.app/r/rubber-slider.json",
+        "https://flick-ui.vercel.app/r/slide-to-confirm.json"
       ],
       "title": "Checkout",
       "type": "registry:block"
@@ -1451,7 +1451,7 @@
       ],
       "name": "stats-band",
       "registryDependencies": [
-        "http://localhost:3001/r/odometer.json"
+        "https://flick-ui.vercel.app/r/odometer.json"
       ],
       "title": "Stats band",
       "type": "registry:block"
@@ -1474,8 +1474,8 @@
       ],
       "name": "pack-picker",
       "registryDependencies": [
-        "http://localhost:3001/r/directional-button.json",
-        "http://localhost:3001/r/odometer.json"
+        "https://flick-ui.vercel.app/r/directional-button.json",
+        "https://flick-ui.vercel.app/r/odometer.json"
       ],
       "title": "Pack picker",
       "type": "registry:block"
@@ -2404,7 +2404,7 @@
       ],
       "name": "music-app-hero",
       "registryDependencies": [
-        "http://localhost:3001/r/music-player-mockup.json"
+        "https://flick-ui.vercel.app/r/music-player-mockup.json"
       ],
       "title": "Music app hero",
       "type": "registry:block"
@@ -2426,7 +2426,7 @@
       ],
       "name": "gift-shop-section",
       "registryDependencies": [
-        "http://localhost:3001/r/gift-box-mockup.json"
+        "https://flick-ui.vercel.app/r/gift-box-mockup.json"
       ],
       "title": "Gift shop section",
       "type": "registry:block"
@@ -2448,7 +2448,7 @@
       ],
       "name": "photo-studio-section",
       "registryDependencies": [
-        "http://localhost:3001/r/instant-camera-mockup.json"
+        "https://flick-ui.vercel.app/r/instant-camera-mockup.json"
       ],
       "title": "Photo studio section",
       "type": "registry:block"
@@ -2470,7 +2470,7 @@
       ],
       "name": "app-callouts-section",
       "registryDependencies": [
-        "http://localhost:3001/r/lock-screen-mockup.json"
+        "https://flick-ui.vercel.app/r/lock-screen-mockup.json"
       ],
       "title": "App callouts section",
       "type": "registry:block"
@@ -2492,7 +2492,7 @@
       ],
       "name": "author-book-section",
       "registryDependencies": [
-        "http://localhost:3001/r/book-mockup.json"
+        "https://flick-ui.vercel.app/r/book-mockup.json"
       ],
       "title": "Author book section",
       "type": "registry:block"
@@ -2514,7 +2514,7 @@
       ],
       "name": "espresso-menu-section",
       "registryDependencies": [
-        "http://localhost:3001/r/coffee-cup-mockup.json"
+        "https://flick-ui.vercel.app/r/coffee-cup-mockup.json"
       ],
       "title": "Espresso menu section",
       "type": "registry:block"
@@ -2649,14 +2649,14 @@
       "description": "A scratch-off ticket: rub the foil away and the prize lands with confetti.",
       "files": [
         {
-          "path": "registry/blocks/scratch-card.tsx",
-          "target": "components/blocks/scratch-card.tsx",
+          "path": "registry/blocks/scratch-ticket.tsx",
+          "target": "components/blocks/scratch-ticket.tsx",
           "type": "registry:component"
         }
       ],
-      "name": "scratch-card",
+      "name": "scratch-ticket",
       "registryDependencies": [],
-      "title": "Scratch card",
+      "title": "Scratch ticket",
       "type": "registry:block"
     },
     {
@@ -2837,6 +2837,106 @@
       "name": "wedding-invitation",
       "registryDependencies": [],
       "title": "Boarding-pass wedding invitation",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A film contact sheet: hover for a loupe, click to circle the keepers with a red grease pencil.",
+      "files": [
+        {
+          "path": "registry/blocks/contact-sheet.tsx",
+          "target": "components/blocks/contact-sheet.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "contact-sheet",
+      "registryDependencies": [],
+      "title": "Contact sheet",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A tray of liquid blobs that merge through a goo filter, chase your pointer and multiply on click.",
+      "files": [
+        {
+          "path": "registry/blocks/goo-blobs.tsx",
+          "target": "components/blocks/goo-blobs.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "goo-blobs",
+      "registryDependencies": [],
+      "title": "Goo blobs",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "Drag a paper plane back and fling it: real gravity, lift and drag, with hoops to thread.",
+      "files": [
+        {
+          "path": "registry/blocks/paper-plane-toss.tsx",
+          "target": "components/blocks/paper-plane-toss.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "paper-plane-toss",
+      "registryDependencies": [],
+      "title": "Paper plane toss",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "Unzip a denim jacket: drag the brass pull and the halves part along a V to uncover what's inside.",
+      "files": [
+        {
+          "path": "registry/blocks/zipper-reveal.tsx",
+          "target": "components/blocks/zipper-reveal.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "zipper-reveal",
+      "registryDependencies": [],
+      "title": "Zipper reveal",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A dark room and a lamp on a bead chain: pull to light the room, reveal the page and call a moth.",
+      "files": [
+        {
+          "path": "registry/blocks/pull-chain-lamp.tsx",
+          "target": "components/blocks/pull-chain-lamp.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "pull-chain-lamp",
+      "registryDependencies": [],
+      "title": "Pull-chain lamp",
       "type": "registry:block"
     },
     {
@@ -3909,9 +4009,9 @@
       ],
       "name": "kern-template",
       "registryDependencies": [
-        "http://localhost:3001/r/stats-band.json",
-        "http://localhost:3001/r/hover-reveal-list.json",
-        "http://localhost:3001/r/faq-fold.json"
+        "https://flick-ui.vercel.app/r/stats-band.json",
+        "https://flick-ui.vercel.app/r/hover-reveal-list.json",
+        "https://flick-ui.vercel.app/r/faq-fold.json"
       ],
       "title": "Kern - design engineer studio site",
       "type": "registry:block"

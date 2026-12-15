@@ -8,10 +8,10 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "http://localhost:3001/r/gauge.json",
-    "http://localhost:3001/r/liquid-level.json",
-    "http://localhost:3001/r/notification-stack.json",
-    "http://localhost:3001/r/odometer.json"
+    "https://flick-ui.vercel.app/r/gauge.json",
+    "https://flick-ui.vercel.app/r/liquid-level.json",
+    "https://flick-ui.vercel.app/r/notification-stack.json",
+    "https://flick-ui.vercel.app/r/odometer.json"
   ],
   "files": [
     {

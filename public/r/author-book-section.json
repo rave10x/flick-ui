@@ -7,7 +7,7 @@
     "motion"
   ],
   "registryDependencies": [
-    "http://localhost:3001/r/book-mockup.json"
+    "https://flick-ui.vercel.app/r/book-mockup.json"
   ],
   "files": [
     {

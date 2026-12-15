@@ -7,9 +7,9 @@
     "motion"
   ],
   "registryDependencies": [
-    "http://localhost:3001/r/date-strip.json",
-    "http://localhost:3001/r/hold-button.json",
-    "http://localhost:3001/r/tear-ticket.json"
+    "https://flick-ui.vercel.app/r/date-strip.json",
+    "https://flick-ui.vercel.app/r/hold-button.json",
+    "https://flick-ui.vercel.app/r/tear-ticket.json"
   ],
   "files": [
     {

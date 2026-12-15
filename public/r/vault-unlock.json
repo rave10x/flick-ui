@@ -8,8 +8,8 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "http://localhost:3001/r/combination-lock.json",
-    "http://localhost:3001/r/reorder-list.json"
+    "https://flick-ui.vercel.app/r/combination-lock.json",
+    "https://flick-ui.vercel.app/r/reorder-list.json"
   ],
   "files": [
     {

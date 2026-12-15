@@ -827,8 +827,8 @@
     "live": true
   },
   {
-    "slug": "scratch-card",
-    "title": "Scratch card",
+    "slug": "scratch-ticket",
+    "title": "Scratch ticket",
     "description": "A scratch-off ticket: rub the foil away and the prize lands with confetti.",
     "components": [],
     "dependencies": [
@@ -934,6 +934,61 @@
       "motion"
     ],
     "group": "Sections",
+    "live": true
+  },
+  {
+    "slug": "contact-sheet",
+    "title": "Contact sheet",
+    "description": "A film contact sheet: hover for a loupe, click to circle the keepers with a red grease pencil.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Creative",
+    "live": true
+  },
+  {
+    "slug": "goo-blobs",
+    "title": "Goo blobs",
+    "description": "A tray of liquid blobs that merge through a goo filter, chase your pointer and multiply on click.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Creative",
+    "live": true
+  },
+  {
+    "slug": "paper-plane-toss",
+    "title": "Paper plane toss",
+    "description": "Drag a paper plane back and fling it: real gravity, lift and drag, with hoops to thread.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Creative",
+    "live": true
+  },
+  {
+    "slug": "zipper-reveal",
+    "title": "Zipper reveal",
+    "description": "Unzip a denim jacket: drag the brass pull and the halves part along a V to uncover what's inside.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Creative",
+    "live": true
+  },
+  {
+    "slug": "pull-chain-lamp",
+    "title": "Pull-chain lamp",
+    "description": "A dark room and a lamp on a bead chain: pull to light the room, reveal the page and call a moth.",
+    "components": [],
+    "dependencies": [
+      "motion"
+    ],
+    "group": "Creative",
     "live": true
   }
 ]

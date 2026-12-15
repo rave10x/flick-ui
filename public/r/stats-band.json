@@ -7,7 +7,7 @@
     "motion"
   ],
   "registryDependencies": [
-    "http://localhost:3001/r/odometer.json"
+    "https://flick-ui.vercel.app/r/odometer.json"
   ],
   "files": [
     {
