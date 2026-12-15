@@ -6,7 +6,14 @@ import { Reveal } from "@/components/site/home/reveal";
 import { DashedRule, Frame, Select, SectionTitle } from "@/components/site/home/ui";
 import { blocks } from "@/lib/registry";
 
-const FEATURED = ["hero-island", "pricing-peel", "ops-dashboard", "event-booking", "faq-fold", "checkout-card"];
+const FEATURED = [
+  "instant-camera-mockup",
+  "cassette-mockup",
+  "vinyl-sleeve-mockup",
+  "torn-paper-reveal",
+  "string-board",
+  "paper-plane-toss",
+];
 
 export const BlocksSection = () => {
   const featured = FEATURED.flatMap((slug) => blocks.filter((block) => block.slug === slug));
@@ -17,10 +24,10 @@ export const BlocksSection = () => {
         <SectionTitle
           badge="Blocks"
           count={`${blocks.length} blocks`}
-          text="Whole page sections built from the components above: heroes, pricing, dashboards, checkout and more."
+          text="An instant camera that prints, a cassette deck with real keys, cork-board strings and a paper plane with physics."
           title={
             <>
-              Page <Select>blocks</Select> for the parts every site needs
+              Tactile <Select>blocks</Select> you won&apos;t find everywhere else
             </>
           }
         />
@@ -31,7 +38,7 @@ export const BlocksSection = () => {
               return (
                 <Reveal className="bg-background" delay={(index % 3) * 0.06} key={block.slug}>
                   <article className="group hover:bg-muted/40 relative flex h-full flex-col gap-4 p-4 transition-colors focus-within:ring-2 focus-within:ring-ring focus-within:ring-inset">
-                    <div className="bg-muted relative h-44 overflow-hidden rounded-xl border">
+                    <div className="bg-muted relative h-56 overflow-hidden rounded-xl border">
                       {block.live ? (
                         <div
                           className="pointer-events-none absolute top-0 left-0 w-[300%] origin-top-left scale-[0.34] transition-transform duration-500 ease-out group-hover:scale-[0.355]"

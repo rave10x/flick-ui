@@ -6,7 +6,14 @@ import { DashedRule, Frame, Select, SectionTitle } from "@/components/site/home/
 import { demos } from "@/components/site/demos";
 import { components, groups } from "@/lib/registry";
 
-const FEATURED = ["glare-hover", "star-border", "split-flap", "liquid-level", "rubber-slider", "elastic-tabs"];
+const FEATURED = [
+  "combination-lock",
+  "tear-ticket",
+  "scratch-card",
+  "split-flap",
+  "liquid-level",
+  "ruler-picker",
+];
 
 const DOTS =
   "[background-image:radial-gradient(color-mix(in_oklab,var(--foreground)_12%,transparent)_1px,transparent_1px)] [background-size:18px_18px]";
