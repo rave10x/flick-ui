@@ -19,7 +19,7 @@ import {
   normalizeHex,
   tokensFor,
 } from "@/lib/builder";
-import { REGISTRY_URL } from "@/lib/registry";
+import { getInstallTarget } from "@/lib/registry";
 import { templates } from "@/lib/templates";
 
 const DEVICES = [
@@ -222,7 +222,7 @@ const BuilderInner = () => {
             <li>Install the template.</li>
             <li>Paste this CSS at the end of your globals.css.</li>
           </ol>
-          <InstallCommand url={`${REGISTRY_URL}/r/${template.slug}.json`} />
+          <InstallCommand target={getInstallTarget(template.slug)} />
           <div className="bg-card relative mt-3 overflow-hidden rounded-xl border">
             <div className="absolute top-1.5 right-1.5">
               <CopyButton value={css} />

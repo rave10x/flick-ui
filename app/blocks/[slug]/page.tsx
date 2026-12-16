@@ -7,7 +7,7 @@ import { blockPreviews } from "@/components/site/block-previews";
 import { CodeBlock } from "@/components/site/code-block";
 import { CopyButton } from "@/components/site/copy-button";
 import { PreviewTabs } from "@/components/site/preview-tabs";
-import { REGISTRY_URL, blocks, components, getBlock } from "@/lib/registry";
+import { blocks, components, getBlock, getInstallCommand } from "@/lib/registry";
 import { getBlockSource } from "@/lib/source";
 
 export const generateStaticParams = () => blocks.map((block) => ({ slug: block.slug }));
@@ -30,7 +30,7 @@ const BlockContent = async ({ params }: { params: Promise<{ slug: string }> }) =
     notFound();
   }
   const source = await getBlockSource(slug);
-  const command = `npx shadcn@latest add ${REGISTRY_URL}/r/${slug}.json`;
+  const command = getInstallCommand(slug);
   const used = block.components
     .map((item) => components.find((component) => component.slug === item))
     .filter((item) => item !== undefined);
@@ -47,11 +47,13 @@ const BlockContent = async ({ params }: { params: Promise<{ slug: string }> }) =
 
       <PreviewTabs
         code={<CodeBlock code={source} />}
+        installCommand={command}
         preview={
           <div className="bg-background overflow-clip rounded-2xl border" style={{ "--flick-sticky-top": "3.5rem" } as CSSProperties}>
             <Preview />
           </div>
         }
+        title={block.title}
       />
 
       <section className="flex flex-col gap-3">

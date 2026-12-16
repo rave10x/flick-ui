@@ -13,7 +13,7 @@ const MANAGERS = [
 
 const CORNERS = ["-left-[3px] -top-[3px]", "-right-[3px] -top-[3px]", "-bottom-[3px] -left-[3px]", "-bottom-[3px] -right-[3px]"];
 
-/** The install URL, drawn like a design-tool selection so it reads as the thing you are adding. */
+/** The registry target, drawn like a design-tool selection so it reads as the thing you are adding. */
 const Selected = ({ children }: { children: string }) => (
   <span className="relative mx-1.5 inline-block px-2 py-0.5">
     <span
@@ -28,10 +28,10 @@ const Selected = ({ children }: { children: string }) => (
   </span>
 );
 
-export const InstallCommand = ({ url }: { url: string }) => {
+export const InstallCommand = ({ target }: { target: string }) => {
   const [active, setActive] = useState<(typeof MANAGERS)[number]["id"]>("npx");
   const current = MANAGERS.find((item) => item.id === active) ?? MANAGERS[0];
-  const command = `${current.prefix} ${url}`;
+  const command = `${current.prefix} ${target}`;
 
   return (
     <div className="bg-card/80 w-full max-w-xl min-w-0 overflow-hidden rounded-2xl border shadow-[0_1px_0_rgb(255_255_255/0.6)_inset,0_24px_48px_-32px_rgb(15_23_42/0.35)] backdrop-blur">
@@ -67,7 +67,7 @@ export const InstallCommand = ({ url }: { url: string }) => {
       <div className="overflow-x-auto px-4 pt-4 pb-5 font-mono text-[13.5px] whitespace-nowrap [scrollbar-width:none] [mask-image:linear-gradient(to_right,#000_calc(100%-40px),transparent)] [&::-webkit-scrollbar]:hidden">
         <span className="text-muted-foreground mr-2 select-none">$</span>
         <span className="text-muted-foreground">{current.prefix}</span>
-        <Selected>{url.split("/").pop()?.replace(".json", "") ?? url}</Selected>
+        <Selected>{target}</Selected>
       </div>
     </div>
   );

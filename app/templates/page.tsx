@@ -6,7 +6,7 @@ import { CopyButton } from "@/components/site/copy-button";
 import { CtaFooter } from "@/components/site/home/cta-footer";
 import { Reveal } from "@/components/site/home/reveal";
 import { PageHeader } from "@/components/site/page-header";
-import { REGISTRY_URL } from "@/lib/registry";
+import { getInstallCommand } from "@/lib/registry";
 import { templates } from "@/lib/templates";
 import templateMeta from "@/registry/templates/meta.json";
 
@@ -35,7 +35,7 @@ const TemplatesPage = () => (
       <div className="bg-border grid gap-px overflow-hidden rounded-2xl border md:grid-cols-2">
         {templates.map((template, index) => {
           const meta = templateMeta.find((item) => item.slug === template.slug);
-          const command = `npx shadcn@latest add ${REGISTRY_URL}/r/${template.slug}.json`;
+          const command = getInstallCommand(template.slug);
           return (
             <Reveal
               className={`bg-background ${index === 0 ? "md:col-span-2" : ""}`}

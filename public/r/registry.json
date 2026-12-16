@@ -1184,6 +1184,118 @@
     },
     {
       "categories": [
+        "Surfaces"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "description": "An interactive 3D card stack with pointer-follow tilt, dynamic lighting, spring drag-and-swipe physics, focused expansion, and keyboard controls.",
+      "files": [
+        {
+          "path": "registry/flick/flik-stack.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "flik-stack",
+      "title": "Flik Stack",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Controls"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A tactile precision slider with spring-damped thumb physics, floating drag readout, elastic edge pull, and optional step notches.",
+      "files": [
+        {
+          "path": "registry/flick/flik-slider.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "flik-slider",
+      "title": "Flik Slider",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Surfaces"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A magnetic floating dock with cosine-wave icon magnification, spring lift, floating tooltips, active indicator dot, and keyboard navigation.",
+      "files": [
+        {
+          "path": "registry/flick/flik-dock.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "flik-dock",
+      "title": "Flik Dock",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Motion"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "description": "A mechanical 3D desktop Rolodex drum hinged around a central axle, with vertical drag-flip physics, clickable peeking tabs, and a knurled side thumbwheel.",
+      "files": [
+        {
+          "path": "registry/flick/flik-rolodex.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "flik-rolodex",
+      "title": "Flik Rolodex",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Data & media"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "description": "A tactile audio and AI voice waveform capsule with magnetic hover ripple, scrubbable timestamp badge, speed pill, and zero idle CPU.",
+      "files": [
+        {
+          "path": "registry/flick/flik-waveform.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "flik-waveform",
+      "title": "Flik Waveform",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Effects"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "description": "A 3D kinetic louver shutter card whose vertical or horizontal slats ripple open on pointer sweep to reveal the reverse face and domino-flip on click.",
+      "files": [
+        {
+          "path": "registry/flick/flik-shutter.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "flik-shutter",
+      "title": "Flik Shutter",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
         "Blocks"
       ],
       "dependencies": [

@@ -3,6 +3,12 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { FlapDemo } from "@/components/site/flap-demo";
+import { FlikDockDemo, FlikDockDocs } from "@/components/site/flik-dock-demo";
+import { FlikRolodexDemo, FlikRolodexDocs } from "@/components/site/flik-rolodex-demo";
+import { FlikShutterDemo, FlikShutterDocs } from "@/components/site/flik-shutter-demo";
+import { FlikSliderDemo, FlikSliderDocs } from "@/components/site/flik-slider-demo";
+import { FlikStackDemo, FlikStackDocs } from "@/components/site/flik-stack-demo";
+import { FlikWaveformDemo, FlikWaveformDocs } from "@/components/site/flik-waveform-demo";
 import { GaugeDemo } from "@/components/site/gauge-demo";
 import { HoldDemo } from "@/components/site/hold-demo";
 import { Replay } from "@/components/site/replay";
@@ -72,6 +78,7 @@ import { TearTicket } from "@/registry/flick/tear-ticket";
 export interface Demo {
   bleed?: boolean;
   node: ReactNode;
+  sections?: ReactNode;
   usage: string;
 }
 
@@ -391,6 +398,140 @@ export const demos: Record<string, Demo> = {
     { name: "Content", color: "#fbbf24", content: <Card /> },
   ]}
 />`,
+  },
+  "flik-dock": {
+    node: <FlikDockDemo />,
+    sections: <FlikDockDocs />,
+    usage: `import { HomeIcon, LayersIcon, SettingsIcon } from "lucide-react";
+import { FlikDock } from "@/components/ui/flik-dock";
+
+const items = [
+  { id: "home", label: "Home", icon: <HomeIcon className="size-4" /> },
+  { id: "blocks", label: "Components", icon: <LayersIcon className="size-4" /> },
+  { id: "settings", label: "Settings", icon: <SettingsIcon className="size-4" />, dividerBefore: true },
+];
+
+export function Example() {
+  return <FlikDock items={items} defaultActiveId="home" />;
+}`,
+  },
+  "flik-rolodex": {
+    node: <FlikRolodexDemo />,
+    sections: <FlikRolodexDocs />,
+    usage: `import { FlikRolodex } from "@/components/ui/flik-rolodex";
+
+const items = [
+  {
+    id: "northwind",
+    badge: "Case Study",
+    title: "Courtyard Hospitality",
+    subtitle: "Northwind Studio",
+    description: "Checkout telemetry rebuilt with zero-jitter spring transitions.",
+    image: "/demo/hotel-01.jpg",
+    meta: "2026 · Design System",
+  },
+  {
+    id: "alpine",
+    badge: "Field Report",
+    title: "Blue Hour Cartography",
+    subtitle: "Ridgeway Labs",
+    description: "Offline-first field notebook across low-bandwidth links.",
+    image: "/demo/travel-03.jpg",
+    meta: "2026 · Mobile & Web",
+  },
+];
+
+export function Example() {
+  return <FlikRolodex items={items} variant="editorial" />;
+}`,
+  },
+  "flik-shutter": {
+    node: <FlikShutterDemo />,
+    sections: <FlikShutterDocs />,
+    usage: `import { FlikShutter } from "@/components/ui/flik-shutter";
+
+export function Example() {
+  return (
+    <FlikShutter
+      frontImage="/demo/hotel-01.jpg"
+      backImage="/demo/travel-03.jpg"
+      frontBadge="Daylight"
+      backBadge="Blue Hour"
+      frontTitle="Coastal Courtyard"
+      backTitle="Blue Hour Ridgeline"
+      mode="peek"
+      slats={10}
+    />
+  );
+}`,
+  },
+  "flik-slider": {
+    node: <FlikSliderDemo />,
+    sections: <FlikSliderDocs />,
+    usage: `import { FlikSlider } from "@/components/ui/flik-slider";
+
+<FlikSlider
+  label="Perspective depth"
+  min={600}
+  max={1800}
+  step={50}
+  unit="px"
+  value={depth}
+  onValueChange={setDepth}
+/>`,
+  },
+  "flik-waveform": {
+    node: <FlikWaveformDemo />,
+    sections: <FlikWaveformDocs />,
+    usage: `import { FlikWaveform } from "@/components/ui/flik-waveform";
+
+export function Example() {
+  return (
+    <FlikWaveform
+      title="Morning Standup Brief"
+      subtitle="Design Critique · Note 04"
+      duration={38}
+      variant="player"
+    />
+  );
+}`,
+  },
+  "flik-stack": {
+    node: <FlikStackDemo />,
+    sections: <FlikStackDocs />,
+    usage: `import { FlikStack } from "@/components/ui/flik-stack";
+
+const cards = [
+  {
+    id: "hotel-01",
+    badge: "Architecture",
+    title: "Courtyard Light",
+    subtitle: "Studio Monograph",
+    description: "Timber louvers and warm limestone framing coastal light.",
+    image: "/demo/hotel-01.jpg",
+    meta: "Series 01 · Plate 04",
+  },
+  {
+    id: "travel-03",
+    badge: "Field Note",
+    title: "Blue Hour Valley",
+    subtitle: "Northern Ridge",
+    description: "High-altitude ridgelines recorded just before dusk.",
+    image: "/demo/travel-03.jpg",
+    meta: "Series 02 · Alpine",
+  },
+];
+
+export function Example() {
+  return (
+    <FlikStack
+      variant="default"
+      loop
+      items={cards}
+      onDismiss={(item, index, direction) => console.log(item.title, direction)}
+    />
+  );
+}`,
   },
   "sheen-card": {
     node: (

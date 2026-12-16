@@ -4,7 +4,7 @@ import { CtaFooter } from "@/components/site/home/cta-footer";
 import { Hero } from "@/components/site/home/hero";
 import { TemplatesShowcase } from "@/components/site/home/templates-showcase";
 import { Terminal } from "@/components/site/home/terminal";
-import { REGISTRY_URL } from "@/lib/registry";
+import { getInstallCommand } from "@/lib/registry";
 import { templates } from "@/lib/templates";
 
 const Home = () => (
@@ -12,7 +12,7 @@ const Home = () => (
     <Hero />
     <TemplatesShowcase
       rows={templates.map((template) => ({
-        command: `npx shadcn@latest add ${REGISTRY_URL}/r/${template.slug}.json`,
+        command: getInstallCommand(template.slug),
         description: template.description,
         id: template.id,
         kind: template.kind,
@@ -23,7 +23,7 @@ const Home = () => (
     />
     <ComponentsShowcase />
     <BlocksSection />
-    <Terminal command={`npx shadcn@latest add ${REGISTRY_URL}/r/slide-to-confirm.json`} />
+    <Terminal command={getInstallCommand("slide-to-confirm")} />
     <CtaFooter />
   </main>
 );

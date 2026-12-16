@@ -6,7 +6,7 @@ import { Suspense } from "react";
 import { InstallCommand } from "@/components/site/home/install-command";
 import { Mark } from "@/components/site/home/reveal";
 import { TemplateViewer } from "@/components/site/template-viewer";
-import { REGISTRY_URL } from "@/lib/registry";
+import { getInstallTarget } from "@/lib/registry";
 import { getTemplate, templates } from "@/lib/templates";
 import templateMeta from "@/registry/templates/meta.json";
 
@@ -50,7 +50,7 @@ const Content = async ({ params }: { params: Promise<{ id: string }> }) => {
             ))}
           </ul>
           <div className="mt-2 max-w-xl">
-            <InstallCommand url={`${REGISTRY_URL}/r/${template.slug}.json`} />
+            <InstallCommand target={getInstallTarget(template.slug)} />
           </div>
           <p className="text-muted-foreground text-xs">
             Replaces <code className="font-mono">app/page.tsx</code> and <code className="font-mono">app/layout.tsx</code>. {template.mode}.

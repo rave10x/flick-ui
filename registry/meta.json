@@ -584,5 +584,63 @@
     "dependencies": [
       "motion"
     ]
+  },
+  {
+    "slug": "flik-stack",
+    "title": "Flik Stack",
+    "description": "An interactive 3D card stack with pointer-follow tilt, dynamic lighting, spring drag-and-swipe physics, focused expansion, and keyboard controls.",
+    "category": "Surfaces",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ]
+  },
+  {
+    "slug": "flik-slider",
+    "title": "Flik Slider",
+    "description": "A tactile precision slider with spring-damped thumb physics, floating drag readout, elastic edge pull, and optional step notches.",
+    "category": "Controls",
+    "dependencies": [
+      "motion"
+    ]
+  },
+  {
+    "slug": "flik-dock",
+    "title": "Flik Dock",
+    "description": "A magnetic floating dock with cosine-wave icon magnification, spring lift, floating tooltips, active indicator dot, and keyboard navigation.",
+    "category": "Surfaces",
+    "dependencies": [
+      "motion"
+    ]
+  },
+  {
+    "slug": "flik-rolodex",
+    "title": "Flik Rolodex",
+    "description": "A mechanical 3D desktop Rolodex drum hinged around a central axle, with vertical drag-flip physics, clickable peeking tabs, and a knurled side thumbwheel.",
+    "category": "Motion",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ]
+  },
+  {
+    "slug": "flik-waveform",
+    "title": "Flik Waveform",
+    "description": "A tactile audio and AI voice waveform capsule with magnetic hover ripple, scrubbable timestamp badge, speed pill, and zero idle CPU.",
+    "category": "Data & media",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ]
+  },
+  {
+    "slug": "flik-shutter",
+    "title": "Flik Shutter",
+    "description": "A 3D kinetic louver shutter card whose vertical or horizontal slats ripple open on pointer sweep to reveal the reverse face and domino-flip on click.",
+    "category": "Effects",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ]
   }
 ]

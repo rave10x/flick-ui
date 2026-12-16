@@ -15,6 +15,16 @@ const CATEGORY_ORDER = ["Photography", "Anime", "Effects", "Controls", "Surfaces
 export const REGISTRY_URL =
   process.env.NEXT_PUBLIC_REGISTRY_URL ?? "http://localhost:3001";
 
+/** Official shadcn registry directory namespace for Flick UI. */
+export const REGISTRY_NAMESPACE = "@flick";
+
+/** Shorthand target for the shadcn CLI (e.g. `@flick/slide-to-confirm`). */
+export const getInstallTarget = (slug: string) => `${REGISTRY_NAMESPACE}/${slug}`;
+
+/** Full npx install command for a registry component, block, or template. */
+export const getInstallCommand = (slug: string) =>
+  `npx shadcn@latest add ${getInstallTarget(slug)}`;
+
 export const components: ComponentMeta[] = meta;
 
 export const groups = CATEGORY_ORDER.map((name) => ({

@@ -4,13 +4,18 @@ import { MenuIcon, XIcon } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { groups } from "@/lib/registry";
 import { cn } from "@/lib/utils";
 
 const NavList = ({ onNavigate }: { onNavigate?: () => void }) => {
   const pathname = usePathname();
+  const activeRef = useRef<HTMLAnchorElement>(null);
+
+  useEffect(() => {
+    activeRef.current?.scrollIntoView({ block: "nearest" });
+  }, [pathname]);
 
   return (
     <nav aria-label="Components" className="flex flex-col gap-6 pb-10">
@@ -34,6 +39,7 @@ const NavList = ({ onNavigate }: { onNavigate?: () => void }) => {
                 href={href}
                 key={item.slug}
                 onClick={onNavigate}
+                ref={active ? activeRef : undefined}
               >
                 {active && (
                   <motion.span
@@ -56,7 +62,7 @@ const NavList = ({ onNavigate }: { onNavigate?: () => void }) => {
 };
 
 export const Sidebar = () => (
-  <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-64 shrink-0 overflow-y-auto border-r py-8 pr-4 pl-6 lg:block">
+  <aside className="sticky top-16 hidden h-[calc(100vh-4rem)] w-64 shrink-0 overflow-y-auto border-r py-8 pr-4 pl-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:block">
     <NavList />
   </aside>
 );
@@ -68,7 +74,7 @@ export const MobileNav = () => {
     <div className="lg:hidden">
       <button
         aria-expanded={open}
-        className="bg-background sticky top-14 z-30 flex w-full cursor-pointer items-center gap-2 border-b px-6 py-3 text-sm font-medium"
+        className="bg-background sticky top-16 z-30 flex w-full cursor-pointer items-center gap-2 border-b px-6 py-3 text-sm font-medium"
         onClick={() => setOpen((value) => !value)}
         type="button"
       >

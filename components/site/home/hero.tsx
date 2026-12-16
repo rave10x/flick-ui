@@ -5,7 +5,7 @@ import { InstallCommand } from "@/components/site/home/install-command";
 import { HeroShelf } from "@/components/site/home/hero-shelf";
 import { Reveal } from "@/components/site/home/reveal";
 import { Frame, Select } from "@/components/site/home/ui";
-import { blocks, components, REGISTRY_URL } from "@/lib/registry";
+import { blocks, components, getInstallTarget } from "@/lib/registry";
 import { templates } from "@/lib/templates";
 
 export const Hero = () => (
@@ -49,7 +49,7 @@ export const Hero = () => (
         <HeroShelf />
       </div>
       <div className="mx-auto mt-8 w-full max-w-xl px-6">
-        <InstallCommand url={`${REGISTRY_URL}/r/slide-to-confirm.json`} />
+        <InstallCommand target={getInstallTarget("slide-to-confirm")} />
       </div>
     </Frame>
   </section>
