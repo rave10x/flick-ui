@@ -54,7 +54,11 @@ const ComponentContent = async ({
     { href: "#usage", label: "Usage" },
     ...(demo.sections
       ? [
-          ...(slug === "flik-shutter"
+          ...(slug === "flik-shutter" ||
+          slug === "container-scroll" ||
+          slug === "flik-cards" ||
+          slug === "fluid-notch" ||
+          slug === "flik-404"
             ? [{ href: "#how-to-use", label: "How & where to use" }]
             : []),
           { href: "#examples", label: "Examples" },
@@ -87,8 +91,8 @@ const ComponentContent = async ({
           preview={
             <div
               className={cn(
-                "bg-card relative flex min-h-[22rem] items-center justify-center overflow-hidden rounded-2xl border shadow-xs [background-image:radial-gradient(color-mix(in_oklab,var(--foreground)_8%,transparent)_1px,transparent_1px)] [background-size:22px_22px] sm:min-h-[26rem]",
-                !demo.bleed && "p-4 sm:p-10"
+                "preview-stage bg-card relative flex min-h-[22rem] items-center justify-center overflow-hidden rounded-2xl border shadow-xs [background-image:radial-gradient(color-mix(in_oklab,var(--foreground)_8%,transparent)_1px,transparent_1px)] [background-size:22px_22px] sm:min-h-[26rem]",
+                !demo.bleed && "p-4 @sm:p-8"
               )}
             >
               {demo.node}

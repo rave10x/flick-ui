@@ -37,7 +37,7 @@ yarn dlx shadcn@latest add @flick/slide-to-confirm
 ### Browse & Inspect from the CLI
 
 ```bash
-# Search all 162 items in @flick
+# Search all 166 items in @flick
 npx shadcn@latest search @flick
 
 # Preview files and dependencies before installing
@@ -64,18 +64,18 @@ npx shadcn@latest add https://flick-ui.vercel.app/r/slide-to-confirm.json
 
 > Make sure your project already has `shadcn/ui` initialized (`npx shadcn@latest init`). Installing a block or component automatically installs its required dependencies (such as `motion`, `lucide-react`, or `animejs`) and any nested `@flick` components it uses.
 
-## What's Inside (162 items)
+## What's Inside (166 items)
 
-### Components (72)
+### Components (76)
 
 - **Photography (no dependencies):** flipbook-scrub, aperture-reveal, focus-pull, photo-orbit, deal-spread, day-scrub, darkroom-develop
 - **Anime (anime.js):** mosaic-reveal, morph-mask, ripple-grid, image-trail, pin-board, filter-gallery
-- **Effects:** split-text, blur-text, shiny-text, scroll-float, scroll-reveal, star-border, glare-hover, click-spark, bounce-cards, card-swap, flowing-menu, tilted-card, magnet-lines, lamp-hero, flik-shutter
+- **Effects:** split-text, blur-text, shiny-text, scroll-float, scroll-reveal, star-border, glare-hover, click-spark, bounce-cards, card-swap, flowing-menu, tilted-card, magnet-lines, lamp-hero, flik-shutter, container-scroll
 - **Controls:** slide-to-confirm, knob, ruler-picker, directional-button, key-cap, hold-button, elastic-tabs, date-strip, pull-cord, rubber-slider, combination-lock, flik-slider
-- **Surfaces:** dynamic-island, morph-dialog, radial-menu, peel-card, notification-stack, tear-ticket, fold-accordion, scratch-card, foil-testimonial, layer-stack, sheen-card, flik-stack, flik-dock
+- **Surfaces:** dynamic-island, morph-dialog, radial-menu, peel-card, notification-stack, tear-ticket, fold-accordion, scratch-card, foil-testimonial, layer-stack, sheen-card, flik-stack, flik-dock, flik-cards, fluid-notch
 - **Data & media:** odometer, avatar-fan, loupe, split-flap, gauge, liquid-level, flik-waveform
 - **Motion:** swipe-deck, scroll-velocity-text, reorder-list, hourglass, slot-reel, morph-status, glyph-lottery, orbital-type, flik-rolodex
-- **Next.js kit:** toast, page-transition, scroll-progress
+- **Next.js kit:** toast, page-transition, scroll-progress, flik-404
 
 ### Blocks & Templates (90)
 

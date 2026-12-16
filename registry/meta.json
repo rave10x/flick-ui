@@ -642,5 +642,44 @@
       "motion",
       "lucide-react"
     ]
+  },
+  {
+    "slug": "container-scroll",
+    "title": "Container Scroll",
+    "description": "A 3D scroll-driven hero container that tilts a framed product or media viewport smoothly toward the viewer on scroll.",
+    "category": "Effects",
+    "dependencies": [
+      "motion"
+    ]
+  },
+  {
+    "slug": "flik-cards",
+    "title": "Flik Cards",
+    "description": "Four original animated card styles — Crosshair perimeter beam, Prism optical sweep, 3D Hinged cover reveal, and Signal Dot Matrix.",
+    "category": "Surfaces",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ]
+  },
+  {
+    "slug": "fluid-notch",
+    "title": "Fluid Notch",
+    "description": "A dark notch that melts into a grainy card with one question at a time. Answer it and the card folds back, one fewer to review.",
+    "category": "Surfaces",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ]
+  },
+  {
+    "slug": "flik-404",
+    "title": "Flik 404",
+    "description": "Three visual 404 page designs featuring Nano Banana 3D artworks, pointer-tilt framing, quick route cards, and light/dark adaptation.",
+    "category": "Next.js kit",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ]
   }
 ]

@@ -2,13 +2,17 @@ import { ArrowRightIcon } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { ContainerScrollDemo, ContainerScrollDocs } from "@/components/site/container-scroll-demo";
 import { FlapDemo } from "@/components/site/flap-demo";
+import { Flik404Demo, Flik404Docs } from "@/components/site/flik-404-demo";
+import { FlikCardsDemo, FlikCardsDocs } from "@/components/site/flik-cards-demo";
 import { FlikDockDemo, FlikDockDocs } from "@/components/site/flik-dock-demo";
 import { FlikRolodexDemo, FlikRolodexDocs } from "@/components/site/flik-rolodex-demo";
 import { FlikShutterDemo, FlikShutterDocs } from "@/components/site/flik-shutter-demo";
 import { FlikSliderDemo, FlikSliderDocs } from "@/components/site/flik-slider-demo";
 import { FlikStackDemo, FlikStackDocs } from "@/components/site/flik-stack-demo";
 import { FlikWaveformDemo, FlikWaveformDocs } from "@/components/site/flik-waveform-demo";
+import { FluidNotchDemo, FluidNotchDocs } from "@/components/site/fluid-notch-demo";
 import { GaugeDemo } from "@/components/site/gauge-demo";
 import { HoldDemo } from "@/components/site/hold-demo";
 import { Replay } from "@/components/site/replay";
@@ -111,6 +115,31 @@ export const demos: Record<string, Demo> = {
     usage: `import { DarkroomDevelop } from "@/components/ui/darkroom-develop";
 
 <DarkroomDevelop image="/photo.jpg" seconds={5} />`,
+  },
+  "container-scroll": {
+    bleed: true,
+    node: <ContainerScrollDemo />,
+    sections: <ContainerScrollDocs />,
+    usage: `import { ContainerScroll } from "@/components/ui/container-scroll";
+
+export function HeroSection() {
+  return (
+    <ContainerScroll
+      frame="device"
+      titleComponent={
+        <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
+          Unfold your product in 3D
+        </h1>
+      }
+    >
+      <img
+        src="/dashboard.png"
+        alt="Product showcase"
+        className="size-full object-cover"
+      />
+    </ContainerScroll>
+  );
+}`,
   },
   "day-scrub": {
     node: <DayScrub photos={["hotel-01", "hotel-03", "hotel-02", "hotel-05"].map((name) => `/demo/${name}.jpg`)} />,
@@ -399,6 +428,47 @@ export const demos: Record<string, Demo> = {
   ]}
 />`,
   },
+  "flik-404": {
+    bleed: true,
+    node: <Flik404Demo />,
+    sections: <Flik404Docs />,
+    usage: `// app/not-found.tsx
+import { Flik404 } from "@/components/ui/flik-404";
+
+export default function NotFound() {
+  return (
+    <main className="flex min-h-[calc(100vh-4rem)] items-center justify-center py-8">
+      <Flik404 variant="editorial" />
+    </main>
+  );
+}`,
+  },
+  "flik-cards": {
+    node: <FlikCardsDemo />,
+    sections: <FlikCardsDocs />,
+    usage: `import { FlikCard } from "@/components/ui/flik-cards";
+
+export function CardsGrid() {
+  return (
+    <div className="grid gap-4 md:grid-cols-2">
+      <FlikCard
+        variant="crosshair"
+        badge="Crosshair"
+        title="Precision Perimeter"
+        description="Pointer-tracking perimeter beam and corner brackets."
+        footer="Blueprint"
+      />
+      <FlikCard
+        variant="prism"
+        badge="Prism"
+        image="/demo/travel-03.jpg"
+        title="Refraction Showcase"
+        description="Diagonal light sweep with 3D tilt over photography."
+      />
+    </div>
+  );
+}`,
+  },
   "flik-dock": {
     node: <FlikDockDemo />,
     sections: <FlikDockDocs />,
@@ -607,6 +677,36 @@ export function Example() {
   done={finished}
   doneText="Report ready"
 />`,
+  },
+  "fluid-notch": {
+    node: <FluidNotchDemo />,
+    sections: <FluidNotchDocs />,
+    usage: `import { FluidNotch } from "@/components/ui/fluid-notch";
+
+const questions = [
+  {
+    id: "pace",
+    category: "Onboarding",
+    prompt: "How did the setup flow feel?",
+    options: ["Effortless", "Took a moment", "Needs trimming"],
+  },
+  {
+    id: "ship",
+    category: "Ship Check",
+    prompt: "Approve this build for production?",
+    options: ["Ready to ship", "One more pass"],
+  },
+];
+
+export function Example() {
+  return (
+    <FluidNotch
+      title="Quick review"
+      questions={questions}
+      onAnswer={(q, answer, remaining) => console.log(q.id, answer, remaining)}
+    />
+  );
+}`,
   },
   "foil-testimonial": {
     node: (

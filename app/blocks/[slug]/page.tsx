@@ -49,7 +49,7 @@ const BlockContent = async ({ params }: { params: Promise<{ slug: string }> }) =
         code={<CodeBlock code={source} />}
         installCommand={command}
         preview={
-          <div className="bg-background overflow-clip rounded-2xl border" style={{ "--flick-sticky-top": "3.5rem" } as CSSProperties}>
+          <div className="preview-stage bg-background overflow-clip rounded-2xl border" style={{ "--flick-sticky-top": "3.5rem" } as CSSProperties}>
             <Preview />
           </div>
         }
