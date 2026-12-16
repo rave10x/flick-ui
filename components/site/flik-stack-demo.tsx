@@ -433,7 +433,7 @@ export const FlikStackDocs = () => {
             Fanned 3D photo deck with hover lift, pointer-follow tilt, internal parallax, and click-to-expand.
           </p>
         </div>
-        <div className="bg-card flex items-center justify-center rounded-2xl border p-6 sm:p-10">
+        <div className="bg-card flex items-center justify-center overflow-hidden rounded-2xl border p-4 sm:p-10">
           <FlikStack items={PHOTO_CARDS} loop />
         </div>
         <SnippetBlock code={DEFAULT_SNIPPET} />
@@ -454,7 +454,7 @@ export const FlikStackDocs = () => {
             {lastEvent}
           </span>
         </div>
-        <div className="bg-card flex items-center justify-center rounded-2xl border p-6 sm:p-10">
+        <div className="bg-card flex items-center justify-center overflow-hidden rounded-2xl border p-4 sm:p-10">
           <FlikStack
             items={PHOTO_CARDS}
             onDismiss={(item, index, direction) =>
@@ -479,7 +479,7 @@ export const FlikStackDocs = () => {
             Tall editorial format with deeper perspective, 3D floating typography, and rich modal metadata.
           </p>
         </div>
-        <div className="bg-card flex items-center justify-center rounded-2xl border p-6 sm:p-10">
+        <div className="bg-card flex items-center justify-center overflow-hidden rounded-2xl border p-4 sm:p-10">
           <FlikStack items={PHOTO_CARDS} loop variant="showcase" />
         </div>
         <SnippetBlock code={SHOWCASE_SNIPPET} />
@@ -496,7 +496,7 @@ export const FlikStackDocs = () => {
           </p>
         </div>
         <div className="grid gap-6 md:grid-cols-2">
-          <div className="bg-card flex flex-col items-center justify-between gap-4 rounded-2xl border p-6">
+          <div className="bg-card flex flex-col items-center justify-between gap-4 overflow-hidden rounded-2xl border p-4 sm:p-6">
             <span className="text-muted-foreground self-start font-mono text-xs uppercase">
               Minimal
             </span>
@@ -507,7 +507,7 @@ export const FlikStackDocs = () => {
               variant="minimal"
             />
           </div>
-          <div className="bg-card flex flex-col items-center justify-between gap-4 rounded-2xl border p-6">
+          <div className="bg-card flex flex-col items-center justify-between gap-4 overflow-hidden rounded-2xl border p-4 sm:p-6">
             <span className="text-muted-foreground self-start font-mono text-xs uppercase">
               Compact
             </span>
@@ -527,8 +527,8 @@ export const FlikStackDocs = () => {
             Tune stack geometry, perspective, physics speed, and interaction flags live.
           </p>
         </div>
-        <div className="bg-card grid gap-6 rounded-2xl border p-6 lg:grid-cols-[1.1fr_0.9fr]">
-          <div className="bg-muted/30 flex items-center justify-center rounded-xl border p-4 sm:p-8">
+        <div className="bg-card grid gap-6 rounded-2xl border p-4 sm:p-6 lg:grid-cols-[1.1fr_0.9fr]">
+          <div className="bg-muted/30 flex items-center justify-center overflow-hidden rounded-xl border p-4 sm:p-8">
             <FlikStack
               animationSpeed={animationSpeed}
               enableDrag={enableDrag}

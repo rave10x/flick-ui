@@ -115,7 +115,7 @@ const WaveBar = ({
     <motion.span
       aria-hidden="true"
       className={cn(
-        "w-1 shrink-0 rounded-full transition-colors duration-150",
+        "w-[2.5px] shrink-0 rounded-full transition-colors duration-150 sm:w-1",
         isVoiceActive
           ? "bg-blue-500"
           : active
@@ -421,7 +421,7 @@ export const FlikWaveform = ({
           aria-valuemin={0}
           aria-valuenow={Math.round(currentTime)}
           aria-valuetext={`${formatTime(currentTime)} of ${formatTime(effectiveDuration)}`}
-          className="relative flex h-7 flex-1 cursor-pointer touch-none items-center justify-between gap-[2px] outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-md"
+          className="relative flex h-7 min-w-0 flex-1 cursor-pointer touch-none items-center justify-between gap-[1.5px] outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-md sm:gap-[2px]"
           onKeyDown={handleKeyDown}
           onPointerCancel={finishPointer}
           onPointerDown={handlePointerDown}
@@ -573,7 +573,7 @@ export const FlikWaveform = ({
               : `${formatTime(currentTime)} of ${formatTime(effectiveDuration)}`
           }
           className={cn(
-            "relative flex h-14 w-full touch-none items-center justify-between gap-[3px] rounded-xl px-1 outline-none focus-visible:ring-2 focus-visible:ring-blue-500",
+            "relative flex h-14 w-full touch-none items-center justify-between gap-[2px] rounded-xl px-1 outline-none focus-visible:ring-2 focus-visible:ring-blue-500 sm:gap-[3px]",
             variant === "voice" ? "cursor-default" : "cursor-pointer"
           )}
           onKeyDown={handleKeyDown}

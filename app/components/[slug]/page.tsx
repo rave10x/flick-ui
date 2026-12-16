@@ -65,8 +65,8 @@ const ComponentContent = async ({
   ];
 
   return (
-    <div className="flex w-full items-start gap-8 px-6 py-10 lg:px-8 xl:gap-10">
-      <article className="flex min-w-0 flex-1 flex-col gap-12">
+    <div className="flex w-full items-start gap-8 px-4 py-8 sm:px-6 sm:py-10 lg:px-8 xl:gap-10">
+      <article className="flex min-w-0 flex-1 flex-col gap-10 sm:gap-12">
         <header className="flex scroll-mt-24 flex-col gap-3" id="overview">
           <div className="text-muted-foreground flex items-center gap-2 font-mono text-xs">
             <Link className="hover:text-foreground transition-colors" href="/components/slide-to-confirm">
@@ -87,8 +87,8 @@ const ComponentContent = async ({
           preview={
             <div
               className={cn(
-                "bg-card relative flex min-h-[26rem] items-center justify-center overflow-hidden rounded-2xl border shadow-xs [background-image:radial-gradient(color-mix(in_oklab,var(--foreground)_8%,transparent)_1px,transparent_1px)] [background-size:22px_22px]",
-                !demo.bleed && "p-6 sm:p-10"
+                "bg-card relative flex min-h-[22rem] items-center justify-center overflow-hidden rounded-2xl border shadow-xs [background-image:radial-gradient(color-mix(in_oklab,var(--foreground)_8%,transparent)_1px,transparent_1px)] [background-size:22px_22px] sm:min-h-[26rem]",
+                !demo.bleed && "p-4 sm:p-10"
               )}
             >
               {demo.node}
@@ -175,7 +175,7 @@ const ComponentPage = ({
 }) => (
   <Suspense
     fallback={
-      <div className="w-full px-6 py-10 lg:px-8">
+      <div className="w-full px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
         <div className="bg-muted h-10 w-64 rounded-lg" />
         <div className="bg-muted mt-4 h-5 w-96 max-w-full rounded-lg" />
         <div className="bg-muted mt-10 h-[26rem] rounded-2xl" />

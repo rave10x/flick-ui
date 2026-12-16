@@ -428,10 +428,10 @@ export const FlikDock = ({
   );
 
   const trayClasses = cn(
-    "relative flex max-w-full overflow-visible rounded-2xl border transition-shadow",
+    "relative flex max-w-full rounded-2xl border transition-shadow",
     isHorizontal
-      ? "items-end gap-2 px-3 pt-2 pb-3"
-      : "flex-col items-start gap-2 py-3 pr-2 pl-3",
+      ? "items-end gap-1.5 px-2 pt-2 pb-3 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-2 sm:px-3 sm:overflow-visible"
+      : "flex-col items-start gap-2 overflow-visible py-3 pr-2 pl-3",
     variant === "glass" &&
       "bg-background/75 border-black/10 shadow-[0_16px_40px_-14px_rgb(15_23_42/0.22)] backdrop-blur-xl dark:border-white/15 dark:bg-card/80 dark:shadow-[0_20px_50px_-12px_rgb(0_0_0/0.7)]",
     variant === "solid" && "bg-card border-border shadow-lg",

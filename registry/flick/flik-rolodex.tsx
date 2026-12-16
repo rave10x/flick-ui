@@ -118,8 +118,8 @@ const RolodexCardBody = ({
 
   if (variant === "editorial" && hasImage) {
     return (
-      <div className="grid size-full grid-cols-[1fr_0.82fr] overflow-hidden">
-        <div className="flex min-w-0 flex-col justify-between p-5">
+      <div className="grid size-full grid-cols-[1.15fr_0.75fr] overflow-hidden sm:grid-cols-[1fr_0.82fr]">
+        <div className="flex min-w-0 flex-col justify-between p-3.5 sm:p-5">
           <div>
             <div className="flex items-center gap-2">
               <span className="text-muted-foreground font-mono text-[10px]">
@@ -548,11 +548,6 @@ export const FlikRolodex = ({
       ? wrapIndex(index + 2, items.length)
       : null;
 
-  const widthCss =
-    typeof resolvedWidth === "number"
-      ? `min(100%, ${resolvedWidth}px)`
-      : resolvedWidth;
-
   return (
     <div
       aria-labelledby={`${regionId}-live`}
@@ -581,13 +576,13 @@ export const FlikRolodex = ({
         Card {index + 1} of {items.length}: {current.title}
       </p>
 
-      <div className="flex w-full items-center justify-center gap-3 sm:gap-5">
+      <div className="flex w-full items-center justify-center gap-2.5 sm:gap-5">
         {/* Drum + Axle Stage */}
         <div
-          className="relative flex items-center justify-center py-10"
+          className="relative flex min-w-0 flex-1 items-center justify-center py-10"
           style={{
+            maxWidth: resolvedWidth,
             perspective: `${perspectiveDepth}px`,
-            width: widthCss,
           }}
         >
           {/* Central mechanical axle bar + end caps */}

@@ -1416,7 +1416,7 @@ export const FlikStack = ({
 
       {/* 3D Perspective Stage */}
       <div
-        className="relative flex w-full justify-center px-8 pt-4 sm:px-12"
+        className="relative flex w-full justify-center overflow-x-clip px-4 pt-4 sm:px-12"
         ref={stageRef}
         style={{
           paddingBottom: `${stagePaddingBottom + 16}px`,
