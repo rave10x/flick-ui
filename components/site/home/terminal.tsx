@@ -9,7 +9,7 @@ const LINES = [
   { dim: false, text: "✔ Checking registry." },
   { dim: false, text: "✔ Installing dependencies." },
   { dim: false, text: "✔ Created 1 file:" },
-  { dim: true, text: "  - components/ui/slide-to-confirm.tsx" },
+  { dim: true, text: "  - components/ui/flik-stack.tsx" },
 ];
 
 export const Terminal = ({ command }: { command: string }) => {

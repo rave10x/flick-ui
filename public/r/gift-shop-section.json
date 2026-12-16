@@ -7,7 +7,7 @@
     "motion"
   ],
   "registryDependencies": [
-    "https://flick-ui.vercel.app/r/gift-box-mockup.json"
+    "http://localhost:3001/r/gift-box-mockup.json"
   ],
   "files": [
     {

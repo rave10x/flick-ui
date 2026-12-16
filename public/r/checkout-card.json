@@ -8,9 +8,9 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "https://flick-ui.vercel.app/r/odometer.json",
-    "https://flick-ui.vercel.app/r/rubber-slider.json",
-    "https://flick-ui.vercel.app/r/slide-to-confirm.json"
+    "http://localhost:3001/r/odometer.json",
+    "http://localhost:3001/r/rubber-slider.json",
+    "http://localhost:3001/r/slide-to-confirm.json"
   ],
   "files": [
     {

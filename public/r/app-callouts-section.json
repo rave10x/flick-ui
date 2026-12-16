@@ -7,7 +7,7 @@
     "motion"
   ],
   "registryDependencies": [
-    "https://flick-ui.vercel.app/r/lock-screen-mockup.json"
+    "http://localhost:3001/r/lock-screen-mockup.json"
   ],
   "files": [
     {

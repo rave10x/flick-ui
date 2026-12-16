@@ -1,6 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "homepage": "https://flick-ui.vercel.app",
+  "homepage": "http://localhost:3001",
   "items": [
     {
       "categories": [
@@ -1387,8 +1387,8 @@
       ],
       "name": "hero-island",
       "registryDependencies": [
-        "https://flick-ui.vercel.app/r/directional-button.json",
-        "https://flick-ui.vercel.app/r/dynamic-island.json"
+        "http://localhost:3001/r/directional-button.json",
+        "http://localhost:3001/r/dynamic-island.json"
       ],
       "title": "Hero with Dynamic Island",
       "type": "registry:block"
@@ -1411,9 +1411,9 @@
       ],
       "name": "pricing-peel",
       "registryDependencies": [
-        "https://flick-ui.vercel.app/r/elastic-tabs.json",
-        "https://flick-ui.vercel.app/r/odometer.json",
-        "https://flick-ui.vercel.app/r/peel-card.json"
+        "http://localhost:3001/r/elastic-tabs.json",
+        "http://localhost:3001/r/odometer.json",
+        "http://localhost:3001/r/peel-card.json"
       ],
       "title": "Pricing",
       "type": "registry:block"
@@ -1436,10 +1436,10 @@
       ],
       "name": "ops-dashboard",
       "registryDependencies": [
-        "https://flick-ui.vercel.app/r/gauge.json",
-        "https://flick-ui.vercel.app/r/liquid-level.json",
-        "https://flick-ui.vercel.app/r/notification-stack.json",
-        "https://flick-ui.vercel.app/r/odometer.json"
+        "http://localhost:3001/r/gauge.json",
+        "http://localhost:3001/r/liquid-level.json",
+        "http://localhost:3001/r/notification-stack.json",
+        "http://localhost:3001/r/odometer.json"
       ],
       "title": "Operations dashboard",
       "type": "registry:block"
@@ -1461,9 +1461,9 @@
       ],
       "name": "event-booking",
       "registryDependencies": [
-        "https://flick-ui.vercel.app/r/date-strip.json",
-        "https://flick-ui.vercel.app/r/hold-button.json",
-        "https://flick-ui.vercel.app/r/tear-ticket.json"
+        "http://localhost:3001/r/date-strip.json",
+        "http://localhost:3001/r/hold-button.json",
+        "http://localhost:3001/r/tear-ticket.json"
       ],
       "title": "Event booking",
       "type": "registry:block"
@@ -1486,8 +1486,8 @@
       ],
       "name": "vault-unlock",
       "registryDependencies": [
-        "https://flick-ui.vercel.app/r/combination-lock.json",
-        "https://flick-ui.vercel.app/r/reorder-list.json"
+        "http://localhost:3001/r/combination-lock.json",
+        "http://localhost:3001/r/reorder-list.json"
       ],
       "title": "Vault",
       "type": "registry:block"
@@ -1510,7 +1510,7 @@
       ],
       "name": "faq-fold",
       "registryDependencies": [
-        "https://flick-ui.vercel.app/r/fold-accordion.json"
+        "http://localhost:3001/r/fold-accordion.json"
       ],
       "title": "FAQ",
       "type": "registry:block"
@@ -1533,9 +1533,9 @@
       ],
       "name": "checkout-card",
       "registryDependencies": [
-        "https://flick-ui.vercel.app/r/odometer.json",
-        "https://flick-ui.vercel.app/r/rubber-slider.json",
-        "https://flick-ui.vercel.app/r/slide-to-confirm.json"
+        "http://localhost:3001/r/odometer.json",
+        "http://localhost:3001/r/rubber-slider.json",
+        "http://localhost:3001/r/slide-to-confirm.json"
       ],
       "title": "Checkout",
       "type": "registry:block"
@@ -1638,7 +1638,7 @@
       ],
       "name": "stats-band",
       "registryDependencies": [
-        "https://flick-ui.vercel.app/r/odometer.json"
+        "http://localhost:3001/r/odometer.json"
       ],
       "title": "Stats band",
       "type": "registry:block"
@@ -1661,8 +1661,8 @@
       ],
       "name": "pack-picker",
       "registryDependencies": [
-        "https://flick-ui.vercel.app/r/directional-button.json",
-        "https://flick-ui.vercel.app/r/odometer.json"
+        "http://localhost:3001/r/directional-button.json",
+        "http://localhost:3001/r/odometer.json"
       ],
       "title": "Pack picker",
       "type": "registry:block"
@@ -2591,7 +2591,7 @@
       ],
       "name": "music-app-hero",
       "registryDependencies": [
-        "https://flick-ui.vercel.app/r/music-player-mockup.json"
+        "http://localhost:3001/r/music-player-mockup.json"
       ],
       "title": "Music app hero",
       "type": "registry:block"
@@ -2613,7 +2613,7 @@
       ],
       "name": "gift-shop-section",
       "registryDependencies": [
-        "https://flick-ui.vercel.app/r/gift-box-mockup.json"
+        "http://localhost:3001/r/gift-box-mockup.json"
       ],
       "title": "Gift shop section",
       "type": "registry:block"
@@ -2635,7 +2635,7 @@
       ],
       "name": "photo-studio-section",
       "registryDependencies": [
-        "https://flick-ui.vercel.app/r/instant-camera-mockup.json"
+        "http://localhost:3001/r/instant-camera-mockup.json"
       ],
       "title": "Photo studio section",
       "type": "registry:block"
@@ -2657,7 +2657,7 @@
       ],
       "name": "app-callouts-section",
       "registryDependencies": [
-        "https://flick-ui.vercel.app/r/lock-screen-mockup.json"
+        "http://localhost:3001/r/lock-screen-mockup.json"
       ],
       "title": "App callouts section",
       "type": "registry:block"
@@ -2679,7 +2679,7 @@
       ],
       "name": "author-book-section",
       "registryDependencies": [
-        "https://flick-ui.vercel.app/r/book-mockup.json"
+        "http://localhost:3001/r/book-mockup.json"
       ],
       "title": "Author book section",
       "type": "registry:block"
@@ -2701,7 +2701,7 @@
       ],
       "name": "espresso-menu-section",
       "registryDependencies": [
-        "https://flick-ui.vercel.app/r/coffee-cup-mockup.json"
+        "http://localhost:3001/r/coffee-cup-mockup.json"
       ],
       "title": "Espresso menu section",
       "type": "registry:block"
@@ -4196,9 +4196,9 @@
       ],
       "name": "kern-template",
       "registryDependencies": [
-        "https://flick-ui.vercel.app/r/stats-band.json",
-        "https://flick-ui.vercel.app/r/hover-reveal-list.json",
-        "https://flick-ui.vercel.app/r/faq-fold.json"
+        "http://localhost:3001/r/stats-band.json",
+        "http://localhost:3001/r/hover-reveal-list.json",
+        "http://localhost:3001/r/faq-fold.json"
       ],
       "title": "Kern - design engineer studio site",
       "type": "registry:block"

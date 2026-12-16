@@ -8,7 +8,7 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "https://flick-ui.vercel.app/r/fold-accordion.json"
+    "http://localhost:3001/r/fold-accordion.json"
   ],
   "files": [
     {

@@ -209,10 +209,8 @@ export const ContainerScroll = ({
           <div
             className={cn(
               "bg-background relative w-full overflow-hidden",
-              frame === "device"
-                ? "h-[20rem] rounded-[16px] border border-white/10 @sm:h-[26rem] @sm:rounded-[20px] @lg:h-[32rem]"
-                : "h-[20rem] @sm:h-[26rem] @lg:h-[32rem]",
-              viewportClassName
+              frame === "device" && "rounded-[16px] border border-white/10 @sm:rounded-[20px]",
+              viewportClassName ?? "h-[20rem] @sm:h-[26rem] @lg:h-[32rem]"
             )}
           >
             {children}

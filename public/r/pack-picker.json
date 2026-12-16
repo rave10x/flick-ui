@@ -8,8 +8,8 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "https://flick-ui.vercel.app/r/directional-button.json",
-    "https://flick-ui.vercel.app/r/odometer.json"
+    "http://localhost:3001/r/directional-button.json",
+    "http://localhost:3001/r/odometer.json"
   ],
   "files": [
     {

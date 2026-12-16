@@ -7,7 +7,7 @@
     "motion"
   ],
   "registryDependencies": [
-    "https://flick-ui.vercel.app/r/instant-camera-mockup.json"
+    "http://localhost:3001/r/instant-camera-mockup.json"
   ],
   "files": [
     {
