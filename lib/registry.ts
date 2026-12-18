@@ -9,11 +9,36 @@ export interface ComponentMeta {
   title: string;
 }
 
-const CATEGORY_ORDER = ["Photography", "Anime", "Effects", "Controls", "Surfaces", "Data & media", "Motion", "Next.js kit"];
+const CATEGORY_ORDER = [
+  "Controls",
+  "Surfaces",
+  "Motion",
+  "Effects",
+  "Data & media",
+  "Photography",
+  "Anime",
+  "Next.js kit",
+];
+
+const BLOCK_GROUP_ORDER = [
+  "Sections",
+  "Mockups",
+  "Motion",
+  "Editorial",
+  "Creative",
+  "Cinematic",
+  "Anime",
+  "Objects",
+];
 
 /** Base URL the install commands point at. Set NEXT_PUBLIC_REGISTRY_URL when you deploy. */
 export const REGISTRY_URL =
   process.env.NEXT_PUBLIC_REGISTRY_URL ?? "http://localhost:3001";
+
+/** Normalized site origin used for metadata, sitemap, and robots.txt. */
+export const SITE_URL = REGISTRY_URL.startsWith("http")
+  ? REGISTRY_URL
+  : `https://${REGISTRY_URL}`;
 
 /** Official shadcn registry directory namespace for Flick UI. */
 export const REGISTRY_NAMESPACE = "@flick";
@@ -28,7 +53,9 @@ export const getInstallCommand = (slug: string) =>
 export const components: ComponentMeta[] = meta;
 
 export const groups = CATEGORY_ORDER.map((name) => ({
-  items: components.filter((item) => item.category === name),
+  items: components
+    .filter((item) => item.category === name)
+    .sort((a, b) => a.title.localeCompare(b.title)),
   name,
 })).filter((group) => group.items.length > 0);
 
@@ -57,5 +84,12 @@ export interface BlockMeta {
 }
 
 export const blocks: BlockMeta[] = blockMeta;
+
+export const blockGroups = BLOCK_GROUP_ORDER.map((name) => ({
+  items: blocks
+    .filter((block) => block.group === name)
+    .sort((a, b) => a.title.localeCompare(b.title)),
+  name,
+})).filter((group) => group.items.length > 0);
 
 export const getBlock = (slug: string) => blocks.find((item) => item.slug === slug);

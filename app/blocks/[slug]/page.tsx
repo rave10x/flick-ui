@@ -7,6 +7,7 @@ import { blockPreviews } from "@/components/site/block-previews";
 import { CodeBlock } from "@/components/site/code-block";
 import { CopyButton } from "@/components/site/copy-button";
 import { PreviewTabs } from "@/components/site/preview-tabs";
+import { buildSocialMetadata } from "@/lib/og/metadata";
 import { blocks, components, getBlock, getInstallCommand } from "@/lib/registry";
 import { getBlockSource } from "@/lib/source";
 
@@ -19,7 +20,9 @@ export const generateMetadata = async ({
 }) => {
   const { slug } = await params;
   const block = getBlock(slug);
-  return block ? { description: block.description, title: `${block.title} | Flick UI` } : {};
+  return block
+    ? buildSocialMetadata(`${block.title} | Flick UI`, block.description)
+    : {};
 };
 
 const BlockContent = async ({ params }: { params: Promise<{ slug: string }> }) => {

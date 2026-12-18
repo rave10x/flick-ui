@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { InstallCommand } from "@/components/site/home/install-command";
 import { Mark } from "@/components/site/home/reveal";
 import { TemplateViewer } from "@/components/site/template-viewer";
+import { buildSocialMetadata } from "@/lib/og/metadata";
 import { getInstallTarget } from "@/lib/registry";
 import { getTemplate, templates } from "@/lib/templates";
 import templateMeta from "@/registry/templates/meta.json";
@@ -15,7 +16,9 @@ export const generateStaticParams = () => templates.map((template) => ({ id: tem
 export const generateMetadata = async ({ params }: { params: Promise<{ id: string }> }) => {
   const { id } = await params;
   const template = getTemplate(id);
-  return template ? { description: template.description, title: `${template.name} template | Flick UI` } : {};
+  return template
+    ? buildSocialMetadata(`${template.name} template | Flick UI`, template.description)
+    : {};
 };
 
 const Content = async ({ params }: { params: Promise<{ id: string }> }) => {

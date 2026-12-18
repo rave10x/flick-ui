@@ -6,14 +6,15 @@ import { CopyButton } from "@/components/site/copy-button";
 import { CtaFooter } from "@/components/site/home/cta-footer";
 import { Reveal } from "@/components/site/home/reveal";
 import { PageHeader } from "@/components/site/page-header";
+import { buildSocialMetadata } from "@/lib/og/metadata";
 import { getInstallCommand } from "@/lib/registry";
 import { templates } from "@/lib/templates";
 import templateMeta from "@/registry/templates/meta.json";
 
-export const metadata: Metadata = {
-  description: "Complete, responsive page templates you install with one command.",
-  title: "Templates — Flick UI",
-};
+export const metadata: Metadata = buildSocialMetadata(
+  "Templates — Flick UI",
+  "Complete, responsive page templates you install with one command."
+);
 
 const INCLUDES = [
   "Layouts that stack into one column on small screens",

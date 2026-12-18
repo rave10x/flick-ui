@@ -8,6 +8,7 @@ import { DocsInstall } from "@/components/site/docs-install";
 import { DocsRail } from "@/components/site/docs-rail";
 import { demos } from "@/components/site/demos";
 import { PreviewTabs } from "@/components/site/preview-tabs";
+import { buildSocialMetadata } from "@/lib/og/metadata";
 import {
   components,
   getComponent,
@@ -28,7 +29,9 @@ export const generateMetadata = async ({
 }) => {
   const { slug } = await params;
   const item = getComponent(slug);
-  return item ? { description: item.description, title: `${item.title} | Flick UI` } : {};
+  return item
+    ? buildSocialMetadata(`${item.title} | Flick UI`, item.description)
+    : {};
 };
 
 const ComponentContent = async ({

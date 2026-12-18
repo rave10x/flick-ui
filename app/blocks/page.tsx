@@ -4,14 +4,13 @@ import Link from "next/link";
 import { blockPreviews } from "@/components/site/block-previews";
 import { Reveal } from "@/components/site/home/reveal";
 import { PageHeader } from "@/components/site/page-header";
-import { blocks } from "@/lib/registry";
+import { buildSocialMetadata } from "@/lib/og/metadata";
+import { blockGroups, blocks } from "@/lib/registry";
 
-export const metadata = {
-  description: "Ready-made page sections built from Flick UI components.",
-  title: "Blocks | Flick UI",
-};
-
-const GROUPS = ["Objects", "Mockups", "Motion", "Anime", "Creative", "Editorial", "Cinematic", "Sections"];
+export const metadata = buildSocialMetadata(
+  "Blocks | Flick UI",
+  "Ready-made page sections built from Flick UI components."
+);
 
 const BlocksPage = () => (
   <main className="flex-1">
@@ -22,15 +21,15 @@ const BlocksPage = () => (
       title="Sections you can ship today"
     >
       <nav aria-label="Block categories" className="flex flex-wrap justify-center gap-2 pt-2">
-        {GROUPS.map((group) => (
+        {blockGroups.map((group) => (
           <a
             className="bg-background hover:bg-accent rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors"
-            href={`#${group.toLowerCase()}`}
-            key={group}
+            href={`#${group.name.toLowerCase()}`}
+            key={group.name}
           >
-            {group}
+            {group.name}
             <span className="text-muted-foreground ml-1.5 font-mono text-xs">
-              {blocks.filter((block) => block.group === group).length}
+              {group.items.length}
             </span>
           </a>
         ))}
@@ -38,12 +37,7 @@ const BlocksPage = () => (
     </PageHeader>
 
     <div className="mx-auto flex w-full max-w-[1080px] flex-col gap-16 px-4 py-14 sm:px-6">
-      {GROUPS.map((group) => {
-        const items = blocks.filter((block) => block.group === group);
-        if (items.length === 0) {
-          return null;
-        }
-        return (
+      {blockGroups.map(({ items, name: group }) => (
           <section className="scroll-mt-24" id={group.toLowerCase()} key={group}>
             <div className="mb-5 flex items-baseline justify-between border-b pb-3">
               <h2 className="text-2xl font-semibold tracking-[-0.03em]">{group}</h2>
@@ -91,8 +85,7 @@ const BlocksPage = () => (
               {items.length % 2 === 1 && <div aria-hidden className="bg-background hidden md:block" />}
             </div>
           </section>
-        );
-      })}
+      ))}
     </div>
   </main>
 );
