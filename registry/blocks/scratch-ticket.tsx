@@ -122,7 +122,7 @@ export default function ScratchCard({ image }: Props) {
   };
 
   return (
-    <section className="bg-[#1f2a44] px-4 py-14 text-[#fdf6e3] sm:px-6 sm:py-20">
+    <section className="[background-image:radial-gradient(ellipse_at_50%_40%,#507dc95e,transparent_70%)] bg-[#1f2a44] px-4 py-14 text-[#fdf6e3] sm:px-6 sm:py-20">
       <div className="mx-auto max-w-[760px]">
         <div className="mb-6 text-center">
           <p className="font-mono text-[11px] tracking-[0.2em] uppercase opacity-70">Lucky ticket · N° 0412</p>

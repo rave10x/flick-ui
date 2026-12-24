@@ -47,11 +47,11 @@ export default function InstantCameraMockup({ bare = false, images = [] }: { bar
   };
 
   return (
-    <section className={bare ? "" : "overflow-hidden bg-[#e9e2d3] px-4 py-16 text-stone-900 sm:py-24"}>
+    <section className={bare ? "" : "[background-image:radial-gradient(ellipse_at_50%_40%,#ffbf6959,transparent_70%)] overflow-hidden bg-[#e9e2d3] px-4 py-16 text-stone-900 sm:py-24"}>
       {!bare && (
 <div className="mx-auto mb-6 max-w-2xl text-center">
         <p className="font-mono text-xs tracking-[0.18em] text-orange-700 uppercase">Interactive mock-up</p>
-        <h2 className="mt-3 font-serif text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05]">Say cheese</h2>
+        <h2 className="mt-3 font-serif text-[clamp(2.2rem,1.3rem+4vw,4rem)] leading-[1.05]">Say cheese</h2>
         <p className="mt-2 text-sm text-stone-600">Press the red button, then drag the prints around.</p>
       </div>
       )}

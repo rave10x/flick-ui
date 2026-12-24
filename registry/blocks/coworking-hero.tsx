@@ -351,12 +351,6 @@ export default function CoworkingHero({
   const activeSpace = SPACES[selectedIndex] ?? SPACES[0];
 
   useEffect(() => {
-    const d = new Date();
-    d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
-    setMinDate(d.toISOString().slice(0, 10));
-  }, []);
-
-  useEffect(() => {
     const el = stageRef.current;
     if (!el) return;
     const fit = () => {
@@ -393,6 +387,9 @@ export default function CoworkingHero({
 
   const openBooking = (title: string) => {
     setSubmittedMsg("");
+    const now = new Date();
+    now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+    setMinDate(now.toISOString().slice(0, 10));
     setDialogTitle(title);
   };
 
@@ -434,7 +431,7 @@ export default function CoworkingHero({
 
         <button
           aria-pressed={night}
-          className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-white/15 px-4 text-sm font-semibold text-[#f6f7fc] transition-colors hover:bg-white/25 focus-visible:outline-3 focus-visible:outline-[#ffc53d] focus-visible:outline-offset-2"
+          className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-white/15 ring-1 ring-inset ring-white/20 backdrop-blur-md px-4 text-sm font-semibold text-[#f6f7fc] motion-safe:transition-colors hover:bg-white/25 focus-visible:outline-3 focus-visible:outline-[#ffc53d] focus-visible:outline-offset-2"
           onClick={() => setNight((v) => !v)}
           type="button"
         >
@@ -488,7 +485,7 @@ export default function CoworkingHero({
             {rz !== -38 && (
               <button
                 aria-label="Reset 3D view"
-                className="pointer-events-auto inline-flex size-7 cursor-pointer items-center justify-center rounded-full bg-black/30 text-white/90 transition-colors hover:bg-black/50"
+                className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 pointer-events-auto inline-flex size-7 cursor-pointer items-center justify-center rounded-full bg-black/30 text-white/90 motion-safe:transition-colors hover:bg-black/50"
                 onClick={(e) => {
                   e.stopPropagation();
                   setRz(-38);
@@ -569,7 +566,7 @@ export default function CoworkingHero({
                   {/* Upright 3D Photo Placard rising out of the active zone */}
                   {isSelected && (
                     <div
-                      className="pointer-events-none absolute -top-3 left-1/2 w-36 -translate-x-1/2 origin-bottom overflow-hidden rounded-xl border-2 border-white bg-[#111638] shadow-2xl"
+                      className="pointer-events-none absolute -top-3 left-1/2 w-36 -translate-x-1/2 origin-bottom overflow-hidden rounded-xl border-2 border-white bg-[#111638] shadow-[0_2px_4px_#0001,0_24px_44px_-14px_#12182652]"
                       style={{
                         transform: "translateZ(64px) rotateX(-74deg)",
                       }}
@@ -668,7 +665,7 @@ export default function CoworkingHero({
           {/* Live Selected Space Card */}
           <div
             aria-live="polite"
-            className="mx-auto flex w-full max-w-[460px] items-center gap-4 rounded-[20px] bg-[#f6f7fc] p-3 text-left text-[#111638] shadow-xl lg:mx-0 lg:max-w-none"
+            className="mx-auto flex w-full max-w-[460px] items-center gap-4 rounded-[24px] ring-4 ring-white/20 bg-[#f6f7fc] p-3 text-left text-[#111638] shadow-xl lg:mx-0 lg:max-w-none"
           >
             <div
               className="relative aspect-square w-[clamp(92px,26vw,132px)] shrink-0 overflow-hidden rounded-[14px]"
@@ -705,7 +702,7 @@ export default function CoworkingHero({
                 )}
               </div>
               <button
-                className="mt-2.5 inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-[10px] bg-[#111638] px-4 text-sm font-semibold text-[#f6f7fc] transition-colors hover:bg-[#1e265e]"
+                className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 mt-2.5 inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-[10px] bg-[#111638] px-4 text-sm font-semibold text-[#f6f7fc] motion-safe:transition-colors hover:bg-[#1e265e]"
                 onClick={() => openBooking(`Book: ${activeSpace.name}`)}
                 type="button"
               >
@@ -731,7 +728,7 @@ export default function CoworkingHero({
           >
             <motion.div
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              className="w-full max-w-[420px] rounded-[22px] bg-[#f6f7fc] p-6 text-[#111638] shadow-2xl"
+              className="w-full max-w-[420px] rounded-[22px] bg-[#f6f7fc] p-6 text-[#111638] shadow-[0_2px_4px_#0001,0_24px_44px_-14px_#12182652]"
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
               initial={reduceMotion ? false : { opacity: 0, scale: 0.96, y: 12 }}
               onClick={(e) => e.stopPropagation()}
@@ -744,7 +741,7 @@ export default function CoworkingHero({
                 </div>
                 <button
                   aria-label="Close modal"
-                  className="cursor-pointer rounded-full p-1 text-[#4b5075] hover:bg-black/5"
+                  className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 cursor-pointer rounded-full p-1 text-[#4b5075] hover:bg-black/5"
                   onClick={() => setDialogTitle(null)}
                   type="button"
                 >
@@ -791,7 +788,7 @@ export default function CoworkingHero({
 
                 <div className="flex gap-3 pt-2">
                   <button
-                    className="min-h-12 flex-1 cursor-pointer rounded-[14px] bg-[#e3e6f5] font-semibold text-[#111638]"
+                    className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 min-h-12 flex-1 cursor-pointer rounded-[14px] bg-[#e3e6f5] font-semibold text-[#111638]"
                     onClick={() => setDialogTitle(null)}
                     type="button"
                   >

@@ -66,10 +66,10 @@ export default function CassetteMockup() {
   ];
 
   return (
-    <section className="overflow-hidden bg-[#1f2a2e] px-4 py-16 text-stone-100 sm:py-24">
+    <section className="[background-image:radial-gradient(ellipse_at_50%_40%,#19a49344,transparent_70%)] overflow-hidden bg-[#1f2a2e] px-4 py-16 text-stone-100 sm:py-24">
       <div className="mx-auto mb-8 max-w-2xl text-center">
         <p className="font-mono text-xs tracking-[0.18em] text-amber-300 uppercase">Interactive mock-up</p>
-        <h2 className="mt-3 text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.04em]">Press play on a mixtape</h2>
+        <h2 className="mt-3 text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.052em]">Press play on a mixtape</h2>
       </div>
 
       <div className="mx-auto w-full max-w-[420px] rounded-[28px] bg-gradient-to-b from-[#3a4449] to-[#262f33] p-5 shadow-[0_40px_70px_-30px_rgb(0_0_0/0.9)]">

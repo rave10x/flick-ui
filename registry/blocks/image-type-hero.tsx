@@ -77,7 +77,7 @@ export default function ImageTypeHero({ captions = ["Dune light", "Salt flat", "
   const letters = word.split("");
   return (
     <section
-      className="relative overflow-hidden bg-[#f1ece2] px-5 pt-6 pb-12 text-stone-900 sm:px-8"
+      className="[background-image:radial-gradient(#34312b17_0.9px,transparent_1px)] [background-size:32px_32px] relative overflow-hidden bg-[#f1ece2] px-5 pt-6 pb-12 text-stone-900 sm:px-8"
       onPointerMove={(event) => {
         const rect = event.currentTarget.getBoundingClientRect();
         rawX.set(((event.clientX - rect.left) / rect.width - 0.5) * 2);
@@ -92,7 +92,7 @@ export default function ImageTypeHero({ captions = ["Dune light", "Salt flat", "
           <span>N° 21</span>
         </div>
 
-        <h2 aria-label={word} className="mt-8 flex justify-between font-black tracking-[-0.04em]" style={{ fontSize: `min(24rem, calc(90vw / ${letters.length * 0.84}))` }}>
+        <h2 aria-label={word} className="mt-8 flex justify-between font-black tracking-[-0.052em]" style={{ fontSize: `min(24rem, calc(90vw / ${letters.length * 0.84}))` }}>
           {letters.map((glyph, index) => (
             <Letter caption={captions[index % captions.length]} glyph={glyph} image={images[index % Math.max(images.length, 1)]} index={index} key={index} mx={mx} my={my} onHover={setCaption} />
           ))}

@@ -17,10 +17,33 @@ interface BagItem {
   variant: string;
 }
 
+// Local product studies keep the demo self-contained. Replace with your catalog URLs.
+const artwork = {
+  headphones: ['#555e6c', '<path d="M23 60V44a27 27 0 1 1 54 0v16" fill="none" stroke="url(#metal)" stroke-width="8"/><path d="M23 54V44a27 27 0 0 1 54 0v10" fill="none" stroke="#20232b" stroke-width="4"/><g transform="rotate(-10 29 66)"><rect x="17" y="49" width="17" height="34" rx="8"/><rect x="26" y="47" width="13" height="38" rx="6" fill="#23242a"/><path d="M22 58v9" stroke="#ff753d" stroke-width="1.4"/></g><g transform="rotate(10 71 66)"><rect x="66" y="49" width="17" height="34" rx="8"/><rect x="61" y="47" width="13" height="38" rx="6" fill="#23242a"/><circle cx="78" cy="62" r="3" fill="url(#metal)"/></g>'],
+  wallet: ['#844023', '<rect x="16" y="28" width="68" height="45" rx="5"/><path d="M16 40L84 54V68Q84 73 78 73H21Q16 73 16 67Z"/><path d="M19 31V70H81V31Z" stroke="#ffdda6" stroke-dasharray="1 1" fill="none"/>'],
+} as const;
+
+function productArt(item: keyof typeof artwork, angle = 0) {
+  const [color, drawing] = artwork[item];
+  const paper = ["#e2e6eb", "#f1e7d8", "#d9e0d5", "#d7e1f4"][angle];
+  const ink = angle === 1 ? "#aab2be" : angle === 2 ? "#284bbb" : color;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <defs>
+      <linearGradient id="metal"><stop stop-color="#666975"/><stop offset=".38" stop-color="#f3f3f5"/><stop offset="1" stop-color="#787b80"/></linearGradient>
+      <linearGradient id="surface" x2="1" y2=".3"><stop stop-color="#15171c"/><stop offset=".09" stop-color="${ink}"/><stop offset=".4" stop-color="${ink}"/><stop offset=".9" stop-color="${ink}"/><stop offset="1" stop-color="#121217"/></linearGradient>
+      <radialGradient id="shadow"><stop stop-opacity=".18"/><stop offset="1" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="100" height="100" fill="${paper}"/>
+    <ellipse cx="50" cy="88" rx="37" ry="5" fill="url(#shadow)"/>
+    <g transform="rotate(${[-9,12,-16,0][angle]} 50 50)" fill="url(#surface)" stroke="#0005" stroke-width=".35">${drawing}</g>
+  </svg>`;
+  return "data:image/svg+xml," + encodeURIComponent(svg);
+}
+
 const INITIAL_ITEMS: BagItem[] = [
   {
     id: "kanso-anc",
-    image: "/hero/stack-01.jpg",
+    image: productArt("headphones"),
     price: 115,
     qty: 1,
     title: "Kanso Studio ANC Headphones",
@@ -28,7 +51,7 @@ const INITIAL_ITEMS: BagItem[] = [
   },
   {
     id: "card-wallet",
-    image: "/demo/travel-09.jpg",
+    image: productArt("wallet"),
     price: 75,
     qty: 1,
     title: "Bridle Slim Card Wallet",
@@ -46,7 +69,7 @@ export default function CommerceCartDrawer() {
   const total = Math.max(0, subtotal - discount);
 
   return (
-    <div className="@container bg-card mx-auto w-full max-w-md space-y-5 rounded-2xl border p-4 shadow-sm @md:p-5">
+    <div className="@container bg-card mx-auto w-full max-w-md space-y-5 rounded-[26px] border p-5 shadow-[0_18px_54px_-20px_#1825403d] @md:p-5">
       <div className="flex items-center justify-between border-b pb-3">
         <h3 className="text-base font-semibold tracking-tight">Shopping Bag</h3>
         <span className="text-muted-foreground font-mono text-xs tabular-nums">
@@ -62,7 +85,7 @@ export default function CommerceCartDrawer() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               alt={item.title}
-              className="size-14 shrink-0 rounded-xl border object-cover"
+              className="size-16 shrink-0 rounded-xl border object-cover"
               src={item.image}
             />
             <div className="min-w-0 flex-1">
@@ -99,13 +122,13 @@ export default function CommerceCartDrawer() {
         }}
       >
         <input
-          className="bg-background h-9 min-w-0 flex-1 rounded-lg border px-3 text-xs outline-none focus:ring-2 focus:ring-ring"
+          className="bg-background h-11 min-w-0 flex-1 rounded-lg border px-3 text-xs outline-none focus:ring-2 focus:ring-ring"
           onChange={(e) => setPromo(e.target.value)}
           placeholder="Promo code (ATELIER15)"
           value={promo}
         />
         <button
-          className="hover:bg-accent h-9 shrink-0 cursor-pointer rounded-lg border px-3 text-xs font-medium"
+          className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 hover:bg-accent h-11 shrink-0 cursor-pointer rounded-lg border px-3 text-xs font-medium"
           type="submit"
         >
           Apply

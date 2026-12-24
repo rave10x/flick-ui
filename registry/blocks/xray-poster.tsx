@@ -43,7 +43,7 @@ export default function XrayPoster({ image }: XrayProps) {
   }, [active, rawX, rawY, reduceMotion]);
 
   return (
-    <section className="bg-stone-900 px-4 py-14 sm:px-6 sm:py-20">
+    <section className="[background-image:linear-gradient(#ffffff12_1px,transparent_1px),linear-gradient(90deg,#ffffff12_1px,transparent_1px)] [background-size:22px_22px] bg-stone-900 px-4 py-14 sm:px-6 sm:py-20">
       <div
         className="relative mx-auto h-[26rem] max-w-[1100px] cursor-none touch-none overflow-hidden rounded-[28px] sm:h-[30rem]"
         onPointerDown={() => setDown(true)}
@@ -63,7 +63,7 @@ export default function XrayPoster({ image }: XrayProps) {
         {/* quiet */}
         <Poster className="bg-[#efe9dd] text-stone-900">
           <p className="font-mono text-[11px] tracking-[0.2em] uppercase">Side A — the quiet one</p>
-          <h2 className="mt-4 font-serif text-[clamp(3.5rem,13vw,10rem)] leading-[0.85] tracking-[-0.04em]">Say it<br /><span className="italic">softly.</span></h2>
+          <h2 className="mt-4 font-serif text-[clamp(3.5rem,13vw,10rem)] leading-[0.85] tracking-[-0.052em]">Say it<br /><span className="italic">softly.</span></h2>
           <p className="absolute bottom-8 left-6 max-w-[16rem] font-serif text-lg italic sm:left-10">A whisper carries further than you think.</p>
           <div className="absolute top-10 right-6 hidden h-52 w-40 overflow-hidden rounded-t-full sm:block">
             {image ? (

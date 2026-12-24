@@ -17,7 +17,7 @@ export default function VaultUnlock() {
   const [open, setOpen] = useState(false);
 
   return (
-    <section className="mx-auto flex w-full max-w-3xl flex-col items-center gap-10 px-6 py-20">
+    <section className="[background-image:radial-gradient(ellipse_at_50%_40%,#64748b26,transparent_70%)] mx-auto flex w-full max-w-3xl flex-col items-center gap-10 px-6 py-20">
       <div className="flex flex-col items-center gap-2 text-center">
         <h2 className="text-4xl font-bold tracking-tight">Vault</h2>
         <p className="text-muted-foreground">Dial the code to open it. Demo code: 4 0 9 6</p>

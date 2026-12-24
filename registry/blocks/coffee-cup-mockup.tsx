@@ -29,11 +29,11 @@ export default function CoffeeCupMockup({ bare = false }: { bare?: boolean }) {
   const top = 190 - SIZES[size].fill * 120;
 
   return (
-    <section className={bare ? "" : "overflow-hidden bg-[#f6efe6] px-4 py-16 text-[#3b2417] sm:py-24"}>
+    <section className={bare ? "" : "[background-image:radial-gradient(ellipse_at_50%_40%,#b766332e,transparent_70%)] overflow-hidden bg-[#f6efe6] px-4 py-16 text-[#3b2417] sm:py-24"}>
       {!bare && (
         <div className="mx-auto mb-8 max-w-2xl text-center">
           <p className="font-mono text-xs tracking-[0.18em] text-amber-800 uppercase">Interactive mock-up</p>
-          <h2 className="mt-3 font-serif text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05]">Build your cup</h2>
+          <h2 className="mt-3 font-serif text-[clamp(2.2rem,1.3rem+4vw,4rem)] leading-[1.05]">Build your cup</h2>
         </div>
       )}
       <div className="mx-auto w-full max-w-sm">
@@ -84,9 +84,9 @@ export default function CoffeeCupMockup({ bare = false }: { bare?: boolean }) {
             <div className="flex items-center gap-3 text-sm">
               <span>Shots</span>
               <div className="flex items-center gap-2 rounded-full border px-1">
-                <button aria-label="Fewer shots" className="grid size-7 cursor-pointer place-items-center text-lg disabled:opacity-30" disabled={shots === 1} onClick={() => setShots((value) => value - 1)} type="button">−</button>
+                <button aria-label="Fewer shots" className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 grid size-7 cursor-pointer place-items-center text-lg disabled:opacity-30" disabled={shots === 1} onClick={() => setShots((value) => value - 1)} type="button">−</button>
                 <motion.span animate={{ scale: [1.3, 1] }} className="w-3 text-center tabular-nums" key={shots}>{shots}</motion.span>
-                <button aria-label="More shots" className="grid size-7 cursor-pointer place-items-center text-lg disabled:opacity-30" disabled={shots === 4} onClick={() => setShots((value) => value + 1)} type="button">+</button>
+                <button aria-label="More shots" className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 grid size-7 cursor-pointer place-items-center text-lg disabled:opacity-30" disabled={shots === 4} onClick={() => setShots((value) => value + 1)} type="button">+</button>
               </div>
             </div>
             <motion.span className="font-serif text-3xl tabular-nums">{shown}</motion.span>

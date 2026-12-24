@@ -55,7 +55,7 @@ const Screen = ({ images, step }: { images: string[]; step: number }) => {
             <div className={`size-full bg-gradient-to-br ${TONES[0]}`} />
           )}
         </div>
-        <motion.div animate={{ y: 0 }} className="absolute inset-x-0 bottom-0 rounded-t-3xl bg-white p-5 shadow-2xl" initial={{ y: 260 }} transition={{ damping: 22, delay: 0.15, stiffness: 160, type: "spring" }}>
+        <motion.div animate={{ y: 0 }} className="absolute inset-x-0 bottom-0 rounded-t-3xl bg-white p-5 shadow-[0_2px_4px_#0001,0_24px_44px_-14px_#12182652]" initial={{ y: 260 }} transition={{ damping: 22, delay: 0.15, stiffness: 160, type: "spring" }}>
           <p className="text-lg font-semibold tracking-tight">Kyoto · 3 nights</p>
           <p className="text-xs text-slate-500">12 – 15 Dec · 2 guests</p>
           <div className="mt-4 flex items-end justify-between">
@@ -111,11 +111,11 @@ export default function PhoneStory({ images = [] }: { images?: string[] }) {
   }, [step, paused, reduceMotion]);
 
   return (
-    <section className="overflow-hidden bg-sky-50 px-6 py-16 text-slate-900 sm:py-24" onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
+    <section className="[background-image:radial-gradient(ellipse_at_50%_40%,#4b9ae13b,transparent_70%)] overflow-hidden bg-sky-50 px-6 py-16 text-slate-900 sm:py-24" onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
       <div className="mx-auto grid max-w-5xl items-center gap-12 md:grid-cols-[1fr_auto]">
         <div>
           <p className="font-mono text-xs tracking-[0.18em] text-sky-700 uppercase">Animated mock-up</p>
-          <h2 className="mt-3 text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.04em]">From idea to gate in three taps</h2>
+          <h2 className="mt-3 text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.052em]">From idea to gate in three taps</h2>
           <ol className="mt-8 space-y-2">
             {STEPS.map((item, index) => (
               <li key={item.title}>

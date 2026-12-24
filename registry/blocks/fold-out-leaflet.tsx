@@ -109,7 +109,7 @@ export default function FoldOutLeaflet({ images = [] }: Props) {
   };
 
   return (
-    <section className="overflow-hidden bg-[#ccd5c6] px-4 py-14 text-[#2a2118] sm:py-20">
+    <section className="[background-image:radial-gradient(#34312b17_0.9px,transparent_1px)] [background-size:26px_26px] overflow-hidden bg-[#ccd5c6] px-4 py-14 text-[#2a2118] sm:py-20">
       <div className="mx-auto mb-8 max-w-2xl text-center">
         <p className="font-mono text-xs tracking-[0.18em] uppercase">Interactive mock-up</p>
         <h2 className="mt-3 font-serif text-[clamp(2.25rem,1.4rem+4vw,4rem)] leading-[1.02] italic">Open it out</h2>

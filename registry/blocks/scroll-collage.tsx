@@ -99,12 +99,12 @@ export default function ScrollCollage({ heading = "All together now", photos = [
   }, []);
 
   return (
-    <section className="relative h-[300svh] bg-slate-950 text-white" ref={root}>
+    <section className="relative h-[300svh] bg-[#181616] text-white" ref={root}>
       <div className="sticky top-(--flick-sticky-top,0px) h-[calc(100svh-var(--flick-sticky-top,0px))] overflow-hidden">
         <div className="relative mx-auto h-full max-w-6xl">
           {SLOTS.map((slot, index) => (
             <div
-              className={`absolute overflow-hidden rounded-2xl shadow-2xl ${slot.box}`}
+              className={`absolute overflow-hidden rounded-2xl shadow-[0_2px_4px_#0001,0_24px_44px_-14px_#12182652] ${slot.box}`}
               data-photo={index}
               key={index}
               style={{ opacity: 0 }}
@@ -118,7 +118,7 @@ export default function ScrollCollage({ heading = "All together now", photos = [
             </div>
           ))}
           <h2
-            className="absolute inset-x-0 bottom-3 text-center text-[clamp(1.75rem,1rem+3vw,3.5rem)] font-bold tracking-[-0.03em]"
+            className="absolute inset-x-0 bottom-8 text-center drop-shadow-lg text-[clamp(1.75rem,1rem+3vw,3.5rem)] font-bold tracking-[-0.03em]"
             data-heading
             style={{ opacity: 0 }}
           >

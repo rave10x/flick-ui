@@ -13,7 +13,8 @@ import templateMeta from "@/registry/templates/meta.json";
 
 export const metadata: Metadata = buildSocialMetadata(
   "Templates — Flick UI",
-  "Complete, responsive page templates you install with one command."
+  "Complete, responsive page templates you install with one command.",
+  "/templates"
 );
 
 const INCLUDES = [

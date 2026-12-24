@@ -26,8 +26,8 @@ export default function ThermalReceipt() {
   const total = LINE_ITEMS.reduce((acc, item) => acc + item.price, 0);
 
   return (
-    <section className="mx-auto flex w-full max-w-sm flex-col items-center p-4">
-      <div className="w-full overflow-hidden rounded-t-2xl border border-b-0 bg-[#faf9f5] p-6 text-[#18181b] shadow-xl">
+    <section className="[background-image:radial-gradient(#34312b17_0.9px,transparent_1px)] [background-size:15px_15px] mx-auto flex w-full max-w-sm flex-col items-center px-4 py-12">
+      <div className="w-full overflow-hidden rounded-t-md border border-b-0 bg-[#faf9f5] p-6 text-[#18181b] shadow-[0_2px_3px_#3326111c,0_18px_30px_-10px_#33261136]">
         <div className="flex items-center justify-between border-b border-dashed border-zinc-300 pb-4">
           <div className="flex items-center gap-2">
             <ReceiptIcon className="size-5 text-blue-600" weight="bold" />
@@ -36,7 +36,7 @@ export default function ThermalReceipt() {
             </span>
           </div>
           <button
-            className="cursor-pointer font-mono text-[11px] text-blue-600 hover:underline"
+            className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 cursor-pointer font-mono text-[11px] text-blue-600 hover:underline"
             onClick={() => {
               setTorn(false);
               setPrintKey((k) => k + 1);
@@ -82,7 +82,7 @@ export default function ThermalReceipt() {
             : { opacity: 1, rotate: 0, y: 0 }
         }
         className={cn(
-          "flex w-full cursor-pointer items-center justify-center gap-2 rounded-b-2xl border border-t-2 border-dashed border-zinc-300 bg-[#f2f0e8] px-5 py-3.5 font-mono text-xs font-semibold text-zinc-800 shadow-md transition-colors hover:bg-[#e8e5da]",
+          "flex w-full cursor-pointer items-center justify-center gap-2 rounded-b-2xl border border-t-2 border-dashed border-zinc-300 bg-[#f2f0e8] px-5 py-3.5 font-mono text-xs font-semibold text-zinc-800 shadow-md motion-safe:transition-colors hover:bg-[#e8e5da]",
           torn && "pointer-events-none"
         )}
         onClick={() => setTorn(true)}

@@ -24,7 +24,7 @@ export default function TextMaskHero({
   const hint = useTransform(scrollYProgress, [0, 0.12], [1, 0]);
 
   return (
-    <section className="relative h-[320svh] bg-slate-950" ref={ref}>
+    <section className="relative h-[320svh] bg-[#09090b]" ref={ref}>
       <div className="sticky top-(--flick-sticky-top,0px) h-[calc(100svh-var(--flick-sticky-top,0px))] overflow-hidden">
         <motion.div className="absolute inset-0" style={{ opacity: photo }}>
           {image ? (
@@ -37,7 +37,7 @@ export default function TextMaskHero({
         <motion.div className="absolute inset-0 flex items-center justify-center" style={{ opacity: letters, scale }}>
           <h1
             aria-label={text}
-            className="bg-clip-text text-center text-[clamp(7rem,28vw,26rem)] leading-none font-black tracking-[-0.05em] text-transparent select-none"
+            className="bg-clip-text text-center text-[clamp(7rem,28vw,26rem)] leading-none font-black tracking-[-0.075em] text-transparent select-none"
             style={{
               backgroundImage: image
                 ? `url(${image})`

@@ -38,7 +38,7 @@ export default function TypeDialPoster() {
   };
 
   return (
-    <motion.section className="overflow-hidden px-4 py-14 sm:px-8 sm:py-20" style={{ background: bg, color: ink }}>
+    <motion.section className="overflow-hidden [background-image:linear-gradient(90deg,#1111_1px,transparent_1px)] [background-size:8.333%_100%] px-4 py-14 sm:px-8 sm:py-20" style={{ backgroundColor: bg, color: ink }}>
       <div className="mx-auto flex max-w-[1200px] flex-col gap-8">
         <div className="flex items-start justify-between gap-6">
           <div>

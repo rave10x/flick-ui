@@ -35,9 +35,9 @@ export default function PricingPeel() {
   const [yearly, setYearly] = useState(false);
 
   return (
-    <section className="mx-auto flex w-full max-w-6xl flex-col items-center gap-12 px-6 py-20">
+    <section className="[background-image:radial-gradient(#34312b17_0.9px,transparent_1px)] [background-size:24px_24px] mx-auto flex w-full max-w-6xl flex-col items-center gap-12 px-6 py-20">
       <div className="flex flex-col items-center gap-5 text-center">
-        <h2 className="text-4xl font-bold tracking-tight text-balance">Simple pricing</h2>
+        <h2 className="text-[clamp(2rem,4vw,3rem)] leading-[1.02] font-semibold tracking-[-0.055em] text-balance">Choose your plan</h2>
         <ElasticTabs
           onValueChange={(value) => setYearly(value === "yearly")}
           tabs={[
@@ -52,20 +52,20 @@ export default function PricingPeel() {
           if (plan.name === "Pro") {
             return (
               <PeelCard
-                className="h-[30rem] max-w-none"
+                className="h-[25rem] max-w-none shadow-xl md:h-[27rem]"
                 key={plan.name}
                 reveal={<p className="text-sm font-bold">20% off</p>}
                 size={110}
               >
-                <h3 className="text-lg font-semibold">{plan.name}</h3>
+                <h3 className="font-mono text-sm font-semibold tracking-widest uppercase">{plan.name}</h3>
                 <Price value={price} />
                 <Features items={plan.features} />
               </PeelCard>
             );
           }
           return (
-            <div className="bg-card h-[27rem] rounded-2xl border p-5" key={plan.name}>
-              <h3 className="text-lg font-semibold">{plan.name}</h3>
+            <div className="bg-card min-h-80 rounded-3xl border p-6 shadow-sm md:min-h-[24rem]" key={plan.name}>
+              <h3 className="font-mono text-sm font-semibold tracking-widest uppercase">{plan.name}</h3>
               <Price value={price} />
               <Features items={plan.features} />
             </div>

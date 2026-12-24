@@ -53,7 +53,7 @@ export default function ScrollStory({ steps = STEPS }: { steps?: StoryStep[] }) 
                   key={active}
                   transition={{ duration: 0.35 }}
                 >
-                  <h2 className="text-[clamp(2.25rem,1.2rem+4.2vw,5rem)] leading-none font-bold tracking-[-0.035em] text-balance">
+                  <h2 className="text-[clamp(2.25rem,1.2rem+4.2vw,5rem)] leading-none font-bold tracking-[-0.05em] text-balance">
                     {step.title}
                   </h2>
                   <p className="mt-5 max-w-md text-lg text-white/75">{step.text}</p>
@@ -63,10 +63,10 @@ export default function ScrollStory({ steps = STEPS }: { steps?: StoryStep[] }) 
             <ol aria-label="Chapters" className="flex gap-2">
               {steps.map((item, index) => (
                 <li className="flex-1" key={item.title}>
-                  <span className="block h-1 overflow-hidden rounded-full bg-white/15">
+                  <span className="block h-1.5 overflow-hidden rounded-full bg-white/15">
                     <motion.span
                       animate={{ width: index <= active ? "100%" : "0%" }}
-                      className="block h-full bg-sky-400"
+                      className="block h-full bg-amber-300"
                       transition={{ duration: 0.4 }}
                     />
                   </span>

@@ -34,10 +34,10 @@ export default function BrowserMockup({ images = [] }: { images?: string[] }) {
   const current = TABS.find((item) => item.id === tab) ?? TABS[0];
 
   return (
-    <section className="bg-slate-100 px-4 py-16 text-slate-900 sm:px-6 sm:py-24">
+    <section className="[background-image:linear-gradient(#34312b17_1px,transparent_1px),linear-gradient(90deg,#34312b17_1px,transparent_1px)] [background-size:24px_24px] bg-slate-100 px-4 py-16 text-slate-900 sm:px-6 sm:py-24">
       <div className="mx-auto mb-10 max-w-2xl text-center">
         <p className="font-mono text-xs tracking-[0.18em] text-blue-600 uppercase">Interactive mock-up</p>
-        <h2 className="mt-3 text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.04em]">Click through the whole site</h2>
+        <h2 className="mt-3 text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.052em]">Click through the whole site</h2>
       </div>
 
       <div className="mx-auto max-w-3xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_40px_80px_-40px_rgb(15_23_42/0.45)]">
@@ -84,7 +84,7 @@ export default function BrowserMockup({ images = [] }: { images?: string[] }) {
                     <p className="text-xs font-semibold tracking-wide text-blue-600 uppercase">Lumen Studio</p>
                     <h3 className="mt-2 text-3xl leading-tight font-semibold tracking-[-0.03em]">Websites that feel alive</h3>
                     <p className="mt-3 text-sm text-slate-500">Design, build and launch in two weeks.</p>
-                    <button className="mt-5 cursor-pointer rounded-full bg-slate-900 px-5 py-2 text-sm font-medium text-white" onClick={() => setTab("pricing")} type="button">
+                    <button className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 mt-5 cursor-pointer rounded-full bg-slate-900 px-5 py-2 text-sm font-medium text-white" onClick={() => setTab("pricing")} type="button">
                       See pricing
                     </button>
                   </div>
@@ -97,7 +97,7 @@ export default function BrowserMockup({ images = [] }: { images?: string[] }) {
                 <div className="flex h-full flex-col">
                   <div className="flex items-center justify-between">
                     <h3 className="text-xl font-semibold tracking-tight">Simple pricing</h3>
-                    <button aria-label="Yearly billing" aria-pressed={yearly} className="flex cursor-pointer items-center gap-2 text-xs text-slate-500" onClick={() => setYearly((value) => !value)} type="button">
+                    <button aria-label="Yearly billing" aria-pressed={yearly} className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 flex cursor-pointer items-center gap-2 text-xs text-slate-500" onClick={() => setYearly((value) => !value)} type="button">
                       Yearly, save 20%
                       <span className={`flex h-5 w-9 items-center rounded-full p-0.5 transition-colors ${yearly ? "bg-blue-600" : "bg-slate-300"}`}>
                         <motion.span animate={{ x: yearly ? 16 : 0 }} className="size-4 rounded-full bg-white shadow" transition={{ damping: 22, stiffness: 400, type: "spring" }} />

@@ -33,10 +33,10 @@ export default function BookingCalendar() {
   };
 
   return (
-    <section className="bg-amber-50 px-4 py-16 text-stone-900 sm:py-24">
+    <section className="[background-image:radial-gradient(#34312b17_0.9px,transparent_1px)] [background-size:20px_20px] bg-amber-50 px-4 py-16 text-stone-900 sm:py-24">
       <div className="mx-auto mb-10 max-w-2xl text-center">
         <p className="font-mono text-xs tracking-[0.18em] text-amber-700 uppercase">Interactive mock-up</p>
-        <h2 className="mt-3 text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.04em]">Book a studio visit</h2>
+        <h2 className="mt-3 text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.052em]">Book a studio visit</h2>
       </div>
 
       <div className="mx-auto max-w-3xl overflow-hidden rounded-3xl border border-amber-900/10 bg-white shadow-[0_40px_80px_-50px_rgb(120_53_15/0.5)]">
@@ -61,7 +61,7 @@ export default function BookingCalendar() {
                   <p className="text-base font-medium">{slot}</p>
                 </div>
               </div>
-              <button className="mt-6 cursor-pointer text-sm font-medium text-amber-700" onClick={reset} type="button">Book another time</button>
+              <button className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 mt-6 cursor-pointer text-sm font-medium text-amber-700" onClick={reset} type="button">Book another time</button>
             </motion.div>
           ) : (
             <motion.div animate={{ opacity: 1 }} className="grid md:grid-cols-[1.2fr_1fr]" exit={{ opacity: 0 }} initial={{ opacity: 0 }} key="picker">
@@ -70,7 +70,7 @@ export default function BookingCalendar() {
                   <p className="font-semibold">{NAMES[month]}</p>
                   <div className="flex gap-1">
                     {[0, 1].map((target) => (
-                      <button aria-label={target ? "Next month" : "Previous month"} className="grid size-8 cursor-pointer place-items-center rounded-full hover:bg-stone-100 disabled:opacity-30" disabled={month === target} key={target} onClick={() => { setMonth(target); reset(); }} type="button">
+                      <button aria-label={target ? "Next month" : "Previous month"} className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 grid size-8 cursor-pointer place-items-center rounded-full hover:bg-stone-100 disabled:opacity-30" disabled={month === target} key={target} onClick={() => { setMonth(target); reset(); }} type="button">
                         <svg className="size-4" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="2.2" viewBox="0 0 24 24">
                           <path d={target ? "M9 6l6 6-6 6" : "M15 6l-6 6 6 6"} />
                         </svg>

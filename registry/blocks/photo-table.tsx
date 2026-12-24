@@ -48,7 +48,7 @@ const Polaroid = ({
 
   return (
     <motion.figure
-      className="absolute w-44 cursor-grab touch-none rounded-sm bg-white p-2.5 pb-8 shadow-xl outline-none focus-visible:ring-2 focus-visible:ring-blue-500 active:cursor-grabbing sm:w-52"
+      className="absolute w-44 cursor-grab touch-none rounded-sm bg-white p-2.5 pb-8 shadow-[0_2px_3px_#12121240,0_12px_24px_-6px_#12121255] outline-none focus-visible:ring-2 focus-visible:ring-blue-500 active:cursor-grabbing sm:w-52"
       drag
       dragConstraints={constraints}
       dragElastic={0.12}
@@ -99,10 +99,10 @@ export default function PhotoTable({ photos = PHOTOS }: { photos?: TablePhoto[] 
 
   return (
     <section className="mx-auto w-full max-w-6xl px-6 py-20">
-      <h2 className="mb-8 text-[clamp(2.25rem,1.2rem+4vw,4.5rem)] leading-none font-bold tracking-[-0.035em]">
+      <h2 className="mb-8 text-[clamp(2.25rem,1.2rem+4vw,4.5rem)] leading-none font-bold tracking-[-0.05em]">
         From the trip
       </h2>
-      <div className="bg-muted relative h-[34rem] overflow-hidden rounded-[1.75rem] border" ref={table}>
+      <div className="bg-[#817562] [background-image:repeating-linear-gradient(86deg,#ffffff08_0_1px,transparent_1px_5px)] relative h-[34rem] overflow-hidden rounded-[1.75rem] border" ref={table}>
         {photos.map((photo, index) => (
           <Polaroid
             constraints={table}

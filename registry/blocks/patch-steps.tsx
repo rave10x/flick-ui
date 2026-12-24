@@ -42,8 +42,8 @@ export default function PatchSteps() {
   const [armed, setArmed] = useState(false);
 
   return (
-    <section className="mx-auto w-full max-w-2xl p-4 sm:p-6">
-      <div className="bg-card rounded-2xl border p-5 shadow-xl sm:p-7">
+    <section className="[background-image:radial-gradient(#34312b17_0.9px,transparent_1px)] [background-size:18px_18px] mx-auto w-full max-w-2xl p-4 sm:p-6">
+      <div className="bg-card rounded-[28px] border p-5 shadow-[0_16px_40px_-16px_#32527840] sm:p-7">
         {/* Patch-bay node rail with animated trace wires */}
         <div className="flex items-center justify-between gap-2">
           {STEPS.map((s, idx) => {
@@ -141,7 +141,7 @@ export default function PatchSteps() {
         {/* Footer actions */}
         <div className="mt-6 flex items-center justify-between border-t pt-4">
           <button
-            className="text-muted-foreground hover:text-foreground cursor-pointer font-mono text-xs disabled:opacity-40"
+            className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 text-muted-foreground hover:text-foreground cursor-pointer font-mono text-xs disabled:opacity-40"
             disabled={step === 0}
             onClick={() => setStep((s) => Math.max(0, s - 1))}
             type="button"

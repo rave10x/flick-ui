@@ -26,9 +26,9 @@ const TONES = ["from-blue-700 to-slate-900", "from-sky-700 to-slate-900", "from-
 export default function HoverRevealList({
   className = "mx-auto w-full max-w-[88rem] px-6 py-20 md:px-10",
   heading = "Where we go",
-  headingClassName = "mb-10 text-[clamp(2.25rem,1.2rem+4vw,4.5rem)] leading-none font-bold tracking-[-0.035em]",
+  headingClassName = "mb-10 text-[clamp(2.25rem,1.2rem+4vw,4.5rem)] leading-none font-bold tracking-[-0.05em]",
   items = ITEMS,
-  titleClassName = "text-[clamp(2rem,1rem+5vw,5.5rem)] leading-none font-bold tracking-[-0.04em]",
+  titleClassName = "text-[clamp(2rem,1rem+5vw,5.5rem)] leading-none font-bold tracking-[-0.052em]",
 }: {
   /** Classes for the section wrapper. */
   className?: string;
@@ -61,7 +61,7 @@ export default function HoverRevealList({
         <motion.div
           animate={{ opacity: active === null ? 0 : 1, scale: active === null ? 0.85 : 1 }}
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 left-0 z-10 hidden aspect-[4/5] w-[260px] overflow-hidden rounded-2xl shadow-2xl [@media(hover:hover)]:block"
+          className="pointer-events-none absolute top-0 left-0 z-10 hidden aspect-[4/5] w-[260px] overflow-hidden rounded-2xl shadow-[0_2px_4px_#0001,0_24px_44px_-14px_#12182652] [@media(hover:hover)]:block"
           style={{ x, y }}
           transition={{ duration: 0.25 }}
         >

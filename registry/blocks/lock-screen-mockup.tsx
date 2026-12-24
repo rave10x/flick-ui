@@ -65,11 +65,11 @@ export default function LockScreenMockup({ bare = false, wallpaper }: { bare?: b
   const lift = useTransform(y, [-200, 0], [0, 1]);
 
   return (
-    <section className={bare ? "" : "overflow-hidden bg-slate-900 px-4 py-16 text-white sm:py-24"}>
+    <section className={bare ? "" : "[background-image:radial-gradient(ellipse_at_50%_40%,#8357b34d,transparent_70%)] overflow-hidden bg-slate-900 px-4 py-16 text-white sm:py-24"}>
       {!bare && (
 <div className="mx-auto mb-8 max-w-2xl text-center">
         <p className="font-mono text-xs tracking-[0.18em] text-sky-300 uppercase">Interactive mock-up</p>
-        <h2 className="mt-3 text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.04em]">Swipe up to unlock</h2>
+        <h2 className="mt-3 text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.052em]">Swipe up to unlock</h2>
         <p className="mt-2 text-sm text-white/55">Swipe a notification left, tap one to expand, press the torch.</p>
       </div>
       )}
@@ -102,13 +102,13 @@ export default function LockScreenMockup({ bare = false, wallpaper }: { bare?: b
                   </AnimatePresence>
                 </ul>
                 {notes.length === 0 && (
-                  <button className="mx-auto mt-6 block cursor-pointer rounded-full bg-white/20 px-4 py-1.5 text-xs backdrop-blur" onClick={() => setNotes(NOTES)} type="button">Bring notifications back</button>
+                  <button className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 mx-auto mt-6 block cursor-pointer rounded-full bg-white/20 px-4 py-1.5 text-xs backdrop-blur" onClick={() => setNotes(NOTES)} type="button">Bring notifications back</button>
                 )}
                 <div className="absolute inset-x-8 bottom-16 flex justify-between">
                   <motion.button aria-label="Torch" aria-pressed={torch} className="grid size-11 cursor-pointer place-items-center rounded-full backdrop-blur" onClick={() => setTorch((value) => !value)} style={{ background: torch ? "#fde047" : "rgb(255 255 255 / 0.25)", color: torch ? "#422006" : "#fff" }} type="button" whileTap={{ scale: 0.88 }}>
                     <svg className="size-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 2h8l-1.5 6h-5zM9 9h6v3l-1 1v9h-4v-9l-1-1z" /></svg>
                   </motion.button>
-                  <button aria-label="Camera" className="grid size-11 cursor-pointer place-items-center rounded-full bg-white/25 backdrop-blur" type="button">
+                  <button aria-label="Camera" className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 grid size-11 cursor-pointer place-items-center rounded-full bg-white/25 backdrop-blur" type="button">
                     <svg className="size-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><rect height="13" rx="3" width="20" x="2" y="7" /><circle cx="12" cy="13.5" r="3.5" /></svg>
                   </button>
                 </div>
@@ -135,7 +135,7 @@ export default function LockScreenMockup({ bare = false, wallpaper }: { bare?: b
                     <motion.button aria-label={`App ${index + 1}`} animate={{ opacity: 1, scale: 1 }} className="aspect-square cursor-pointer rounded-2xl shadow-lg" initial={{ opacity: 0, scale: 0.4 }} key={color} style={{ background: color }} transition={{ damping: 14, delay: index * 0.04, stiffness: 280, type: "spring" }} type="button" whileHover={{ y: -3 }} whileTap={{ scale: 0.88 }} />
                   ))}
                 </div>
-                <button className="absolute inset-x-0 bottom-3 mx-auto block w-fit cursor-pointer rounded-full bg-white/25 px-4 py-1.5 text-xs backdrop-blur" onClick={() => setLocked(true)} type="button">Lock</button>
+                <button className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 absolute inset-x-0 bottom-3 mx-auto block w-fit cursor-pointer rounded-full bg-white/25 px-4 py-1.5 text-xs backdrop-blur" onClick={() => setLocked(true)} type="button">Lock</button>
               </motion.div>
             )}
           </AnimatePresence>

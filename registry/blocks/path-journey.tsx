@@ -108,7 +108,7 @@ export default function PathJourney({ stops = STOPS }: PathJourneyProps) {
   }, [stops]);
 
   return (
-    <section className="relative h-[320svh] bg-slate-950 text-white" ref={root}>
+    <section className="relative h-[320svh] bg-[#081528] [background-image:radial-gradient(#ffffff12_1px,transparent_1px)] [background-size:24px_24px] text-white" ref={root}>
       <div className="sticky top-(--flick-sticky-top,0px) flex h-[calc(100svh-var(--flick-sticky-top,0px))] items-center justify-center overflow-hidden px-6">
         <div className="relative w-full max-w-5xl" style={{ aspectRatio: `${W} / ${H}` }}>
           <svg aria-hidden="true" className="absolute inset-0 size-full" viewBox={`0 0 ${W} ${H}`}>
@@ -126,7 +126,7 @@ export default function PathJourney({ stops = STOPS }: PathJourneyProps) {
               key={stop.title}
               style={{ transform: `translate(-50%, ${index % 2 === 0 ? "-125%" : "25%"})` }}
             >
-              <div className="w-36 overflow-hidden rounded-xl bg-slate-900 shadow-2xl ring-1 ring-white/10 sm:w-44" style={{ opacity: 0 }}>
+              <div className="w-36 overflow-hidden rounded-xl bg-slate-900 shadow-[0_2px_4px_#0001,0_24px_44px_-14px_#12182652] ring-1 ring-white/10 sm:w-44" style={{ opacity: 0 }}>
                 <div className="aspect-[4/3]">
                   {stop.image ? (
                     // eslint-disable-next-line @next/next/no-img-element

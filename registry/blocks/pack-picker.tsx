@@ -37,14 +37,14 @@ export default function PackPicker({ image, name = "House blend", packs = PACKS 
 
   return (
     <section className="mx-auto grid w-full max-w-6xl items-center gap-10 px-6 py-20 lg:grid-cols-2">
-      <div className="bg-muted relative flex aspect-square items-center justify-center overflow-hidden rounded-[1.75rem]">
+      <div className="bg-[#e6dbca] relative flex aspect-square items-center justify-center overflow-hidden rounded-[1.75rem]">
         {image && (
           // eslint-disable-next-line @next/next/no-img-element
           <img alt="" className="absolute inset-0 size-full object-cover opacity-90" src={image} />
         )}
         <motion.div
           animate={{ scale: SCALE[selected] ?? 1 }}
-          className="relative flex h-2/3 w-1/2 items-end justify-center rounded-t-[2.5rem] rounded-b-2xl bg-gradient-to-b from-sky-50 to-slate-200 shadow-2xl"
+          className="relative flex h-2/3 w-1/2 items-end justify-center rounded-t-[2.5rem] rounded-b-2xl bg-gradient-to-b from-sky-50 to-slate-200 shadow-[0_2px_4px_#0001,0_24px_44px_-14px_#12182652]"
           transition={{ damping: 18, stiffness: 220, type: "spring" }}
         >
           <span className="mb-8 text-center text-sm leading-tight font-bold tracking-tight text-slate-900">
@@ -55,12 +55,12 @@ export default function PackPicker({ image, name = "House blend", packs = PACKS 
       </div>
 
       <div className="flex flex-col gap-7">
-        <h2 className="text-4xl font-bold tracking-tight text-balance">{name}</h2>
+        <h2 className="text-[clamp(2rem,4vw,3rem)] leading-[1.02] font-semibold tracking-[-0.055em] text-balance">{name}</h2>
         <div aria-label="Pack size" className="grid grid-cols-3 gap-3" role="radiogroup">
           {packs.map((item) => (
             <button
               aria-checked={selected === item.id}
-              className={`relative cursor-pointer rounded-2xl border p-4 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 ${
+              className={`relative cursor-pointer rounded-2xl border p-4 shadow-sm text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 ${
                 selected === item.id ? "border-blue-600 bg-blue-600/10" : "bg-card hover:bg-accent"
               }`}
               key={item.id}
@@ -81,7 +81,7 @@ export default function PackPicker({ image, name = "House blend", packs = PACKS 
           <div className="flex items-center gap-1 rounded-full border p-1">
             <button
               aria-label="Fewer"
-              className="hover:bg-accent flex size-9 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 hover:bg-accent flex size-11 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
               onClick={() => setQuantity((value) => Math.max(1, value - 1))}
               type="button"
             >
@@ -92,7 +92,7 @@ export default function PackPicker({ image, name = "House blend", packs = PACKS 
             </span>
             <button
               aria-label="More"
-              className="hover:bg-accent flex size-9 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 hover:bg-accent flex size-11 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
               onClick={() => setQuantity((value) => Math.min(20, value + 1))}
               type="button"
             >

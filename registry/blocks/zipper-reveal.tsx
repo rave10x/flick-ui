@@ -52,11 +52,11 @@ export default function ZipperReveal({ image }: Props) {
   const teeth = { stroke: "#d6d9de", strokeDasharray: "5 4", strokeWidth: 9 } as const;
 
   return (
-    <section className="bg-[#e7dfd2] px-4 py-14 sm:px-8 sm:py-20">
+    <section className="[background-image:radial-gradient(#34312b17_0.9px,transparent_1px)] [background-size:16px_16px] bg-[#e7dfd2] px-4 py-14 sm:px-8 sm:py-20">
       <div className="mx-auto max-w-[1000px]">
         <div className="mb-5">
           <p className="font-mono text-[11px] tracking-[0.25em] text-[#2f4b73] uppercase">Heavy-duty · brass zip</p>
-          <h2 className="mt-2 font-black tracking-[-0.04em] text-[#1d2d44] uppercase" style={{ fontSize: "clamp(2.25rem, 1.2rem + 4vw, 4.5rem)", lineHeight: 0.9 }}>Unzip it.<br />See what&apos;s inside.</h2>
+          <h2 className="mt-2 font-black tracking-[-0.052em] text-[#1d2d44] uppercase" style={{ fontSize: "clamp(2.25rem, 1.2rem + 4vw, 4.5rem)", lineHeight: 0.9 }}>Unzip it.<br />See what&apos;s inside.</h2>
         </div>
 
         <div className="relative h-[30rem] overflow-hidden rounded-[26px] shadow-[0_30px_40px_-24px_rgb(0_0_0/0.55)]" ref={box}>

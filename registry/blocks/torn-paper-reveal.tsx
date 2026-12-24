@@ -52,7 +52,7 @@ export default function TornPaperReveal({ image }: Props) {
   };
 
   return (
-    <section className="bg-[#d9d2c3] px-4 py-14 sm:px-6 sm:py-20">
+    <section className="[background-image:radial-gradient(#34312b17_0.9px,transparent_1px)] [background-size:24px_24px] bg-[#d9d2c3] px-4 py-14 sm:px-6 sm:py-20">
       <div
         className="relative mx-auto h-[28rem] max-w-[1100px] touch-none overflow-hidden rounded-[20px] select-none sm:h-[32rem]"
         ref={stage}
@@ -78,7 +78,7 @@ export default function TornPaperReveal({ image }: Props) {
           <motion.div className="absolute inset-0 bg-[#f4efe4]" style={{ clipPath: clip }}>
             <div className="p-6 sm:p-10" style={{ width }}>
               <p className="font-mono text-[11px] tracking-[0.2em] text-stone-600 uppercase">Chapter one — the cover</p>
-              <h2 className="mt-4 font-serif text-[clamp(3.25rem,11vw,9rem)] leading-[0.88] tracking-[-0.04em] text-stone-900">Tear<br />here<span className="italic text-red-600">.</span></h2>
+              <h2 className="mt-4 font-serif text-[clamp(3.25rem,11vw,9rem)] leading-[0.88] tracking-[-0.052em] text-stone-900">Tear<br />here<span className="italic text-red-600">.</span></h2>
               <p className="mt-6 max-w-[17rem] font-serif text-lg text-stone-700 italic">Some things are only worth finding if you pull.</p>
             </div>
           </motion.div>

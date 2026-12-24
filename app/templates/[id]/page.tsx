@@ -17,7 +17,7 @@ export const generateMetadata = async ({ params }: { params: Promise<{ id: strin
   const { id } = await params;
   const template = getTemplate(id);
   return template
-    ? buildSocialMetadata(`${template.name} template | Flick UI`, template.description)
+    ? buildSocialMetadata(`${template.name} template | Flick UI`, template.description, `/templates/${id}`)
     : {};
 };
 

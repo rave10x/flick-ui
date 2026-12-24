@@ -69,10 +69,10 @@ export default function PaperPlaneToss() {
   });
 
   return (
-    <section className="bg-[#cfe8ff] px-4 py-14 sm:px-8 sm:py-20">
+    <section className="[background-image:linear-gradient(#34312b17_1px,transparent_1px),linear-gradient(90deg,#34312b17_1px,transparent_1px)] [background-size:28px_28px] bg-[#cfe8ff] px-4 py-14 sm:px-8 sm:py-20">
       <div className="mx-auto max-w-[1000px]">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3 text-[#10243e]">
-          <h2 className="font-black tracking-[-0.04em] uppercase" style={{ fontSize: "clamp(2.25rem, 1.2rem + 4vw, 4.5rem)", lineHeight: 0.9 }}>Fold it.<br />Fling it.</h2>
+          <h2 className="font-black tracking-[-0.052em] uppercase" style={{ fontSize: "clamp(2.25rem, 1.2rem + 4vw, 4.5rem)", lineHeight: 0.9 }}>Fold it.<br />Fling it.</h2>
           <div className="text-right font-mono text-[11px] tracking-[0.2em] uppercase">
             <p>Hoops this throw <b className="text-2xl">{score}</b>/3</p>
             <p className="opacity-60">Best: {best}</p>

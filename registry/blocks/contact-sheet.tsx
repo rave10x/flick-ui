@@ -70,12 +70,12 @@ export default function ContactSheet({ images = [] }: Props) {
   const toggle = (i: number) => setPicks((old) => (old.includes(i) ? old.filter((n) => n !== i) : [...old, i]));
   const frames = Array.from({ length: 8 }, (_, i) => i);
   return (
-    <section className="bg-[#e9e5da] px-4 py-14 text-[#1a1a1a] sm:px-8 sm:py-20">
+    <section className="[background-image:linear-gradient(#34312b17_1px,transparent_1px),linear-gradient(90deg,#34312b17_1px,transparent_1px)] [background-size:24px_24px] bg-[#e9e5da] px-4 py-14 text-[#1a1a1a] sm:px-8 sm:py-20">
       <div className="mx-auto max-w-[1000px]">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="font-mono text-[11px] tracking-[0.25em] uppercase">Roll 14 · Kodak 400 · 8 exposures</p>
-            <h2 className="mt-2 font-black tracking-[-0.04em] uppercase" style={{ fontSize: "clamp(2.25rem, 1.2rem + 4vw, 4.5rem)", lineHeight: 0.9 }}>Pick the keepers.</h2>
+            <h2 className="mt-2 font-black tracking-[-0.052em] uppercase" style={{ fontSize: "clamp(2.25rem, 1.2rem + 4vw, 4.5rem)", lineHeight: 0.9 }}>Pick the keepers.</h2>
           </div>
           <div className="text-right font-mono text-xs tracking-widest uppercase">
             <motion.p animate={{ scale: 1 }} className="text-4xl font-black text-[#ff2d2d]" initial={{ scale: 1.4 }} key={picks.length}>{picks.length}</motion.p>

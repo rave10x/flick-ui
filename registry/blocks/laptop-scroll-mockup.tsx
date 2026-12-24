@@ -67,10 +67,10 @@ export default function LaptopScrollMockup({ images = [] }: LaptopProps) {
   }, [reduceMotion, y]);
 
   return (
-    <section className="overflow-hidden bg-[#efe9df] px-4 py-16 text-stone-900 sm:py-24">
+    <section className="[background-image:radial-gradient(ellipse_at_50%_40%,#91765138,transparent_70%)] overflow-hidden bg-[#efe9df] px-4 py-16 text-stone-900 sm:py-24">
       <div className="mx-auto mb-10 max-w-2xl text-center">
         <p className="font-mono text-xs tracking-[0.18em] text-orange-700 uppercase">Animated mock-up</p>
-        <h2 className="mt-3 font-serif text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] tracking-[-0.02em]">Your site, shown at its best</h2>
+        <h2 className="mt-3 font-serif text-[clamp(2.2rem,1.3rem+4vw,4rem)] leading-[1.05] tracking-[-0.02em]">Your site, shown at its best</h2>
       </div>
 
       <div className="mx-auto w-full max-w-3xl">

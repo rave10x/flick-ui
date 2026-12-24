@@ -439,7 +439,7 @@ export default function Scroll3dTour({ chapters = CHAPTERS }: { chapters?: TourC
   };
 
   return (
-    <section className="relative bg-slate-950 text-white" ref={ref} style={{ height: `${chapters.length * 150}vh` }}>
+    <section className="[background-image:radial-gradient(ellipse_at_50%_40%,#2855944a,transparent_70%)] relative bg-slate-950 text-white" ref={ref} style={{ height: `${chapters.length * 150}vh` }}>
       <div className="sticky top-(--flick-sticky-top,0px) h-[calc(100svh-var(--flick-sticky-top,0px))] overflow-hidden">
         <GLBoundary>
           <Canvas
@@ -474,7 +474,7 @@ export default function Scroll3dTour({ chapters = CHAPTERS }: { chapters?: TourC
               key={active}
               transition={{ duration: 0.35 }}
             >
-              <h2 className="text-[clamp(2rem,1rem+4vw,4.75rem)] leading-none font-bold tracking-[-0.035em] text-balance">
+              <h2 className="text-[clamp(2rem,1rem+4vw,4.75rem)] leading-none font-bold tracking-[-0.05em] text-balance">
                 {chapters[active].title}
               </h2>
               <p className="mt-4 max-w-md text-lg text-white/80">{chapters[active].text}</p>
@@ -486,7 +486,7 @@ export default function Scroll3dTour({ chapters = CHAPTERS }: { chapters?: TourC
                 <button
                   aria-current={index === active}
                   aria-label={chapter.title}
-                  className="group flex cursor-pointer items-center gap-3 py-1 outline-none"
+                  className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 group flex cursor-pointer items-center gap-3 py-1 outline-none"
                   onClick={() => goTo(index)}
                   type="button"
                 >

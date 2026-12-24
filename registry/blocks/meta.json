@@ -1,5 +1,14 @@
 [
   {
+    "slug": "catalog-grid",
+    "title": "Product catalog",
+    "description": "Search hardware by name or SKU, filter by category and build a parts list.",
+    "components": ["directional-button", "elastic-tabs", "odometer"],
+    "dependencies": ["lucide-react", "motion"],
+    "group": "E-Commerce",
+    "live": true
+  },
+  {
     "slug": "hero-island",
     "title": "Hero with Dynamic Island",
     "description": "A landing hero whose island morphs between a timer, music and a call.",

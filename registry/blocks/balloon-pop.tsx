@@ -62,12 +62,12 @@ const Balloon = ({ color, i, onPop }: { color: string; i: number; onPop: () => v
 export default function BalloonPop() {
   const [score, setScore] = useState(0);
   return (
-    <section className="relative h-[34rem] overflow-hidden bg-gradient-to-b from-[#7cc6ff] to-[#d8f1ff] text-white sm:h-[38rem]">
+    <section className="[background-image:radial-gradient(ellipse_at_50%_40%,#ffffff8a,transparent_70%),linear-gradient(#7cc6ff,#d8f1ff)] relative h-[34rem] overflow-hidden  text-white sm:h-[38rem]">
       <div aria-hidden className="absolute bottom-10 left-[12%] h-16 w-48 rounded-full bg-white/80 blur-[1px]" />
       <div aria-hidden className="absolute top-16 right-[10%] h-14 w-40 rounded-full bg-white/70" />
       <div className="pointer-events-none absolute inset-x-0 top-8 z-10 text-center">
         <p className="font-mono text-[11px] tracking-[0.2em] uppercase">Balloons popped</p>
-        <motion.p animate={{ scale: [1.3, 1] }} className="font-black tracking-[-0.04em] drop-shadow-[0_4px_0_rgb(0_0_0/0.15)]" key={score} style={{ fontSize: "clamp(3.5rem,10vw,7rem)" }}>{score}</motion.p>
+        <motion.p animate={{ scale: [1.3, 1] }} className="font-black tracking-[-0.052em] drop-shadow-[0_4px_0_rgb(0_0_0/0.15)]" key={score} style={{ fontSize: "clamp(3.5rem,10vw,7rem)" }}>{score}</motion.p>
         <p className="font-serif text-xl italic drop-shadow">{score >= 10 ? "Party unlocked. Keep going." : "Pop ten to start the party."}</p>
       </div>
       {score >= 10 && (

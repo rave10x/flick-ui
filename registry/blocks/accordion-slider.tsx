@@ -25,14 +25,14 @@ export default function AccordionSlider({ slides = SLIDES }: { slides?: Slide[] 
 
   return (
     <section className="mx-auto w-full max-w-[88rem] px-6 py-20 md:px-10">
-      <div className="flex h-[34rem] flex-col gap-3 md:flex-row">
+      <div className="flex h-[34rem] flex-col gap-2 md:flex-row">
         {slides.map((slide, index) => {
           const open = active === index;
           return (
             <motion.button
               animate={{ flexGrow: open ? 5 : 1 }}
               aria-expanded={open}
-              className="group relative isolate min-h-0 min-w-0 basis-0 cursor-pointer overflow-hidden rounded-[1.75rem] text-left text-white outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+              className="group relative isolate min-h-0 min-w-0 basis-0 cursor-pointer overflow-hidden rounded-[1.25rem] shadow-sm text-left text-white outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
               initial={false}
               key={slide.title}
               onClick={() => setActive(index)}
@@ -48,13 +48,14 @@ export default function AccordionSlider({ slides = SLIDES }: { slides?: Slide[] 
                 <div className={`absolute inset-0 -z-20 bg-gradient-to-br ${TONES[index % TONES.length]}`} />
               )}
               <div className="absolute inset-0 -z-10 bg-gradient-to-t from-slate-950/80 via-slate-950/10 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-6">
-                <h3 className="text-2xl font-semibold whitespace-nowrap">{slide.title}</h3>
+              <div className="absolute inset-x-0 bottom-0 p-3 md:p-5">
+                <span className="absolute right-4 bottom-4 font-mono text-xs opacity-80 md:static">{String(index + 1).padStart(2, "0")}</span>
+                <h3 className={open ? "text-3xl font-semibold tracking-tight md:text-5xl" : "truncate text-lg font-medium md:mt-4 md:[writing-mode:vertical-rl]"}>{slide.title}</h3>
                 <motion.p
                   animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }}
                   className="overflow-hidden text-sm whitespace-nowrap text-white/80"
                   initial={false}
-                  transition={{ duration: 0.3 }}
+                  transition={{ duration: 0.18 }}
                 >
                   {slide.text}
                 </motion.p>

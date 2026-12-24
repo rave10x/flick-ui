@@ -123,7 +123,7 @@ export default function CatalogGrid({
           <p className="font-semibold">No matching hardware found</p>
           <p className="text-muted-foreground text-sm">Try another SKU, bus protocol, or reset the category filter.</p>
           <button
-            className="mt-2 cursor-pointer rounded-xl border px-4 py-2 text-xs font-semibold hover:bg-accent"
+            className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 mt-2 cursor-pointer rounded-xl border px-4 py-2 text-xs font-semibold hover:bg-accent"
             onClick={() => {
               setQuery("");
               setCategory(categories[0]?.value ?? "all");
@@ -141,18 +141,18 @@ export default function CatalogGrid({
               return (
                 <motion.article
                   animate={{ opacity: 1, scale: 1 }}
-                  className="bg-card group flex flex-col overflow-hidden rounded-2xl border transition-colors hover:border-foreground/25"
+                  className="bg-card group flex flex-col overflow-hidden rounded-2xl border shadow-sm motion-safe:transition-[translate,box-shadow] motion-safe:hover:-translate-y-1 hover:shadow-lg"
                   exit={{ opacity: 0, scale: 0.96 }}
                   initial={reduceMotion ? false : { opacity: 0, scale: 0.97 }}
                   key={item.id}
                   layout={!reduceMotion}
                   transition={{ duration: 0.22 }}
                 >
-                  <div className="bg-muted/60 relative aspect-[4/3] overflow-hidden border-b">
+                  <div className="bg-muted/60 [background-image:radial-gradient(#64748b26_1px,transparent_1px)] [background-size:14px_14px] relative aspect-[4/3] overflow-hidden border-b">
                     {onInspect ? (
                       <button
                         aria-label={`Open datasheet and configure ${item.name}`}
-                        className="block size-full cursor-pointer text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                        className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 block size-full cursor-pointer text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                         onClick={() => onInspect(item)}
                         type="button"
                       >
@@ -204,7 +204,7 @@ export default function CatalogGrid({
                         <h3 className="text-lg font-semibold tracking-tight text-balance">
                           {onInspect ? (
                             <button
-                              className="cursor-pointer text-left hover:underline"
+                              className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 cursor-pointer text-left hover:underline"
                               onClick={() => onInspect(item)}
                               type="button"
                             >

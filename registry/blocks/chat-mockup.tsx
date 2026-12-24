@@ -46,10 +46,10 @@ export default function ChatMockup({ avatar }: { avatar?: string }) {
   };
 
   return (
-    <section className="bg-emerald-50 px-4 py-16 text-slate-900 sm:py-24">
+    <section className="[background-image:radial-gradient(#34312b17_0.9px,transparent_1px)] [background-size:16px_16px] bg-emerald-50 px-4 py-16 text-slate-900 sm:py-24">
       <div className="mx-auto mb-10 max-w-2xl text-center">
         <p className="font-mono text-xs tracking-[0.18em] text-emerald-700 uppercase">Interactive mock-up</p>
-        <h2 className="mt-3 text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.04em]">Say hello to Olive</h2>
+        <h2 className="mt-3 text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.052em]">Say hello to Olive</h2>
       </div>
 
       <div className="mx-auto flex h-[30rem] w-full max-w-sm flex-col overflow-hidden rounded-3xl border border-emerald-900/10 bg-white shadow-[0_40px_80px_-40px_rgb(6_78_59/0.5)]">
@@ -98,7 +98,7 @@ export default function ChatMockup({ avatar }: { avatar?: string }) {
 
         <div className="flex gap-2 overflow-x-auto px-4 pb-2">
           {CHIPS.map((chip) => (
-            <button className="shrink-0 cursor-pointer rounded-full border border-emerald-200 px-3 py-1 text-xs font-medium text-emerald-800 transition-colors hover:bg-emerald-50 disabled:opacity-40" disabled={typing} key={chip} onClick={() => send(chip)} type="button">
+            <button className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 shrink-0 cursor-pointer rounded-full border border-emerald-200 px-3 py-1 text-xs font-medium text-emerald-800 motion-safe:transition-colors hover:bg-emerald-50 disabled:opacity-40" disabled={typing} key={chip} onClick={() => send(chip)} type="button">
               {chip}
             </button>
           ))}

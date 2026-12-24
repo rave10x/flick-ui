@@ -1,7 +1,7 @@
 "use client";
 
-import { ArrowRightIcon, PhoneOffIcon, PlayIcon, TimerIcon } from "lucide-react";
-import { useEffect, useState } from "react";
+import { PhoneOffIcon, PlayIcon, TimerIcon } from "lucide-react";
+import { useState } from "react";
 
 import { DirectionalButton } from "@/components/ui/directional-button";
 import { DynamicIsland } from "@/components/ui/dynamic-island";
@@ -66,36 +66,38 @@ const ORDER = ["idle", "timer", "music", "call"];
 export default function HeroIsland() {
   const [state, setState] = useState("timer");
 
-  useEffect(() => {
-    const timer = setInterval(
-      () => setState((current) => ORDER[(ORDER.indexOf(current) + 1) % ORDER.length]),
-      2800
-    );
-    return () => clearInterval(timer);
-  }, []);
-
   return (
-    <section className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 py-20 lg:grid-cols-[1.1fr_1fr]">
+    <section className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-12 sm:px-10 sm:py-20 lg:grid-cols-[1.1fr_1fr]">
       <div className="flex flex-col items-start gap-6">
-        <h1 className="text-5xl font-bold tracking-tight text-balance sm:text-6xl">
-          Your product, with a pulse.
+        <h1 className="text-4xl leading-[1.01] font-semibold tracking-[-0.06em] text-balance sm:text-6xl">
+          A little room for live updates.
         </h1>
         <p className="text-muted-foreground max-w-md text-lg text-pretty">
-          Interactions that make every tap, drag and hold feel intentional. Copy them in and ship.
+          Keep calls, timers and playback controls within reach, even when space is tight.
         </p>
-        <div className="flex flex-wrap items-center gap-4">
-          <DirectionalButton>Get started</DirectionalButton>
-          <a
-            className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-sm font-medium transition-colors"
-            href="#docs"
-          >
-            Read the docs
-            <ArrowRightIcon className="size-4" />
-          </a>
+        <div className="flex flex-wrap gap-2">
+          {ORDER.map(view => (
+            <DirectionalButton
+              key={view}
+              className="h-10 rounded-full px-4 capitalize aria-pressed:bg-blue-600 aria-pressed:text-white"
+              aria-pressed={state === view}
+              onClick={() => setState(view)}
+            >
+              {view}
+            </DirectionalButton>
+          ))}
         </div>
       </div>
-      <div className="bg-card flex min-h-80 items-start justify-center rounded-2xl border p-8 [background-image:radial-gradient(color-mix(in_oklab,var(--foreground)_9%,transparent)_1px,transparent_1px)] [background-size:22px_22px]">
-        <DynamicIsland value={state} views={VIEWS} />
+      <div className="relative flex min-h-96 min-w-0 justify-center overflow-hidden rounded-[2rem] bg-[#c5dbfb] pt-10 [background-image:repeating-radial-gradient(circle_at_50%_120%,transparent_0_24px,#fff5_25px_26px)]">
+        <div className="absolute top-10 flex h-[32rem] w-[350px] origin-top flex-col items-center gap-10 rounded-[3.5rem] border-[7px] border-zinc-950 bg-linear-to-br from-blue-500 via-blue-700 to-indigo-950 pt-3 text-white shadow-2xl ring-2 ring-zinc-400 max-sm:scale-[.78]">
+          <div className="flex h-24 items-start justify-center">
+            <DynamicIsland value={state} views={VIEWS} />
+          </div>
+          <div className="text-center">
+            <p className="font-medium">Thursday, September 12</p>
+            <p className="text-[6rem] leading-none font-semibold tracking-[-.07em]">9:41</p>
+          </div>
+        </div>
       </div>
     </section>
   );

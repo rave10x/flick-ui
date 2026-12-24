@@ -31,7 +31,7 @@ export const generateMetadata = async ({
   const { slug } = await params;
   const item = getComponent(slug);
   return item
-    ? buildSocialMetadata(`${item.title} | Flick UI`, item.description)
+    ? buildSocialMetadata(`${item.title} | Flick UI`, item.description, `/components/${slug}`)
     : {};
 };
 

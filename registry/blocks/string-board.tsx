@@ -88,7 +88,7 @@ export default function StringBoard({ images = [] }: Props) {
   }, [h, w]);
 
   return (
-    <section className="bg-[#2a211b] px-4 py-14 text-[#f6efe0] sm:px-6 sm:py-20">
+    <section className="[background-image:radial-gradient(ellipse_at_50%_40%,#c58e5f40,transparent_70%)] bg-[#2a211b] px-4 py-14 text-[#f6efe0] sm:px-6 sm:py-20">
       <div className="mx-auto max-w-[1100px]">
         <div className="mb-5">
           <p className="font-mono text-[11px] tracking-[0.2em] uppercase opacity-70">Case file · Nine days</p>

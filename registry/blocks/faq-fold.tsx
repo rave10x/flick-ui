@@ -16,7 +16,7 @@ const ITEMS: FaqItem[] = [
 
 export default function FaqFold({
   className = "mx-auto flex w-full max-w-2xl flex-col items-center gap-8 px-6 py-20",
-  heading = "Questions",
+  heading = "Common questions",
   items = ITEMS,
 }: {
   /** Classes for the section wrapper. */
@@ -27,8 +27,8 @@ export default function FaqFold({
 }) {
   return (
     <section className={className}>
-      {heading && <h2 className="text-4xl font-bold tracking-tight text-balance">{heading}</h2>}
-      <FoldAccordion className="max-w-2xl" defaultOpen={items[0]?.id} items={items} />
+      {heading && <h2 className="text-[clamp(2rem,4vw,3rem)] leading-[1.02] font-semibold tracking-[-0.055em] text-balance">{heading}</h2>}
+      <FoldAccordion className="max-w-2xl rounded-3xl border bg-card px-5 shadow-sm" defaultOpen={items[0]?.id} items={items} />
     </section>
   );
 }

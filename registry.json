@@ -1669,6 +1669,31 @@
         "Blocks"
       ],
       "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "description": "Search hardware by name or SKU, filter by category and build a parts list.",
+      "files": [
+        {
+          "path": "registry/blocks/catalog-grid.tsx",
+          "target": "components/blocks/catalog-grid.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "catalog-grid",
+      "registryDependencies": [
+        "http://localhost:3001/r/directional-button.json",
+        "http://localhost:3001/r/elastic-tabs.json",
+        "http://localhost:3001/r/odometer.json"
+      ],
+      "title": "Product catalog",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
         "motion",
         "lucide-react"
       ],

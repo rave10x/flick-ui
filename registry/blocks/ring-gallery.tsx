@@ -38,8 +38,8 @@ export default function RingGallery({ photos = PHOTOS }: { photos?: RingPhoto[] 
   });
 
   return (
-    <section className="overflow-hidden bg-slate-950 py-20 text-white">
-      <h2 className="mb-6 px-6 text-center text-[clamp(2.25rem,1.2rem+4vw,4.5rem)] leading-none font-bold tracking-[-0.035em]">
+    <section className="[background-image:radial-gradient(ellipse_at_50%_40%,#9a763e44,transparent_70%)] overflow-hidden bg-slate-950 py-20 text-white">
+      <h2 className="mb-6 px-6 text-center text-[clamp(2.25rem,1.2rem+4vw,4.5rem)] leading-none font-bold tracking-[-0.05em]">
         Around the world
       </h2>
       <motion.div
@@ -70,7 +70,7 @@ export default function RingGallery({ photos = PHOTOS }: { photos?: RingPhoto[] 
         <motion.div className="relative" style={{ height: 300, rotateY: rotation, transformStyle: "preserve-3d", width: CARD }}>
           {photos.map((photo, index) => (
             <figure
-              className="absolute inset-0 overflow-hidden rounded-2xl shadow-2xl [backface-visibility:hidden]"
+              className="absolute inset-0 overflow-hidden rounded-2xl shadow-[0_2px_4px_#0001,0_24px_44px_-14px_#12182652] [backface-visibility:hidden]"
               key={photo.title}
               style={{ transform: `rotateY(${index * step}deg) translateZ(${radius}px)` }}
             >

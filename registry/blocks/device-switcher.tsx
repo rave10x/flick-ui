@@ -28,10 +28,10 @@ export default function DeviceSwitcher({
   const cards = device === "phone" ? 2 : device === "tablet" ? 4 : 6;
 
   return (
-    <section className="bg-slate-950 px-4 py-16 text-white sm:px-6 sm:py-24">
+    <section className="[background-image:radial-gradient(ellipse_at_50%_40%,#1459ca55,transparent_70%)] bg-slate-950 px-4 py-16 text-white sm:px-6 sm:py-24">
       <div className="mx-auto max-w-3xl text-center">
         <p className="font-mono text-xs tracking-[0.18em] text-sky-300 uppercase">{eyebrow}</p>
-        <h2 className="mt-3 text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.04em]">{heading}</h2>
+        <h2 className="mt-3 text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.052em]">{heading}</h2>
         <div className="mt-6 inline-flex rounded-full border border-white/15 bg-white/5 p-1" role="tablist">
           {(Object.keys(DEVICES) as Device[]).map((id) => (
             <button

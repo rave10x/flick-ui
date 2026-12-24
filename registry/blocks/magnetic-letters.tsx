@@ -97,7 +97,7 @@ export default function MagneticLetters() {
   }));
 
   return (
-    <section className="bg-[#e9e4d8] px-4 py-14 sm:px-6 sm:py-20">
+    <section className="[background-image:radial-gradient(#34312b17_0.9px,transparent_1px)] [background-size:14px_14px] bg-[#e9e4d8] px-4 py-14 sm:px-6 sm:py-20">
       <div className="mx-auto max-w-[1100px]">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
           <div>

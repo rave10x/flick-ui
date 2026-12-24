@@ -49,7 +49,7 @@ export default function CompareSlider({
 
   return (
     <section className="mx-auto w-full max-w-5xl px-6 py-20">
-      <h2 className="mb-8 text-[clamp(2.25rem,1.2rem+4vw,4.5rem)] leading-none font-bold tracking-[-0.035em]">
+      <h2 className="mb-8 text-[clamp(2.25rem,1.2rem+4vw,4.5rem)] leading-none font-bold tracking-[-0.05em]">
         See the edit
       </h2>
       <div
@@ -89,10 +89,10 @@ export default function CompareSlider({
             <div className="size-full bg-gradient-to-br from-slate-500 to-slate-800" />
           )}
         </motion.div>
-        <span className="pointer-events-none absolute top-4 left-4 rounded-full bg-slate-950/70 px-3 py-1 text-xs font-medium text-white backdrop-blur">Before</span>
-        <span className="pointer-events-none absolute top-4 right-4 rounded-full bg-slate-950/70 px-3 py-1 text-xs font-medium text-white backdrop-blur">After</span>
+        <span className="pointer-events-none absolute top-4 left-4 rounded-md font-mono bg-black/65 ring-1 ring-white/25 px-3 py-1 text-xs font-medium text-white backdrop-blur">Before</span>
+        <span className="pointer-events-none absolute top-4 right-4 rounded-md font-mono bg-black/65 ring-1 ring-white/25 px-3 py-1 text-xs font-medium text-white backdrop-blur">After</span>
         <motion.div className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white shadow-[0_0_12px_rgb(0_0_0/0.4)]" style={{ left }}>
-          <span className="absolute top-1/2 left-1/2 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-sm font-bold text-slate-900 shadow-lg">
+          <span className="absolute top-1/2 left-1/2 flex size-12 ring-4 ring-black/15 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-sm font-bold text-slate-900 shadow-lg">
             ⇆
           </span>
         </motion.div>

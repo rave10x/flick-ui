@@ -16,7 +16,7 @@ const MENU = [
 export default function EspressoMenuSection() {
   const [active, setActive] = useState(1);
   return (
-    <section className="overflow-hidden bg-[#f6efe6] px-6 py-20 text-[#3b2417] sm:py-28">
+    <section className="[background-image:radial-gradient(ellipse_at_72%_40%,#cd87463b,transparent_70%)] overflow-hidden bg-[#f6efe6] px-6 py-20 text-[#3b2417] sm:py-28">
       <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1fr_1fr] [&>*]:min-w-0">
         <div>
           <p className="font-mono text-xs tracking-[0.18em] text-amber-800 uppercase">Kiln Coffee · Since 2019</p>
@@ -24,7 +24,7 @@ export default function EspressoMenuSection() {
           <ul className="mt-8 divide-y divide-[#3b2417]/10 border-y border-[#3b2417]/10">
             {MENU.map((item, index) => (
               <li key={item.name}>
-                <button className="group relative flex w-full cursor-pointer items-center justify-between gap-4 py-4 text-left" onClick={() => setActive(index)} onPointerEnter={() => setActive(index)} type="button">
+                <button className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 group relative flex w-full cursor-pointer items-center justify-between gap-4 py-4 text-left" onClick={() => setActive(index)} onPointerEnter={() => setActive(index)} type="button">
                   <motion.span animate={{ scaleX: active === index ? 1 : 0 }} className="absolute inset-y-0 -inset-x-3 origin-left rounded-xl bg-[#3b2417]/6" initial={false} transition={{ damping: 30, stiffness: 300, type: "spring" }} />
                   <span className="relative">
                     <span className="block font-serif text-2xl">{item.name}</span>

@@ -31,10 +31,10 @@ export default function StickerBomb() {
   };
 
   return (
-    <section className="bg-[#ffe9f3] px-4 py-14 sm:px-6 sm:py-20">
+    <section className="[background-image:radial-gradient(#34312b17_0.9px,transparent_1px)] [background-size:18px_18px] bg-[#ffe9f3] px-4 py-14 sm:px-6 sm:py-20">
       <div className="mx-auto max-w-[900px] text-center">
         <p className="font-mono text-[11px] tracking-[0.2em] text-stone-700 uppercase">Sticker bomb</p>
-        <h2 className="mt-2 font-black tracking-[-0.04em] text-stone-900" style={{ fontSize: "clamp(2.25rem,1.3rem + 4vw,4.25rem)" }}>Make it yours.</h2>
+        <h2 className="mt-2 font-black tracking-[-0.052em] text-stone-900" style={{ fontSize: "clamp(2.25rem,1.3rem + 4vw,4.25rem)" }}>Make it yours.</h2>
 
         <div className="mx-auto mt-8 w-full max-w-[640px]">
           <div className="relative aspect-[16/10] overflow-hidden rounded-t-[22px] bg-gradient-to-br from-stone-300 to-stone-400 shadow-[inset_0_0_0_6px_#a8a29e,0_30px_40px_-24px_rgb(0_0_0/0.5)]" ref={lid}>

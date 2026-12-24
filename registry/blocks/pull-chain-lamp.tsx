@@ -25,7 +25,7 @@ export default function PullChainLamp({ image }: Props) {
   };
 
   return (
-    <section className="relative overflow-hidden bg-[#07080c] px-4 py-14 sm:px-8 sm:py-20" style={{ minHeight: "36rem" }}>
+    <section className="[background-image:radial-gradient(ellipse_at_50%_40%,#303e6759,transparent_70%)] relative overflow-hidden bg-[#07080c] px-4 py-14 sm:px-8 sm:py-20" style={{ minHeight: "36rem" }}>
       {/* glow */}
       <motion.div animate={{ opacity: on ? 1 : 0 }} aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse 60% 70% at 50% 0%, rgb(255 196 98 / 0.55), rgb(255 160 60 / 0.18) 45%, transparent 75%)" }} transition={{ duration: 0.5 }} />
 

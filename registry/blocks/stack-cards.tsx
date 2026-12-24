@@ -38,7 +38,7 @@ const Card = ({
       style={{ top: `calc(var(--flick-sticky-top, 0px) + 1.5rem + ${index * 1.25}rem)` }}
     >
       <motion.article
-        className={`${TONES[index % TONES.length]} grid size-full origin-top overflow-hidden rounded-[1.75rem] text-white shadow-xl md:grid-cols-2`}
+        className={`${TONES[index % TONES.length]} grid size-full origin-top overflow-hidden rounded-[1.75rem] text-white ring-1 ring-black/10 shadow-[0_18px_40px_-12px_#101c3650] md:grid-cols-2`}
         style={{ scale }}
       >
         <div className="flex flex-col justify-center gap-4 p-8 md:p-12">
@@ -67,7 +67,7 @@ export default function StackCards({ cards = CARDS }: { cards?: StackCard[] }) {
 
   return (
     <section className="mx-auto w-full max-w-[88rem] px-6 py-20 md:px-10" ref={ref}>
-      <h2 className="mb-10 text-[clamp(2.25rem,1.2rem+4vw,4.5rem)] leading-none font-bold tracking-[-0.035em]">
+      <h2 className="mb-10 text-[clamp(2.25rem,1.2rem+4vw,4.5rem)] leading-none font-bold tracking-[-0.05em]">
         Why people come back
       </h2>
       <div className="flex flex-col gap-[14svh]">

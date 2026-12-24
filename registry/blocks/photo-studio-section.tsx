@@ -22,7 +22,7 @@ export default function PhotoStudioSection({ images }: { images?: string[] }) {
   const printsShown = useTransform(prints, (value) => String(Math.round(value)));
 
   return (
-    <section className="overflow-hidden bg-[#e9e2d3] px-6 py-20 text-stone-900 sm:py-28">
+    <section className="[background-image:radial-gradient(ellipse_at_72%_40%,#9e764738,transparent_70%)] overflow-hidden bg-[#e9e2d3] px-6 py-20 text-stone-900 sm:py-28">
       <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1fr_1.1fr] [&>*]:min-w-0">
         <div>
           <p className="font-mono text-xs tracking-[0.18em] text-orange-700 uppercase">Studio · Instant prints</p>
@@ -31,7 +31,7 @@ export default function PhotoStudioSection({ images }: { images?: string[] }) {
 
           <div className="mt-8 space-y-2.5">
             {PACKAGES.map((item, index) => (
-              <button aria-pressed={pick === index} className="relative flex w-full cursor-pointer items-center justify-between rounded-2xl px-5 py-4 text-left" key={item.name} onClick={() => setPick(index)} type="button">
+              <button aria-pressed={pick === index} className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 relative flex w-full cursor-pointer items-center justify-between rounded-2xl px-5 py-4 text-left" key={item.name} onClick={() => setPick(index)} type="button">
                 {pick === index ? (
                   <motion.span className="absolute inset-0 rounded-2xl bg-white shadow-[0_16px_30px_-18px_rgb(41_37_36/0.6)] ring-2 ring-orange-500" layoutId="studio-pick" transition={{ damping: 28, stiffness: 400, type: "spring" }} />
                 ) : (

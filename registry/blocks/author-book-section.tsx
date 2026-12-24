@@ -44,7 +44,7 @@ export default function AuthorBookSection({ images }: { images?: string[] }) {
   };
 
   return (
-    <section className="overflow-hidden bg-[#2a2420] px-6 py-20 text-[#f7f0e1] sm:py-28">
+    <section className="[background-image:radial-gradient(ellipse_at_72%_40%,#bd84534d,transparent_70%)] overflow-hidden bg-[#2a2420] px-6 py-20 text-[#f7f0e1] sm:py-28">
       <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.1fr_1fr] [&>*]:min-w-0">
         <div className="order-2 lg:order-1">
           <BookMockup bare images={images} />

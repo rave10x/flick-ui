@@ -45,7 +45,7 @@ export default function BlobHero({ eyebrow = "Slow travel", image, title = "Go s
     : { d: SHAPES, transition: { duration: 16, ease: "easeInOut" as const, repeat: Number.POSITIVE_INFINITY } };
 
   return (
-    <section className="overflow-hidden bg-white py-16 text-slate-900 sm:py-24">
+    <section className="[background-image:radial-gradient(ellipse_at_72%_40%,#9564ef21,transparent_70%)] overflow-hidden bg-white py-16 text-slate-900 sm:py-24">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 md:grid-cols-2">
         <div className="flex flex-col items-start gap-5">
           <motion.p
@@ -73,7 +73,7 @@ export default function BlobHero({ eyebrow = "Slow travel", image, title = "Go s
           </motion.p>
           <motion.a
             animate={{ opacity: 1, y: 0 }}
-            className="mt-2 inline-flex h-11 items-center rounded-full bg-slate-900 px-6 text-sm font-medium text-white transition-colors hover:bg-slate-700"
+            className="mt-2 inline-flex h-11 items-center rounded-full bg-slate-900 px-6 text-sm font-medium text-white motion-safe:transition-colors hover:bg-slate-700"
             href="#"
             initial={{ opacity: 0, y: 18 }}
             transition={{ delay: 0.24, duration: 0.6 }}

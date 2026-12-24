@@ -75,7 +75,7 @@ export default function GooglyEyes() {
   const py = useMotionValue(0);
   return (
     <section
-      className="relative overflow-hidden bg-[#fff4d6] px-4 py-14 sm:px-8 sm:py-20"
+      className="[background-image:radial-gradient(#34312b17_0.9px,transparent_1px)] [background-size:20px_20px] relative overflow-hidden bg-[#fff4d6] px-4 py-14 sm:px-8 sm:py-20"
       onPointerMove={(event) => {
         py.set(event.clientY);
         px.set(event.clientX);
@@ -83,7 +83,7 @@ export default function GooglyEyes() {
     >
       <div className="mx-auto max-w-[1100px] text-center">
         <p className="font-mono text-[11px] tracking-[0.2em] text-stone-700 uppercase">Staring contest</p>
-        <h2 className="mt-2 font-black tracking-[-0.04em] text-stone-900" style={{ fontSize: "clamp(2.5rem,1.4rem + 5vw,5rem)" }}>They are watching you.</h2>
+        <h2 className="mt-2 font-black tracking-[-0.052em] text-stone-900" style={{ fontSize: "clamp(2.5rem,1.4rem + 5vw,5rem)" }}>They are watching you.</h2>
         <div className="mt-10 flex flex-wrap items-end justify-center gap-5 sm:gap-8">
           {CREATURES.map((c, index) => (
             <Creature c={c} key={index} px={px} py={py} />

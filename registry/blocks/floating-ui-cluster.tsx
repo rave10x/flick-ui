@@ -61,10 +61,10 @@ export default function FloatingUiCluster({ images = [] }: ClusterProps) {
   }, [reduceMotion]);
 
   return (
-    <section className="overflow-hidden bg-gradient-to-b from-[#f6f3ff] to-[#eef6ff] px-4 py-16 text-slate-900 sm:py-24">
+    <section className="[background-image:radial-gradient(ellipse_at_50%_40%,#9074fa30,transparent_70%),linear-gradient(#f6f3ff,#eef6ff)] overflow-hidden  px-4 py-16 text-slate-900 sm:py-24">
       <div className="mx-auto mb-4 max-w-2xl text-center">
         <p className="font-mono text-xs tracking-[0.18em] text-indigo-600 uppercase">Animated mock-up</p>
-        <h2 className="mt-3 text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.04em]">One calm place for the whole day</h2>
+        <h2 className="mt-3 text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.052em]">One calm place for the whole day</h2>
       </div>
 
       <div

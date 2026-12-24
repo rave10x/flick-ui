@@ -82,10 +82,10 @@ export default function MarqueeWall({
   photos?: WallPhoto[];
 }) {
   return (
-    <section className="overflow-hidden bg-slate-950 py-20 text-white">
+    <section className="overflow-hidden bg-[#141315] [mask-image:linear-gradient(90deg,transparent,black_7%,black_93%,transparent)] py-20 text-white">
       <div className="mx-auto mb-10 max-w-2xl px-6 text-center">
         <p className="font-mono text-xs tracking-[0.18em] text-sky-300 uppercase">{eyebrow}</p>
-        <h2 className="mt-3 text-[clamp(2rem,1.2rem+3.5vw,3.75rem)] leading-[1.05] font-semibold tracking-[-0.04em]">
+        <h2 className="mt-3 text-[clamp(2rem,1.2rem+3.5vw,3.75rem)] leading-[1.05] font-semibold tracking-[-0.052em]">
           {heading}
         </h2>
       </div>

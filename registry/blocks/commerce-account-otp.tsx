@@ -13,7 +13,7 @@ export default function CommerceAccountOtp() {
   const [verified, setVerified] = useState(false);
 
   return (
-    <div className="@container bg-card mx-auto w-full max-w-md space-y-5 rounded-2xl border p-4 shadow-sm @md:space-y-6 @md:p-6">
+    <div className="@container bg-card mx-auto w-full max-w-md space-y-5 rounded-[28px] border p-5 shadow-[0_20px_55px_-26px_#2856c14d] @md:space-y-6 @md:p-6">
       <div>
         <p className="text-muted-foreground font-mono text-xs uppercase tracking-wider">
           Express Checkout Verification

@@ -61,10 +61,10 @@ export default function GooBlobs() {
   });
 
   return (
-    <section className="bg-[#fff1e6] px-4 py-14 sm:px-8 sm:py-20">
+    <section className="[background-image:radial-gradient(ellipse_at_50%_40%,#ff824d38,transparent_70%)] bg-[#fff1e6] px-4 py-14 sm:px-8 sm:py-20">
       <div className="mx-auto max-w-[1000px]">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3 text-[#3a0d1e]">
-          <h2 className="font-black tracking-[-0.04em] uppercase" style={{ fontSize: "clamp(2.25rem, 1.2rem + 4vw, 4.5rem)", lineHeight: 0.9 }}>Make a mess.<br />Make it merge.</h2>
+          <h2 className="font-black tracking-[-0.052em] uppercase" style={{ fontSize: "clamp(2.25rem, 1.2rem + 4vw, 4.5rem)", lineHeight: 0.9 }}>Make a mess.<br />Make it merge.</h2>
           <div className="flex gap-2 font-mono text-[11px] tracking-[0.2em] uppercase">
             <button className="cursor-pointer rounded-full bg-[#3a0d1e] px-4 py-2 text-[#fff1e6] active:scale-95" onClick={() => setCount((c) => Math.min(18, c + 1))} type="button">+ Blob</button>
             <button className="cursor-pointer rounded-full border border-[#3a0d1e]/40 px-4 py-2 active:scale-95" onClick={() => setCount(3)} type="button">Drain</button>

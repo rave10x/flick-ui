@@ -136,11 +136,11 @@ export default function BookMockup({ bare = false, images = [], title = "The Lon
   const shift = page === 0 ? -PW / 2 : page === last ? PW / 2 : 0;
 
   return (
-    <section className={bare ? "" : "overflow-hidden bg-[#2a2420] px-4 py-16 text-[#f7f0e1] sm:py-24"}>
+    <section className={bare ? "" : "[background-image:radial-gradient(ellipse_at_50%_40%,#97532d70,transparent_70%)] overflow-hidden bg-[#2a2420] px-4 py-16 text-[#f7f0e1] sm:py-24"}>
       {!bare && (
 <div className="mx-auto mb-8 max-w-2xl text-center">
         <p className="font-mono text-xs tracking-[0.18em] text-[#e8c872] uppercase">Interactive mock-up</p>
-        <h2 className="mt-3 font-serif text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] tracking-[-0.01em]">Open the book</h2>
+        <h2 className="mt-3 font-serif text-[clamp(2.2rem,1.3rem+4vw,4rem)] leading-[1.05] tracking-[-0.01em]">Open the book</h2>
         <p className="mt-2 text-sm text-[#f7f0e1]/60">Click the right side to turn forward, the left side to go back.</p>
       </div>
       )}
@@ -179,13 +179,13 @@ export default function BookMockup({ bare = false, images = [], title = "The Lon
       </div>
 
       <div className="mt-2 flex items-center justify-center gap-4">
-        <button aria-label="Previous page" className="grid size-10 cursor-pointer place-items-center rounded-full border border-white/20 disabled:opacity-30" disabled={page === 0} onClick={() => go(-1)} type="button">‹</button>
+        <button aria-label="Previous page" className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 grid size-10 cursor-pointer place-items-center rounded-full border border-white/20 disabled:opacity-30" disabled={page === 0} onClick={() => go(-1)} type="button">‹</button>
         <div className="flex gap-1.5">
           {Array.from({ length: last + 1 }, (_, dot) => (
             <button aria-label={`Spread ${dot + 1}`} className={`h-1.5 cursor-pointer rounded-full transition-all ${dot === page ? "w-6 bg-[#e8c872]" : "w-1.5 bg-white/30"}`} key={dot} onClick={() => setPage(dot)} type="button" />
           ))}
         </div>
-        <button aria-label="Next page" className="grid size-10 cursor-pointer place-items-center rounded-full border border-white/20 disabled:opacity-30" disabled={page === last} onClick={() => go(1)} type="button">›</button>
+        <button aria-label="Next page" className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 grid size-10 cursor-pointer place-items-center rounded-full border border-white/20 disabled:opacity-30" disabled={page === last} onClick={() => go(1)} type="button">›</button>
       </div>
     </section>
   );

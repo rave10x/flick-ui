@@ -19,10 +19,10 @@ export default function SettingsPreview({ avatar }: { avatar?: string }) {
   const [dark, setDark] = useState(false);
 
   return (
-    <section className="bg-slate-100 px-4 py-16 text-slate-900 sm:px-6 sm:py-24">
+    <section className="[background-image:radial-gradient(#34312b17_0.9px,transparent_1px)] [background-size:22px_22px] bg-slate-100 px-4 py-16 text-slate-900 sm:px-6 sm:py-24">
       <div className="mx-auto mb-10 max-w-2xl text-center">
         <p className="font-mono text-xs tracking-[0.18em] text-slate-500 uppercase">Interactive mock-up</p>
-        <h2 className="mt-3 text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.04em]">Make it yours</h2>
+        <h2 className="mt-3 text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.052em]">Make it yours</h2>
       </div>
 
       <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-[320px_1fr]">
@@ -31,7 +31,7 @@ export default function SettingsPreview({ avatar }: { avatar?: string }) {
             <p className="text-sm font-semibold">Accent</p>
             <div className="mt-3 flex gap-2.5">
               {ACCENTS.map((item) => (
-                <button aria-label={item.id} aria-pressed={accent === item.value} className="relative size-8 cursor-pointer rounded-full" key={item.id} onClick={() => setAccent(item.value)} style={{ background: item.value }} type="button">
+                <button aria-label={item.id} aria-pressed={accent === item.value} className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 relative size-8 cursor-pointer rounded-full" key={item.id} onClick={() => setAccent(item.value)} style={{ background: item.value }} type="button">
                   {accent === item.value && <motion.span className="absolute -inset-1 rounded-full border-2" layoutId="accent-ring" style={{ borderColor: item.value }} transition={{ damping: 26, stiffness: 400, type: "spring" }} />}
                 </button>
               ))}
@@ -57,7 +57,7 @@ export default function SettingsPreview({ avatar }: { avatar?: string }) {
           </div>
           <div className="flex items-center justify-between">
             <p className="text-sm font-semibold">Dark mode</p>
-            <button aria-label="Dark mode" aria-pressed={dark} className="flex h-7 w-12 cursor-pointer items-center rounded-full p-0.5 transition-colors" onClick={() => setDark((value) => !value)} style={{ background: dark ? accent : "#cbd5e1" }} type="button">
+            <button aria-label="Dark mode" aria-pressed={dark} className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 flex h-7 w-12 cursor-pointer items-center rounded-full p-0.5 transition-colors" onClick={() => setDark((value) => !value)} style={{ background: dark ? accent : "#cbd5e1" }} type="button">
               <motion.span animate={{ x: dark ? 20 : 0 }} className="size-6 rounded-full bg-white shadow" transition={{ damping: 22, stiffness: 400, type: "spring" }} />
             </button>
           </div>

@@ -57,10 +57,10 @@ export default function NotebookMockup() {
   const go = (by: number) => setPage((current) => Math.min(LEAVES, Math.max(0, current + by)));
 
   return (
-    <section className="overflow-hidden bg-[#dfe8e3] px-4 py-16 text-slate-800 sm:py-24">
+    <section className="[background-image:linear-gradient(#34312b17_1px,transparent_1px),linear-gradient(90deg,#34312b17_1px,transparent_1px)] [background-size:22px_22px] overflow-hidden bg-[#dfe8e3] px-4 py-16 text-slate-800 sm:py-24">
       <div className="mx-auto mb-8 max-w-2xl text-center">
         <p className="font-mono text-xs tracking-[0.18em] text-emerald-800 uppercase">Interactive mock-up</p>
-        <h2 className="mt-3 text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.04em]">Flip the page</h2>
+        <h2 className="mt-3 text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.052em]">Flip the page</h2>
         <p className="mt-2 text-sm text-slate-600">Click the notebook to turn the next sheet.</p>
       </div>
 

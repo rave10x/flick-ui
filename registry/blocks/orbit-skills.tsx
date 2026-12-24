@@ -70,9 +70,9 @@ const OrbitRing = ({ ring, ringIndex, onHover }: { ring: Ring; ringIndex: number
 export default function OrbitSkills({ centre, rings = RINGS }: { centre?: string; rings?: Ring[] }) {
   const [label, setLabel] = useState<string | null>(null);
   return (
-    <section className="overflow-hidden bg-slate-950 px-4 py-16 text-white sm:py-24">
+    <section className="[background-image:radial-gradient(ellipse_at_50%_40%,#285ddd4a,transparent_70%)] overflow-hidden bg-slate-950 px-4 py-16 text-white sm:py-24">
       <div className="mx-auto max-w-2xl text-center">
-        <h2 className="text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.04em]">A small world of places</h2>
+        <h2 className="text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.052em]">A small world of places</h2>
         <p className="mt-3 h-6 text-sky-300">{label ?? "Point at a planet"}</p>
       </div>
       <div className="mx-auto mt-6 flex justify-center">

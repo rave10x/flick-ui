@@ -93,7 +93,7 @@ export default function EditorialHero({
 
   return (
     <section
-      className="relative isolate flex min-h-[max(36rem,100svh)] items-center overflow-hidden bg-slate-950 text-white"
+      className="relative isolate flex min-h-[max(36rem,88svh)] items-center overflow-hidden bg-[#1c1715] text-white"
       ref={ref}
     >
       <motion.div className="absolute inset-x-0 -inset-y-[10%] -z-20" style={{ y }}>
@@ -108,7 +108,7 @@ export default function EditorialHero({
       <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-slate-950 to-transparent" />
 
       <div className="mx-auto w-full max-w-[88rem] px-6 py-24 md:px-10">
-        <h1 className="max-w-5xl text-[clamp(2.75rem,1rem+6.5vw,7.5rem)] leading-[0.95] font-bold tracking-[-0.04em] text-balance">
+        <h1 className="max-w-5xl text-[clamp(2.75rem,1rem+6.5vw,7.5rem)] leading-[0.95] font-bold tracking-[-0.052em] text-balance">
           {lines.map((line, index) => (
             <Line delay={0.15 + index * 0.35} key={line} text={line} />
           ))}
@@ -117,7 +117,7 @@ export default function EditorialHero({
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <Magnet>
             <a
-              className="group inline-flex h-12 items-center gap-2 rounded-full bg-white px-7 text-sm font-semibold text-slate-950 transition-colors hover:bg-sky-100"
+              className="group inline-flex h-12 items-center gap-2 rounded-full bg-white px-7 text-sm font-semibold text-slate-950 motion-safe:transition-colors hover:bg-sky-100"
               href="#shop"
             >
               {primary}
@@ -126,7 +126,7 @@ export default function EditorialHero({
           </Magnet>
           <Magnet>
             <a
-              className="inline-flex h-12 items-center rounded-full border border-white/40 px-7 text-sm font-semibold transition-colors hover:bg-white/10"
+              className="inline-flex h-12 items-center rounded-full border border-white/40 px-7 text-sm font-semibold motion-safe:transition-colors hover:bg-white/10"
               href="#story"
             >
               {secondary}

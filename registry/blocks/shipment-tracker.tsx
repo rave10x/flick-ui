@@ -128,7 +128,7 @@ export default function ShipmentTracker({
   return (
     <section className={className}>
       <div className="flex flex-col gap-6">
-        <h2 className="text-4xl font-bold tracking-tight text-balance">{heading}</h2>
+        <h2 className="text-[clamp(2rem,4vw,3rem)] leading-[1.02] font-semibold tracking-[-0.055em] text-balance">{heading}</h2>
         <form className="flex flex-col gap-2" onSubmit={submit}>
           <label className="text-sm font-medium" htmlFor="tracking-number">
             Tracking number
@@ -152,7 +152,7 @@ export default function ShipmentTracker({
             {error}
           </p>
         </form>
-        <ol className="flex flex-col">
+        <ol className="bg-card flex flex-col rounded-3xl border px-6 pt-7 shadow-sm">
           {milestones.map((item, index) => {
             const done = stage !== null && index < stage;
             const current = stage === index;

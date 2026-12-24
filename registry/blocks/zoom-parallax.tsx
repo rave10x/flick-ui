@@ -53,7 +53,7 @@ export default function ZoomParallax({ images = [] }: { images?: ZoomImage[] }) 
   const { scrollYProgress } = useScroll({ offset: ["start start", "end end"], target: ref });
 
   return (
-    <section className="relative h-[300svh] bg-slate-950" ref={ref}>
+    <section className="relative h-[300svh] bg-[#161718] [&_img]:rounded-2xl" ref={ref}>
       <div className="sticky top-(--flick-sticky-top,0px) h-[calc(100svh-var(--flick-sticky-top,0px))] overflow-hidden">
         {LAYOUT.map((_, index) => (
           <Layer image={images[index]} index={index} key={index} progress={scrollYProgress} />

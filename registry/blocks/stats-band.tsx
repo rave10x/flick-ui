@@ -29,10 +29,10 @@ const Item = ({ stat, tone }: { stat: Stat; tone: Tone }) => {
   const inView = useInView(ref, { amount: 0.6, once: true });
 
   return (
-    <div className="flex flex-col gap-2 px-6 py-8 md:px-8" ref={ref}>
-      <div className="flex items-baseline text-5xl font-bold tracking-tight md:text-6xl">
+    <div className="@container flex flex-col gap-3 px-3 py-7 md:px-5" ref={ref}>
+      <div className="flex items-baseline text-[clamp(1.5rem,20cqw,4rem)] font-bold tracking-[-0.055em]">
         <Odometer format={{ maximumFractionDigits: 0 }} value={inView ? stat.value : 0} />
-        {stat.suffix && <span className={tone.accent}>{stat.suffix}</span>}
+        {stat.suffix && <span className={`whitespace-pre ${tone.accent}`}>{stat.suffix}</span>}
       </div>
       <p className={`text-sm ${tone.muted}`}>{stat.label}</p>
     </div>
@@ -42,7 +42,7 @@ const Item = ({ stat, tone }: { stat: Stat; tone: Tone }) => {
 /** A dark band of figures that roll up when scrolled into view. */
 export default function StatsBand({
   accentClassName = "text-sky-400",
-  className = "bg-slate-950 text-white",
+  className = "bg-[#101a30] bg-[linear-gradient(110deg,#19469366,transparent_55%)] py-6 text-white",
   dividerClassName = "divide-white/10",
   mutedClassName = "text-white/70",
   stats = STATS,

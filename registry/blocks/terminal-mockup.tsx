@@ -101,10 +101,10 @@ export default function TerminalMockup() {
   };
 
   return (
-    <section className="bg-slate-950 px-4 py-16 text-white sm:px-6 sm:py-24">
+    <section className="[background-image:linear-gradient(#ffffff12_1px,transparent_1px),linear-gradient(90deg,#ffffff12_1px,transparent_1px)] [background-size:28px_28px] bg-slate-950 px-4 py-16 text-white sm:px-6 sm:py-24">
       <div className="mx-auto mb-10 max-w-2xl text-center">
         <p className="font-mono text-xs tracking-[0.18em] text-emerald-300 uppercase">Interactive mock-up</p>
-        <h2 className="mt-3 text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.04em]">Try the command line</h2>
+        <h2 className="mt-3 text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.052em]">Try the command line</h2>
       </div>
 
       <div className="mx-auto max-w-2xl overflow-hidden rounded-2xl border border-white/10 bg-[#0b1220] shadow-[0_40px_80px_-30px_rgb(0_0_0/0.9)]">
@@ -146,7 +146,7 @@ export default function TerminalMockup() {
         </form>
         <div className="flex flex-wrap gap-2 border-t border-white/10 px-4 py-3">
           {SUGGESTIONS.map((command) => (
-            <button className="cursor-pointer rounded-md border border-white/15 px-2.5 py-1 font-mono text-xs text-white/70 transition-colors hover:bg-white/10 disabled:opacity-40" disabled={busy} key={command} onClick={() => run(command)} type="button">
+            <button className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 cursor-pointer rounded-md border border-white/15 px-2.5 py-1 font-mono text-xs text-white/70 motion-safe:transition-colors hover:bg-white/10 disabled:opacity-40" disabled={busy} key={command} onClick={() => run(command)} type="button">
               {command}
             </button>
           ))}

@@ -75,7 +75,7 @@ export default function KineticMarqueePoster({ images = [] }: Props) {
 
   return (
     <section
-      className="overflow-hidden bg-[#2b3cff] py-14 sm:py-20"
+      className="overflow-hidden bg-[#2032e3] [background-image:repeating-linear-gradient(0deg,#0001_0_1px,transparent_1px_4px)] py-14 sm:py-20"
       onPointerLeave={() => kick.set(0)}
       onPointerMove={(event) => {
         const now = performance.now();

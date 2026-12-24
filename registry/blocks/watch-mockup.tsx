@@ -21,17 +21,17 @@ export default function WatchMockup({ face }: { face?: string }) {
   const step = (by: number) => setIndex((current) => (current + by + SCREENS.length) % SCREENS.length);
 
   return (
-    <section className="bg-neutral-100 px-4 py-16 text-neutral-900 sm:py-24">
+    <section className="[background-image:radial-gradient(ellipse_at_50%_40%,#64748b40,transparent_70%)] bg-neutral-100 px-4 py-16 text-neutral-900 sm:py-24">
       <div className="mx-auto mb-10 max-w-2xl text-center">
         <p className="font-mono text-xs tracking-[0.18em] text-rose-600 uppercase">Interactive mock-up</p>
-        <h2 className="mt-3 text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.04em]">Turn the crown</h2>
+        <h2 className="mt-3 text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.052em]">Turn the crown</h2>
       </div>
 
       <div className="relative mx-auto w-fit">
         <div className="absolute top-1/2 -left-14 h-24 w-14 -translate-y-1/2 rounded-l-3xl bg-neutral-800" />
         <div className="absolute top-1/2 -right-14 h-24 w-14 -translate-y-1/2 rounded-r-3xl bg-neutral-800" />
         <div className="relative size-64 rounded-[56px] border-[6px] border-neutral-300 bg-neutral-900 p-2 shadow-[0_40px_70px_-30px_rgb(0_0_0/0.6)]">
-          <button aria-label="Next screen" className="relative block size-full cursor-pointer overflow-hidden rounded-[44px] bg-black text-white" onClick={() => step(1)} type="button">
+          <button aria-label="Next screen" className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 relative block size-full cursor-pointer overflow-hidden rounded-[44px] bg-black text-white" onClick={() => step(1)} type="button">
             <AnimatePresence initial={false} mode="wait">
               {screen === "rings" && (
                 <motion.div animate={{ opacity: 1, scale: 1 }} className="absolute inset-0 grid place-items-center" exit={{ opacity: 0, scale: 0.92 }} initial={{ opacity: 0, scale: 0.92 }} key="rings">
@@ -84,13 +84,13 @@ export default function WatchMockup({ face }: { face?: string }) {
               )}
             </AnimatePresence>
           </button>
-          <button aria-label="Crown" className="absolute top-12 -right-5 h-10 w-3.5 cursor-pointer rounded-r-md bg-neutral-400" onClick={() => step(-1)} type="button" />
+          <button aria-label="Crown" className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 absolute top-12 -right-5 h-10 w-3.5 cursor-pointer rounded-r-md bg-neutral-400" onClick={() => step(-1)} type="button" />
         </div>
       </div>
 
       <div className="mt-10 flex justify-center gap-2">
         {SCREENS.map((item, position) => (
-          <button aria-label={item} className="size-2 cursor-pointer rounded-full transition-colors" key={item} onClick={() => setIndex(position)} style={{ background: position === index ? "#171717" : "#d4d4d4" }} type="button" />
+          <button aria-label={item} className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 size-2 cursor-pointer rounded-full transition-colors" key={item} onClick={() => setIndex(position)} style={{ background: position === index ? "#171717" : "#d4d4d4" }} type="button" />
         ))}
       </div>
       <div className="mx-auto mt-4 flex justify-center gap-6 text-sm text-neutral-500">

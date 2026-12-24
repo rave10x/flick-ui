@@ -14,16 +14,16 @@ export default function EnvelopeMockup({ image }: { image?: string }) {
   const total = EH + 330;
 
   return (
-    <section className="overflow-hidden bg-[#f3ece3] px-4 py-16 text-[#4a3a30] sm:py-24">
+    <section className="[background-image:radial-gradient(ellipse_at_50%_40%,#e5a67648,transparent_70%)] overflow-hidden bg-[#f3ece3] px-4 py-16 text-[#4a3a30] sm:py-24">
       <div className="mx-auto mb-6 max-w-2xl text-center">
         <p className="font-mono text-xs tracking-[0.18em] text-rose-700 uppercase">Interactive mock-up</p>
-        <h2 className="mt-3 font-serif text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05]">You are invited</h2>
+        <h2 className="mt-3 font-serif text-[clamp(2.2rem,1.3rem+4vw,4rem)] leading-[1.05]">You are invited</h2>
         <p className="mt-2 text-sm text-[#4a3a30]/60">{open ? "Click the envelope to close it." : "Click the seal to open."}</p>
       </div>
 
       <motion.div animate={{ height: open ? total + 20 : EH + 40 }} className="mx-auto overflow-hidden" initial={false} style={{ maxWidth: EW + 40, perspective: 1600 }} transition={{ damping: 26, stiffness: 120, type: "spring" }}>
         <div className="flex h-full items-end justify-center">
-        <button aria-label={open ? "Close the envelope" : "Open the envelope"} className="relative block cursor-pointer outline-none" onClick={() => setOpen((value) => !value)} style={{ height: total, margin: "0 auto", width: EW }} type="button">
+        <button aria-label={open ? "Close the envelope" : "Open the envelope"} className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 relative block cursor-pointer outline-none" onClick={() => setOpen((value) => !value)} style={{ height: total, margin: "0 auto", width: EW }} type="button">
           <div className="absolute inset-x-0 bottom-0 overflow-hidden" style={{ height: total }}>
             <motion.div
               animate={{ y: open ? 0 : 345 }}

@@ -49,9 +49,9 @@ export default function HorizontalRail({
   }, []);
 
   return (
-    <section className="relative bg-slate-950 text-white" ref={ref} style={{ height: `calc(${Math.max(distance, 400)}px + 100svh)` }}>
+    <section className="relative bg-[#161411] [&_img]:saturate-[.88] text-white" ref={ref} style={{ height: `calc(${Math.max(distance, 400)}px + 100svh)` }}>
       <div className="sticky top-(--flick-sticky-top,0px) flex h-[calc(100svh-var(--flick-sticky-top,0px))] flex-col justify-center gap-8 overflow-hidden">
-        <h2 className="px-6 text-[clamp(2.25rem,1.2rem+4vw,4.5rem)] leading-none font-bold tracking-[-0.035em] md:px-10">
+        <h2 className="px-6 text-[clamp(2.25rem,1.2rem+4vw,4.5rem)] leading-none font-bold tracking-[-0.05em] md:px-10">
           {heading}
         </h2>
         <motion.div className="flex w-max gap-5 px-6 md:px-10" ref={track} style={{ x }}>

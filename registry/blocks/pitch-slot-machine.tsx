@@ -67,11 +67,11 @@ export default function PitchSlotMachine() {
   };
 
   return (
-    <section className="bg-[#1b1340] px-4 py-14 text-white sm:px-6 sm:py-20">
+    <section className="[background-image:radial-gradient(ellipse_at_50%_40%,#ae21865c,transparent_70%)] bg-[#1b1340] px-4 py-14 text-white sm:px-6 sm:py-20">
       <div className="mx-auto max-w-[760px]">
         <div className="mb-8 text-center">
           <p className="font-mono text-[11px] tracking-[0.2em] text-[#ffcf4a] uppercase">Idea machine · 1 coin</p>
-          <h2 className="mt-2 font-black tracking-[-0.04em]" style={{ fontSize: "clamp(2.25rem,1.3rem + 4vw,4.25rem)" }}>Pitch me something.</h2>
+          <h2 className="mt-2 font-black tracking-[-0.052em]" style={{ fontSize: "clamp(2.25rem,1.3rem + 4vw,4.25rem)" }}>Pitch me something.</h2>
         </div>
 
         <div className="flex items-center gap-4">
@@ -94,7 +94,7 @@ export default function PitchSlotMachine() {
             ))}
           </div>
 
-          <button aria-label="Pull the lever" className="relative h-40 w-12 shrink-0 cursor-pointer outline-none" onClick={spin} type="button">
+          <button aria-label="Pull the lever" className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 relative h-40 w-12 shrink-0 cursor-pointer outline-none" onClick={spin} type="button">
             <span className="absolute top-0 left-1/2 h-32 w-2 -translate-x-1/2 rounded-full bg-stone-300" />
             <motion.span animate={{ y: pulled ? 96 : 0 }} className="absolute top-0 left-1/2 size-12 -translate-x-1/2 rounded-full bg-[#ffcf4a] shadow-[inset_-5px_-5px_0_rgb(0_0_0/0.18),0_8px_0_rgb(0_0_0/0.3)]" transition={{ damping: 10, stiffness: 300, type: "spring" }} />
           </button>

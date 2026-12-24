@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
+import { buildSocialMetadata } from "@/lib/og/metadata";
 import { notFound } from "next/navigation";
 
 import { BuilderShell } from "@/components/site/builder/shell";
 import { BUILDER_ENABLED } from "@/lib/flags";
 
-export const metadata: Metadata = {
-  description: "Pick a template, set your accent, surfaces and corner radius, preview it live, then export the CSS.",
-  title: "Brand builder | Flick UI",
-};
+export const metadata = buildSocialMetadata(
+  "Brand builder | Flick UI",
+  "Pick a template, set your accent, surfaces and corner radius, preview it live, then export the CSS.",
+  "/builder"
+);
 
 const BuilderPage = () => {
   if (!BUILDER_ENABLED) {

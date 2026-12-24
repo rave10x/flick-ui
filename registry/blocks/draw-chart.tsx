@@ -53,11 +53,11 @@ export default function DrawChart({ data = DATA }: { data?: { label: string; val
   const growth = Math.round(((data[active].value - data[0].value) / data[0].value) * 100);
 
   return (
-    <section className="bg-white px-6 py-16 text-slate-900 sm:py-24">
+    <section className="[background-image:linear-gradient(#34312b17_1px,transparent_1px),linear-gradient(90deg,#34312b17_1px,transparent_1px)] [background-size:40px_40px] bg-white px-6 py-16 text-slate-900 sm:py-24">
       <div className="mx-auto max-w-3xl">
         <p className="font-mono text-xs tracking-[0.16em] text-slate-500 uppercase">Monthly revenue · {data[active].label}</p>
         <div className="mt-2 flex flex-wrap items-baseline gap-3">
-          <motion.span className="text-5xl font-semibold tracking-[-0.04em] tabular-nums sm:text-6xl">{shown}</motion.span>
+          <motion.span className="text-5xl font-semibold tracking-[-0.052em] tabular-nums sm:text-6xl">{shown}</motion.span>
           <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-sm font-medium text-emerald-700">+{growth}% since Jan</span>
         </div>
 

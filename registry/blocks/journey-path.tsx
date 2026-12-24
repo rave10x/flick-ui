@@ -54,8 +54,8 @@ export default function JourneyPath({ stops = STOPS }: { stops?: Stop[] }) {
   const d = size.height > 0 ? buildPath(size.width, size.height, stops.length) : "";
 
   return (
-    <section className="relative mx-auto w-full max-w-6xl px-6 py-20" ref={ref}>
-      <h2 className="mb-6 text-[clamp(2.25rem,1.2rem+4vw,4.5rem)] leading-none font-bold tracking-[-0.035em]">
+    <section className="[background-image:radial-gradient(#34312b17_0.9px,transparent_1px)] [background-size:22px_22px] relative mx-auto w-full max-w-6xl px-6 py-20" ref={ref}>
+      <h2 className="mb-6 text-[clamp(2.25rem,1.2rem+4vw,4.5rem)] leading-none font-bold tracking-[-0.05em]">
         The route
       </h2>
       <div className="relative">

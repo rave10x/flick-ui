@@ -41,11 +41,11 @@ export default function PhoneMockup({ items = ITEMS }: { items?: MenuItem[] }) {
     );
 
   return (
-    <section className="bg-slate-50 px-6 py-16 text-slate-900 sm:py-24">
+    <section className="[background-image:radial-gradient(#34312b17_0.9px,transparent_1px)] [background-size:28px_28px] bg-slate-50 px-6 py-16 text-slate-900 sm:py-24">
       <div className="mx-auto grid max-w-5xl items-center gap-12 md:grid-cols-2">
         <div className="flex flex-col items-start gap-4">
           <p className="font-mono text-xs tracking-[0.18em] text-orange-600 uppercase">Interactive mock-up</p>
-          <h2 className="text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.04] font-semibold tracking-[-0.04em] text-balance">
+          <h2 className="text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.02] font-semibold tracking-[-0.052em] text-balance">
             Order lunch on a phone that actually works
           </h2>
           <p className="max-w-md text-lg text-pretty text-slate-600">Add a dish, open the cart, change the quantities and place the order. Every tap is wired up.</p>
@@ -108,9 +108,9 @@ export default function PhoneMockup({ items = ITEMS }: { items?: MenuItem[] }) {
                               <p className="text-xs text-slate-500">{money(item.price * cart[item.id])}</p>
                             </div>
                             <div className="flex items-center gap-2 rounded-full border px-1 py-0.5 text-sm">
-                              <button aria-label="Remove one" className="grid size-6 cursor-pointer place-items-center" onClick={() => change(item.id, -1)} type="button">−</button>
+                              <button aria-label="Remove one" className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 grid size-6 cursor-pointer place-items-center" onClick={() => change(item.id, -1)} type="button">−</button>
                               <span className="w-3 text-center tabular-nums">{cart[item.id]}</span>
-                              <button aria-label="Add one" className="grid size-6 cursor-pointer place-items-center" onClick={() => change(item.id, 1)} type="button">+</button>
+                              <button aria-label="Add one" className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 grid size-6 cursor-pointer place-items-center" onClick={() => change(item.id, 1)} type="button">+</button>
                             </div>
                           </motion.li>
                         ))}
@@ -141,7 +141,7 @@ export default function PhoneMockup({ items = ITEMS }: { items?: MenuItem[] }) {
                     </svg>
                     <h3 className="text-xl font-semibold tracking-tight">Order placed</h3>
                     <p className="text-sm text-slate-500">Ready in about 12 minutes.</p>
-                    <button className="mt-2 cursor-pointer text-sm font-medium text-orange-600" onClick={() => { setCart({}); setTab("menu"); }} type="button">
+                    <button className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 mt-2 cursor-pointer text-sm font-medium text-orange-600" onClick={() => { setCart({}); setTab("menu"); }} type="button">
                       Start a new order
                     </button>
                   </motion.div>

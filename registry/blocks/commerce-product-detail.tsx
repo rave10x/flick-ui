@@ -32,16 +32,43 @@ import { toast } from "@/registry/flick/toast";
 /*  Product & Image Configuration (swap assets & copy in one place)           */
 /* -------------------------------------------------------------------------- */
 
+// Local product studies keep the demo self-contained. Replace with your catalog URLs.
+const artwork = {
+  headphones: ['#555e6c', '<path d="M23 60V44a27 27 0 1 1 54 0v16" fill="none" stroke="url(#metal)" stroke-width="8"/><path d="M23 54V44a27 27 0 0 1 54 0v10" fill="none" stroke="#20232b" stroke-width="4"/><g transform="rotate(-10 29 66)"><rect x="17" y="49" width="17" height="34" rx="8"/><rect x="26" y="47" width="13" height="38" rx="6" fill="#23242a"/><path d="M22 58v9" stroke="#ff753d" stroke-width="1.4"/></g><g transform="rotate(10 71 66)"><rect x="66" y="49" width="17" height="34" rx="8"/><rect x="61" y="47" width="13" height="38" rx="6" fill="#23242a"/><circle cx="78" cy="62" r="3" fill="url(#metal)"/></g>'],
+  keyboard: ['#4b5260', '<rect x="9" y="29" width="82" height="42" rx="4"/><rect x="12" y="33" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="19" y="33" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="26" y="33" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="33" y="33" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="40" y="33" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="47" y="33" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="54" y="33" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="61" y="33" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="68" y="33" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="75" y="33" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="82" y="33" width="6" height="6" rx="1" fill="#fa6220"/><rect x="12" y="40" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="19" y="40" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="26" y="40" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="33" y="40" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="40" y="40" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="47" y="40" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="54" y="40" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="61" y="40" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="68" y="40" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="75" y="40" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="82" y="40" width="6" height="6" rx="1" fill="#fa6220"/><rect x="12" y="47" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="19" y="47" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="26" y="47" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="33" y="47" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="40" y="47" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="47" y="47" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="54" y="47" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="61" y="47" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="68" y="47" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="75" y="47" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="82" y="47" width="6" height="6" rx="1" fill="#fa6220"/><rect x="12" y="54" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="19" y="54" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="26" y="54" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="33" y="54" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="40" y="54" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="47" y="54" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="54" y="54" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="61" y="54" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="68" y="54" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="75" y="54" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="82" y="54" width="6" height="6" rx="1" fill="#fa6220"/><rect x="31" y="61" width="34" height="6" rx="1" fill="#f2ebda"/>'],
+  lamp: ['#e85829', '<path d="M32 80L58 65L36 29L63 24" fill="none" stroke="#292727" stroke-width="4"/><path d="M50 42Q54 12 68 15L83 29Z"/><rect x="16" y="78" width="42" height="5" rx="2"/>'],
+  watch: ['#50372e', '<rect x="38" y="7" width="24" height="86" rx="6"/><circle cx="50" cy="50" r="25" fill="url(#metal)"/><circle cx="50" cy="50" r="21" fill="#20232a"/><circle cx="50" cy="50" r="18" fill="none" stroke="white" stroke-dasharray="1 8.425" stroke-width="2"/><path d="M39 44L50 50L63 42" stroke="white" fill="none" stroke-width="2"/>'],
+  riser: ['#6b727a', '<path d="M14 67V36H86V67H79V44H21V67Z"/>'],
+  dac: ['#6e7780', '<rect x="12" y="33" width="76" height="34" rx="5"/><circle cx="69" cy="50" r="12" fill="url(#metal)"/><circle cx="23" cy="51" r="4" fill="#121212"/><path d="M34 51H47" stroke="#90ffd1" stroke-width="2"/>'],
+} as const;
+
+function productArt(item: keyof typeof artwork, angle = 0) {
+  const [color, drawing] = artwork[item];
+  const paper = ["#e2e6eb", "#f1e7d8", "#d9e0d5", "#d7e1f4"][angle];
+  const ink = angle === 1 ? "#aab2be" : angle === 2 ? "#284bbb" : color;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <defs>
+      <linearGradient id="metal"><stop stop-color="#666975"/><stop offset=".38" stop-color="#f3f3f5"/><stop offset="1" stop-color="#787b80"/></linearGradient>
+      <linearGradient id="surface" x2="1" y2=".3"><stop stop-color="#15171c"/><stop offset=".09" stop-color="${ink}"/><stop offset=".4" stop-color="${ink}"/><stop offset=".9" stop-color="${ink}"/><stop offset="1" stop-color="#121217"/></linearGradient>
+      <radialGradient id="shadow"><stop stop-opacity=".18"/><stop offset="1" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="100" height="100" fill="${paper}"/>
+    <ellipse cx="50" cy="88" rx="37" ry="5" fill="url(#shadow)"/>
+    <g transform="rotate(${[-9,12,-16,0][angle]} 50 50)" fill="url(#surface)" stroke="#0005" stroke-width=".35">${drawing}</g>
+  </svg>`;
+  return "data:image/svg+xml," + encodeURIComponent(svg);
+}
+
 const PRODUCT_CONFIG = {
   brand: "KANSO ACOUSTICS",
   compareAtPrice: 340,
   description:
     "Reference over-ear wireless headphones machined from bead-blasted aluminum with 40mm beryllium drivers and lambskin memory cushions.",
   gallery: [
-    { alt: "Obsidian studio profile", angle: "Profile", src: "/hero/stack-01.jpg" },
-    { alt: "Machined titanium yoke detail", angle: "Hardware", src: "/hero/stack-02.jpg" },
-    { alt: "Acoustic chamber refraction", angle: "Acoustics", src: "/hero/stack-03.jpg" },
-    { alt: "Dark studio desk pairing", angle: "Lifestyle", src: "/hero/hero-dark.jpg" },
+    { alt: "Obsidian headphones", angle: "Obsidian", src: productArt("headphones", 0) },
+    { alt: "Titanium headphones", angle: "Titanium", src: productArt("headphones", 1) },
+    { alt: "Cobalt headphones", angle: "Cobalt", src: productArt("headphones", 2) },
+    { alt: "Studio headphones", angle: "Studio", src: productArt("headphones", 3) },
   ],
   colors: [
     { hex: "#18181b", imageIndex: 0, name: "Obsidian" },
@@ -81,8 +108,8 @@ const PRODUCT_CONFIG = {
       body: "40mm beryllium diaphragm eliminates breakup resonance up to 40kHz.",
       id: "driver",
       title: "Beryllium Driver",
-      x: 42,
-      y: 48,
+      x: 32,
+      y: 66,
     },
     {
       body: "Single-piece anodized aluminum gimbal with zero-play stainless detents.",
@@ -115,9 +142,9 @@ const PRODUCT_CONFIG = {
 };
 
 const BUNDLE_ITEMS = [
-  { id: "kanso-04", image: "/hero/stack-01.jpg", price: 285, title: "Kanso 04 Headphones" },
-  { id: "desk-dac", image: "/hero/stack-03.jpg", price: 140, title: "Monolith USB-C DAC" },
-  { id: "stand", image: "/hero/stack-02.jpg", price: 65, title: "Machined Desk Stand" },
+  { id: "kanso-04", image: productArt("headphones"), price: 285, title: "Kanso 04 Headphones" },
+  { id: "desk-dac", image: productArt("dac"), price: 140, title: "Monolith USB-C DAC" },
+  { id: "stand", image: productArt("riser"), price: 65, title: "Machined Desk Stand" },
 ];
 
 const RELATED = [
@@ -129,9 +156,9 @@ const RELATED = [
     ],
     compareAtPrice: 295,
     id: "tactile-65",
-    image: "/trace-assets/hero-carrier.jpg",
+    image: productArt("keyboard"),
     price: 265,
-    secondaryImage: "/hero/hero-light.jpg",
+    secondaryImage: productArt("keyboard", 1),
     subtitle: "Gasket-mounted 65% wireless mechanical keyboard",
     title: "Tactile 65% Keyboard",
   },
@@ -141,9 +168,9 @@ const RELATED = [
       { hex: "#b48a46", name: "Brass" },
     ],
     id: "desk-lamp",
-    image: "/demo/hotel-00.jpg",
+    image: productArt("lamp"),
     price: 245,
-    secondaryImage: "/demo/home-02.jpg",
+    secondaryImage: productArt("lamp", 1),
     subtitle: "Stepless CRI 97+ architectural task luminaire",
     title: "Cantilever Desk Lamp",
   },
@@ -155,9 +182,9 @@ const RELATED = [
     ],
     compareAtPrice: 520,
     id: "sector-watch",
-    image: "/hero/stack-02.jpg",
+    image: productArt("watch"),
     price: 460,
-    secondaryImage: "/demo/travel-11.jpg",
+    secondaryImage: productArt("watch", 1),
     subtitle: "38mm sapphire automatic field watch",
     title: "Sector 38 Timepiece",
   },
@@ -315,7 +342,7 @@ export default function CommerceProductDetail() {
           {PRODUCT_CONFIG.brand} / Audio / Kanso 04
         </span>
         <button
-          className="hover:bg-accent inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full border px-3.5 py-1.5 font-medium transition-colors"
+          className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 hover:bg-accent inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full border px-3.5 py-1.5 font-medium transition-colors"
           onClick={() => setBagOpen(true)}
           type="button"
         >
@@ -414,7 +441,7 @@ export default function CommerceProductDetail() {
 
             <button
               aria-label="Expand fullscreen gallery"
-              className="bg-background/85 hover:bg-background absolute top-3 right-3 inline-flex size-8 cursor-pointer items-center justify-center rounded-full border backdrop-blur-xs transition-colors @md:top-4 @md:right-4 @md:size-9"
+              className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 bg-background/85 hover:bg-background absolute top-3 right-3 inline-flex size-8 cursor-pointer items-center justify-center rounded-full border backdrop-blur-xs transition-colors @md:top-4 @md:right-4 @md:size-9"
               onClick={() => setLightboxOpen(true)}
               type="button"
             >
@@ -458,7 +485,7 @@ export default function CommerceProductDetail() {
               </a>
             </div>
 
-            <h1 className="mt-2 text-2xl font-semibold tracking-[-0.03em] @md:text-3xl @4xl:text-4xl">
+            <h1 className="mt-2 text-2xl font-semibold leading-[1.03] tracking-[-0.055em] text-balance @md:text-4xl @4xl:text-5xl">
               {PRODUCT_CONFIG.title}
             </h1>
             <p className="text-muted-foreground mt-2.5 text-sm leading-relaxed text-pretty">
@@ -520,7 +547,7 @@ export default function CommerceProductDetail() {
                 Edition: <span className="text-muted-foreground">{edition}</span>
               </p>
               <button
-                className="text-muted-foreground hover:text-foreground inline-flex cursor-pointer items-center gap-1 text-xs underline underline-offset-4"
+                className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 text-muted-foreground hover:text-foreground inline-flex cursor-pointer items-center gap-1 text-xs underline underline-offset-4"
                 onClick={() => setSizeGuideOpen(true)}
                 type="button"
               >
@@ -645,7 +672,7 @@ export default function CommerceProductDetail() {
                 />
               </div>
               <button
-                className="hover:bg-accent h-9 cursor-pointer rounded-lg border px-3 font-medium"
+                className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 hover:bg-accent h-9 cursor-pointer rounded-lg border px-3 font-medium"
                 type="submit"
               >
                 Check
@@ -672,7 +699,7 @@ export default function CommerceProductDetail() {
       {/* 2. PRODUCT HIGHLIGHTS                                              */}
       {/* ================================================================== */}
       <motion.section
-        className="mt-16 border-t pt-12 @4xl:mt-20 @4xl:pt-14"
+        className="mt-16 border-t border-dashed pt-10 @4xl:mt-20 @4xl:pt-14"
         initial={reduceMotion ? false : { opacity: 0, y: 16 }}
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
         viewport={{ amount: 0.12, once: true }}
@@ -792,7 +819,7 @@ export default function CommerceProductDetail() {
       {/* ================================================================== */}
       {/* 5. SPECIFICATIONS TABLE                                            */}
       {/* ================================================================== */}
-      <section className="mt-16 border-t pt-12 @4xl:mt-20 @4xl:pt-14">
+      <section className="mt-16 border-t border-dashed pt-10 @4xl:mt-20 @4xl:pt-14">
         <h2 className="mb-6 text-2xl font-semibold tracking-tight">Specifications</h2>
         <dl className="divide-y rounded-2xl border px-4 @md:px-6">
           {PRODUCT_CONFIG.specs.map((row) => (
@@ -816,7 +843,7 @@ export default function CommerceProductDetail() {
             </p>
           </div>
           <button
-            className="bg-foreground text-background inline-flex h-10 w-full cursor-pointer items-center justify-center rounded-xl px-5 text-xs font-semibold transition-opacity hover:opacity-85 @2xl:w-auto"
+            className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 bg-foreground text-background inline-flex h-10 w-full cursor-pointer items-center justify-center rounded-xl px-5 text-xs font-semibold transition-opacity hover:opacity-85 @2xl:w-auto"
             onClick={() => {
               BUNDLE_ITEMS.forEach((b) =>
                 addToBag({ id: b.id, image: b.image, price: b.price, title: b.title, variant: "Studio" })
@@ -846,7 +873,7 @@ export default function CommerceProductDetail() {
       {/* ================================================================== */}
       {/* 7. RELATED PRODUCTS                                                */}
       {/* ================================================================== */}
-      <section className="mt-16 border-t pt-12 @4xl:mt-20 @4xl:pt-14">
+      <section className="mt-16 border-t border-dashed pt-10 @4xl:mt-20 @4xl:pt-14">
         <h2 className="mb-6 text-2xl font-semibold tracking-tight">Pair with</h2>
         <div className="grid gap-6 @2xl:grid-cols-2 @4xl:grid-cols-3">
           {RELATED.map((item) => (
@@ -941,7 +968,7 @@ export default function CommerceProductDetail() {
                 <option value="rating">Highest Rated</option>
               </select>
               <button
-                className="hover:bg-accent h-9 cursor-pointer rounded-lg border px-3.5 text-xs font-medium"
+                className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 hover:bg-accent h-9 cursor-pointer rounded-lg border px-3.5 text-xs font-medium"
                 onClick={() => setWriteOpen((v) => !v)}
                 type="button"
               >
@@ -994,7 +1021,7 @@ export default function CommerceProductDetail() {
                   value={draftReview.body}
                 />
                 <button
-                  className="bg-foreground text-background h-9 w-full cursor-pointer rounded-lg text-xs font-medium"
+                  className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 bg-foreground text-background h-9 w-full cursor-pointer rounded-lg text-xs font-medium"
                   type="submit"
                 >
                   Submit review
@@ -1034,7 +1061,7 @@ export default function CommerceProductDetail() {
       {/* ================================================================== */}
       {/* 9. FAQ ACCORDION                                                   */}
       {/* ================================================================== */}
-      <section className="mt-16 border-t pt-12 @4xl:mt-20 @4xl:pt-14">
+      <section className="mt-16 border-t border-dashed pt-10 @4xl:mt-20 @4xl:pt-14">
         <div className="grid gap-8 @4xl:grid-cols-12">
           <div className="@4xl:col-span-4">
             <h2 className="text-2xl font-semibold tracking-tight">Common questions</h2>
@@ -1080,7 +1107,7 @@ export default function CommerceProductDetail() {
           <p className="font-mono text-sm font-semibold tabular-nums">${unitPrice * qty}</p>
         </div>
         <button
-          className="bg-foreground text-background h-10 shrink-0 cursor-pointer rounded-xl px-5 text-xs font-semibold"
+          className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 bg-foreground text-background h-10 shrink-0 cursor-pointer rounded-xl px-5 text-xs font-semibold"
           onClick={handlePrimaryAdd}
           type="button"
         >
@@ -1101,7 +1128,7 @@ export default function CommerceProductDetail() {
           >
             <button
               aria-label="Close fullscreen gallery"
-              className="absolute top-5 right-5 inline-flex size-10 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white"
+              className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 absolute top-5 right-5 inline-flex size-10 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white"
               onClick={() => setLightboxOpen(false)}
               type="button"
             >
@@ -1130,7 +1157,7 @@ export default function CommerceProductDetail() {
           >
             <motion.div
               animate={{ opacity: 1, scale: 1 }}
-              className="bg-background w-full max-w-md rounded-2xl border p-6 shadow-2xl"
+              className="bg-background w-full max-w-md rounded-2xl border p-6 shadow-[0_2px_4px_#0001,0_24px_44px_-14px_#12182652]"
               exit={{ opacity: 0, scale: 0.96 }}
               initial={{ opacity: 0, scale: 0.96 }}
               onClick={(e) => e.stopPropagation()}
@@ -1139,7 +1166,7 @@ export default function CommerceProductDetail() {
                 <h3 className="font-semibold">Fit & Acoustic Guide</h3>
                 <button
                   aria-label="Close guide"
-                  className="cursor-pointer"
+                  className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 cursor-pointer"
                   onClick={() => setSizeGuideOpen(false)}
                   type="button"
                 >
@@ -1178,7 +1205,7 @@ export default function CommerceProductDetail() {
             <motion.aside
               animate={{ x: 0 }}
               aria-label="Shopping bag"
-              className="bg-background flex h-full w-full flex-col border-l p-4 shadow-2xl sm:max-w-md sm:p-6"
+              className="bg-background flex h-full w-full flex-col border-l p-4 shadow-[0_2px_4px_#0001,0_24px_44px_-14px_#12182652] sm:max-w-md sm:p-6"
               exit={{ x: "100%" }}
               initial={{ x: "100%" }}
               onClick={(e) => e.stopPropagation()}
@@ -1188,7 +1215,7 @@ export default function CommerceProductDetail() {
                 <h3 className="font-semibold">Shopping Bag ({bagCount})</h3>
                 <button
                   aria-label="Close bag"
-                  className="cursor-pointer rounded-lg border p-1.5"
+                  className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 cursor-pointer rounded-lg border p-1.5"
                   onClick={() => setBagOpen(false)}
                   type="button"
                 >

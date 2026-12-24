@@ -59,9 +59,9 @@ export default function SpotlightGrid({
   }, [active, rawX, rawY, reduceMotion]);
 
   return (
-    <section className="bg-slate-950 px-4 py-16 text-white sm:px-6 sm:py-24">
+    <section className="[background-image:radial-gradient(#ffffff12_0.9px,transparent_1px)] [background-size:32px_32px] bg-slate-950 px-4 py-16 text-white sm:px-6 sm:py-24">
       <div className="mx-auto mb-10 max-w-2xl text-center">
-        <h2 className="text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.04em]">{heading}</h2>
+        <h2 className="text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.052em]">{heading}</h2>
         <p className="mt-3 text-white/60">{subheading}</p>
       </div>
       <div

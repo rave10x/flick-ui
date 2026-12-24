@@ -45,11 +45,11 @@ export default function AnimeHero({
   }, []);
 
   return (
-    <section className="relative isolate overflow-hidden bg-slate-950 text-white" ref={root}>
+    <section className="[background-image:linear-gradient(#ffffff12_1px,transparent_1px),linear-gradient(90deg,#ffffff12_1px,transparent_1px)] [background-size:36px_36px] relative isolate overflow-hidden bg-slate-950 text-white" ref={root}>
       <div className="mx-auto grid min-h-[max(34rem,100svh)] w-full max-w-[88rem] items-center gap-10 px-6 py-20 md:px-10 lg:grid-cols-[1.05fr_1fr]">
         <div className="flex flex-col items-start gap-6">
           <h1
-            className="text-[clamp(2.75rem,1rem+6.5vw,7rem)] leading-[0.95] font-bold tracking-[-0.04em] text-balance"
+            className="text-[clamp(2.75rem,1rem+6.5vw,7rem)] leading-[0.95] font-bold tracking-[-0.052em] text-balance"
             data-title
           >
             {title}
@@ -58,10 +58,10 @@ export default function AnimeHero({
             {text}
           </p>
           <div className="flex flex-wrap gap-3" data-cta>
-            <a className="inline-flex h-12 items-center rounded-full bg-white px-7 text-sm font-semibold text-slate-950 transition-colors hover:bg-sky-100" href="#start">
+            <a className="inline-flex h-12 items-center rounded-full bg-white px-7 text-sm font-semibold text-slate-950 motion-safe:transition-colors hover:bg-sky-100" href="#start">
               {primary}
             </a>
-            <a className="inline-flex h-12 items-center rounded-full border border-white/40 px-7 text-sm font-semibold transition-colors hover:bg-white/10" href="#how">
+            <a className="inline-flex h-12 items-center rounded-full border border-white/40 px-7 text-sm font-semibold motion-safe:transition-colors hover:bg-white/10" href="#how">
               {secondary}
             </a>
           </div>

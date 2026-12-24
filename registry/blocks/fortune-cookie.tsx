@@ -35,7 +35,7 @@ export default function FortuneCookie() {
   const [wiggle, setWiggle] = useState(0);
 
   return (
-    <section className="bg-[#b3261e] px-4 py-14 text-[#fff1d6] sm:px-6 sm:py-20">
+    <section className="[background-image:radial-gradient(ellipse_at_50%_40%,#ffad3b6e,transparent_70%)] bg-[#b3261e] px-4 py-14 text-[#fff1d6] sm:px-6 sm:py-20">
       <div className="mx-auto max-w-[640px] text-center">
         <p className="font-mono text-[11px] tracking-[0.2em] uppercase opacity-80">Lucky Garden · Table 7</p>
         <h2 className="mt-2 font-serif text-[clamp(2.25rem,1.4rem_+_4vw,4rem)] leading-none italic">Crack it open.</h2>

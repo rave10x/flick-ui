@@ -15,15 +15,15 @@ export default function VinylSleeveMockup({ cover, label }: { cover?: string; la
   });
 
   return (
-    <section className="overflow-hidden bg-[#1c1917] px-4 py-16 text-stone-100 sm:py-24">
+    <section className="[background-image:radial-gradient(ellipse_at_50%_40%,#ef5f2440,transparent_70%)] overflow-hidden bg-[#1c1917] px-4 py-16 text-stone-100 sm:py-24">
       <div className="mx-auto mb-8 max-w-2xl text-center">
         <p className="font-mono text-xs tracking-[0.18em] text-orange-300 uppercase">Interactive mock-up</p>
-        <h2 className="mt-3 text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.04em]">Slide it out</h2>
+        <h2 className="mt-3 text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.052em]">Slide it out</h2>
         <p className="mt-2 text-sm text-stone-400">Click the sleeve to take the record out.</p>
       </div>
 
       <div className="mx-auto flex justify-center">
-        <button aria-label={out ? "Put the record back" : "Take the record out"} className="relative block h-[280px] w-[min(440px,100%)] cursor-pointer outline-none sm:h-[300px]" onClick={() => setOut((value) => !value)} type="button">
+        <button aria-label={out ? "Put the record back" : "Take the record out"} className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 relative block h-[280px] w-[min(440px,100%)] cursor-pointer outline-none sm:h-[300px]" onClick={() => setOut((value) => !value)} type="button">
           <motion.div animate={{ x: out ? "58%" : "6%" }} className="absolute top-1.5 left-0 size-[270px] sm:size-[290px]" transition={{ damping: 20, stiffness: 70, type: "spring" }}>
             <motion.div className="relative size-full rounded-full bg-neutral-950 shadow-[0_20px_40px_-10px_rgb(0_0_0/0.8)]" style={{ rotate: spin }}>
               <svg aria-hidden className="absolute inset-0 size-full" viewBox="0 0 100 100">

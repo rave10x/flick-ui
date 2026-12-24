@@ -26,7 +26,7 @@ export default function GiftShopSection({ image }: { image?: string }) {
   const [swing, setSwing] = useState(0);
 
   return (
-    <section className="relative overflow-hidden bg-[#f2e9de] px-5 pt-6 pb-16 sm:px-8" style={{ color: INK }}>
+    <section className="[background-image:radial-gradient(ellipse_at_72%_40%,#f684483b,transparent_70%)] relative overflow-hidden bg-[#f2e9de] px-5 pt-6 pb-16 sm:px-8" style={{ color: INK }}>
       {/* a ribbon of small print running down the right edge */}
       <div aria-hidden className="pointer-events-none absolute inset-y-0 right-3 hidden w-5 overflow-hidden font-mono text-[10px] tracking-[0.25em] lg:block">
         <motion.div animate={{ y: ["0%", "-50%"] }} className="[writing-mode:vertical-rl]" transition={{ duration: 40, ease: "linear", repeat: Number.POSITIVE_INFINITY }}>
@@ -70,7 +70,7 @@ export default function GiftShopSection({ image }: { image?: string }) {
                 const active = index === wrap;
                 return (
                   <li className="border-b" key={item.label} style={{ borderColor: `${INK}55` }}>
-                    <button className="relative flex w-full cursor-pointer items-baseline gap-3 py-4 text-left" onClick={() => setWrap(index)} type="button">
+                    <button className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 relative flex w-full cursor-pointer items-baseline gap-3 py-4 text-left" onClick={() => setWrap(index)} type="button">
                       {active && (
                         <svg aria-hidden className="pointer-events-none absolute -inset-x-3 -inset-y-1 h-[calc(100%+8px)] w-[calc(100%+24px)]" fill="none" preserveAspectRatio="none" viewBox="0 0 300 70">
                           <motion.path animate={{ pathLength: 1 }} d="M12 38 C 8 12, 120 4, 190 6 C 270 8, 298 22, 292 40 C 286 60, 170 68, 90 64 C 30 60, 4 54, 10 34" initial={{ pathLength: 0 }} key={wrap} stroke={RED} strokeLinecap="round" strokeWidth="2.4" transition={{ duration: 0.7, ease: "easeOut" }} />
@@ -88,7 +88,7 @@ export default function GiftShopSection({ image }: { image?: string }) {
 
             <p className="mt-8 font-mono text-[11px] tracking-[0.2em] uppercase opacity-70">(ii) Send it</p>
             <button
-              className="group mt-3 flex cursor-pointer items-center gap-3 text-left font-serif text-[2rem] leading-tight italic"
+              className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 group mt-3 flex cursor-pointer items-center gap-3 text-left font-serif text-[2rem] leading-tight italic"
               onClick={() => {
                 setBasket((value) => value + 1);
                 setSwing((value) => value + 1);

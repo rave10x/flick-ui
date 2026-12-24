@@ -269,17 +269,17 @@ export default function MusicPlayerMockup({
   const progress = time / track.length;
 
   return (
-    <section className={bare ? "" : "bg-neutral-950 px-4 py-16 text-white sm:py-24"}>
+    <section className={bare ? "" : "[background-image:radial-gradient(ellipse_at_50%_40%,#c258273f,transparent_70%)] bg-neutral-950 px-4 py-16 text-white sm:py-24"}>
       {!bare && (
 <div className="mx-auto mb-10 max-w-2xl text-center">
         <p className="font-mono text-xs tracking-[0.18em] text-amber-300 uppercase">Interactive mock-up</p>
-        <h2 className="mt-3 text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.04em]">Press play</h2>
+        <h2 className="mt-3 text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.052em]">Press play</h2>
       </div>
       )}
 
       <div className="mx-auto w-full max-w-sm rounded-[32px] border border-white/10 bg-gradient-to-b from-neutral-800 to-neutral-900 p-6 shadow-[0_40px_80px_-30px_rgb(0_0_0/0.9)]">
         <div className="relative mx-auto size-64">
-          <motion.div className="absolute inset-0 overflow-hidden rounded-full border-4 border-neutral-950 bg-neutral-950 shadow-2xl" style={{ rotate: spin }}>
+          <motion.div className="absolute inset-0 overflow-hidden rounded-full border-4 border-neutral-950 bg-neutral-950 shadow-[0_2px_4px_#0001,0_24px_44px_-14px_#12182652]" style={{ rotate: spin }}>
             <svg aria-hidden className="absolute inset-0 size-full" viewBox="0 0 100 100">
               {[48, 44, 40, 36, 32, 28].map((radius) => (
                 <circle cx="50" cy="50" fill="none" key={radius} r={radius} stroke="rgb(255 255 255 / 0.06)" strokeWidth="1.2" />
@@ -313,7 +313,7 @@ export default function MusicPlayerMockup({
 
         <button
           aria-label="Seek"
-          className="mt-5 flex h-12 w-full cursor-pointer items-center gap-[3px]"
+          className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 mt-5 flex h-12 w-full cursor-pointer items-center gap-[3px]"
           onClick={(event) => {
             const rect = event.currentTarget.getBoundingClientRect();
             const next = ((event.clientX - rect.left) / rect.width) * track.length;
@@ -342,7 +342,7 @@ export default function MusicPlayerMockup({
         </div>
 
         <div className="mt-3 flex items-center justify-center gap-6">
-          <button aria-label="Previous track" className="cursor-pointer text-white/70 hover:text-white" onClick={() => choose(index - 1)} type="button">
+          <button aria-label="Previous track" className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 cursor-pointer text-white/70 hover:text-white" onClick={() => choose(index - 1)} type="button">
             <svg className="size-6" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z" /></svg>
           </button>
           <motion.button aria-label={playing ? "Pause" : "Play"} className="grid size-14 cursor-pointer place-items-center rounded-full bg-white text-neutral-900" onClick={() => setPlaying((value) => !value)} type="button" whileTap={{ scale: 0.92 }}>
@@ -352,7 +352,7 @@ export default function MusicPlayerMockup({
               <svg className="size-6 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
             )}
           </motion.button>
-          <button aria-label="Next track" className="cursor-pointer text-white/70 hover:text-white" onClick={() => choose(index + 1)} type="button">
+          <button aria-label="Next track" className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 cursor-pointer text-white/70 hover:text-white" onClick={() => choose(index + 1)} type="button">
             <svg className="size-6" fill="currentColor" viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z" /></svg>
           </button>
         </div>

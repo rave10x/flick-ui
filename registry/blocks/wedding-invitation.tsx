@@ -113,7 +113,7 @@ const Board = () => {
     ["19:00", "DINNER", "ON TIME"],
   ];
   return (
-    <div className="mx-auto w-fit max-w-full rounded-2xl p-3 sm:p-5" style={{ background: "#0f0f0f" }}>
+    <div className="mx-auto w-fit max-w-full rounded-[26px] shadow-[0_2px_4px_#0001,0_24px_44px_-14px_#12182652] p-3 sm:p-5" style={{ background: "#0f0f0f" }}>
       <div className="mb-3 flex items-center justify-between font-mono text-[10px] tracking-[0.25em] text-[#f2b134] uppercase sm:text-xs">
         <span>Departures</span>
         <span>IM 2027</span>
@@ -214,7 +214,7 @@ const BoardingPass = ({ names }: { names: [string, string] }) => {
             <div className="flex items-center justify-between gap-2 sm:gap-3">
               <div>
                 <p className="font-mono text-[9px] tracking-[0.2em] uppercase opacity-60">From</p>
-                <p className="text-[2rem] leading-none font-black tracking-[-0.04em] sm:text-7xl">HOME</p>
+                <p className="text-[2rem] leading-none font-black tracking-[-0.052em] sm:text-7xl">HOME</p>
               </div>
               <div className="relative h-px min-w-0 flex-1" style={{ background: `repeating-linear-gradient(90deg, ${NAVY} 0 6px, transparent 6px 12px)` }}>
                 <motion.svg animate={reduce ? undefined : { x: ["-60%", "60%"] }} className="absolute top-1/2 left-1/2 size-8 -translate-x-1/2 -translate-y-1/2 rotate-90" style={{ color: RED }} transition={{ duration: 3, ease: "easeInOut", repeat: Number.POSITIVE_INFINITY, repeatType: "reverse" }} viewBox="0 0 24 24">
@@ -223,7 +223,7 @@ const BoardingPass = ({ names }: { names: [string, string] }) => {
               </div>
               <div className="text-right">
                 <p className="font-mono text-[9px] tracking-[0.2em] uppercase opacity-60">To · Udaipur</p>
-                <p className="text-[2rem] leading-none font-black tracking-[-0.04em] sm:text-7xl" style={{ color: BLUE }}>UDR</p>
+                <p className="text-[2rem] leading-none font-black tracking-[-0.052em] sm:text-7xl" style={{ color: BLUE }}>UDR</p>
               </div>
             </div>
 
@@ -297,7 +297,7 @@ const BoardingPass = ({ names }: { names: [string, string] }) => {
           <p className="font-mono text-[11px] tracking-[0.2em] uppercase" style={{ color: RED }}>Check-in · RSVP by 1 Oct</p>
           <div className="mt-3 grid grid-cols-2 gap-1 rounded-xl p-1" style={{ background: `${NAVY}12` }}>
             {[true, false].map((value) => (
-              <button className="relative cursor-pointer rounded-lg px-2 py-2 text-xs font-bold uppercase" key={String(value)} onClick={() => setGoing(value)} onPointerDown={(event) => event.stopPropagation()} style={{ color: going === value ? NAVY : `${NAVY}88` }} type="button">
+              <button className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 relative cursor-pointer rounded-lg px-2 py-2 text-xs font-bold uppercase" key={String(value)} onClick={() => setGoing(value)} onPointerDown={(event) => event.stopPropagation()} style={{ color: going === value ? NAVY : `${NAVY}88` }} type="button">
                 {going === value && <motion.span className="absolute inset-0 rounded-lg bg-white shadow" layoutId="pax-going" transition={{ damping: 30, stiffness: 400, type: "spring" }} />}
                 <span className="relative">{value ? "Flying in" : "Can't fly"}</span>
               </button>
@@ -310,14 +310,14 @@ const BoardingPass = ({ names }: { names: [string, string] }) => {
                 <div className="mt-4 flex items-center justify-between">
                   <span className="font-mono text-[10px] tracking-[0.2em] uppercase opacity-60">Seats</span>
                   <div className="flex items-center gap-3" onPointerDown={(event) => event.stopPropagation()}>
-                    <button aria-label="One fewer" className="size-8 cursor-pointer rounded-full border-2 font-bold disabled:opacity-30" disabled={seats <= 1} onClick={() => setSeats((v) => v - 1)} style={{ borderColor: NAVY }} type="button">−</button>
+                    <button aria-label="One fewer" className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 size-8 cursor-pointer rounded-full border-2 font-bold disabled:opacity-30" disabled={seats <= 1} onClick={() => setSeats((v) => v - 1)} style={{ borderColor: NAVY }} type="button">−</button>
                     <motion.span animate={{ scale: 1 }} className="w-5 text-center text-2xl font-black" initial={{ scale: 1.5 }} key={seats}>{seats}</motion.span>
-                    <button aria-label="One more" className="size-8 cursor-pointer rounded-full border-2 font-bold disabled:opacity-30" disabled={seats >= 4} onClick={() => setSeats((v) => v + 1)} style={{ borderColor: NAVY }} type="button">+</button>
+                    <button aria-label="One more" className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 size-8 cursor-pointer rounded-full border-2 font-bold disabled:opacity-30" disabled={seats >= 4} onClick={() => setSeats((v) => v + 1)} style={{ borderColor: NAVY }} type="button">+</button>
                   </div>
                 </div>
                 <div className="mt-3 flex flex-wrap gap-1.5" onPointerDown={(event) => event.stopPropagation()}>
                   {["Veg", "Non-veg", "Vegan", "Jain"].map((item) => (
-                    <button aria-pressed={meal === item} className="cursor-pointer rounded-full border-2 px-3 py-1 text-xs font-bold uppercase" key={item} onClick={() => setMeal(item)} style={{ background: meal === item ? NAVY : "transparent", borderColor: NAVY, color: meal === item ? "#fff" : NAVY }} type="button">{item}</button>
+                    <button aria-pressed={meal === item} className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 cursor-pointer rounded-full border-2 px-3 py-1 text-xs font-bold uppercase" key={item} onClick={() => setMeal(item)} style={{ background: meal === item ? NAVY : "transparent", borderColor: NAVY, color: meal === item ? "#fff" : NAVY }} type="button">{item}</button>
                   ))}
                 </div>
               </motion.div>
@@ -333,7 +333,7 @@ const BoardingPass = ({ names }: { names: [string, string] }) => {
       </motion.div>
       {torn && (
         <div className="mt-6 text-center">
-          <button className="cursor-pointer text-sm font-semibold underline underline-offset-4" onClick={() => setTorn(false)} type="button">Change my answer</button>
+          <button className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 cursor-pointer text-sm font-semibold underline underline-offset-4" onClick={() => setTorn(false)} type="button">Change my answer</button>
         </div>
       )}
     </div>
@@ -430,7 +430,7 @@ const FlightPath = () => {
 const Advisory = ({ item }: { item: (typeof ADVISORIES)[number] }) => {
   const [flipped, setFlipped] = useState(false);
   return (
-    <button aria-pressed={flipped} className="relative h-48 cursor-pointer text-left outline-none focus-visible:ring-4 focus-visible:ring-[#e4572e]/50" onClick={() => setFlipped((value) => !value)} style={{ perspective: 900 }} type="button">
+    <button aria-pressed={flipped} className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 relative h-48 cursor-pointer text-left outline-none focus-visible:ring-4 focus-visible:ring-[#e4572e]/50" onClick={() => setFlipped((value) => !value)} style={{ perspective: 900 }} type="button">
       <motion.span animate={{ rotateY: flipped ? 180 : 0 }} className="absolute inset-0 block" style={{ transformStyle: "preserve-3d" }} transition={{ damping: 18, stiffness: 110, type: "spring" }}>
         <span className="absolute inset-0 flex flex-col justify-between rounded-2xl border-[3px] p-5 [backface-visibility:hidden]" style={{ background: CREAM, borderColor: NAVY, color: NAVY }}>
           <span className="font-mono text-[10px] tracking-[0.2em] uppercase" style={{ color: RED }}>{item.hint}</span>
@@ -460,7 +460,7 @@ const Passport = ({ images }: { images: string[] }) => (
 const Title = ({ children, kicker }: { children: string; kicker: string }) => (
   <div className="mb-8 text-center">
     <p className="font-mono text-[11px] tracking-[0.25em] uppercase" style={{ color: RED }}>{kicker}</p>
-    <h3 className="mt-2 text-[clamp(2.25rem,1.2rem_+_4vw,4.5rem)] leading-[0.92] font-black tracking-[-0.04em] uppercase">{children}</h3>
+    <h3 className="mt-2 text-[clamp(2.25rem,1.2rem_+_4vw,4.5rem)] leading-[0.92] font-black tracking-[-0.052em] uppercase">{children}</h3>
   </div>
 );
 
@@ -468,7 +468,7 @@ const Title = ({ children, kicker }: { children: string; kicker: string }) => (
 export default function WeddingInvitation({ images = [], names = ["Ishaan", "Mira"] }: WeddingInvitationProps) {
   const reduce = useReducedMotion();
   return (
-    <section className="p-2 sm:p-4" style={{ background: AIRMAIL }}>
+    <section className="p-2 sm:p-5" style={{ background: AIRMAIL }}>
       <div className="relative overflow-hidden rounded-[10px] px-4 py-12 sm:px-8 sm:py-16" style={{ background: CREAM, color: NAVY }}>
         <header className="relative text-center">
           {!reduce && (

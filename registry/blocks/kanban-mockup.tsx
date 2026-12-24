@@ -79,10 +79,10 @@ export default function KanbanMockup({ owners = [] }: { owners?: string[] }) {
   };
 
   return (
-    <section className="bg-slate-100 px-4 py-16 text-slate-900 sm:px-6 sm:py-24">
+    <section className="[background-image:radial-gradient(#34312b17_0.9px,transparent_1px)] [background-size:24px_24px] bg-slate-100 px-4 py-16 text-slate-900 sm:px-6 sm:py-24">
       <div className="mx-auto mb-10 max-w-2xl text-center">
         <p className="font-mono text-xs tracking-[0.18em] text-violet-600 uppercase">Interactive mock-up</p>
-        <h2 className="mt-3 text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.04em]">Move the work along</h2>
+        <h2 className="mt-3 text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.052em]">Move the work along</h2>
         <p className="mt-3 text-slate-500">Drag a card to another column.</p>
       </div>
 

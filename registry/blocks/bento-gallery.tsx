@@ -35,13 +35,13 @@ const FALLBACKS = [
 export default function BentoGallery({ tiles = TILES }: { tiles?: BentoTile[] }) {
   return (
     <section className="mx-auto w-full max-w-[88rem] px-6 py-20 md:px-10">
-      <h2 className="mb-10 max-w-2xl text-[clamp(2.25rem,1.2rem+4vw,4.5rem)] leading-none font-bold tracking-[-0.035em] text-balance">
+      <h2 className="mb-10 max-w-2xl text-[clamp(2.25rem,1.2rem+4vw,4.5rem)] leading-none font-bold tracking-[-0.05em] text-balance">
         Ways to enjoy
       </h2>
       <div className="grid auto-rows-[11rem] grid-cols-2 gap-3 sm:auto-rows-[14rem] sm:gap-4 lg:grid-cols-4">
         {tiles.map((tile, index) => (
           <article
-            className={`group relative isolate overflow-hidden rounded-[1.75rem] text-white ${SPANS[tile.size]}`}
+            className={`group relative isolate overflow-hidden rounded-[1.35rem] shadow-md text-white ${SPANS[tile.size]}`}
             key={tile.title}
           >
             {tile.image ? (
@@ -58,7 +58,7 @@ export default function BentoGallery({ tiles = TILES }: { tiles?: BentoTile[] })
               />
             )}
             <div className="absolute inset-0 -z-10 bg-gradient-to-t from-slate-950/80 via-slate-950/10 to-transparent" />
-            <span className="absolute top-4 right-4 flex size-9 items-center justify-center rounded-full bg-white/15 backdrop-blur transition-transform duration-300 group-hover:rotate-45">
+            <span className="absolute top-4 right-4 flex size-9 items-center justify-center rounded-full bg-black/25 ring-1 ring-white/40 backdrop-blur transition-transform duration-300 group-hover:rotate-45">
               <ArrowUpRightIcon className="size-4" />
             </span>
             <div className="absolute inset-x-0 bottom-0 p-5">

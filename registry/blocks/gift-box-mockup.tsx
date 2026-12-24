@@ -28,11 +28,11 @@ export default function GiftBoxMockup({ bare = false, image }: { bare?: boolean;
   };
 
   return (
-    <section className={bare ? "" : "overflow-hidden bg-gradient-to-b from-[#fff1f2] to-[#ffe4e6] px-4 py-16 text-rose-950 sm:py-24"}>
+    <section className={bare ? "" : "[background-image:radial-gradient(ellipse_at_50%_40%,#ec749742,transparent_70%),linear-gradient(#fff1f2,#ffe4e6)] overflow-hidden  px-4 py-16 text-rose-950 sm:py-24"}>
       {!bare && (
 <div className="mx-auto mb-4 max-w-2xl text-center">
         <p className="font-mono text-xs tracking-[0.18em] text-rose-600 uppercase">Interactive mock-up</p>
-        <h2 className="mt-3 text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.04em]">A little surprise</h2>
+        <h2 className="mt-3 text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.052em]">A little surprise</h2>
         <p className="mt-2 text-sm text-rose-900/60">{open ? "Click the box to wrap it up again." : "Hover, then click to open."}</p>
       </div>
       )}

@@ -60,7 +60,7 @@ export default function ScrambleHero({
   }, [paused, reduceMotion, words.length]);
 
   return (
-    <section className="overflow-hidden bg-slate-950 px-6 py-20 text-white sm:py-28" onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
+    <section className="[background-image:radial-gradient(ellipse_at_72%_40%,#1746be4d,transparent_70%)] overflow-hidden bg-slate-950 px-6 py-20 text-white sm:py-28" onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
       <div className="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-[1.2fr_1fr]">
         <div>
           <p className="font-mono text-xs tracking-[0.18em] text-sky-300 uppercase">{eyebrow}</p>
@@ -73,7 +73,7 @@ export default function ScrambleHero({
           {subtitle && <p className="mt-5 max-w-xl text-base text-white/70">{subtitle}</p>}
           <div className="mt-6 flex gap-2">
             {words.map((item, position) => (
-              <button aria-label={item} className="h-1.5 w-10 cursor-pointer overflow-hidden rounded-full bg-white/20" key={item} onClick={() => setIndex(position)} type="button">
+              <button aria-label={item} className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 h-1.5 w-10 cursor-pointer overflow-hidden rounded-full bg-white/20" key={item} onClick={() => setIndex(position)} type="button">
                 {position === index && (
                   <motion.span animate={{ width: "100%" }} className="block h-full bg-sky-300" initial={{ width: "0%" }} key={`${index}-${paused}`} transition={{ duration: paused ? 0 : 2.8, ease: "linear" }} />
                 )}

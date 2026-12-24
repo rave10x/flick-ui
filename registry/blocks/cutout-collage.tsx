@@ -64,7 +64,7 @@ export default function CutoutCollage({ images = [] }: Props) {
   const titleX = useTransform(mx, (value) => value * -8);
 
   return (
-    <section className="bg-[#d8cfbd] px-4 py-14 sm:px-6 sm:py-20">
+    <section className="[background-image:radial-gradient(#34312b17_0.9px,transparent_1px)] [background-size:16px_16px] bg-[#d8cfbd] px-4 py-14 sm:px-6 sm:py-20">
       <div
         className="relative mx-auto h-[32rem] max-w-[1100px] overflow-hidden rounded-[22px] bg-[#efe8d8] shadow-[0_30px_50px_-30px_rgb(0_0_0/0.45)] sm:h-[38rem]"
         onPointerMove={(event) => {

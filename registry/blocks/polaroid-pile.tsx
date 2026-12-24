@@ -37,9 +37,9 @@ export default function PolaroidPile({ photos = PHOTOS }: { photos?: PolaroidPho
   const raise = (index: number) => setOrder((current) => [...current.filter((item) => item !== index), index]);
 
   return (
-    <section className="overflow-hidden bg-stone-100 px-6 py-16 text-stone-900 sm:py-24">
+    <section className="[background-image:radial-gradient(#34312b17_0.9px,transparent_1px)] [background-size:19px_19px] overflow-hidden bg-stone-100 px-6 py-16 text-stone-900 sm:py-24">
       <div className="mx-auto max-w-3xl text-center">
-        <h2 className="text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.04em]">Pinned memories</h2>
+        <h2 className="text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.052em]">Pinned memories</h2>
         <p className="mt-3 text-stone-500">Drag any print to the top of the pile.</p>
       </div>
       <div

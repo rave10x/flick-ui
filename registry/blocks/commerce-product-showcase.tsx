@@ -88,6 +88,51 @@ export interface ShowcaseProduct {
   trendingRank?: number;
 }
 
+// Local product studies keep the demo self-contained. Replace with your catalog URLs.
+const artwork = {
+  headphones: ['#555e6c', '<path d="M23 60V44a27 27 0 1 1 54 0v16" fill="none" stroke="url(#metal)" stroke-width="8"/><path d="M23 54V44a27 27 0 0 1 54 0v10" fill="none" stroke="#20232b" stroke-width="4"/><g transform="rotate(-10 29 66)"><rect x="17" y="49" width="17" height="34" rx="8"/><rect x="26" y="47" width="13" height="38" rx="6" fill="#23242a"/><path d="M22 58v9" stroke="#ff753d" stroke-width="1.4"/></g><g transform="rotate(10 71 66)"><rect x="66" y="49" width="17" height="34" rx="8"/><rect x="61" y="47" width="13" height="38" rx="6" fill="#23242a"/><circle cx="78" cy="62" r="3" fill="url(#metal)"/></g>'],
+  sneaker: ['#e3ded5', '<path d="M13 66L16 40Q28 51 40 38L42 31H51L65 49 83 55Q89 57 88 69Q66 76 12 71Z"/><path d="M13 64Q54 68 88 62L88 69Q66 76 12 71Z" fill="#fff9e8"/><path d="M47 38L54 36M51 43L58 41M56 48L63 46M20 51L42 60L52 53" stroke="#2d3840" fill="none" stroke-width="2"/>'],
+  chair: ['#b98550', '<path d="M24 25Q53 16 68 26L71 58H24Z"/><path d="M24 59L21 83M70 59L75 83M17 39L28 57M81 39L69 57" stroke="#6c3b25" stroke-width="4"/><rect x="20" y="49" width="57" height="14" rx="5"/>'],
+  keyboard: ['#4b5260', '<rect x="9" y="29" width="82" height="42" rx="4"/><rect x="12" y="33" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="19" y="33" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="26" y="33" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="33" y="33" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="40" y="33" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="47" y="33" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="54" y="33" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="61" y="33" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="68" y="33" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="75" y="33" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="82" y="33" width="6" height="6" rx="1" fill="#fa6220"/><rect x="12" y="40" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="19" y="40" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="26" y="40" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="33" y="40" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="40" y="40" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="47" y="40" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="54" y="40" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="61" y="40" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="68" y="40" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="75" y="40" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="82" y="40" width="6" height="6" rx="1" fill="#fa6220"/><rect x="12" y="47" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="19" y="47" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="26" y="47" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="33" y="47" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="40" y="47" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="47" y="47" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="54" y="47" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="61" y="47" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="68" y="47" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="75" y="47" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="82" y="47" width="6" height="6" rx="1" fill="#fa6220"/><rect x="12" y="54" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="19" y="54" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="26" y="54" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="33" y="54" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="40" y="54" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="47" y="54" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="54" y="54" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="61" y="54" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="68" y="54" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="75" y="54" width="6" height="6" rx="1" fill="#fff6e2"/><rect x="82" y="54" width="6" height="6" rx="1" fill="#fa6220"/><rect x="31" y="61" width="34" height="6" rx="1" fill="#f2ebda"/>'],
+  serum: ['#b7582b', '<rect x="44" y="13" width="12" height="20" rx="6" fill="#222"/><rect x="38" y="25" width="24" height="14" rx="2"/><rect x="32" y="38" width="36" height="47" rx="8"/><path d="M32 49H68V73H32Z" fill="#f6eedc"/><text x="50" y="62" fill="#342619" stroke="none" font-size="5" text-anchor="middle">R / 01</text>'],
+  parka: ['#47624c', '<path d="M37 27Q36 6 50 10Q64 7 63 27L76 35L85 73L74 76L66 54L69 86H31L33 54L25 76L14 73L24 35Z"/><path d="M36 24L50 35L64 24M50 35V86M35 61L44 67M64 61L55 67" fill="none" stroke="#eee"/>'],
+  watch: ['#50372e', '<rect x="38" y="7" width="24" height="86" rx="6"/><circle cx="50" cy="50" r="25" fill="url(#metal)"/><circle cx="50" cy="50" r="21" fill="#20232a"/><circle cx="50" cy="50" r="18" fill="none" stroke="white" stroke-dasharray="1 8.425" stroke-width="2"/><path d="M39 44L50 50L63 42" stroke="white" fill="none" stroke-width="2"/>'],
+  carafe: ['#34353a', '<path d="M27 19H73L57 43L74 77Q75 84 65 84H35Q26 83 27 77L43 43Z"/><rect x="37" y="42" width="26" height="9" rx="2" fill="#996438"/>'],
+  dac: ['#6e7780', '<rect x="12" y="33" width="76" height="34" rx="5"/><circle cx="69" cy="50" r="12" fill="url(#metal)"/><circle cx="23" cy="51" r="4" fill="#121212"/><path d="M34 51H47" stroke="#90ffd1" stroke-width="2"/>'],
+  lamp: ['#e85829', '<path d="M32 80L58 65L36 29L63 24" fill="none" stroke="#292727" stroke-width="4"/><path d="M50 42Q54 12 68 15L83 29Z"/><rect x="16" y="78" width="42" height="5" rx="2"/>'],
+  knit: ['#4c6bb4', '<path d="M39 21Q50 30 61 21L77 29L88 75L75 78L67 51L68 83H32L33 51L25 78L12 75L23 29Z"/><path d="M39 21Q50 38 61 21M32 77H69" stroke="#2225" fill="none" stroke-width="3"/>'],
+  duffel: ['#424555', '<rect x="11" y="36" width="78" height="40" rx="10"/><path d="M34 75V38Q34 8 50 16Q66 8 66 38V75" stroke="#222" stroke-width="5" fill="none"/>'],
+  table: ['#b48359', '<path d="M27 35H73L64 80H36Z"/><ellipse cx="50" cy="34" rx="36" ry="12"/>'],
+  balm: ['#c69a81', '<path d="M31 16H69L61 73H39Z"/><rect x="39" y="73" width="22" height="12" fill="#262522"/><path d="M38 40H62M38 44H58" stroke="white"/>'],
+  diffuser: ['#cec2ac', '<path d="M25 68Q25 40 45 38H55Q75 40 75 68V79H25Z"/><path d="M51 31Q57 22 48 13" stroke="white" stroke-width="2" fill="none"/>'],
+  wallet: ['#844023', '<rect x="16" y="28" width="68" height="45" rx="5"/><path d="M16 40L84 54V68Q84 73 78 73H21Q16 73 16 67Z"/><path d="M19 31V70H81V31Z" stroke="#ffdda6" stroke-dasharray="1 1" fill="none"/>'],
+  throw: ['#507160', '<rect x="20" y="22" width="60" height="55" rx="6"/><path d="M20 54H80M20 61H80M32 23V77M38 23V77" stroke="#fff8" stroke-width="3"/>'],
+  laptop: ['#2c66ee', '<rect x="17" y="25" width="66" height="46" rx="3" stroke="#18181b" stroke-width="3"/><path d="M9 71H91L86 76H14Z" fill="url(#metal)"/>'],
+  tee: ['#282a36', '<path d="M39 19Q50 28 61 19L77 26L89 44L73 52L68 45L69 82H31L32 45L27 52L11 44L23 26Z"/><text x="50" y="48" text-anchor="middle" fill="white" stroke="none" font-size="8">Flick</text>'],
+  sensor: ['#69686e', '<path d="M22 37H78V68Q50 84 22 68Z"/><ellipse cx="50" cy="37" rx="28" ry="10"/><path d="M22 49Q50 60 78 49V59Q50 70 22 59Z" fill="#201f28"/>'],
+  mask: ['#a48362', '<rect x="24" y="39" width="52" height="31" rx="6"/><rect x="23" y="29" width="54" height="14" rx="3" fill="#232323"/>'],
+  folio: ['#38433f', '<rect x="17" y="23" width="66" height="54" rx="5"/><path d="M17 40L50 57L83 40" fill="none" stroke="#fafafa"/><circle cx="50" cy="53" r="3" fill="#da9d56"/>'],
+  cups: ['#43302c', '<path d="M15 29H53L47 63H21Z"/><path d="M46 42H84L78 76H52Z"/>'],
+  riser: ['#6b727a', '<path d="M14 67V36H86V67H79V44H21V67Z"/>'],
+} as const;
+
+function productArt(item: keyof typeof artwork, angle = 0) {
+  const [color, drawing] = artwork[item];
+  const paper = ["#e2e6eb", "#f1e7d8", "#d9e0d5", "#d7e1f4"][angle];
+  const ink = angle === 1 ? "#aab2be" : angle === 2 ? "#284bbb" : color;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <defs>
+      <linearGradient id="metal"><stop stop-color="#666975"/><stop offset=".38" stop-color="#f3f3f5"/><stop offset="1" stop-color="#787b80"/></linearGradient>
+      <linearGradient id="surface" x2="1" y2=".3"><stop stop-color="#15171c"/><stop offset=".09" stop-color="${ink}"/><stop offset=".4" stop-color="${ink}"/><stop offset=".9" stop-color="${ink}"/><stop offset="1" stop-color="#121217"/></linearGradient>
+      <radialGradient id="shadow"><stop stop-opacity=".18"/><stop offset="1" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="100" height="100" fill="${paper}"/>
+    <ellipse cx="50" cy="88" rx="37" ry="5" fill="url(#shadow)"/>
+    <g transform="rotate(${[-9,12,-16,0][angle]} 50 50)" fill="url(#surface)" stroke="#0005" stroke-width=".35">${drawing}</g>
+  </svg>`;
+  return "data:image/svg+xml," + encodeURIComponent(svg);
+}
+
 export const SHOWCASE_CATEGORIES: {
   description: string;
   image: string;
@@ -96,37 +141,37 @@ export const SHOWCASE_CATEGORIES: {
 }[] = [
   {
     description: "Architectural outerwear, merino knitwear, and tailored layers.",
-    image: "/demo/person-01.jpg",
+    image: productArt("knit"),
     slug: "fashion",
     title: "Fashion",
   },
   {
     description: "Reference audio hardware, tactile keyboards, and studio compute.",
-    image: "/hero/stack-01.jpg",
+    image: productArt("headphones"),
     slug: "electronics",
     title: "Electronics",
   },
   {
     description: "Botanical barrier serums, cold-pressed oils, and daily rituals.",
-    image: "/demo/nature-04.jpg",
+    image: productArt("serum"),
     slug: "beauty",
     title: "Beauty",
   },
   {
     description: "Kiln-dried solid ash, cast aluminum, and warm luminaires.",
-    image: "/demo/home-09.jpg",
+    image: productArt("chair"),
     slug: "furniture",
     title: "Furniture",
   },
   {
     description: "Bridle leather carry, sapphire timepieces, and anodized tools.",
-    image: "/hero/stack-02.jpg",
+    image: productArt("watch"),
     slug: "accessories",
     title: "Accessories",
   },
   {
     description: "Wheel-thrown stoneware, Belgian linen, and travel objects.",
-    image: "/demo/hotel-02.jpg",
+    image: productArt("carafe"),
     slug: "lifestyle",
     title: "Lifestyle",
   },
@@ -144,14 +189,14 @@ export const SHOWCASE_PRODUCTS: ShowcaseProduct[] = [
     ],
     highlights: ["40mm beryllium drivers", "42dB hybrid ANC", "USB-C 24-bit DAC"],
     id: "p-01",
-    image: "/hero/stack-01.jpg",
+    image: productArt("headphones"),
     inStock: true,
     isBestseller: true,
     originalPrice: 340,
     price: 285,
     rating: 4.9,
     reviewCount: 184,
-    secondaryImage: "/hero/stack-02.jpg",
+    secondaryImage: productArt("headphones", 1),
     sizes: ["Standard", "Studio"],
     subtitle: "Machined aluminum wireless reference headphones",
     title: "Kanso 04 Headphones",
@@ -167,13 +212,13 @@ export const SHOWCASE_PRODUCTS: ShowcaseProduct[] = [
     ],
     highlights: ["Italian calfskin", "Stitched cup sole", "Cork footbed"],
     id: "p-02",
-    image: "/demo/travel-02.jpg",
+    image: productArt("sneaker"),
     inStock: true,
     isNew: true,
     price: 185,
     rating: 4.8,
     reviewCount: 92,
-    secondaryImage: "/demo/travel-06.jpg",
+    secondaryImage: productArt("sneaker", 1),
     sizes: ["40", "41", "42", "43", "44"],
     subtitle: "Unbranded low-top Italian calfskin sneaker",
     title: "Courtyard Low Sneaker",
@@ -189,13 +234,13 @@ export const SHOWCASE_PRODUCTS: ShowcaseProduct[] = [
     ],
     highlights: ["Solid European ash", "Belgian bouclé", "Zero-VOC oil"],
     id: "p-03",
-    image: "/demo/home-09.jpg",
+    image: productArt("chair"),
     inStock: true,
     isBestseller: true,
     price: 780,
     rating: 4.9,
     reviewCount: 41,
-    secondaryImage: "/demo/home-13.jpg",
+    secondaryImage: productArt("chair", 1),
     sizes: ["Standard"],
     subtitle: "Kiln-dried solid ash lounge chair",
     title: "Sora Ash Lounge Chair",
@@ -211,14 +256,14 @@ export const SHOWCASE_PRODUCTS: ShowcaseProduct[] = [
     ],
     highlights: ["6063 CNC aluminum", "Poron gasket mount", "QMK / VIA"],
     id: "p-04",
-    image: "/trace-assets/hero-carrier.jpg",
+    image: productArt("keyboard"),
     inStock: true,
     isNew: true,
     originalPrice: 295,
     price: 265,
     rating: 4.9,
     reviewCount: 112,
-    secondaryImage: "/hero/hero-light.jpg",
+    secondaryImage: productArt("keyboard", 1),
     sizes: ["Tactile", "Linear"],
     subtitle: "Gasket-mounted 65% wireless mechanical keyboard",
     title: "Tactile 65% Board",
@@ -231,13 +276,13 @@ export const SHOWCASE_PRODUCTS: ShowcaseProduct[] = [
     colors: [{ hex: "#92400e", name: "Amber" }],
     highlights: ["Plant squalane", "3% ceramides", "UV amber glass"],
     id: "p-05",
-    image: "/demo/nature-04.jpg",
+    image: productArt("serum"),
     inStock: true,
     isBestseller: true,
     price: 68,
     rating: 4.9,
     reviewCount: 215,
-    secondaryImage: "/demo/nature-10.jpg",
+    secondaryImage: productArt("serum", 1),
     sizes: ["30 ml", "50 ml"],
     subtitle: "Cold-pressed squalane & blue tansy barrier serum",
     title: "Resilience Serum",
@@ -252,13 +297,13 @@ export const SHOWCASE_PRODUCTS: ShowcaseProduct[] = [
     ],
     highlights: ["3L Japanese nylon", "20,000mm waterproof", "Taped seams"],
     id: "p-06",
-    image: "/demo/nature-06.jpg",
+    image: productArt("parka"),
     inStock: true,
     originalPrice: 395,
     price: 340,
     rating: 4.8,
     reviewCount: 47,
-    secondaryImage: "/demo/travel-04.jpg",
+    secondaryImage: productArt("parka", 1),
     sizes: ["S", "M", "L", "XL"],
     subtitle: "Seam-taped 3-layer technical storm parka",
     title: "Meridian Storm Parka",
@@ -273,14 +318,14 @@ export const SHOWCASE_PRODUCTS: ShowcaseProduct[] = [
     ],
     highlights: ["316L stainless steel", "Sapphire crystal", "200m rated"],
     id: "p-07",
-    image: "/hero/stack-02.jpg",
+    image: productArt("watch"),
     inStock: true,
     isNew: true,
     originalPrice: 520,
     price: 460,
     rating: 4.8,
     reviewCount: 63,
-    secondaryImage: "/demo/travel-11.jpg",
+    secondaryImage: productArt("watch", 1),
     sizes: ["38 mm"],
     subtitle: "Double-domed sapphire automatic field timepiece",
     title: "Sector 38 Field Watch",
@@ -295,12 +340,12 @@ export const SHOWCASE_PRODUCTS: ShowcaseProduct[] = [
     ],
     highlights: ["Wheel-thrown stoneware", "Spiral flow ribs", "600ml server"],
     id: "p-08",
-    image: "/demo/food-16.jpg",
+    image: productArt("carafe"),
     inStock: true,
     price: 92,
     rating: 4.9,
     reviewCount: 77,
-    secondaryImage: "/demo/food-19.jpg",
+    secondaryImage: productArt("carafe", 1),
     sizes: ["600 ml"],
     subtitle: "High-fired matte stoneware pour-over set",
     title: "Kuro Carafe Set",
@@ -312,12 +357,12 @@ export const SHOWCASE_PRODUCTS: ShowcaseProduct[] = [
     colors: [{ hex: "#1e293b", name: "Slate" }],
     highlights: ["Discrete R2R ladder", "64-step relay dial", "2.4W @ 32Ω"],
     id: "p-09",
-    image: "/hero/stack-03.jpg",
+    image: productArt("dac"),
     inStock: true,
     price: 390,
     rating: 4.9,
     reviewCount: 41,
-    secondaryImage: "/trace-assets/motor-pcb.jpg",
+    secondaryImage: productArt("dac", 1),
     sizes: ["Standard"],
     subtitle: "Balanced desktop DAC & stepped headphone amp",
     title: "Monolith R2R DAC",
@@ -332,12 +377,12 @@ export const SHOWCASE_PRODUCTS: ShowcaseProduct[] = [
     ],
     highlights: ["CRI 97+ optical LED", "2700K–5000K dim", "CNC joints"],
     id: "p-10",
-    image: "/demo/hotel-00.jpg",
+    image: productArt("lamp"),
     inStock: true,
     price: 245,
     rating: 4.8,
     reviewCount: 53,
-    secondaryImage: "/demo/home-02.jpg",
+    secondaryImage: productArt("lamp", 1),
     sizes: ["Weighted Base"],
     subtitle: "Counterbalanced architectural desk luminaire",
     title: "Cantilever Task Lamp",
@@ -352,12 +397,12 @@ export const SHOWCASE_PRODUCTS: ShowcaseProduct[] = [
     ],
     highlights: ["19.5µm merino wool", "Seamless 3D knit", "Pre-washed"],
     id: "p-11",
-    image: "/demo/person-02.jpg",
+    image: productArt("knit"),
     inStock: true,
     price: 145,
     rating: 4.8,
     reviewCount: 84,
-    secondaryImage: "/demo/person-03.jpg",
+    secondaryImage: productArt("knit", 1),
     sizes: ["S", "M", "L", "XL"],
     subtitle: "Whole-garment seamless extra-fine merino crew",
     title: "Merino Knit Crew",
@@ -372,12 +417,12 @@ export const SHOWCASE_PRODUCTS: ShowcaseProduct[] = [
     ],
     highlights: ["1000D Cordura", "Bridle leather", "16-inch vault"],
     id: "p-12",
-    image: "/demo/travel-07.jpg",
+    image: productArt("duffel"),
     inStock: true,
     price: 225,
     rating: 4.7,
     reviewCount: 59,
-    secondaryImage: "/demo/travel-15.jpg",
+    secondaryImage: productArt("duffel", 1),
     sizes: ["42 L"],
     subtitle: "Ballistic nylon cabin duffel with laptop vault",
     title: "Transit 42L Weekender",
@@ -392,12 +437,12 @@ export const SHOWCASE_PRODUCTS: ShowcaseProduct[] = [
     ],
     highlights: ["Lathe-turned ash", "6mm tray lip", "Felt base"],
     id: "p-13",
-    image: "/demo/home-03.jpg",
+    image: productArt("table"),
     inStock: true,
     price: 310,
     rating: 4.8,
     reviewCount: 29,
-    secondaryImage: "/demo/home-04.jpg",
+    secondaryImage: productArt("table", 1),
     sizes: ["45 cm"],
     subtitle: "Turned solid hardwood bedside plinth table",
     title: "Plinth Ash Side Table",
@@ -409,13 +454,13 @@ export const SHOWCASE_PRODUCTS: ShowcaseProduct[] = [
     colors: [{ hex: "#e7e5e4", name: "Aluminum" }],
     highlights: ["Hinoki cypress", "Unrefined shea", "Recyclable tube"],
     id: "p-14",
-    image: "/demo/nature-11.jpg",
+    image: productArt("balm"),
     inStock: true,
     isNew: true,
     price: 34,
     rating: 4.9,
     reviewCount: 138,
-    secondaryImage: "/demo/nature-14.jpg",
+    secondaryImage: productArt("balm", 1),
     sizes: ["75 ml", "150 ml"],
     subtitle: "Fast-absorbing botanical hand balm in aluminum",
     title: "Hinoki Hand Balm",
@@ -427,12 +472,12 @@ export const SHOWCASE_PRODUCTS: ShowcaseProduct[] = [
     colors: [{ hex: "#d6ccb8", name: "Travertine" }],
     highlights: ["Honed natural stone", "Silent 22dB mist", "Hinoki oil"],
     id: "p-15",
-    image: "/demo/hotel-02.jpg",
+    image: productArt("diffuser"),
     inStock: true,
     price: 120,
     rating: 4.7,
     reviewCount: 44,
-    secondaryImage: "/demo/hotel-04.jpg",
+    secondaryImage: productArt("diffuser", 1),
     sizes: ["120 ml"],
     subtitle: "Carved Roman travertine ultrasonic diffuser",
     title: "Travertine Diffuser",
@@ -447,12 +492,12 @@ export const SHOWCASE_PRODUCTS: ShowcaseProduct[] = [
     ],
     highlights: ["English bridle leather", "Waxed linen stitch", "6-card capacity"],
     id: "p-16",
-    image: "/demo/travel-09.jpg",
+    image: productArt("wallet"),
     inStock: true,
     price: 75,
     rating: 4.8,
     reviewCount: 68,
-    secondaryImage: "/demo/travel-13.jpg",
+    secondaryImage: productArt("wallet", 1),
     sizes: ["Standard"],
     subtitle: "Hand-burnished vegetable-tanned card sleeve",
     title: "Bridle Card Wallet",
@@ -467,12 +512,12 @@ export const SHOWCASE_PRODUCTS: ShowcaseProduct[] = [
     ],
     highlights: ["Belgian flax", "280 GSM weight", "Enzyme-washed"],
     id: "p-17",
-    image: "/demo/hotel-01.jpg",
+    image: productArt("throw"),
     inStock: true,
     price: 155,
     rating: 4.8,
     reviewCount: 51,
-    secondaryImage: "/demo/hotel-05.jpg",
+    secondaryImage: productArt("throw", 1),
     sizes: ["140×200 cm"],
     subtitle: "Stonewashed heavyweight Belgian flax blanket",
     title: "Washed Linen Throw",
@@ -484,13 +529,13 @@ export const SHOWCASE_PRODUCTS: ShowcaseProduct[] = [
     colors: [{ hex: "#27272a", name: "Graphite" }],
     highlights: ["16.2\" 120Hz OLED", "64GB Unified", "Dual vapor chamber"],
     id: "p-18",
-    image: "/hero/hero-dark.jpg",
+    image: productArt("laptop"),
     inStock: true,
     originalPrice: 2050,
     price: 1890,
     rating: 4.9,
     reviewCount: 64,
-    secondaryImage: "/trace-assets/pi5-board.jpg",
+    secondaryImage: productArt("laptop", 1),
     sizes: ["32GB / 1TB", "64GB / 2TB"],
     subtitle: "14-core creator workstation with calibrated OLED",
     title: "Forma 16 Workstation",
@@ -502,14 +547,14 @@ export const SHOWCASE_PRODUCTS: ShowcaseProduct[] = [
     colors: [{ hex: "#18181b", name: "Pitch Black" }],
     highlights: ["260 GSM combed cotton", "Dropped shoulder", "Ribbed collar"],
     id: "p-19",
-    image: "/demo/person-01.jpg",
+    image: productArt("tee"),
     inStock: true,
     isBestseller: true,
     originalPrice: 54,
     price: 42,
     rating: 4.9,
     reviewCount: 140,
-    secondaryImage: "/demo/person-04.jpg",
+    secondaryImage: productArt("tee", 1),
     sizes: ["S", "M", "L", "XL"],
     subtitle: "Heavyweight structured cotton jersey tee",
     title: "Heavyweight Studio Tee",
@@ -521,12 +566,12 @@ export const SHOWCASE_PRODUCTS: ShowcaseProduct[] = [
     colors: [{ hex: "#18181b", name: "Anodized" }],
     highlights: ["360° ToF sensor", "4000 Hz sample", "USB-C telemetry"],
     id: "p-20",
-    image: "/trace-assets/lidar-imu.jpg",
+    image: productArt("sensor"),
     inStock: false,
     price: 118,
     rating: 4.6,
     reviewCount: 22,
-    secondaryImage: "/trace-assets/smart-servo.jpg",
+    secondaryImage: productArt("sensor", 1),
     sizes: ["Module"],
     subtitle: "Precision optical rangefinder for robotics benches",
     title: "360° ToF Sensor Puck",
@@ -538,12 +583,12 @@ export const SHOWCASE_PRODUCTS: ShowcaseProduct[] = [
     colors: [{ hex: "#a8a29e", name: "Stone" }],
     highlights: ["Kaolin + bentonite", "Cedarwood", "Weekly detox"],
     id: "p-21",
-    image: "/demo/nature-16.jpg",
+    image: productArt("mask"),
     inStock: true,
     price: 52,
     rating: 4.7,
     reviewCount: 39,
-    secondaryImage: "/demo/nature-17.jpg",
+    secondaryImage: productArt("mask", 1),
     sizes: ["100 g"],
     subtitle: "Mineral clay purifying facial treatment",
     title: "Kaolin Clay Mask",
@@ -555,13 +600,13 @@ export const SHOWCASE_PRODUCTS: ShowcaseProduct[] = [
     colors: [{ hex: "#334155", name: "Slate" }],
     highlights: ["Weatherproof zip", "Microfiber lined", "Modular dividers"],
     id: "p-22",
-    image: "/demo/travel-00.jpg",
+    image: productArt("folio"),
     inStock: true,
     isNew: true,
     price: 88,
     rating: 4.8,
     reviewCount: 31,
-    secondaryImage: "/demo/travel-01.jpg",
+    secondaryImage: productArt("folio", 1),
     sizes: ["2.5 L"],
     subtitle: "Structured tech & cable organizer pouch",
     title: "Transit Tech Folio",
@@ -573,12 +618,12 @@ export const SHOWCASE_PRODUCTS: ShowcaseProduct[] = [
     colors: [{ hex: "#d6d3d1", name: "Sand" }],
     highlights: ["Double-walled ceramic", "240ml capacity", "Stackable"],
     id: "p-23",
-    image: "/demo/food-17.jpg",
+    image: productArt("cups"),
     inStock: true,
     price: 46,
     rating: 4.9,
     reviewCount: 95,
-    secondaryImage: "/demo/food-18.jpg",
+    secondaryImage: productArt("cups", 1),
     sizes: ["Pair"],
     subtitle: "Set of two matte stoneware espresso vessels",
     title: "Kuro Tasting Cups",
@@ -590,12 +635,12 @@ export const SHOWCASE_PRODUCTS: ShowcaseProduct[] = [
     colors: [{ hex: "#78716c", name: "Warm Stone" }],
     highlights: ["Cast aluminum base", "Wool felt pad", "Cable routing"],
     id: "p-24",
-    image: "/demo/home-10.jpg",
+    image: productArt("riser"),
     inStock: true,
     price: 165,
     rating: 4.8,
     reviewCount: 27,
-    secondaryImage: "/demo/hotel-03.jpg",
+    secondaryImage: productArt("riser", 1),
     sizes: ["Standard"],
     subtitle: "Weighted cast-aluminum monitor & laptop riser",
     title: "Forma Desk Riser",
@@ -658,7 +703,7 @@ export function ShowcaseProductCard({
 
   if (cardVariant === "horizontal") {
     return (
-      <article className="bg-card group flex gap-4 rounded-2xl border p-3 transition-colors hover:border-foreground/25">
+      <article className="bg-card group flex gap-4 rounded-2xl border p-3 motion-safe:transition-colors hover:border-foreground/25">
         <div className="bg-muted relative size-24 shrink-0 overflow-hidden rounded-xl @md:size-28">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -679,7 +724,7 @@ export function ShowcaseProductCard({
               {showQuickView && (
                 <button
                   aria-label={`Quick view ${product.title}`}
-                  className="hover:bg-accent inline-flex size-8 cursor-pointer items-center justify-center rounded-lg border"
+                  className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 hover:bg-accent inline-flex size-8 cursor-pointer items-center justify-center rounded-lg border"
                   onClick={() => onQuickView(product)}
                   type="button"
                 >
@@ -687,7 +732,7 @@ export function ShowcaseProductCard({
                 </button>
               )}
               <button
-                className="bg-foreground text-background inline-flex h-8 cursor-pointer items-center rounded-lg px-3 text-xs font-medium disabled:opacity-40"
+                className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 bg-foreground text-background inline-flex h-8 cursor-pointer items-center rounded-lg px-3 text-xs font-medium disabled:opacity-40"
                 disabled={!product.inStock}
                 onClick={triggerAdd}
                 type="button"
@@ -794,7 +839,7 @@ export function ShowcaseProductCard({
           {showQuickView && (
             <button
               aria-label={`Quick view ${product.title}`}
-              className="bg-background/85 hover:bg-background inline-flex size-8 cursor-pointer items-center justify-center rounded-full border opacity-100 backdrop-blur-xs transition-opacity @3xl:opacity-0 @3xl:group-hover:opacity-100"
+              className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 bg-background/85 hover:bg-background inline-flex size-8 cursor-pointer items-center justify-center rounded-full border opacity-100 backdrop-blur-xs transition-opacity @3xl:opacity-0 @3xl:group-hover:opacity-100"
               onClick={() => onQuickView(product)}
               type="button"
             >
@@ -996,7 +1041,7 @@ export default function CommerceProductShowcase() {
   );
 
   return (
-    <section className="@container mx-auto w-full max-w-[1320px] space-y-8 overflow-x-clip p-4 @md:p-6 @4xl:p-8">
+    <section className="@container mx-auto w-full max-w-[1320px] space-y-10 overflow-x-clip p-4 @md:p-6 @4xl:p-8">
       {/* Story / Drop Strip */}
       <CommerceStoryStrip
         items={SHOWCASE_CATEGORIES.map((c) => ({
@@ -1019,13 +1064,13 @@ export default function CommerceProductShowcase() {
             <p className="text-muted-foreground font-mono text-[10px] tracking-wider uppercase">
               Showcase Playground · 10 Variations · 24 Products
             </p>
-            <h2 className="text-xl font-semibold tracking-tight @md:text-2xl">
+            <h2 className="text-2xl font-semibold tracking-[-0.05em] @md:text-4xl">
               Curated Studio Releases
             </h2>
           </div>
           <div className="flex items-center gap-2">
             <button
-              className="hover:bg-accent inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border px-3 text-xs font-medium"
+              className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 hover:bg-accent inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border px-3 text-xs font-medium"
               onClick={() => setShowCode((v) => !v)}
               type="button"
             >
@@ -1033,7 +1078,7 @@ export default function CommerceProductShowcase() {
               <span>Code</span>
             </button>
             <button
-              className="hover:bg-accent inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border px-3 text-xs font-medium"
+              className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 hover:bg-accent inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border px-3 text-xs font-medium"
               onClick={() => setBagOpen(true)}
               type="button"
             >
@@ -1125,7 +1170,7 @@ export default function CommerceProductShowcase() {
           <div className="bg-background relative rounded-xl border p-3 font-mono text-xs">
             <button
               aria-label="Copy snippet"
-              className="hover:bg-accent absolute top-2.5 right-2.5 inline-flex size-7 cursor-pointer items-center justify-center rounded-md border"
+              className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 hover:bg-accent absolute top-2.5 right-2.5 inline-flex size-7 cursor-pointer items-center justify-center rounded-md border"
               onClick={() => {
                 navigator.clipboard?.writeText(snippet);
                 toast.success("Copied JSX snippet");
@@ -1147,7 +1192,7 @@ export default function CommerceProductShowcase() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
               <button
-                className="hover:bg-accent inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border px-3 text-xs font-medium"
+                className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 hover:bg-accent inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border px-3 text-xs font-medium"
                 onClick={() => setFilterOpen((v) => !v)}
                 type="button"
               >
@@ -1159,7 +1204,7 @@ export default function CommerceProductShowcase() {
               </span>
               {categoryFilter !== "all" && (
                 <button
-                  className="bg-muted inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 text-xs capitalize"
+                  className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 bg-muted inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 text-xs capitalize"
                   onClick={() => setCategoryFilter("all")}
                   type="button"
                 >
@@ -1168,7 +1213,7 @@ export default function CommerceProductShowcase() {
               )}
               {inStockOnly && (
                 <button
-                  className="bg-muted inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 text-xs"
+                  className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 bg-muted inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 text-xs"
                   onClick={() => setInStockOnly(false)}
                   type="button"
                 >
@@ -1252,7 +1297,7 @@ export default function CommerceProductShowcase() {
                       In stock only
                     </label>
                     <button
-                      className="text-muted-foreground hover:text-foreground cursor-pointer text-xs underline"
+                      className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 text-muted-foreground hover:text-foreground cursor-pointer text-xs underline"
                       onClick={() => {
                         setCategoryFilter("all");
                         setMaxPrice(2000);
@@ -1273,7 +1318,7 @@ export default function CommerceProductShowcase() {
             <div className="rounded-2xl border border-dashed py-14 text-center">
               <p className="text-sm font-medium">No products match your filters</p>
               <button
-                className="bg-foreground text-background mt-4 h-9 cursor-pointer rounded-lg px-4 text-xs font-medium"
+                className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 bg-foreground text-background mt-4 h-9 cursor-pointer rounded-lg px-4 text-xs font-medium"
                 onClick={() => {
                   setCategoryFilter("all");
                   setMaxPrice(2000);
@@ -1416,7 +1461,7 @@ export default function CommerceProductShowcase() {
             <div className="flex gap-2">
               <button
                 aria-label="Previous products"
-                className="hover:bg-accent inline-flex size-9 cursor-pointer items-center justify-center rounded-lg border"
+                className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 hover:bg-accent inline-flex size-9 cursor-pointer items-center justify-center rounded-lg border"
                 onClick={() => {
                   carouselRef.current?.scrollBy({ behavior: "smooth", left: -300 });
                   setCarouselPage((p) => Math.max(0, p - 1));
@@ -1427,7 +1472,7 @@ export default function CommerceProductShowcase() {
               </button>
               <button
                 aria-label="Next products"
-                className="hover:bg-accent inline-flex size-9 cursor-pointer items-center justify-center rounded-lg border"
+                className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 hover:bg-accent inline-flex size-9 cursor-pointer items-center justify-center rounded-lg border"
                 onClick={() => {
                   carouselRef.current?.scrollBy({ behavior: "smooth", left: 300 });
                   setCarouselPage((p) => Math.min(3, p + 1));
@@ -1492,7 +1537,7 @@ export default function CommerceProductShowcase() {
         <div className="grid gap-5 @xl:grid-cols-2 @4xl:grid-cols-3">
           {SHOWCASE_CATEGORIES.map((cat) => (
             <button
-              className="group relative aspect-[16/10] cursor-pointer overflow-hidden rounded-2xl border text-left"
+              className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 group relative aspect-[16/10] cursor-pointer overflow-hidden rounded-2xl border text-left"
               key={cat.slug}
               onClick={() => {
                 setCategoryFilter(cat.slug);
@@ -1570,7 +1615,7 @@ export default function CommerceProductShowcase() {
                 {SHOWCASE_PRODUCTS.slice(0, 3).map((p) => (
                   <td className="p-4" key={p.id}>
                     <button
-                      className="bg-foreground text-background h-8 cursor-pointer rounded-lg px-3 font-medium"
+                      className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 bg-foreground text-background h-8 cursor-pointer rounded-lg px-3 font-medium"
                       onClick={() => addToBag(p, p.colors[0]?.name ?? "Default")}
                       type="button"
                     >
@@ -1602,7 +1647,7 @@ export default function CommerceProductShowcase() {
               </p>
             </div>
             <button
-              className="bg-foreground text-background h-11 cursor-pointer rounded-xl px-6 text-xs font-semibold"
+              className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 bg-foreground text-background h-11 cursor-pointer rounded-xl px-6 text-xs font-semibold"
               onClick={() => {
                 [SHOWCASE_PRODUCTS[0], SHOWCASE_PRODUCTS[3], SHOWCASE_PRODUCTS[8]].forEach((p) =>
                   addToBag(p, p.colors[0]?.name ?? "Default")
@@ -1643,7 +1688,7 @@ export default function CommerceProductShowcase() {
             <motion.div
               animate={{ opacity: 1, y: 0 }}
               aria-modal="true"
-              className="bg-background grid w-full max-w-2xl gap-6 rounded-t-2xl border p-5 shadow-2xl sm:grid-cols-2 sm:rounded-2xl sm:p-6"
+              className="bg-background grid w-full max-w-2xl gap-6 rounded-t-2xl border p-5 shadow-[0_2px_4px_#0001,0_24px_44px_-14px_#12182652] sm:grid-cols-2 sm:rounded-2xl sm:p-6"
               exit={{ opacity: 0, y: 20 }}
               initial={{ opacity: 0, y: 24 }}
               onClick={(e) => e.stopPropagation()}
@@ -1665,7 +1710,7 @@ export default function CommerceProductShowcase() {
                     </span>
                     <button
                       aria-label="Close quick view"
-                      className="cursor-pointer rounded-lg border p-1"
+                      className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 cursor-pointer rounded-lg border p-1"
                       onClick={() => setQuickViewProduct(null)}
                       type="button"
                     >
@@ -1684,7 +1729,7 @@ export default function CommerceProductShowcase() {
                 <div className="space-y-3">
                   <CartQuantityStepper onChange={setQvQty} value={qvQty} />
                   <button
-                    className="bg-foreground text-background h-11 w-full cursor-pointer rounded-xl text-xs font-semibold"
+                    className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 bg-foreground text-background h-11 w-full cursor-pointer rounded-xl text-xs font-semibold"
                     onClick={() => {
                       addToBag(
                         quickViewProduct,
@@ -1718,7 +1763,7 @@ export default function CommerceProductShowcase() {
           >
             <motion.aside
               animate={{ x: 0 }}
-              className="bg-background flex h-full w-full flex-col border-l p-5 shadow-2xl sm:max-w-md"
+              className="bg-background flex h-full w-full flex-col border-l p-5 shadow-[0_2px_4px_#0001,0_24px_44px_-14px_#12182652] sm:max-w-md"
               exit={{ x: "100%" }}
               initial={{ x: "100%" }}
               onClick={(e) => e.stopPropagation()}
@@ -1727,7 +1772,7 @@ export default function CommerceProductShowcase() {
                 <h3 className="font-semibold">Shopping Bag ({bagCount})</h3>
                 <button
                   aria-label="Close bag"
-                  className="cursor-pointer rounded-lg border p-1.5"
+                  className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 cursor-pointer rounded-lg border p-1.5"
                   onClick={() => setBagOpen(false)}
                   type="button"
                 >

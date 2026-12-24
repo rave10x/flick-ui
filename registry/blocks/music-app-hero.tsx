@@ -42,7 +42,7 @@ export default function MusicAppHero({ tracks = DEFAULT_TRACKS }: { tracks?: Tra
   const longest = Math.max(...words.map((word) => word.length));
 
   return (
-    <motion.section animate={{ backgroundColor: sleeve.bg }} className="relative overflow-hidden px-5 pt-6 pb-14 sm:px-8" initial={false} style={{ color: sleeve.ink }} transition={{ duration: 0.9 }}>
+    <motion.section animate={{ backgroundColor: sleeve.bg }} className="relative overflow-hidden [background-image:radial-gradient(ellipse_at_75%_55%,#ffffff38,transparent_65%)] px-5 pt-6 pb-14 sm:px-8" initial={false} style={{ color: sleeve.ink }} transition={{ duration: 0.9 }}>
       <div className="mx-auto max-w-[1360px]">
         <div className="flex items-center justify-between border-b pb-3 font-mono text-[11px] tracking-[0.2em] uppercase" style={{ borderColor: `${sleeve.ink}55` }}>
           <span>Kiln Records · Listening room</span>
@@ -71,7 +71,7 @@ export default function MusicAppHero({ tracks = DEFAULT_TRACKS }: { tracks?: Tra
                 return (
                   <li className="border-b" key={item.title} style={{ borderColor: `${sleeve.ink}55` }}>
                     <button
-                      className="group relative flex w-full cursor-pointer items-baseline gap-4 py-3 text-left"
+                      className="motion-safe:active:scale-[0.97] focus-visible:outline-offset-4 group relative flex w-full cursor-pointer items-baseline gap-4 py-3 text-left"
                       onClick={() => {
                         setIndex(position);
                         setTime(0);

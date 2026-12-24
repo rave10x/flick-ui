@@ -96,10 +96,10 @@ export default function CursorDemoMockup({ images = [] }: Props) {
   }, [cx, cy, reduceMotion]);
 
   return (
-    <section className="overflow-hidden bg-[#f4efe6] px-4 py-16 text-stone-900 sm:py-24">
+    <section className="[background-image:radial-gradient(#34312b17_0.9px,transparent_1px)] [background-size:22px_22px] overflow-hidden bg-[#f4efe6] px-4 py-16 text-stone-900 sm:py-24">
       <div className="mx-auto mb-10 max-w-2xl text-center">
         <p className="font-mono text-xs tracking-[0.18em] text-teal-700 uppercase">Animated mock-up</p>
-        <h2 className="mt-3 text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.04em]">Boards that build themselves</h2>
+        <h2 className="mt-3 text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.052em]">Boards that build themselves</h2>
       </div>
 
       <div className="mx-auto w-full max-w-[680px]" ref={holder} style={{ height: H * scale }}>
@@ -171,7 +171,7 @@ export default function CursorDemoMockup({ images = [] }: Props) {
               {lifted !== null && (
                 <motion.div
                   animate={{ rotate: 5, scale: 1.12 }}
-                  className="absolute -top-8 -left-8 w-24 overflow-hidden rounded-xl bg-white p-1 shadow-2xl"
+                  className="absolute -top-8 -left-8 w-24 overflow-hidden rounded-xl bg-white p-1 shadow-[0_2px_4px_#0001,0_24px_44px_-14px_#12182652]"
                   initial={{ rotate: 0, scale: 1 }}
                 >
                   {images[lifted] ? (

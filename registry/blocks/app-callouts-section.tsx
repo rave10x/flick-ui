@@ -44,10 +44,10 @@ const Callout = ({ align, index, item }: { align: "left" | "right"; index: numbe
 /** Product section: a phone that works in the middle, with feature callouts either side joined to it by lines that draw in. */
 export default function AppCalloutsSection({ wallpaper }: { wallpaper?: string }) {
   return (
-    <section className="overflow-hidden bg-slate-900 px-6 py-20 text-white sm:py-28">
+    <section className="[background-image:radial-gradient(ellipse_at_72%_40%,#4173fd42,transparent_70%)] overflow-hidden bg-slate-900 px-6 py-20 text-white sm:py-28">
       <div className="mx-auto max-w-3xl text-center">
         <p className="font-mono text-xs tracking-[0.18em] text-sky-300 uppercase">The lock screen, rebuilt</p>
-        <h2 className="mt-4 text-[clamp(2.25rem,1.4rem+4vw,4rem)] leading-[1.02] font-semibold tracking-[-0.04em] text-balance">Everything you need, before you unlock</h2>
+        <h2 className="mt-4 text-[clamp(2.25rem,1.4rem+4vw,4rem)] leading-[1.02] font-semibold tracking-[-0.052em] text-balance">Everything you need, before you unlock</h2>
       </div>
       <div className="mx-auto mt-12 grid max-w-6xl items-center gap-10 lg:grid-cols-[1fr_auto_1fr] [&>*]:min-w-0">
         <div className="order-2 flex flex-col items-start gap-10 lg:order-1 lg:items-end">
