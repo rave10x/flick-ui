@@ -92,7 +92,7 @@ const CrosshairCard = ({
     <motion.div
       className={cn(
         "group bg-border/80 relative overflow-hidden rounded-2xl p-px transition-shadow duration-300",
-        hovered && "shadow-[0_20px_50px_-24px_rgb(37_99_235/0.35)]",
+        hovered && "shadow-[0_22px_44px_-19px_rgb(30_64_175/0.36)]",
         className
       )}
       onClick={onClick}
@@ -359,7 +359,7 @@ const HingeCard = ({
       tabIndex={0}
     >
       {/* Recessed backstage panel revealed underneath */}
-      <div className="bg-muted/70 text-foreground absolute inset-0 flex flex-col justify-between rounded-2xl border p-5 shadow-inner sm:p-6">
+      <div className="bg-muted/80 text-foreground absolute inset-0 flex flex-col justify-between rounded-2xl border p-5 shadow-inner sm:p-6">
         {revealContent ?? (
           <>
             <div className="flex items-center justify-between gap-2">
@@ -397,7 +397,7 @@ const HingeCard = ({
                 y: open ? -6 : 0,
               }
         }
-        className="bg-card text-card-foreground absolute inset-0 origin-top overflow-hidden rounded-2xl border shadow-lg"
+        className="bg-card text-card-foreground absolute inset-0 origin-top overflow-hidden rounded-2xl border shadow-[0_1px_2px_rgb(15_23_42/0.08),0_12px_26px_-12px_rgb(15_23_42/0.24)]"
         style={{
           backfaceVisibility: "hidden",
           transformStyle: "preserve-3d",
@@ -419,7 +419,7 @@ const HingeCard = ({
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/20"
+              className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/30 to-black/20"
             />
           </>
         )}

@@ -48,11 +48,11 @@ export const DateStrip = ({
   };
 
   return (
-    <div className={cn("flex w-full max-w-sm flex-col gap-3", className)}>
-      <p className="text-sm font-semibold">{month.format(selected)}</p>
+    <div className={cn("flex w-full max-w-sm flex-col gap-3 rounded-3xl border bg-card p-4 shadow-[0_1px_2px_rgb(15_23_42/0.08),0_12px_26px_-12px_rgb(15_23_42/0.24)]", className)}>
+      <p className="px-1 text-base font-semibold tracking-tight">{month.format(selected)}</p>
       <div
         aria-label="Choose a day"
-        className="flex snap-x gap-1.5 overflow-x-auto py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex snap-x gap-1.5 overflow-x-auto py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         role="radiogroup"
       >
         {dates.map((date) => {
@@ -72,13 +72,13 @@ export const DateStrip = ({
             >
               {active && (
                 <motion.span
-                  className="absolute inset-0 rounded-xl bg-blue-600 shadow-[0_8px_18px_-6px_rgb(37_99_235/0.6)]"
+                  className="absolute inset-0 rounded-xl bg-blue-600 ring-1 ring-inset ring-black/10 shadow-[0_8px_18px_-6px_rgb(37_99_235/0.6)]"
                   layoutId={`${id}-pill`}
                   transition={{ damping: 30, stiffness: 420, type: "spring" }}
                 />
               )}
               <span className="relative text-xs font-medium">{weekday.format(date)}</span>
-              <span className="relative text-lg font-semibold tabular-nums">
+              <span className="relative text-xl font-semibold tabular-nums">
                 {date.getDate()}
               </span>
             </button>

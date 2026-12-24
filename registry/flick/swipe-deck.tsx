@@ -106,7 +106,7 @@ export const SwipeDeck = ({ className, items, onSwipe }: SwipeDeckProps) => {
     <div
       aria-label="Card deck. Use left and right arrow keys to swipe."
       className={cn(
-        "relative h-64 w-full max-w-xs rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-blue-500",
+        "relative h-64 w-full max-w-xs rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-blue-500",
         className
       )}
       onKeyDown={(event) => {
@@ -126,7 +126,7 @@ export const SwipeDeck = ({ className, items, onSwipe }: SwipeDeckProps) => {
         .map((depth) => {
           const key = index + depth;
           const card = (
-            <div className="bg-card text-card-foreground size-full overflow-hidden rounded-2xl border shadow-lg">
+            <div className="bg-card text-card-foreground size-full overflow-hidden rounded-3xl border shadow-[0_1px_2px_rgb(15_23_42/0.08),0_12px_26px_-12px_rgb(15_23_42/0.24)]">
               {items[key % count]}
             </div>
           );

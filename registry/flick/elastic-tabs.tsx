@@ -89,7 +89,7 @@ export const ElasticTabs = ({
   return (
     <div
       aria-label="Tabs"
-      className={cn("relative flex w-fit gap-1 border-b pb-1", className)}
+      className={cn("relative isolate flex w-fit max-w-full gap-1 rounded-2xl border bg-card p-1.5 shadow-[0_1px_2px_rgb(15_23_42/0.08),0_12px_26px_-12px_rgb(15_23_42/0.24)]", className)}
       onKeyDown={onKeyDown}
       onPointerLeave={() => setHovered(null)}
       role="tablist"
@@ -101,7 +101,7 @@ export const ElasticTabs = ({
           <button
             aria-selected={isActive}
             className={cn(
-              "relative cursor-pointer rounded-lg px-3.5 py-2 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-blue-500 active:scale-[0.98]",
+              "relative cursor-pointer rounded-lg px-2.5 sm:px-3.5 py-2 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-blue-500 active:scale-[0.98]",
               isActive
                 ? "text-foreground"
                 : "text-muted-foreground hover:text-foreground"
@@ -131,7 +131,7 @@ export const ElasticTabs = ({
       <motion.span
         aria-hidden="true"
         className={cn(
-          "absolute -bottom-px h-0.5 rounded-full shadow-[0_0_8px_rgba(37,99,235,0.45)]",
+          "absolute bottom-0.5 h-[3px] rounded-full shadow-[0_0_8px_rgba(37,99,235,0.45)]",
           indicatorClassName
         )}
         style={{ left, width }}

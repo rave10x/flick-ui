@@ -118,7 +118,7 @@ export const HoldKineticButton = ({
           "repeating-linear-gradient(-45deg,rgba(239,68,68,0.35)_0_6px,transparent_6px_12px)",
       }
     : {
-        base: "border-foreground/15 bg-muted/50 text-foreground hover:bg-muted",
+        base: "border-foreground/15 bg-card text-foreground hover:bg-muted",
         edge: "bg-blue-300 shadow-[0_0_12px_2px_rgba(147,197,253,0.9)]",
         fill: "bg-blue-600",
         pulse: "border-blue-500/50",
@@ -229,7 +229,7 @@ export const HoldKineticButton = ({
       }}
       aria-live="polite"
       className={cn(
-        "relative inline-flex h-12 cursor-pointer touch-none items-center justify-center overflow-hidden rounded-xl border px-5 text-sm font-semibold transition-colors outline-none select-none focus-visible:ring-2 focus-visible:ring-offset-2",
+        "relative inline-flex h-12 cursor-pointer touch-none items-center justify-center overflow-hidden rounded-lg shadow-[inset_0_1px_0_rgb(255_255_255/0.35),inset_0_-2px_3px_rgb(0_0_0/0.06),0_2px_3px_rgb(15_23_42/0.09)] border px-5 text-sm font-semibold transition-colors outline-none select-none focus-visible:ring-2 focus-visible:ring-offset-2",
         palette.base,
         palette.ring,
         phase === "confirmed" &&
@@ -294,7 +294,7 @@ export const HoldKineticButton = ({
             animate={{ opacity: 0, scale: 1.18 }}
             aria-hidden="true"
             className={cn(
-              "pointer-events-none absolute inset-0 rounded-xl border-2",
+              "pointer-events-none absolute inset-0 rounded-lg border-2",
               palette.pulse
             )}
             exit={{ opacity: 0 }}

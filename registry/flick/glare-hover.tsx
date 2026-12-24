@@ -18,7 +18,7 @@ export const GlareHover = ({
   children,
   className,
   color = "rgba(255,255,255,0.55)",
-  duration = 0.7,
+  duration = 0.52,
 }: GlareHoverProps) => {
   const [hover, setHover] = useState(false);
 
@@ -35,7 +35,7 @@ export const GlareHover = ({
         className="pointer-events-none absolute inset-0"
         initial={false}
         style={{
-          backgroundImage: `linear-gradient(-45deg, transparent 60%, ${color} 70%, transparent 100%)`,
+          backgroundImage: `linear-gradient(-45deg, transparent 54%, ${color} 68%, transparent 72%, ${color} 75%, transparent 93%)`,
           backgroundRepeat: "no-repeat",
           backgroundSize: "250% 250%",
         }}

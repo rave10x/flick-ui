@@ -41,7 +41,7 @@ export const HotspotImage = ({
   const active = spots.find((spot) => spot.id === activeId) ?? spots[0];
 
   return (
-    <div className={cn("bg-card relative overflow-hidden rounded-2xl border", className)}>
+    <div className={cn("bg-card relative overflow-hidden rounded-2xl border shadow-[0_1px_2px_rgb(15_23_42/0.08),0_12px_26px_-12px_rgb(15_23_42/0.24)]", className)}>
       <div className="relative aspect-[4/3] w-full overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img alt={alt} className="block size-full object-cover select-none" draggable={false} src={src} />
@@ -68,7 +68,7 @@ export const HotspotImage = ({
               )}
               <span
                 className={cn(
-                  "relative grid size-7 place-items-center rounded-full border border-white/80 font-mono text-xs font-semibold shadow-md transition-transform duration-200 group-hover:scale-110 group-focus-visible:ring-2 group-focus-visible:ring-ring sm:size-8",
+                  "relative grid size-7 place-items-center rounded-full ring-4 ring-black/15 border border-white/90 font-mono text-xs font-semibold shadow-md transition-transform duration-200 group-hover:scale-110 group-focus-visible:ring-2 group-focus-visible:ring-ring sm:size-8",
                   isActive ? markerClassName : "bg-background/90 text-foreground backdrop-blur-sm"
                 )}
               >

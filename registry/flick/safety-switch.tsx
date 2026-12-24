@@ -68,7 +68,7 @@ export const SafetySwitch = ({
   return (
     <div
       className={cn(
-        "bg-card inline-flex items-center gap-4 rounded-2xl border px-4 py-3 shadow-xs",
+        "bg-card inline-flex items-center gap-4 rounded-2xl border px-5 py-4 shadow-[0_1px_2px_rgb(15_23_42/0.08),0_12px_26px_-12px_rgb(15_23_42/0.24)]",
         className
       )}
       {...props}
@@ -89,7 +89,7 @@ export const SafetySwitch = ({
             "relative flex h-full w-full cursor-pointer items-center rounded-xl border p-1 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring",
             isChecked
               ? "border-blue-600/50 bg-blue-600/15"
-              : "border-border bg-muted/70"
+              : "border-border bg-muted shadow-[inset_0_2px_5px_rgb(15_23_42/0.12),0_1px_0_rgb(255_255_255/0.25)]"
           )}
           onClick={toggleSwitch}
           role="switch"
@@ -98,7 +98,7 @@ export const SafetySwitch = ({
           <motion.span
             animate={{ x: isChecked ? 36 : 0 }}
             className={cn(
-              "flex h-8 w-8 items-center justify-center rounded-lg shadow-sm transition-colors",
+              "flex h-8 w-8 items-center justify-center rounded-lg shadow-[inset_0_1px_0_rgb(255_255_255/0.35),inset_0_-2px_3px_rgb(0_0_0/0.06),0_2px_3px_rgb(15_23_42/0.09)] transition-colors",
               isChecked ? "bg-blue-600 text-white" : "bg-background text-muted-foreground border"
             )}
             transition={

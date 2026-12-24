@@ -281,13 +281,14 @@ export const OrbitalType = ({ accent = "#2563eb", alternate = false, autoSpin = 
       const edge = (R * F) / Math.sqrt(F * F - R * R);
       const body = ctx.createRadialGradient(cx - edge * 0.35, cy - edge * 0.4, edge * 0.1, cx, cy, edge * 1.02);
       if (night) {
-        body.addColorStop(0, "rgba(28, 31, 44, 0.84)");
+        body.addColorStop(0, "rgba(42, 51, 78, 0.92)");
         body.addColorStop(0.65, "rgba(9, 11, 18, 0.8)");
         body.addColorStop(1, "rgba(3, 4, 8, 0.88)");
       } else {
         body.addColorStop(0, ink(0.1));
-        body.addColorStop(0.7, ink(0.035));
-        body.addColorStop(1, ink(0.08));
+        body.addColorStop(0.7, ink(0.025));
+        body.addColorStop(0.92, ink(0.11));
+        body.addColorStop(1, ink(0.035));
       }
       ctx.fillStyle = body;
       ctx.beginPath();
@@ -318,7 +319,7 @@ export const OrbitalType = ({ accent = "#2563eb", alternate = false, autoSpin = 
                 started = true;
               }
             }
-            ctx.strokeStyle = night ? "rgba(255, 255, 255, 0.05)" : ink(0.07);
+            ctx.strokeStyle = night ? "rgba(255, 255, 255, 0.05)" : ink(0.11);
             ctx.stroke();
           }
         }

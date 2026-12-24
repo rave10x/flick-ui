@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
 
 export interface BounceImage {
@@ -19,31 +19,33 @@ const ROTATIONS = [9, 4, -3, -8, 5];
 export const BounceCards = ({ className, images }: BounceCardsProps) => {
   const [hovered, setHovered] = useState<number | null>(null);
   const count = images.length;
+  const reduce = useReducedMotion();
 
   return (
     <div
-      className={`relative mx-auto h-72 w-full max-w-xl ${className ?? ""}`}
+      className={`relative mx-auto @container h-72 w-full max-w-xl ${className ?? ""}`}
       onPointerLeave={() => setHovered(null)}
     >
       {images.map((image, index) => {
-        const baseX = (index - (count - 1) / 2) * 92;
-        const push = hovered === null || hovered === index ? 0 : index < hovered ? -52 : 52;
+        const step = Math.min(48, 155 / Math.max(count - 1, 1));
+        const baseX = (index - (count - 1) / 2) * step;
+        const push = hovered === null || hovered === index ? 0 : index < hovered ? -18 : 18;
         const active = hovered === index;
         return (
           <motion.div
             animate={{
               rotate: active ? 0 : ROTATIONS[index % ROTATIONS.length],
               scale: 1,
-              x: baseX + push,
-              y: active ? -14 : 0,
+              x: `${baseX + push}%`,
+              y: active ? -20 : 0,
             }}
-            className="absolute top-1/2 left-1/2 -mt-24 -ml-24 size-48 cursor-pointer overflow-hidden rounded-2xl border-[5px] border-white shadow-xl"
-            initial={{ rotate: 0, scale: 0, x: 0, y: 0 }}
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 aspect-square w-[min(34cqw,12rem)] cursor-pointer overflow-hidden rounded-2xl border-4 border-white shadow-[0_2px_4px_#0002,0_16px_30px_-12px_#0005]"
+            initial={reduce ? false : { rotate: 0, scale: 0.78, x: "0%", y: 0 }}
             key={image.src}
             onPointerEnter={() => setHovered(index)}
             style={{ zIndex: active ? 20 : index }}
-            transition={{
-              damping: 11,
+            transition={reduce ? { duration: 0 } : {
+              damping: 17,
               delay: hovered === null ? index * 0.1 : 0,
               stiffness: 170,
               type: "spring",

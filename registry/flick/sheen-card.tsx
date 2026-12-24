@@ -33,13 +33,13 @@ const MATERIALS: Record<SheenTone, Material> = {
     text: "text-white",
   },
   gold: {
-    base: "linear-gradient(135deg, #b9975a 0%, #6d5428 38%, #d8bb78 60%, #4e3b1b 100%)",
+    base: "linear-gradient(122deg, #e5ca8a, #916934 30%, #f4d99c 46%, #c49b59 65%, #805526)",
     grain: "rgb(255 240 200 / 0.07)",
     light: "255 238 196",
     text: "text-[#2a1f0a]",
   },
   obsidian: {
-    base: "linear-gradient(135deg, #1c1e24 0%, #07080a 48%, #181a1f 100%)",
+    base: "linear-gradient(126deg, #323643, #0b0c10 36%, #1c202a 48%, #090a0e 74%, #282b32)",
     grain: "rgb(255 255 255 / 0.035)",
     light: "190 205 255",
     text: "text-white",
@@ -110,7 +110,7 @@ export const SheenCard = ({ children, className, tilt = 12, tone = "titanium" }:
         style={{ background: material.base, backdropFilter: material.glass ? "blur(18px) saturate(1.4)" : undefined, rotateX, rotateY, transformStyle: "preserve-3d" }}
       >
         {/* brushed grain */}
-        <div aria-hidden className="absolute inset-0" style={{ backgroundImage: `repeating-linear-gradient(0deg, ${material.grain} 0 1px, transparent 1px 3px)` }} />
+        <div aria-hidden className="absolute inset-0" style={{ backgroundImage: `repeating-linear-gradient(108deg, ${material.grain} 0 1px, transparent 1px 3px)` }} />
 
         {/* streaks of reflected light */}
         <motion.div

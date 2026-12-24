@@ -16,14 +16,14 @@ export interface StarBorderProps {
 export const StarBorder = ({
   children,
   className,
-  color = "#38bdf8",
-  speed = 5,
+  color = "#386BFF",
+  speed = 3.8,
 }: StarBorderProps) => {
   const reduceMotion = useReducedMotion();
   const glow = `radial-gradient(circle, ${color}, transparent 14%)`;
 
   return (
-    <span className={`relative inline-block overflow-hidden rounded-full p-[2px] ${className ?? ""}`}>
+    <span className={`relative inline-block overflow-hidden shadow-[0_1px_2px_rgb(15_23_42/0.08),0_12px_26px_-12px_rgb(15_23_42/0.24)] rounded-full p-[2px] ${className ?? ""}`}>
       <motion.span
         animate={reduceMotion ? undefined : { x: ["0%", "-100%"] }}
         aria-hidden="true"

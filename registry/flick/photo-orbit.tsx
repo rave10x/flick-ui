@@ -43,7 +43,7 @@ export const PhotoOrbit = ({ children, className, period = 28, photos }: PhotoOr
         const y = Math.sin(a) * height * 0.29;
         const scale = 0.55 + depth * 0.6;
         el.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(${scale})`;
-        el.style.opacity = String(0.5 + depth * 0.5);
+        el.style.opacity = String(0.62 + depth * 0.38);
         el.style.zIndex = String(Math.round(depth * 10));
       }
     };
@@ -92,7 +92,7 @@ export const PhotoOrbit = ({ children, className, period = 28, photos }: PhotoOr
       <div className="relative z-[20] text-center">{children}</div>
       {photos.map((src, index) => (
         <div
-          className="absolute top-1/2 left-1/2 aspect-[3/4] w-28 overflow-hidden rounded-xl shadow-xl will-change-transform sm:w-32"
+          className="absolute top-1/2 left-1/2 aspect-[3/4] w-28 overflow-hidden rounded-xl border-[3px] border-white shadow-[0_3px_6px_#0002,0_12px_18px_-8px_#0005] will-change-transform sm:w-32"
           key={src}
           ref={(node) => {
             items.current[index] = node;

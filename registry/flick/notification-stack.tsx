@@ -98,7 +98,7 @@ export const NotificationStack = ({
                   y: open ? index * (ITEM_HEIGHT + GAP) : depth * PEEK,
                 }}
                 className={cn(
-                  "bg-card absolute inset-x-0 top-0 flex items-center gap-3 rounded-2xl border px-4 shadow-md",
+                  "bg-card/95 backdrop-blur-lg absolute inset-x-0 top-0 flex items-center gap-3 rounded-2xl border px-4 shadow-[0_1px_2px_rgb(15_23_42/0.08),0_12px_26px_-12px_rgb(15_23_42/0.24)]",
                   open && "cursor-grab touch-pan-y active:cursor-grabbing"
                 )}
                 drag={open && !reduceMotion ? "x" : false}
@@ -120,7 +120,7 @@ export const NotificationStack = ({
                 transition={reduceMotion ? { duration: 0.05 } : SPRING}
                 whileDrag={{ scale: 1.02 }}
               >
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-blue-600/15 text-blue-600 dark:text-blue-400">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-blue-600/10 ring-1 ring-inset ring-blue-500/15 text-blue-600 dark:text-blue-400">
                   <BellIcon className="size-4.5" />
                 </span>
                 <span className="min-w-0 flex-1 leading-snug">

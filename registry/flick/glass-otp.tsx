@@ -150,10 +150,10 @@ export const GlassOtp = ({
                         borderColor: filled
                           ? "rgba(96, 165, 250, 0.5)"
                           : "rgba(148, 163, 184, 0.22)",
-                        boxShadow: "0 8px 24px -12px rgba(0, 0, 0, 0.45)",
+                        boxShadow: "inset 0 1px 2px #ffffff45, 0 5px 12px -5px rgba(30, 58, 138, 0.25)",
                       }
               }
-              className="relative flex h-14 w-11 items-center justify-center overflow-hidden rounded-2xl border bg-white/[0.06] backdrop-blur-md focus-within:ring-2 focus-within:ring-blue-500/40 sm:h-16 sm:w-12"
+              className="relative flex h-14 w-11 items-center justify-center overflow-hidden rounded-2xl border bg-gradient-to-br from-white/70 via-blue-100/30 to-indigo-200/35 dark:from-white/15 dark:to-blue-400/10 dark:via-white/5 backdrop-blur-md focus-within:ring-2 focus-within:ring-blue-500/40 sm:h-16 sm:w-12"
               key={index}
               transition={{
                 delay: status === "success" && !reduceMotion ? index * 0.05 : 0,
@@ -163,7 +163,7 @@ export const GlassOtp = ({
               {/* Top glass specular highlight */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-2 top-0 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"
+                className="pointer-events-none absolute inset-x-2 top-0 h-px bg-gradient-to-r from-transparent via-white/85 to-transparent"
               />
 
               <input

@@ -80,7 +80,7 @@ export const RubberSlider = ({
   };
 
   return (
-    <div className={cn("w-full max-w-sm", className)}>
+    <div className={cn("w-full max-w-sm rounded-2xl border bg-card px-5 pt-4 shadow-[0_1px_2px_rgb(15_23_42/0.08),0_12px_26px_-12px_rgb(15_23_42/0.24)]", className)}>
       <div className="mb-1 flex items-baseline justify-between px-1">
         <span className="text-muted-foreground text-sm">{label}</span>
         <span className="font-mono text-lg font-medium tabular-nums">{value}</span>
@@ -109,16 +109,17 @@ export const RubberSlider = ({
           d={full}
           fill="none"
           strokeLinecap="round"
-          strokeWidth="6"
+          strokeWidth="8"
         />
         <motion.path
           className="stroke-blue-500"
           d={filled}
           fill="none"
           strokeLinecap="round"
-          strokeWidth="6"
+          strokeWidth="8"
         />
-        <motion.circle className="fill-white stroke-blue-600" cx={x} cy={handleY} r="11" strokeWidth="3" />
+        <motion.circle className="fill-white stroke-blue-600 drop-shadow-md" cx={x} cy={handleY} r="13" strokeWidth="2" />
+        <motion.circle className="fill-blue-600" cx={x} cy={handleY} r="4" />
       </svg>
     </div>
   );

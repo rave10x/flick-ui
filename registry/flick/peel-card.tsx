@@ -46,18 +46,18 @@ export const PeelCard = ({
       onPointerLeave={close}
       tabIndex={0}
     >
-      <div className="absolute inset-0 flex items-end justify-end overflow-hidden rounded-2xl bg-gradient-to-br from-blue-600 to-sky-700 p-5 text-white">
+      <div className="absolute inset-0 flex items-end justify-end overflow-hidden rounded-2xl bg-gradient-to-br from-blue-500 via-blue-600 to-indigo-800 p-5 text-white">
         {reveal}
       </div>
       <motion.div
-        className="bg-card text-card-foreground absolute inset-0 overflow-hidden rounded-2xl border p-5 shadow-sm"
+        className="bg-card text-card-foreground absolute inset-0 overflow-hidden rounded-2xl border p-5 shadow-[0_1px_2px_rgb(15_23_42/0.08),0_12px_26px_-12px_rgb(15_23_42/0.24)]"
         style={{ clipPath: clip }}
       >
         {children}
       </motion.div>
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 bottom-0 bg-gradient-to-br from-zinc-50 via-zinc-200 to-zinc-300 drop-shadow-[-4px_-4px_8px_rgb(0_0_0/0.25)] dark:from-zinc-500 dark:via-zinc-600 dark:to-zinc-700"
+        className="pointer-events-none absolute right-0 bottom-0 bg-gradient-to-br from-white via-zinc-200 to-zinc-300 drop-shadow-[-4px_-4px_8px_rgb(0_0_0/0.25)] dark:from-white0 dark:via-zinc-600 dark:to-zinc-700"
         style={{
           clipPath: "polygon(0 0, 100% 0, 0 100%)",
           height: peel,

@@ -81,7 +81,7 @@ const Wheel = ({
           "pointer-events-none absolute inset-x-0 top-1/2 z-10 -translate-y-1/2 border-y transition-colors",
           unlocked
             ? "border-emerald-400/35 bg-emerald-500/10"
-            : "border-white/12 bg-white/[0.04]"
+            : "border-amber-300/30 bg-amber-300/10"
         )}
         style={{ height: ROW }}
       />
@@ -182,7 +182,7 @@ export const CombinationLock = ({
         </AnimatePresence>
       </motion.div>
 
-      <div className="bg-muted/40 flex gap-2 rounded-2xl border p-2.5 shadow-inner">
+      <div className="bg-gradient-to-b from-zinc-600 via-zinc-800 to-zinc-950 flex gap-1.5 rounded-2xl border border-zinc-700 p-3 shadow-[inset_0_1px_0_#aaa,0_8px_15px_-5px_#0006]">
         {positions.map((position, index) => (
           <Wheel
             disabled={false}

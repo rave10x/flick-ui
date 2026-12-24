@@ -35,7 +35,7 @@ export const ShippingProgressBar = ({
   ];
 
   return (
-    <div className={cn("bg-card w-full max-w-md rounded-2xl border p-4", className)}>
+    <div className={cn("bg-card w-full max-w-md rounded-2xl border p-5 shadow-[0_1px_2px_rgb(15_23_42/0.08),0_12px_26px_-12px_rgb(15_23_42/0.24)]", className)}>
       <div className="flex items-center justify-between gap-3 text-xs">
         <span className="flex items-center gap-2 font-medium">
           {unlocked ? (
@@ -63,14 +63,14 @@ export const ShippingProgressBar = ({
 
       {/* Parcel Track + Milestone Nodes */}
       <div className="relative mt-4 mb-5">
-        <div className="bg-muted relative h-2 overflow-hidden rounded-full">
+        <div className="bg-muted shadow-[inset_0_2px_5px_rgb(15_23_42/0.12),0_1px_0_rgb(255_255_255/0.25)] relative h-2.5 overflow-hidden rounded-full">
           <motion.div
             animate={{ width: `${pct}%` }}
             className={cn(
               "h-full rounded-full transition-colors duration-300",
               unlocked
                 ? "bg-emerald-500"
-                : "bg-gradient-to-r from-blue-600 via-indigo-500 to-sky-400"
+                : "bg-gradient-to-r from-indigo-600 via-indigo-500 to-sky-400"
             )}
             initial={false}
             transition={

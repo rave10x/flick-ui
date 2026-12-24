@@ -85,7 +85,7 @@ export const MorphDialog = ({
                 <motion.div
                   animate={{ opacity: 1 }}
                   aria-hidden="true"
-                  className="absolute inset-0 bg-black/40 backdrop-blur-sm"
+                  className="absolute inset-0 bg-slate-950/45 backdrop-blur-[5px] backdrop-blur-sm"
                   exit={{ opacity: 0 }}
                   initial={{ opacity: 0 }}
                   onClick={() => setOpen(false)}
@@ -95,7 +95,7 @@ export const MorphDialog = ({
                   aria-labelledby={`${id}-title`}
                   aria-modal="true"
                   className={cn(
-                    "bg-card text-card-foreground relative w-full max-w-md overflow-hidden border p-6 shadow-2xl outline-none",
+                    "bg-card text-card-foreground relative w-full max-w-md overflow-hidden border p-6 shadow-[0_32px_90px_-18px_rgb(0_0_0/0.32),0_5px_12px_-4px_rgb(0_0_0/0.12)] outline-none",
                     className
                   )}
                   layoutId={id}
@@ -127,7 +127,7 @@ export const MorphDialog = ({
                       </div>
                       <button
                         aria-label="Close"
-                        className="text-muted-foreground hover:bg-accent hover:text-foreground flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg outline-none transition-colors focus-visible:ring-2 focus-visible:ring-blue-500"
+                        className="text-muted-foreground hover:bg-accent hover:text-foreground flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-xl outline-none transition-colors focus-visible:ring-2 focus-visible:ring-blue-500"
                         onClick={() => setOpen(false)}
                         type="button"
                       >

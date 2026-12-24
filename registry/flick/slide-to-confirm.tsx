@@ -25,7 +25,7 @@ export const SlideToConfirm = ({
   className,
   confirmFillClassName = "bg-gradient-to-r from-emerald-500 to-emerald-400",
   fillClassName = "bg-gradient-to-r from-blue-600 to-sky-500",
-  handleClassName = "bg-white text-blue-700",
+  handleClassName = "bg-blue-600 text-white",
   label = "Slide to pay",
   onConfirm,
   successLabel = "Payment sent",
@@ -76,7 +76,7 @@ export const SlideToConfirm = ({
   return (
     <div
       className={cn(
-        "bg-muted relative h-[60px] w-full max-w-sm overflow-hidden rounded-full border shadow-[inset_0_1px_2px_rgb(0_0_0/0.08)]",
+        "bg-slate-200/75 dark:bg-zinc-900 relative h-[60px] w-full max-w-sm overflow-hidden rounded-full border shadow-[inset_0_2px_5px_rgb(15_23_42/0.12),0_1px_0_rgb(255_255_255/0.25)]",
         className
       )}
       ref={trackRef}
@@ -96,7 +96,7 @@ export const SlideToConfirm = ({
       />
       <motion.span
         aria-hidden={done}
-        className="text-muted-foreground absolute inset-0 flex items-center justify-center pl-8 text-sm font-medium select-none"
+        className="text-foreground/80 absolute inset-0 flex items-center justify-center pl-8 text-sm font-medium select-none"
         style={{ opacity: labelOpacity, x: labelShift }}
       >
         {label}
@@ -121,7 +121,7 @@ export const SlideToConfirm = ({
       <motion.button
         aria-label={label}
         className={cn(
-          "absolute top-1 left-1 flex size-[52px] cursor-grab touch-none items-center justify-center rounded-full shadow-[0_2px_8px_rgb(0_0_0/0.25)] outline-none focus-visible:ring-2 focus-visible:ring-blue-400 active:cursor-grabbing",
+          "absolute top-1 left-1 flex size-[52px] cursor-grab touch-none items-center justify-center rounded-full shadow-[inset_0_2px_3px_rgb(255_255_255/0.5),0_3px_7px_rgb(29_78_216/0.35)] outline-none focus-visible:ring-2 focus-visible:ring-blue-400 active:cursor-grabbing",
           handleClassName
         )}
         drag={done ? false : "x"}
@@ -143,7 +143,7 @@ export const SlideToConfirm = ({
           {done ? (
             <motion.span
               animate={{ scale: 1 }}
-              className="text-emerald-600"
+              className="text-current"
               initial={{ scale: 0.4 }}
               key="check"
               transition={{ damping: 12, stiffness: 420, type: "spring" }}

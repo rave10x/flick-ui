@@ -20,8 +20,8 @@ export function Hero() {
               {SITE.availability}
             </p>
           </Reveal>
-          <h1 className="kn-display mt-6 text-[clamp(2.5rem,6vw,4.7rem)] leading-[1.03] text-balance">
-            Interfaces that <span className="kn-mark kn-swipe">feel as good</span> as they look
+          <h1 className="kn-display mt-6 text-[clamp(2.5rem,7.4vw,6.2rem)] leading-[1.03] text-balance">
+            Design in<br /><span className="text-spark-text">motion.</span>
           </h1>
           <Reveal delay={0.12}>
             <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-muted-foreground">{SITE.description}</p>
@@ -34,7 +34,7 @@ export function Hero() {
           </Reveal>
           <Reveal delay={0.26}>
             <div className="mt-12">
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">Recently shipped with</p>
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">Selected clients</p>
               <ul className="mt-4 flex flex-wrap gap-x-7 gap-y-3">
                 {CLIENTS.map((c) => (
                   <li key={c.name} className="flex items-center gap-2.5">

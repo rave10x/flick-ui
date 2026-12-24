@@ -60,7 +60,7 @@ export const FilterGallery = ({ className, photos }: FilterGalleryProps) => {
           <button
             aria-pressed={active === category}
             className={`h-9 cursor-pointer rounded-full border px-4 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 ${
-              active === category ? "border-blue-600 bg-blue-600 text-white" : "bg-card text-muted-foreground hover:text-foreground"
+              active === category ? "border-blue-600 bg-blue-600 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.35),inset_0_-2px_3px_rgb(0_0_0/0.06),0_2px_3px_rgb(15_23_42/0.09)]" : "bg-card text-muted-foreground hover:text-foreground"
             }`}
             key={category}
             onClick={() => filter(category)}
@@ -72,10 +72,10 @@ export const FilterGallery = ({ className, photos }: FilterGalleryProps) => {
       </div>
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" ref={root}>
         {photos.map((photo) => (
-          <li className="group relative aspect-square overflow-hidden rounded-2xl" data-category={photo.category} data-item key={photo.src}>
+          <li className="group relative aspect-square overflow-hidden rounded-2xl shadow-md" data-category={photo.category} data-item key={photo.src}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img alt={photo.title} className="size-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" src={photo.src} />
-            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 to-transparent p-3 text-sm font-medium text-white">
+            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 to-transparent p-3 text-sm font-medium text-white">
               {photo.title}
             </span>
           </li>

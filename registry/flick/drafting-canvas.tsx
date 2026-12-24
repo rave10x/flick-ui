@@ -94,6 +94,18 @@ export const DraftingCanvas = ({
       }
       ctx.stroke();
 
+      // Registration marks at major grid intersections.
+      ctx.beginPath();
+      for (let x = cellSize; x < width; x += cellSize * 4) {
+        for (let y = cellSize; y < height; y += cellSize * 4) {
+          ctx.moveTo(x - 4, y + .5);
+          ctx.lineTo(x + 4, y + .5);
+          ctx.moveTo(x + .5, y - 4);
+          ctx.lineTo(x + .5, y + 4);
+        }
+      }
+      ctx.stroke();
+
       // Pointer-reactive intersection crosshairs
       if (pointer.active && !reducedMotion) {
         const startX = Math.max(0, Math.floor((pointer.x - spotlightRadius) / cellSize) * cellSize);

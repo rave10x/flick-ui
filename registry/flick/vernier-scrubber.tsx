@@ -90,7 +90,7 @@ export const VernierScrubber = ({
   return (
     <div
       className={cn(
-        "bg-card w-full max-w-sm select-none rounded-2xl border p-4 shadow-xs",
+        "bg-card w-full max-w-sm select-none rounded-2xl border p-5 shadow-[0_1px_2px_rgb(15_23_42/0.08),0_12px_26px_-12px_rgb(15_23_42/0.24)]",
         className
       )}
     >
@@ -124,7 +124,7 @@ export const VernierScrubber = ({
         aria-valuemin={min}
         aria-valuenow={value}
         className={cn(
-          "bg-muted/60 relative h-12 cursor-ew-resize overflow-hidden rounded-xl border transition-colors",
+          "bg-muted shadow-[inset_0_2px_5px_rgb(15_23_42/0.12),0_1px_0_rgb(255_255_255/0.25)] relative h-12 cursor-ew-resize overflow-hidden rounded-xl border transition-colors",
           dragging && "border-blue-500/60"
         )}
         onKeyDown={(e) => {
@@ -170,7 +170,7 @@ export const VernierScrubber = ({
 
         {/* Needle */}
         <div
-          className="pointer-events-none absolute top-0 bottom-0 w-0.5 bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.8)]"
+          className="pointer-events-none absolute top-0 bottom-0 w-0.5 bg-blue-600 shadow-[0_0_10px_rgba(59,130,246,0.8)]"
           style={{ left: `${pct}%` }}
         />
       </div>

@@ -38,7 +38,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
  * swing open like barn doors, dust drifts through the light, and the heading rises into it. The beam
  * also leans gently toward the pointer.
  */
-export const LampHero = ({ children, className, color = "#38bdf8", description, eyebrow, title }: LampHeroProps) => {
+export const LampHero = ({ children, className, color = "#62caff", description, eyebrow, title }: LampHeroProps) => {
   const reduce = useReducedMotion() ?? false;
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { amount: 0.35, once: true });
@@ -70,7 +70,7 @@ export const LampHero = ({ children, className, color = "#38bdf8", description, 
 
   return (
     <section
-      className={`relative isolate flex min-h-[34rem] w-full flex-col items-center overflow-hidden rounded-3xl bg-[#05070d] px-6 pt-44 pb-20 text-center text-white ${className ?? ""}`}
+      className={`relative isolate flex min-h-[34rem] w-full flex-col items-center overflow-hidden rounded-3xl bg-[#060911] px-6 pt-44 pb-20 text-center text-white ${className ?? ""}`}
       onPointerMove={move}
       ref={ref}
       style={{ "--lamp": color } as React.CSSProperties}
@@ -128,7 +128,7 @@ export const LampHero = ({ children, className, color = "#38bdf8", description, 
         )}
         <motion.h2
           animate={on ? { filter: "blur(0px) brightness(1)", opacity: 1, y: 0 } : {}}
-          className="text-[clamp(2.4rem,6vw,4.4rem)] leading-[1.04] font-semibold tracking-tight text-balance"
+          className="text-[clamp(2.4rem,6vw,4.4rem)] leading-[1.02] font-semibold tracking-[-0.055em] text-balance"
           initial={reduce ? false : { filter: "blur(10px) brightness(0.3)", opacity: 0, y: 90 }}
           style={{ backgroundClip: "text", backgroundImage: "linear-gradient(to bottom, #ffffff 25%, color-mix(in oklab, var(--lamp) 40%, #94a3b8))", color: "transparent", WebkitBackgroundClip: "text" }}
           transition={{ delay: 0.55, duration: 1.1, ease: EASE }}

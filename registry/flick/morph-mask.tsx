@@ -28,10 +28,10 @@ export const MorphMask = ({ className, images }: MorphMaskProps) => {
     const nextShape = (index + 1) % SHAPES.length;
     const target = targets.current[nextShape];
     if (clip.current && target) {
-      animate(clip.current, { d: svg.morphTo(target), duration: 900, ease: "inOutExpo" });
+      animate(clip.current, { d: svg.morphTo(target), duration: 720, ease: "inOutExpo" });
     }
     if (group.current) {
-      animate(group.current, { duration: 900, ease: "inOutExpo", rotate: `+=${nextShape % 2 === 0 ? 6 : -6}`, transformOrigin: "200px 200px" });
+      animate(group.current, { duration: 720, ease: "inOutExpo", rotate: `+=${nextShape % 2 === 0 ? 6 : -6}`, transformOrigin: "200px 200px" });
     }
     setIndex(nextShape);
   };
@@ -41,7 +41,7 @@ export const MorphMask = ({ className, images }: MorphMaskProps) => {
   return (
     <button
       aria-label="Morph the shape"
-      className={`block size-80 cursor-pointer rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${className ?? ""}`}
+      className={`block size-80 max-w-full drop-shadow-[0_16px_14px_rgb(15_23_42/0.22)] cursor-pointer rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${className ?? ""}`}
       onClick={morph}
       type="button"
     >

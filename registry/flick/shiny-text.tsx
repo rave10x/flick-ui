@@ -37,7 +37,7 @@ export const ShinyText = ({
       onPointerEnter={() => setPaused(true)}
       onPointerLeave={() => setPaused(false)}
       style={{
-        backgroundImage: `linear-gradient(110deg, ${baseColor} 35%, ${shineColor} 50%, ${baseColor} 65%)`,
+        backgroundImage: `linear-gradient(112deg, ${baseColor} 32%, ${shineColor} 44%, ${baseColor} 49%, ${shineColor} 52%, ${baseColor} 64%)`,
         backgroundPosition: "150% 0",
         backgroundSize: "250% 100%",
       }}

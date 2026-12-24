@@ -50,6 +50,7 @@ export const KeyCap = ({
     const matches = (event: KeyboardEvent) =>
       event.key.toLowerCase() === keyName.toLowerCase();
     const down = (event: KeyboardEvent) => {
+      if (event.target instanceof HTMLButtonElement && (event.key === "Enter" || event.key === " ")) return;
       if (matches(event) && !event.repeat) {
         setPressed(true);
         onPress?.();
@@ -73,10 +74,11 @@ export const KeyCap = ({
       aria-keyshortcuts={keyName}
       aria-pressed={pressed}
       className={cn(
-        "relative h-14 cursor-pointer rounded-xl bg-zinc-300 shadow-[0_2px_4px_rgba(0,0,0,0.12)] outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:bg-zinc-950 dark:shadow-[0_3px_6px_rgba(0,0,0,0.45)]",
+        "relative h-14 cursor-pointer rounded-xl bg-zinc-300 shadow-[0_2px_0_#a5a8b1,0_6px_9px_-3px_rgb(0_0_0/0.28)] outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:bg-zinc-950 dark:shadow-[0_3px_6px_rgba(0,0,0,0.45)]",
         className
       )}
       onPointerCancel={() => setPressed(false)}
+      onClick={(event) => { if (event.detail === 0) onPress?.(); }}
       onPointerDown={() => {
         setPressed(true);
         onPress?.();
@@ -100,7 +102,7 @@ export const KeyCap = ({
         {/* Sculpted concave finger dish */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-[4px] rounded-lg bg-gradient-to-b from-black/[0.03] to-white/40 dark:from-black/25 dark:to-white/[0.03]"
+          className="pointer-events-none absolute inset-[5px] rounded-lg bg-gradient-to-b from-black/[0.06] to-white/70 dark:from-black/25 dark:to-white/[0.03]"
         />
 
         {/* Status LED */}

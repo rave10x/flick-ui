@@ -36,7 +36,7 @@ export const DynamicIsland = ({
     <motion.div
       animate={{ height: view.height, width: view.width }}
       className={cn(
-        "relative mx-auto overflow-hidden bg-zinc-950 text-white shadow-[0_20px_40px_-12px_rgb(0_0_0/0.5)] ring-1 ring-white/10",
+        "relative mx-auto overflow-hidden bg-gradient-to-b from-zinc-800 to-zinc-950 ring-1 ring-black/60 text-white shadow-[inset_0_1px_1px_#fff4,0_20px_40px_-12px_rgb(0_0_0/0.5)] ring-1 ring-white/10",
         className
       )}
       initial={false}

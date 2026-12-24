@@ -142,7 +142,7 @@ export const TumblerPin = ({
         const numeric = char === "" ? null : Number(char);
         return (
           <div
-            className="bg-card relative h-16 w-12 cursor-ns-resize select-none overflow-hidden rounded-xl border shadow-xs focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-600/25"
+            className="bg-card relative h-16 w-11 sm:w-12 cursor-ns-resize select-none overflow-hidden rounded-xl border shadow-[inset_0_2px_5px_rgb(15_23_42/0.12),0_1px_0_rgb(255_255_255/0.25)] focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-600/25"
             key={index}
             onPointerCancel={handlePointerUp}
             onPointerDown={(e) => handlePointerDown(index, e)}

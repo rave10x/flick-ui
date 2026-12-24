@@ -7,7 +7,7 @@ export const SITE = {
   location: "Berlin, Germany",
   timezone: "Europe/Berlin",
   email: "rahulwebjs@gmail.com",
-  bio: "I design and build web products for startups and small teams. Eight years of shipping interfaces people enjoy using, from first sketch to production code.",
+  bio: "I turn sketches into working products. My recent projects include a banking app and a notebook that works offline.",
   available: true,
   links: [
     { label: "GitHub", href: "https://github.com" },

@@ -3,6 +3,8 @@
 import {
   CheckIcon,
   Code2Icon,
+  Grid2X2Icon,
+  RotateCcwIcon,
   CopyIcon,
   EyeIcon,
   Maximize2Icon,
@@ -103,12 +105,14 @@ const ViewportStage = ({
 
 export const PreviewTabs = ({
   code,
+  componentTools = false,
   installCommand,
   preview,
   promptText,
   title,
 }: {
   code: ReactNode;
+  componentTools?: boolean;
   installCommand?: string;
   preview: ReactNode;
   promptText?: string;
@@ -117,6 +121,8 @@ export const PreviewTabs = ({
   const [tab, setTab] = useState<"preview" | "code">("preview");
   const [viewport, setViewport] = useState<Viewport>("desktop");
   const [fullscreen, setFullscreen] = useState(false);
+  const [plain, setPlain] = useState(false);
+  const [revision, setRevision] = useState(0);
   const id = useId();
   const cliCopy = useCopyState();
   const promptCopy = useCopyState();
@@ -134,8 +140,32 @@ export const PreviewTabs = ({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [fullscreen]);
 
+  const tools = componentTools && (
+    <div className="bg-card inline-flex rounded-xl border p-0.5">
+      <button
+        type="button"
+        aria-label="Show preview background"
+        aria-pressed={!plain}
+        title={plain ? "Show preview background" : "Use plain background"}
+        className="text-muted-foreground aria-pressed:text-primary hover:bg-accent grid size-8 cursor-pointer place-items-center rounded-lg active:scale-95"
+        onClick={() => setPlain(value => !value)}
+      >
+        <Grid2X2Icon className="size-4" />
+      </button>
+      <button
+        type="button"
+        aria-label="Restart demo"
+        title="Restart demo"
+        className="text-muted-foreground hover:bg-accent grid size-8 cursor-pointer place-items-center rounded-lg active:scale-95"
+        onClick={() => setRevision(value => value + 1)}
+      >
+        <RotateCcwIcon className="size-4" />
+      </button>
+    </div>
+  );
+
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-3" data-plain={plain}>
       <div className="flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex flex-wrap items-center gap-2">
           <div
@@ -174,6 +204,7 @@ export const PreviewTabs = ({
             ))}
           </div>
 
+          {tab === "preview" && tools}
           {/* Responsive viewport switcher (Desktop / Tablet / Mobile) */}
           {tab === "preview" && (
             <div
@@ -251,7 +282,7 @@ export const PreviewTabs = ({
       </div>
 
       <div hidden={tab !== "preview"} role="tabpanel">
-        <ViewportStage viewport={viewport}>{preview}</ViewportStage>
+        <ViewportStage key={revision} viewport={viewport}>{preview}</ViewportStage>
       </div>
       <div hidden={tab !== "code"} role="tabpanel">
         {code}
@@ -277,6 +308,7 @@ export const PreviewTabs = ({
                 </span>
               </div>
               <div className="flex items-center gap-2">
+                {tools}
                 <div
                   aria-label="Fullscreen preview viewport"
                   className="bg-muted/80 hidden gap-0.5 rounded-xl border p-1 sm:inline-flex"
@@ -319,7 +351,7 @@ export const PreviewTabs = ({
             </div>
             <div className="flex flex-1 items-center justify-center overflow-auto p-4 sm:p-10">
               <div className="w-full max-w-6xl">
-                <ViewportStage viewport={viewport}>{preview}</ViewportStage>
+                <ViewportStage key={revision} viewport={viewport}>{preview}</ViewportStage>
               </div>
             </div>
           </motion.div>

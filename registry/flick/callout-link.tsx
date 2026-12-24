@@ -113,9 +113,9 @@ export const CalloutLink = ({
           <motion.span
             animate={{ opacity: 1, scale: 1, y: 0 }}
             className={cn(
-              "bg-popover text-popover-foreground pointer-events-none absolute left-1/2 z-40 -translate-x-1/2 shadow-lg",
+              "bg-popover text-popover-foreground pointer-events-none absolute left-1/2 z-40 -translate-x-1/2 shadow-[0_1px_2px_rgb(15_23_42/0.08),0_12px_26px_-12px_rgb(15_23_42/0.24)]",
               preview
-                ? "w-68 overflow-hidden rounded-xl border text-left"
+                ? "w-68 overflow-hidden rounded-2xl border text-left"
                 : "whitespace-nowrap rounded-lg border px-2.5 py-1 font-mono text-[11px]",
               placeBelow ? "top-full mt-2.5" : "bottom-full mb-2.5"
             )}
@@ -143,7 +143,7 @@ export const CalloutLink = ({
                     )}
                   </span>
                 )}
-                <span className="block p-3">
+                <span className="block p-3.5">
                   <span className="flex items-center justify-between gap-2 font-mono text-[10px] text-muted-foreground">
                     <span className="inline-flex items-center gap-1 truncate">
                       <GlobeIcon className="size-3 shrink-0" />

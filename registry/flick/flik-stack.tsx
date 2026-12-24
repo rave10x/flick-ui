@@ -249,7 +249,7 @@ const DefaultCardBody = ({
           }
         >
           {item.badge ? (
-            <span className="rounded-full border border-white/20 bg-black/45 px-2.5 py-1 font-mono text-[10px] font-medium tracking-wider text-white/95 uppercase backdrop-blur-md">
+            <span className="rounded-full border border-white/20 bg-black/55 px-2.5 py-1 font-mono text-[10px] font-medium tracking-wider text-white/95 uppercase backdrop-blur-md">
               {item.badge}
             </span>
           ) : (
@@ -273,7 +273,7 @@ const DefaultCardBody = ({
             </p>
           )}
           {item.title && (
-            <h3 className="text-xl leading-tight font-semibold tracking-tight text-white text-balance">
+            <h3 className="text-[1.4rem] leading-tight font-semibold tracking-[-0.04em] text-white text-balance">
               {item.title}
             </h3>
           )}
@@ -512,7 +512,7 @@ const BackStackCard = ({
         onSelect ? "cursor-pointer" : "pointer-events-none",
         isMinimal
           ? "border-border/80 shadow-[0_10px_24px_-12px_rgb(15_23_42/0.16)]"
-          : "border-white/15 shadow-[0_18px_40px_-14px_rgb(15_23_42/0.38)] dark:shadow-[0_22px_48px_-14px_rgb(0_0_0/0.72)]",
+          : "border-white/30 shadow-[0_2px_3px_rgb(15_23_42/0.14),0_24px_42px_-17px_rgb(15_23_42/0.46)] dark:shadow-[0_22px_48px_-14px_rgb(0_0_0/0.72)]",
         cardClassName
       )}
       initial={false}
@@ -1521,7 +1521,7 @@ export const FlikStack = ({
 
       {/* Floating showcase toolbar */}
       {showControls && items.length > 0 && (
-        <div className="bg-card/95 flex flex-wrap items-center justify-center gap-1 rounded-full border p-1 shadow-[0_8px_24px_-12px_rgba(17,19,24,0.2)] backdrop-blur-md">
+        <div className="bg-card/90 backdrop-blur-lg flex flex-wrap items-center justify-center gap-1 rounded-full border p-1 shadow-[0_8px_24px_-12px_rgba(17,19,24,0.2)] backdrop-blur-md">
           <button
             aria-label="Previous card"
             className="hover:bg-accent text-foreground inline-flex h-8 cursor-pointer items-center gap-1 rounded-full px-3 text-xs font-medium transition-all outline-none focus-visible:ring-2 focus-visible:ring-[#386BFF] active:scale-95 disabled:cursor-not-allowed disabled:opacity-35"

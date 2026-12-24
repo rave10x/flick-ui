@@ -59,7 +59,7 @@ export const ScrollVelocityText = ({
   });
 
   return (
-    <div className={cn("flex overflow-hidden whitespace-nowrap", className)}>
+    <div className={cn("flex overflow-hidden whitespace-nowrap [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]", className)}>
       <motion.div className="flex shrink-0" style={{ skewX, x }}>
         {Array.from({ length: COPIES }, (_, index) => (
           <span

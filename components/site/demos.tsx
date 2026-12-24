@@ -1,3 +1,4 @@
+import { CartDemo, StoreDemo } from "@/components/site/commerce-demo";
 import { ArrowRightIcon } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -31,10 +32,6 @@ import { CalloutLink } from "@/registry/flick/callout-link";
 import { DimensionType } from "@/registry/flick/dimension-type";
 import { DraftingCanvas } from "@/registry/flick/drafting-canvas";
 import { FuseButton } from "@/registry/flick/fuse-button";
-import { CartQuantityStepper } from "@/registry/flick/cart-quantity-stepper";
-import { CommerceStoryStrip } from "@/registry/flick/commerce-story-strip";
-import { ProductSwatchCard } from "@/registry/flick/product-swatch-card";
-import { ShippingProgressBar } from "@/registry/flick/shipping-progress-bar";
 import { GlassOtp } from "@/registry/flick/glass-otp";
 import { IsoIllustrationGallery } from "@/registry/flick/iso-illustrations";
 import { SafetySwitch } from "@/registry/flick/safety-switch";
@@ -80,7 +77,7 @@ import { FoldAccordion } from "@/registry/flick/fold-accordion";
 import { HotspotImage } from "@/registry/flick/hotspot-image";
 import { Hourglass } from "@/registry/flick/hourglass";
 import { KeyCap } from "@/registry/flick/key-cap";
-import { Knob } from "@/registry/flick/knob";
+import { KnobDemo, PaymentDemo } from "@/components/site/instrument-demo";
 import { Loupe } from "@/registry/flick/loupe";
 import { MorphDialog } from "@/registry/flick/morph-dialog";
 import { NotificationStack } from "@/registry/flick/notification-stack";
@@ -89,7 +86,6 @@ import { ReorderList } from "@/registry/flick/reorder-list";
 import { RubberSlider } from "@/registry/flick/rubber-slider";
 import { RulerPicker } from "@/registry/flick/ruler-picker";
 import { ScrollVelocityText } from "@/registry/flick/scroll-velocity-text";
-import { SlideToConfirm } from "@/registry/flick/slide-to-confirm";
 import { SwipeDeck } from "@/registry/flick/swipe-deck";
 import { TearTicket } from "@/registry/flick/tear-ticket";
 
@@ -275,12 +271,12 @@ export function HeroSection() {
   "blur-text": {
     node: (
       <Replay>
-        <BlurText className="justify-center text-4xl font-semibold tracking-tight" text="Isn't this so cool?!" />
+        <BlurText className="justify-center text-4xl font-semibold tracking-tight" text="Into focus!" />
       </Replay>
     ),
     usage: `import { BlurText } from "@/components/ui/blur-text";
 
-<BlurText text="Isn't this so cool?!" by="word" direction="top" delay={120} />`,
+<BlurText text="Into focus!" by="word" direction="top" delay={120} />`,
   },
   "bounce-cards": {
     node: (
@@ -388,15 +384,15 @@ export function HeroSection() {
 </ScrollReveal>`,
   },
   "shiny-text": {
-    node: <ShinyText className="text-4xl font-bold tracking-tight" text="Just some shiny text!" />,
+    node: <ShinyText className="text-[clamp(2.25rem,7cqw,4.75rem)] font-semibold tracking-[-0.055em]" text="Liquid silver" />,
     usage: `import { ShinyText } from "@/components/ui/shiny-text";
 
-<ShinyText text="Just some shiny text!" speed={2.5} pauseOnHover />`,
+<ShinyText text="Liquid silver" speed={2.5} pauseOnHover />`,
   },
   "split-text": {
     node: (
       <Replay>
-        <SplitText className="text-6xl font-bold tracking-tight" text="Hello, Flick!" />
+        <SplitText className="text-[clamp(2.25rem,8cqw,5rem)] font-semibold tracking-[-0.055em]" text="Hello, Flick!" />
       </Replay>
     ),
     usage: `import { SplitText } from "@/components/ui/split-text";
@@ -1091,7 +1087,7 @@ const views = {
 <KeyCap keyName="Enter" label="Enter" span={2} />`,
   },
   knob: {
-    node: <Knob label="Volume" />,
+    node: <KnobDemo />,
     usage: `import { Knob } from "@/components/ui/knob";
 
 <Knob label="Volume" defaultValue={40} onValueChange={setVolume} />`,
@@ -1234,7 +1230,7 @@ import { ScrollProgress } from "@/components/ui/scroll-progress";
 </ScrollVelocityText>`,
   },
   "slide-to-confirm": {
-    node: <SlideToConfirm />,
+    node: <PaymentDemo />,
     usage: `import { SlideToConfirm } from "@/components/ui/slide-to-confirm";
 
 <SlideToConfirm label="Slide to pay" onConfirm={() => pay()} />`,
@@ -1385,62 +1381,39 @@ toast.success("Saved", { description: "All changes synced." });`,
 <IsoIllustration name="cloud-deploy" />`,
   },
   "product-swatch-card": {
-    node: (
-      <ProductSwatchCard
-        colors={[
-          { hex: "#18181b", name: "Obsidian" },
-          { hex: "#a1a1aa", name: "Titanium" },
-          { hex: "#2563eb", name: "Cobalt" },
-        ]}
-        image="/demo/travel-02.jpg"
-        price={180}
-        secondaryImage="/demo/travel-06.jpg"
-        subtitle="A classic vintage-wash silhouette with durable stitching for everyday streetwear."
-        title="Vintage Denim Jacket"
-      />
-    ),
+    node: <StoreDemo />,
     usage: `import { ProductSwatchCard } from "@/components/ui/product-swatch-card";
 
 <ProductSwatchCard
-  title="Vintage Denim Jacket"
-  price={180}
-  subtitle="A classic vintage-wash silhouette with durable stitching."
-  image="/demo/travel-02.jpg"
-  secondaryImage="/demo/travel-06.jpg"
+  title="Studio Tee"
+  price={48}
+  image="/tee-graphite.svg"
+  colors={[
+    { name: "Graphite", hex: "#303135", image: "/tee-graphite.svg" },
+    { name: "Cobalt", hex: "#2255ca", image: "/tee-cobalt.svg" },
+  ]}
 />`,
   },
   "cart-quantity-stepper": {
-    node: <CartQuantityStepper value={2} />,
+    node: <CartDemo />,
     usage: `import { CartQuantityStepper } from "@/components/ui/cart-quantity-stepper";
 
 <CartQuantityStepper value={qty} onChange={setQty} onRemove={removeItem} />`,
   },
   "shipping-progress-bar": {
-    node: <ShippingProgressBar subtotal={115} threshold={150} />,
+    node: <CartDemo shipping />,
     usage: `import { ShippingProgressBar } from "@/components/ui/shipping-progress-bar";
 
-<ShippingProgressBar subtotal={115} threshold={150} />`,
+<ShippingProgressBar subtotal={quantity * 48} threshold={150} />`,
   },
   "commerce-story-strip": {
-    node: (
-      <CommerceStoryStrip
-        items={[
-          { id: "skincare", image: "/demo/nature-04.jpg", label: "Skincare", live: true },
-          { id: "makeup", image: "/demo/person-01.jpg", label: "Makeup" },
-          { id: "nails", image: "/demo/person-02.jpg", label: "Nails" },
-          { id: "fragrance", image: "/demo/hotel-02.jpg", label: "Fragrance" },
-          { id: "tools", image: "/demo/food-16.jpg", label: "Tools" },
-          { id: "organic", image: "/demo/nature-10.jpg", label: "Organic" },
-          { id: "hair", image: "/demo/nature-11.jpg", label: "Hair" },
-        ]}
-      />
-    ),
+    node: <StoreDemo stories />,
     usage: `import { CommerceStoryStrip } from "@/components/ui/commerce-story-strip";
 
 <CommerceStoryStrip
   items={[
-    { id: "skincare", label: "Skincare", image: "/demo/nature-04.jpg", live: true },
-    { id: "makeup", label: "Makeup", image: "/demo/person-01.jpg" },
+    { id: "graphite", label: "Graphite", image: "/tee-graphite.svg", live: true },
+    { id: "cobalt", label: "Cobalt", image: "/tee-cobalt.svg" },
   ]}
 />`,
   },

@@ -81,7 +81,7 @@ export function Footer() {
           {NAV.filter((n) => n.id !== "top").map((l) => <a key={l.href} href={l.href} className="transition-colors hover:text-foreground">{l.label}</a>)}
           <a href={`mailto:${SITE.email}`} className="transition-colors hover:text-foreground">Email</a>
         </nav>
-        <p className="text-sm text-muted-foreground">© 2026 {SITE.name}. Photos via Unsplash.</p>
+        <p className="text-sm text-muted-foreground">© 2026 {SITE.name}.</p>
       </Container>
       <p aria-hidden className="kn-display pointer-events-none -mb-[0.12em] select-none whitespace-nowrap text-center text-[clamp(7rem,30vw,26rem)] leading-[0.8] text-foreground/[0.05]">{SITE.name}</p>
       <div className="h-24 sm:h-16" aria-hidden />

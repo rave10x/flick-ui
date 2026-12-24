@@ -39,7 +39,9 @@ export const ImageTrail = ({ children, className, images, spacing = 90 }: ImageT
       img.alt = "";
       count += 1;
       Object.assign(img.style, {
-        borderRadius: "14px",
+        borderRadius: "12px",
+        border: "3px solid white",
+        boxShadow: "0 4px 6px #0002, 0 14px 24px -8px #0004",
         height: "150px",
         left: `${x - 55}px`,
         objectFit: "cover",
@@ -56,11 +58,11 @@ export const ImageTrail = ({ children, className, images, spacing = 90 }: ImageT
         ease: "outExpo",
         opacity: [0, 1],
         rotate: [utils.random(-14, 14), utils.random(-8, 8)],
-        scale: [0.4, 1],
+        scale: [0.72, 1],
         translateY: [20, 0],
       });
       animate(img, {
-        delay: 700,
+        delay: 540,
         duration: 500,
         ease: "inQuad",
         onComplete: () => {

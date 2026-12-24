@@ -19,8 +19,8 @@ export interface SplitTextProps {
 export const SplitText = ({
   by = "char",
   className,
-  delay = 30,
-  duration = 0.7,
+  delay = 24,
+  duration = 0.5,
   text,
   trigger = "load",
 }: SplitTextProps) => {
@@ -39,10 +39,10 @@ export const SplitText = ({
             count += 1;
             return (
               <motion.span
-                animate={start || reduceMotion ? { opacity: 1, y: 0 } : undefined}
+                animate={start || reduceMotion ? { opacity: 1, y: 0, rotate: 0 } : undefined}
                 aria-hidden="true"
-                className="inline-block"
-                initial={reduceMotion ? false : { opacity: 0, y: 40 }}
+                className="inline-block origin-bottom-left"
+                initial={reduceMotion ? false : { opacity: 0, y: "0.55em", rotate: -5 }}
                 key={index}
                 transition={{ delay: (index * delay) / 1000, duration, ease: [0.22, 1, 0.36, 1] }}
               >

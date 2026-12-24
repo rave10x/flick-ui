@@ -7,7 +7,7 @@ import { HotspotImage } from "@/components/ui/hotspot-image";
 import { Odometer } from "@/components/ui/odometer";
 import { useCart } from "./cart-context";
 import { Container, Reveal } from "./fx";
-import { HERO_SPECIMENS, SITE } from "./site";
+import { CATALOG, HERO_SPECIMENS, SITE } from "./site";
 
 const CURRENCY = { currency: "USD", maximumFractionDigits: 0, style: "currency" } as const;
 
@@ -16,6 +16,8 @@ export function Hero() {
   const { openProductById } = useCart();
   const reduceMotion = useReducedMotion() ?? false;
   const active = HERO_SPECIMENS.find((item) => item.id === selectedId) ?? HERO_SPECIMENS[0];
+
+  const product = CATALOG.find(item => item.id === active.productId);
 
   return (
     <section className="relative overflow-hidden border-b border-border/70" id="top">
@@ -33,12 +35,12 @@ export function Hero() {
           </Reveal>
 
           <h1 className="tr-display mt-5 text-[clamp(2.35rem,5vw,4.25rem)] leading-[1.03] text-balance">
-            Robotics silicon, ready to wire.
+            Build your robot<br /> <span className="text-spark-text">part by part.</span>
           </h1>
 
           <Reveal delay={0.08}>
             <p className="mt-4 max-w-[44ch] text-base leading-relaxed text-muted-foreground sm:text-lg">
-              {SITE.description}
+              Inspect the pinouts, choose a controller and check your power budget before you order.
             </p>
           </Reveal>
 
@@ -62,6 +64,7 @@ export function Hero() {
 
           <Reveal delay={0.2}>
             <div className="mt-8 border-t border-border/80 pt-5">
+              <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">Inspect hardware</p>
               <div aria-label="Featured hardware specimen" className="grid grid-cols-3 gap-2" role="tablist">
                 {HERO_SPECIMENS.map((item, idx) => {
                   const selected = item.id === active.id;
@@ -70,7 +73,7 @@ export function Hero() {
                       aria-selected={selected}
                       className={`cursor-pointer rounded-xl border px-3 py-2.5 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                         selected
-                          ? "border-foreground/30 bg-card shadow-xs"
+                          ? "border-spark bg-card shadow-xs"
                           : "border-transparent bg-surface/65 text-muted-foreground hover:bg-card/70 hover:text-foreground"
                       }`}
                       key={item.id}
@@ -78,6 +81,8 @@ export function Hero() {
                       role="tab"
                       type="button"
                     >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={item.image} alt="" className="mb-2 aspect-[2/1] w-full rounded-lg object-cover" />
                       <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-spark-text">
                         0{idx + 1}<span className="hidden sm:inline"> · {item.sku}</span>
                       </span>
@@ -88,12 +93,26 @@ export function Hero() {
                   );
                 })}
               </div>
+              {product && (
+                <dl className="mt-5 grid grid-cols-2 gap-4" aria-live="polite">
+                  {product.specsTable.slice(0, 2).map(spec => (
+                    <div key={spec.label}>
+                      <dt className="font-mono text-xs text-muted-foreground">{spec.label}</dt>
+                      <dd className="mt-1 text-sm font-semibold">{spec.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
             </div>
           </Reveal>
         </div>
 
         <Reveal delay={0.1} y={24}>
-          <div className="flex flex-col gap-3">
+          <div className="flex min-w-0 flex-col gap-3 rounded-3xl border border-border bg-surface p-3 shadow-xl">
+            <div className="flex items-center justify-between gap-2 px-2 pt-1 font-mono text-xs">
+              <span className="font-semibold text-spark-text">{active.sku}</span>
+              <span>Select a pin for details</span>
+            </div>
             <AnimatePresence initial={false} mode="wait">
               <motion.div
                 animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}

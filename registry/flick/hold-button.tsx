@@ -109,16 +109,16 @@ export const HoldButton = ({
 
   const palette = destructive
     ? {
-        base: "border-red-500/30 bg-red-500/8 text-red-700 hover:bg-red-500/12 dark:text-red-300",
+        base: "border-red-500/30 bg-red-500/10 text-red-700 hover:bg-red-500/12 dark:text-red-300",
         edge: "bg-red-200 shadow-[0_0_12px_2px_rgba(254,202,202,0.85)]",
-        fill: "bg-gradient-to-r from-red-600 via-rose-500 to-red-500",
+        fill: "bg-gradient-to-r from-red-600 via-rose-600 to-red-600",
         pulse: "border-red-500/50",
         ring: "focus-visible:ring-red-500",
       }
     : {
         base: "border-blue-500/30 bg-blue-500/8 text-blue-700 hover:bg-blue-500/12 dark:text-blue-200",
         edge: "bg-sky-200 shadow-[0_0_12px_2px_rgba(186,230,253,0.9)]",
-        fill: "bg-gradient-to-r from-blue-600 via-indigo-500 to-sky-500",
+        fill: "bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-600",
         pulse: "border-blue-500/50",
         ring: "focus-visible:ring-blue-500",
       };
@@ -225,7 +225,7 @@ export const HoldButton = ({
       }}
       aria-live="polite"
       className={cn(
-        "relative inline-flex h-12 cursor-pointer touch-none items-center justify-center overflow-hidden rounded-xl border px-5 text-sm font-semibold transition-colors outline-none select-none focus-visible:ring-2 focus-visible:ring-offset-2",
+        "relative inline-flex h-12 cursor-pointer touch-none items-center justify-center overflow-hidden rounded-xl shadow-[inset_0_1px_0_rgb(255_255_255/0.35),inset_0_-2px_3px_rgb(0_0_0/0.06),0_2px_3px_rgb(15_23_42/0.09)] border px-5 text-sm font-semibold transition-colors outline-none select-none focus-visible:ring-2 focus-visible:ring-offset-2",
         palette.base,
         palette.ring,
         phase === "confirmed" &&

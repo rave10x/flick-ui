@@ -71,7 +71,7 @@ export const CommerceStoryStrip = ({
                 <motion.span
                   animate={reduceMotion ? undefined : { rotate: 360 }}
                   aria-hidden="true"
-                  className="pointer-events-none absolute -inset-[2.5px] rounded-full bg-[conic-gradient(from_0deg,#f43f5e,#f59e0b,#ec4899,#f43f5e)]"
+                  className="pointer-events-none absolute -inset-[2.5px] rounded-full bg-[conic-gradient(from_215deg,#ff6630,#ffc74f,#f64174,#8735df,#ff6630)]"
                   transition={{ duration: 6, ease: "linear", repeat: Infinity }}
                 />
               )}
@@ -127,7 +127,7 @@ export const CommerceStoryStrip = ({
               {isHovered && item.caption && (
                 <motion.span
                   animate={{ opacity: 1, y: 0 }}
-                  className="bg-popover text-popover-foreground pointer-events-none absolute -top-7 rounded-md border px-2 py-0.5 font-mono text-[10px] whitespace-nowrap shadow-md"
+                  className="bg-popover text-popover-foreground pointer-events-none absolute -top-7 rounded-md border px-2 py-0.5 font-mono text-[10px] whitespace-nowrap shadow-[0_8px_20px_-5px_#0004]"
                   exit={{ opacity: 0, y: 2 }}
                   initial={{ opacity: 0, y: 4 }}
                   transition={{ duration: 0.14 }}

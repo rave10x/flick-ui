@@ -21,8 +21,8 @@ const TONES = [
   "bg-sky-700",
   "bg-slate-700",
   "bg-teal-700",
-  "bg-blue-800",
-  "bg-sky-800",
+  "bg-indigo-700",
+  "bg-rose-700",
 ];
 
 const initials = (name: string) =>
@@ -52,10 +52,11 @@ export const AvatarFan = ({ className, people, size = 44 }: AvatarFanProps) => {
           animate={{
             marginLeft: index === 0 ? 0 : spread ? 8 : -size * 0.32,
             y: active === index ? -6 : 0,
+            scale: active === index ? 1.1 : 1,
           }}
           aria-label={person.role ? `${person.name}, ${person.role}` : person.name}
           className={cn(
-            "ring-background relative flex shrink-0 cursor-pointer items-center justify-center rounded-full text-xs font-semibold text-white ring-2 outline-none focus-visible:ring-blue-400",
+            "ring-background shadow-[inset_0_2px_3px_#fff4,0_4px_8px_-2px_#0003] relative flex shrink-0 cursor-pointer items-center justify-center rounded-full text-xs font-semibold text-white ring-2 outline-none focus-visible:ring-blue-400",
             TONES[index % TONES.length]
           )}
           initial={false}

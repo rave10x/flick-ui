@@ -97,7 +97,7 @@ export const DirectionalButton = ({
   return (
     <button
       className={cn(
-        "bg-card relative inline-flex h-12 cursor-pointer items-center justify-center overflow-hidden rounded-xl border px-7 text-sm font-semibold transition-[color,transform] duration-200 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:scale-[0.97]",
+        "bg-card relative inline-flex h-12 cursor-pointer items-center justify-center overflow-hidden rounded-xl border shadow-[inset_0_1px_0_rgb(255_255_255/0.35),inset_0_-2px_3px_rgb(0_0_0/0.06),0_2px_3px_rgb(15_23_42/0.09)] px-7 text-sm font-semibold transition-[color,transform] duration-150 ease-out motion-reduce:transition-none outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:scale-[0.97]",
         active ? activeTextClassName : "text-foreground",
         className
       )}
@@ -116,12 +116,10 @@ export const DirectionalButton = ({
         )}
         style={{ x, y }}
       >
-        {!reduceMotion && (
-          <motion.span
-            className="pointer-events-none absolute inset-0"
-            style={{ background: sheen }}
-          />
-        )}
+        <motion.span
+          className="pointer-events-none absolute inset-0 motion-reduce:hidden"
+          style={{ background: sheen }}
+        />
       </motion.span>
       <motion.span
         className="relative inline-flex items-center justify-center"

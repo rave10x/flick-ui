@@ -12,7 +12,7 @@ export function Amenities() {
         <Reveal className="lg:col-span-2 lg:row-span-2">
           <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={PHOTOS.coffee} alt="Two coffees being shared" loading="lazy" className="aspect-[16/10] w-full flex-1 object-cover lg:aspect-auto lg:min-h-[260px]" />
+            <img src={PHOTOS.coffee} alt="Cup of coffee with a heart in the foam" loading="lazy" className="aspect-[16/10] w-full flex-1 object-cover lg:aspect-auto lg:min-h-[260px]" />
             <div className="p-6">
               <Coffee size={26} aria-hidden />
               <h3 className="cw-display mt-3 text-2xl">Free coffee, tea and fruit</h3>
@@ -56,7 +56,7 @@ export function Amenities() {
               <p className="mt-3 max-w-[46ch] text-muted-foreground">Weekly member lunches, a ping-pong table that sees real competition, and a members-only chat where someone always has an answer.</p>
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={PHOTOS.play} alt="Colourful break area with a ping-pong table" loading="lazy" className="aspect-[16/10] size-full object-cover md:aspect-auto" />
+            <img src={PHOTOS.play} alt="Table tennis paddle and ball" loading="lazy" className="aspect-[16/10] size-full object-cover md:aspect-auto" />
           </article>
         </Reveal>
       </div>

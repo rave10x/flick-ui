@@ -17,6 +17,7 @@ import {
   getNeighbours,
 } from "@/lib/registry";
 import { getSource } from "@/lib/source";
+import "../preview.css";
 import { cn } from "@/lib/utils";
 
 export const generateStaticParams = () =>
@@ -82,19 +83,21 @@ const ComponentContent = async ({
             <span aria-hidden="true">/</span>
             <span className="text-foreground font-medium">{item.category}</span>
           </div>
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{item.title}</h1>
+          <h1 className="font-heading text-4xl font-semibold tracking-[-0.05em] sm:text-5xl">{item.title}</h1>
           <p className="text-muted-foreground max-w-2xl text-base leading-relaxed text-pretty sm:text-lg">
             {item.description}
           </p>
         </header>
 
         <PreviewTabs
+          componentTools
           code={<CodeBlock code={source} />}
           installCommand={command}
           preview={
             <div
+              data-family={item.category}
               className={cn(
-                "preview-stage bg-card relative flex min-h-[22rem] items-center justify-center overflow-hidden rounded-2xl border shadow-xs [background-image:radial-gradient(color-mix(in_oklab,var(--foreground)_8%,transparent)_1px,transparent_1px)] [background-size:22px_22px] sm:min-h-[26rem]",
+                "component-stage preview-stage relative flex min-h-[22rem] items-center justify-center overflow-hidden rounded-3xl border sm:min-h-[26rem]",
                 !demo.bleed && "p-4 @sm:p-8"
               )}
             >

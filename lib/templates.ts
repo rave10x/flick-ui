@@ -20,37 +20,37 @@ const EXTRAS: Record<string, Pick<TemplateInfo, "kind" | "mode" | "preview" | "t
     kind: "Agency",
     mode: "Light + dark, 4 colour themes",
     preview: "/templates/fathom.jpg",
-    tags: ["Interactive mock-ups", "Corner theme reveal", "Pricing & FAQ"],
+    tags: ["Animated contour art", "Corner theme reveal", "Pricing & FAQ"],
   },
   "folio-template": {
     kind: "Portfolio",
     mode: "Light + dark, 4 accents",
     preview: "/templates/folio.jpg",
-    tags: ["Command palette", "Cursor preview", "Bento about"],
+    tags: ["Command palette", "Cursor preview", "Project deck"],
   },
   "joist-template": {
     kind: "Coworking space",
     mode: "Light + dark, 4 accents",
     preview: "/templates/joist-1.jpg",
-    tags: ["Desk booking panel", "Interactive floor plan", "Room availability grid"],
+    tags: ["Illustrated desk booking", "Interactive floor plan", "Room availability grid"],
   },
   "kern-template": {
     kind: "Design engineer",
     mode: "Light + dark, 4 accents",
     preview: "/templates/kern.jpg",
-    tags: ["Live spring tuner", "Six playable experiments", "Scroll-linked process"],
+    tags: ["Spring response simulator", "Six playable experiments", "Scroll-linked process"],
   },
   "tidemark-template": {
     kind: "Marketing agency",
     mode: "Light + dark, 4 accents",
     preview: "/templates/tidemark.jpg",
-    tags: ["Live dashboard", "ROI calculator", "Count-up stats"],
+    tags: ["Interactive revenue chart", "ROI calculator", "Count-up stats"],
   },
   "trace-template": {
     kind: "Hardware store",
     mode: "Light + dark, 4 accents",
     preview: "/templates/trace.jpg",
-    tags: ["⌘K SKU search & datasheet", "Robot stack builder", "Live ESD tracker & checkout"],
+    tags: ["Interactive hardware inspector", "Robot stack builder", "Live ESD tracker & checkout"],
   },
 };
 

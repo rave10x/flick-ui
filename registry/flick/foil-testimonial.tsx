@@ -200,7 +200,7 @@ export const FoilTestimonial = ({
       >
         {/* ---------- front ---------- */}
         <div
-          className="bg-card absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[1.75rem] border p-7 shadow-[0_30px_60px_-30px_rgb(0_0_0/0.45)]"
+          className="bg-card absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[1.75rem] border p-7 shadow-[inset_0_1px_2px_#ffffff80,0_3px_8px_-4px_#0003,0_32px_60px_-30px_rgb(0_0_0/0.4)]"
           style={{
             WebkitBackfaceVisibility: "hidden",
             backfaceVisibility: "hidden",
@@ -213,7 +213,7 @@ export const FoilTestimonial = ({
                 <Star delay={0.15 + i * 0.07} filled={i < rating} key={i} still={reduce} />
               ))}
             </div>
-            <blockquote className="text-[1.08rem] leading-relaxed text-pretty">
+            <blockquote className="text-[1.125rem] tracking-[-0.018em] leading-relaxed text-pretty">
               {words.map((word, index) => (
                 <span key={`${word.text}-${index}`}>
                   <span className="relative inline-block whitespace-pre">

@@ -77,12 +77,12 @@ export const ProductSwatchCard = ({
   return (
     <article
       className={cn(
-        "bg-card group flex w-full max-w-[320px] flex-col gap-4 rounded-2xl border p-4 shadow-sm transition-colors hover:border-foreground/25",
+        "bg-card group flex w-full max-w-[320px] flex-col gap-4 rounded-3xl border p-3 shadow-[0_1px_2px_rgb(15_23_42/0.08),0_12px_26px_-12px_rgb(15_23_42/0.24)] transition-colors hover:border-foreground/25",
         className
       )}
     >
       <div
-        className="bg-muted relative aspect-square overflow-hidden rounded-xl"
+        className="bg-muted relative aspect-square overflow-hidden rounded-2xl"
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
       >
@@ -132,7 +132,7 @@ export const ProductSwatchCard = ({
         {/* Wishlist Heart with spring burst */}
         <motion.button
           aria-label={wished ? "Remove from wishlist" : "Save to wishlist"}
-          className="bg-background/80 hover:bg-background absolute top-3 right-3 inline-flex size-8 cursor-pointer items-center justify-center rounded-full border backdrop-blur-xs transition-colors"
+          className="bg-background/80 shadow-sm hover:bg-background absolute top-3 right-3 inline-flex size-8 cursor-pointer items-center justify-center rounded-full border backdrop-blur-xs transition-colors"
           onClick={() => {
             const next = !wished;
             setWished(next);
@@ -187,8 +187,9 @@ export const ProductSwatchCard = ({
               {colors.map((c) => (
                 <button
                   aria-label={`Select ${c.name}`}
+                  aria-pressed={selectedColor === c.name}
                   className={cn(
-                    "size-3.5 cursor-pointer rounded-full border transition-transform hover:scale-110",
+                    "size-5 cursor-pointer rounded-full border transition-transform hover:scale-110",
                     selectedColor === c.name && "ring-foreground ring-1 ring-offset-2"
                   )}
                   key={c.name}

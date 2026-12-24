@@ -34,7 +34,7 @@ export const FoldAccordion = ({
   return (
     <div
       className={cn(
-        "bg-card w-full max-w-md divide-y overflow-hidden rounded-2xl border",
+        "bg-card w-full max-w-md divide-y overflow-hidden rounded-2xl border shadow-[0_1px_2px_rgb(15_23_42/0.08),0_12px_26px_-12px_rgb(15_23_42/0.24)]",
         className
       )}
     >
@@ -48,7 +48,7 @@ export const FoldAccordion = ({
                 aria-expanded={isOpen}
                 className={cn(
                   "hover:bg-muted/40 flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-inset",
-                  isOpen && "bg-muted/25"
+                  isOpen && "bg-muted/50"
                 )}
                 onClick={() => setOpen(isOpen ? null : item.id)}
                 type="button"
@@ -95,7 +95,7 @@ export const FoldAccordion = ({
                     <motion.span
                       animate={{ opacity: 0.35 }}
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 top-0 h-3 bg-gradient-to-b from-black/15 to-transparent dark:from-black/40"
+                      className="pointer-events-none absolute inset-x-0 top-0 h-5 bg-gradient-to-b from-black/10 to-transparent dark:from-black/40"
                       exit={{ opacity: 0 }}
                       initial={{ opacity: 0.8 }}
                       transition={{ duration: 0.25 }}

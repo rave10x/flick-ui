@@ -256,10 +256,10 @@ export const FlikSlider = ({
         tabIndex={disabled ? -1 : 0}
       >
         {/* Recessed track rail */}
-        <div className="bg-muted/90 border-border/80 relative h-2 w-full overflow-hidden rounded-full border shadow-[inset_0_1px_2px_rgb(0_0_0/0.12)]">
+        <div className="bg-muted/90 border-border/80 relative h-2.5 w-full overflow-hidden rounded-full border shadow-[inset_0_1px_2px_rgb(0_0_0/0.12)]">
           {/* Active gradient fill */}
           <motion.div
-            className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-blue-600 to-sky-500"
+            className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-indigo-600 via-blue-500 to-sky-400"
             style={{ width: fillWidth }}
           />
 
@@ -288,7 +288,7 @@ export const FlikSlider = ({
             scale: dragging ? 1.16 : hovering ? 1.08 : 1,
           }}
           className={cn(
-            "pointer-events-none absolute top-1/2 flex h-5 w-3.5 -translate-y-1/2 items-center justify-center rounded-full border bg-white shadow-[0_2px_8px_rgb(15_23_42/0.28)] transition-colors",
+            "pointer-events-none absolute top-1/2 flex h-6 w-4 -translate-y-1/2 items-center justify-center rounded-full border bg-white shadow-[0_2px_8px_rgb(15_23_42/0.28)] transition-colors",
             dragging
               ? "border-blue-500 ring-4 ring-blue-500/20"
               : "border-black/15 group-hover:border-blue-500/70 dark:border-white/80"

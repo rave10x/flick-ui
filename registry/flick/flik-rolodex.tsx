@@ -308,7 +308,7 @@ const KnurledWheel = ({
 
       <div
         aria-hidden="true"
-        className="bg-muted relative h-24 w-4 cursor-ns-resize touch-none overflow-hidden rounded-full border shadow-[inset_0_2px_6px_rgb(0_0_0/0.22)]"
+        className="bg-zinc-300 dark:bg-zinc-700 relative h-24 w-4 cursor-ns-resize touch-none overflow-hidden rounded-full border shadow-[inset_0_2px_6px_rgb(0_0_0/0.22)]"
         onPointerCancel={endDrag}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
@@ -693,7 +693,7 @@ export const FlikRolodex = ({
                 style={{ transformStyle: "preserve-3d" }}
                 tabIndex={0}
                 transition={{
-                  duration: reduceMotion ? 0.14 : 0.34,
+                  duration: reduceMotion ? 0 : 0.28,
                   ease: EASE_FLIP,
                 }}
                 variants={CARD_VARIANTS}
@@ -703,7 +703,7 @@ export const FlikRolodex = ({
                     "bg-card text-card-foreground relative size-full overflow-hidden rounded-2xl border",
                     variant === "minimal"
                       ? "border-border shadow-[0_12px_28px_-14px_rgb(15_23_42/0.18)]"
-                      : "border-border shadow-[0_22px_48px_-16px_rgb(15_23_42/0.32)] dark:shadow-[0_26px_54px_-14px_rgb(0_0_0/0.72)]",
+                      : "border-border shadow-[0_2px_3px_#0002,0_22px_48px_-16px_rgb(15_23_42/0.32)] dark:shadow-[0_26px_54px_-14px_rgb(0_0_0/0.72)]",
                     cardClassName
                   )}
                   style={{
@@ -724,8 +724,8 @@ export const FlikRolodex = ({
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-x-0 top-1/2 flex -translate-y-1/2 items-center justify-between px-1"
                   >
-                    <span className="bg-border/70 h-3 w-1 rounded-full" />
-                    <span className="bg-border/70 h-3 w-1 rounded-full" />
+                    <span className="bg-zinc-400 dark:bg-zinc-500 h-3 w-1 rounded-full" />
+                    <span className="bg-zinc-400 dark:bg-zinc-500 h-3 w-1 rounded-full" />
                   </div>
 
                   {/* Dynamic shading overlay while tilting on drag */}

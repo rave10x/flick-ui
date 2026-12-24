@@ -487,7 +487,7 @@ export const IsoIllustrationGallery = () => {
               className={cn(
                 "cursor-pointer rounded-lg px-3.5 py-1.5 font-mono text-xs font-medium transition-colors",
                 activeSet === tab.id
-                  ? "bg-background text-foreground shadow-xs"
+                  ? "bg-background text-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.35),inset_0_-2px_3px_rgb(0_0_0/0.06),0_2px_3px_rgb(15_23_42/0.09)]"
                   : "text-muted-foreground hover:text-foreground"
               )}
               key={tab.id}
@@ -507,7 +507,7 @@ export const IsoIllustrationGallery = () => {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         {items.map((item) => (
           <div
-            className="bg-card flex flex-col items-center rounded-2xl border p-4 text-center"
+            className="bg-card flex flex-col items-center rounded-2xl border p-4 text-center shadow-[0_1px_2px_rgb(15_23_42/0.08),0_12px_26px_-12px_rgb(15_23_42/0.24)] motion-safe:transition-transform motion-safe:hover:-translate-y-1"
             key={item.name}
           >
             <IsoIllustration name={item.name} />

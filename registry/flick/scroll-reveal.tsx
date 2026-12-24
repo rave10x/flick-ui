@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "motion/react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import type { MotionValue } from "motion/react";
 import { useRef } from "react";
 
@@ -22,8 +22,8 @@ const Word = ({
 }) => {
   const start = index / count;
   const end = (index + 1) / count;
-  const opacity = useTransform(progress, [start, end], [0.12, 1]);
-  const filter = useTransform(progress, [start, end], ["blur(5px)", "blur(0px)"]);
+  const opacity = useTransform(progress, [start, end], [0.32, 1]);
+  const filter = useTransform(progress, [start, end], ["blur(3px)", "blur(0px)"]);
 
   return (
     <motion.span className="inline-block" style={{ filter, opacity }}>
@@ -36,11 +36,12 @@ const Word = ({
 export const ScrollReveal = ({ children, className }: ScrollRevealProps) => {
   const ref = useRef<HTMLParagraphElement>(null);
   const { scrollYProgress } = useScroll({ offset: ["start 85%", "end 50%"], target: ref });
+  const reduce = useReducedMotion();
   const words = children.split(" ");
 
   return (
     <p aria-label={children} className={className} ref={ref}>
-      {words.map((word, index) => (
+      {reduce ? children : words.map((word, index) => (
         <span key={index}>
           <Word count={words.length} index={index} progress={scrollYProgress} word={word} />
           {index < words.length - 1 ? " " : ""}

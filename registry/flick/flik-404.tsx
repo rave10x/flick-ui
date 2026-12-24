@@ -127,7 +127,7 @@ const ArtworkFrame = ({
   return (
     <motion.div
       className={cn(
-        "relative overflow-hidden rounded-3xl border shadow-2xl select-none",
+        "relative overflow-hidden rounded-3xl border shadow-[0_30px_75px_-22px_#02061766] select-none",
         forceDark
           ? "border-white/15 bg-[#0b0e17]"
           : "border-border bg-card dark:border-white/15",
@@ -272,7 +272,7 @@ export const Flik404 = ({
 
             <div className="flex flex-wrap items-center gap-2.5 pt-1">
               <Link
-                className="inline-flex h-10 items-center gap-2 rounded-xl bg-blue-600 px-4 text-sm font-medium text-white transition-colors hover:bg-blue-500 outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                className="inline-flex h-10 items-center gap-2 rounded-full bg-blue-600 shadow-[inset_0_1px_0_rgb(255_255_255/0.35),inset_0_-2px_3px_rgb(0_0_0/0.06),0_2px_3px_rgb(15_23_42/0.09)] px-4 text-sm font-medium text-white transition-colors hover:bg-blue-500 outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
                 href={backHref}
               >
                 <HomeIcon className="size-4" />
@@ -436,7 +436,7 @@ export const Flik404 = ({
             <div className="mt-2 grid w-full gap-2.5 border-t pt-5 @sm:grid-cols-3">
               {links.map((item) => (
                 <Link
-                  className="bg-card hover:bg-accent group rounded-xl border p-3.5 transition-colors"
+                  className="bg-card hover:bg-accent group rounded-2xl border p-3.5 transition-colors shadow-[0_1px_2px_rgb(15_23_42/0.08),0_12px_26px_-12px_rgb(15_23_42/0.24)]"
                   href={item.href}
                   key={item.href}
                 >

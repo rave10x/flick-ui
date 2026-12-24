@@ -50,7 +50,7 @@ export const ReorderList = ({
     >
       {items.map((item, index) => (
         <Reorder.Item
-          className="bg-card relative flex cursor-grab items-center gap-3 rounded-xl border px-3 py-3 outline-none focus-visible:ring-2 focus-visible:ring-blue-500 active:cursor-grabbing"
+          className="relative flex cursor-grab items-center gap-3 rounded-xl border bg-card px-4 py-3 shadow-[inset_0_1px_0_rgb(255_255_255/0.35),inset_0_-2px_3px_rgb(0_0_0/0.06),0_2px_3px_rgb(15_23_42/0.09)] active:shadow-lg outline-none focus-visible:ring-2 focus-visible:ring-blue-500 active:cursor-grabbing"
           key={item.id}
           onKeyDown={(event) => {
             if (event.altKey && event.key === "ArrowUp") {

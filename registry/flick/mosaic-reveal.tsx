@@ -28,7 +28,7 @@ export const MosaicReveal = ({ className, cols = 8, images, rows = 5 }: MosaicRe
     busy.current = true;
     animate(cards, {
       delay: stagger(60, { from: origin, grid: [cols, rows] }),
-      duration: 800,
+      duration: 650,
       ease: "inOutQuart",
       onComplete: () => {
         flushSync(() => setCurrent((value) => (value + 1) % images.length));
@@ -55,7 +55,7 @@ export const MosaicReveal = ({ className, cols = 8, images, rows = 5 }: MosaicRe
   return (
     <div
       aria-label="Photo mosaic. Press to reveal the next photo."
-      className={`relative aspect-[16/10] w-full max-w-2xl cursor-pointer overflow-hidden rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${className ?? ""}`}
+      className={`relative aspect-[16/10] w-full max-w-2xl cursor-pointer overflow-hidden rounded-3xl shadow-xl ring-1 ring-black/10 outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${className ?? ""}`}
       onClick={fromPointer}
       onKeyDown={(event: ReactKeyboardEvent) => {
         if (event.key === "Enter" || event.key === " ") {
@@ -72,7 +72,7 @@ export const MosaicReveal = ({ className, cols = 8, images, rows = 5 }: MosaicRe
         const col = index % cols;
         const row = Math.floor(index / cols);
         return (
-          <div className="relative" key={index} style={{ perspective: 700 }}>
+          <div className="relative" key={index} style={{ perspective: 540 }}>
             <div className="absolute inset-0" data-card style={{ transformStyle: "preserve-3d" }}>
               <div className="absolute -inset-px [backface-visibility:hidden]" style={face(images[current], col, row)} />
               <div

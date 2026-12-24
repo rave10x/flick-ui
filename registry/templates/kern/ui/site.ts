@@ -9,7 +9,7 @@ export const SITE = {
   location: "Gothenburg, Sweden",
   availability: "Booking projects from March",
   description:
-    "Kern is an independent design engineering practice. I take interfaces from a Figma frame to production code, with the motion, states and details that usually get lost on the way.",
+    "I’m Nora, a design engineer in Gothenburg. I prototype tricky interactions and build them into reusable React components.",
 };
 
 export const NAV = [

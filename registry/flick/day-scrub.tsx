@@ -65,7 +65,7 @@ export const DayScrub = ({ className, photos }: DayScrubProps) => {
       aria-valuemax={100}
       aria-valuemin={0}
       aria-valuenow={0}
-      className={`relative aspect-[16/10] w-full max-w-2xl cursor-ew-resize touch-none overflow-hidden rounded-2xl bg-slate-950 outline-none select-none focus-visible:ring-2 focus-visible:ring-blue-500 ${className ?? ""}`}
+      className={`relative aspect-[16/10] w-full max-w-2xl cursor-ew-resize touch-none overflow-hidden rounded-2xl bg-slate-950 shadow-xl outline-none select-none focus-visible:ring-2 focus-visible:ring-blue-500 ${className ?? ""}`}
       onKeyDown={(event: ReactKeyboardEvent) => {
         if (event.key === "ArrowRight") {
           event.preventDefault();
@@ -110,8 +110,8 @@ export const DayScrub = ({ className, photos }: DayScrubProps) => {
       <svg aria-hidden="true" className="pointer-events-none absolute inset-0 size-full" preserveAspectRatio="none" viewBox="0 0 100 100">
         <path d="M 4 78 Q 50 -2 96 78" fill="none" stroke="rgba(255,255,255,0.45)" strokeDasharray="1.5 2.5" strokeWidth="0.6" vectorEffect="non-scaling-stroke" />
       </svg>
-      <span className="pointer-events-none absolute top-0 left-0 size-8 rounded-full bg-amber-300 shadow-[0_0_30px_10px_rgb(253_224_71/0.55)] will-change-transform" ref={sun} />
-      <span className="pointer-events-none absolute top-4 left-4 rounded-full bg-slate-950/70 px-3 py-1 font-mono text-sm text-white tabular-nums backdrop-blur" ref={time}>
+      <span className="pointer-events-none absolute top-0 left-0 size-8 rounded-full bg-gradient-to-b from-white via-amber-100 to-orange-300 shadow-[0_0_30px_10px_rgb(253_224_71/0.55)] will-change-transform" ref={sun} />
+      <span className="pointer-events-none absolute top-4 left-4 rounded-lg border border-white/25 bg-slate-950/65 px-3 py-1 font-mono text-sm text-white tabular-nums backdrop-blur" ref={time}>
         07:00
       </span>
     </div>

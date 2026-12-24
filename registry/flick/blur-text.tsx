@@ -18,33 +18,35 @@ export interface BlurTextProps {
 export const BlurText = ({
   by = "word",
   className,
-  delay = 120,
+  delay = 85,
   direction = "top",
   text,
 }: BlurTextProps) => {
   const ref = useRef<HTMLParagraphElement>(null);
   const inView = useInView(ref, { margin: "-10% 0px", once: true });
   const reduceMotion = useReducedMotion();
-  const offset = direction === "top" ? -40 : 40;
+  const offset = direction === "top" ? -18 : 18;
   const units = by === "word" ? text.split(" ") : Array.from(text);
+
+  if (reduceMotion) return <p className={className}>{text}</p>;
 
   return (
     <p aria-label={text} className={className} ref={ref} style={{ display: "flex", flexWrap: "wrap" }}>
       {units.map((unit, index) => (
         <motion.span
           animate={
-            inView || reduceMotion
+            inView
               ? {
-                  filter: ["blur(10px)", "blur(5px)", "blur(0px)"],
+                  filter: ["blur(8px)", "blur(2px)", "blur(0px)"],
                   opacity: [0, 0.5, 1],
                   y: [offset, -offset / 8, 0],
                 }
-              : { filter: "blur(10px)", opacity: 0, y: offset }
+              : { filter: "blur(8px)", opacity: 0, y: offset }
           }
           aria-hidden="true"
           className="inline-block will-change-[transform,filter,opacity]"
           key={index}
-          transition={{ delay: (index * delay) / 1000, duration: 0.7, times: [0, 0.5, 1] }}
+          transition={{ delay: (index * delay) / 1000, duration: 0.48, times: [0, 0.42, 1], ease: "easeOut" }}
         >
           {unit === " " ? " " : unit}
           {by === "word" && index < units.length - 1 ? " " : ""}

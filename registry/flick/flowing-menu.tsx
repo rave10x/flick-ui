@@ -33,7 +33,7 @@ const Row = ({ item }: { item: FlowingMenuItem }) => {
       onPointerLeave={(event) => setState({ edge: edgeOf(event), open: false })}
     >
       <a
-        className="text-foreground hover:text-foreground/60 flex size-full items-center justify-center text-3xl font-bold tracking-tight uppercase outline-none focus-visible:bg-accent md:text-5xl"
+        className="text-foreground hover:text-foreground/75 flex size-full items-center justify-center text-[clamp(1.6rem,4vw,2.25rem)] font-semibold tracking-[-0.045em] uppercase outline-none focus-visible:bg-accent md:text-5xl"
         href={item.href ?? "#"}
         onBlur={() => setState((current) => ({ ...current, open: false }))}
         onFocus={() => setState({ edge: "top", open: true })}
@@ -56,7 +56,7 @@ const Row = ({ item }: { item: FlowingMenuItem }) => {
             <div className="flex shrink-0 items-center" key={copy}>
               {Array.from({ length: 5 }, (_, index) => (
                 <span className="flex items-center" key={index}>
-                  <span className="px-8 text-3xl font-bold tracking-tight whitespace-nowrap uppercase md:text-5xl">
+                  <span className="px-8 text-[clamp(1.6rem,4vw,2.25rem)] font-semibold tracking-[-0.045em] whitespace-nowrap uppercase md:text-5xl">
                     {item.text}
                   </span>
                   {item.image && (

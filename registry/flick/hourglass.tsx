@@ -65,19 +65,19 @@ export const Hourglass = ({
         onClick={flip}
         type="button"
       >
-        <motion.svg className="h-40 w-28" style={{ rotate }} viewBox="0 0 100 160">
+        <motion.svg className="h-40 w-28 drop-shadow-[0_5px_4px_#0002]" style={{ rotate }} viewBox="0 0 100 160">
           <defs>
             <clipPath id="flick-hourglass-glass">
               <path d={OUTLINE} />
             </clipPath>
           </defs>
-          <path className="fill-blue-500/5" d={OUTLINE} />
+          <path className="fill-cyan-400/10" d={OUTLINE} />
           <g clipPath="url(#flick-hourglass-glass)">
-            <motion.rect className="fill-blue-500" height={topHeight} width="100" x="0" y={topY} />
-            <motion.rect className="fill-blue-500" height={bottomHeight} width="100" x="0" y={bottomY} />
+            <motion.rect className="fill-amber-500" height={topHeight} width="100" x="0" y={topY} />
+            <motion.rect className="fill-amber-500" height={bottomHeight} width="100" x="0" y={bottomY} />
           </g>
           <motion.line
-            className="stroke-blue-500"
+            className="stroke-amber-500"
             strokeWidth="1.5"
             style={{ opacity: stream }}
             x1="50"
@@ -92,8 +92,8 @@ export const Hourglass = ({
             strokeLinejoin="round"
             strokeWidth="2.5"
           />
-          <rect className="fill-foreground/80" height="7" rx="3" width="64" x="18" y="8" />
-          <rect className="fill-foreground/80" height="7" rx="3" width="64" x="18" y="145" />
+          <rect className="fill-foreground" height="7" rx="3" width="64" x="18" y="8" />
+          <rect className="fill-foreground" height="7" rx="3" width="64" x="18" y="145" />
         </motion.svg>
       </button>
       <p className="font-mono text-2xl font-medium tabular-nums">

@@ -23,14 +23,14 @@ export const RippleGrid = ({ className, cols = 10, image, rows = 6 }: RippleGrid
     playing.current = true;
     animate(tiles, {
       delay: stagger(45, { from: origin, grid: [cols, rows] }),
-      duration: 900,
+      duration: 760,
       ease: "inOutQuad",
       onComplete: () => {
         playing.current = false;
       },
       opacity: [1, 0.2, 1],
       rotate: [0, 90, 0],
-      scale: [1, 0.25, 1],
+      scale: [1, 0.42, 1],
     });
   };
 
@@ -43,7 +43,7 @@ export const RippleGrid = ({ className, cols = 10, image, rows = 6 }: RippleGrid
   return (
     <div
       aria-label="Photo grid. Click to send a ripple through it."
-      className={`aspect-[16/10] w-full max-w-2xl cursor-pointer overflow-hidden rounded-2xl bg-slate-950 outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${className ?? ""}`}
+      className={`aspect-[16/10] w-full max-w-2xl cursor-pointer overflow-hidden rounded-3xl bg-blue-950 shadow-xl outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${className ?? ""}`}
       onClick={(event) => {
         const rect = event.currentTarget.getBoundingClientRect();
         const col = Math.min(cols - 1, Math.floor(((event.clientX - rect.left) / rect.width) * cols));

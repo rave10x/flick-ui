@@ -62,7 +62,7 @@ export const RulerPicker = ({
         aria-valuemax={max}
         aria-valuemin={min}
         aria-valuenow={value}
-        className="bg-card relative h-20 w-full overflow-hidden rounded-2xl border outline-none [mask-image:linear-gradient(to_right,transparent,black_20%,black_80%,transparent)] focus-visible:ring-2 focus-visible:ring-blue-500"
+        className="bg-card shadow-[inset_0_2px_5px_rgb(15_23_42/0.12),0_1px_0_rgb(255_255_255/0.25)] relative h-20 w-full overflow-hidden rounded-2xl border outline-none [mask-image:linear-gradient(to_right,transparent,black_20%,black_80%,transparent)] focus-visible:ring-2 focus-visible:ring-blue-500"
         onKeyDown={(event) => {
           if (event.key === "ArrowRight" || event.key === "ArrowUp") {
             event.preventDefault();
@@ -99,7 +99,7 @@ export const RulerPicker = ({
                 <span
                   className={cn(
                     "bg-muted-foreground/50 mt-3 w-px",
-                    major ? "h-7 bg-foreground/70" : mid ? "h-5" : "h-3"
+                    major ? "h-8 bg-foreground/85" : mid ? "h-5" : "h-3"
                   )}
                 />
                 {major && (
@@ -113,7 +113,7 @@ export const RulerPicker = ({
         </motion.div>
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 left-1/2 h-12 w-0.5 -translate-x-1/2 rounded-full bg-blue-500"
+          className="pointer-events-none absolute top-0 left-1/2 h-12 w-0.5 -translate-x-1/2 rounded-full bg-orange-600 before:absolute before:-left-1 before:size-2.5 before:rotate-45 before:bg-orange-600"
         />
       </div>
     </div>

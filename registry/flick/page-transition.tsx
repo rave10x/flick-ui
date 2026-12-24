@@ -24,7 +24,7 @@ export interface PageTransitionProps {
 export const PageTransition = ({
   children,
   className,
-  offset = 12,
+  offset = 8,
 }: PageTransitionProps) => {
   const reduceMotion = useReducedMotion();
 
@@ -33,7 +33,7 @@ export const PageTransition = ({
       animate={{ opacity: 1, y: 0 }}
       className={className}
       initial={reduceMotion ? false : { opacity: 0, y: offset }}
-      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>

@@ -59,7 +59,7 @@ export const TiltedCard = ({
       onPointerMove={move}
     >
       <motion.div
-        className="size-full overflow-hidden rounded-3xl shadow-2xl will-change-transform"
+        className="size-full overflow-hidden rounded-3xl ring-1 ring-black/10 shadow-[0_8px_16px_-6px_#0002,0_32px_52px_-18px_#0005] will-change-transform"
         style={{ rotateX, rotateY, scale, transformStyle: "preserve-3d" }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -68,7 +68,7 @@ export const TiltedCard = ({
       {caption && (
         <motion.figcaption
           animate={{ opacity: hover ? 1 : 0, scale: hover ? 1 : 0.8 }}
-          className="bg-foreground text-background pointer-events-none absolute top-0 left-0 z-10 rounded-lg px-3 py-1.5 text-xs font-medium whitespace-nowrap shadow-lg"
+          className="bg-foreground text-background pointer-events-none absolute top-0 left-0 z-10 rounded-full px-3 py-1.5 text-xs font-medium whitespace-nowrap shadow-lg"
           style={{ x: tipX, y: tipY }}
           transition={{ duration: 0.2 }}
         >

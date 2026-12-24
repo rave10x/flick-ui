@@ -58,28 +58,28 @@ export const Gauge = ({
           d={`M ${CX - R} ${CY} A ${R} ${R} 0 0 1 ${CX + R} ${CY}`}
           fill="none"
           strokeLinecap="round"
-          strokeWidth="9"
+          strokeWidth="11"
         />
         <motion.path
           className={cn("transition-colors duration-300", warn ? "stroke-red-500" : "stroke-blue-500")}
           d={`M ${CX - R} ${CY} A ${R} ${R} 0 0 1 ${CX + R} ${CY}`}
           fill="none"
           strokeLinecap="round"
-          strokeWidth="9"
+          strokeWidth="11"
           style={{ pathLength: spring }}
         />
         {TICKS.map((tick, index) => (
           <line
-            className="stroke-muted-foreground/50"
+            className="stroke-muted-foreground/70"
             key={index}
             strokeLinecap="round"
-            strokeWidth="1"
+            strokeWidth={index % 5 === 0 ? 2.5 : 1}
             {...tick}
           />
         ))}
         <motion.g style={{ originX: 0.5, originY: 1, rotate: angle }}>
           <line
-            className="stroke-foreground"
+            className="stroke-foreground drop-shadow-xs"
             strokeLinecap="round"
             strokeWidth="2.5"
             x1={CX}
@@ -88,7 +88,7 @@ export const Gauge = ({
             y2={CY - 40}
           />
         </motion.g>
-        <circle className="fill-foreground" cx={CX} cy={CY} r="5" />
+        <circle className="fill-foreground drop-shadow-md" cx={CX} cy={CY} r="5" />
         <circle className="fill-background" cx={CX} cy={CY} r="2" />
       </svg>
       <div className="-mt-1 text-center">

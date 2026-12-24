@@ -223,7 +223,7 @@ export const FluidNotch = ({
               }
         }
         className={cn(
-          "relative w-full overflow-hidden border border-white/12 bg-[#0c0e13] text-white shadow-[0_24px_60px_-16px_rgb(0_0_0/0.65)] ring-1 ring-inset ring-white/10",
+          "relative w-full overflow-hidden border border-white/12 bg-[#0c0e13] bg-gradient-to-b from-white/[0.075] to-transparent text-white shadow-[inset_0_1px_1px_#ffffff26,0_24px_60px_-16px_rgb(0_0_0/0.65)] ring-1 ring-inset ring-white/10",
           open
             ? cn(maxCardWidth, "rounded-3xl")
             : isCompact

@@ -170,9 +170,9 @@ export const ContainerScroll = ({
             "relative mt-5 w-full origin-center will-change-transform @sm:mt-9",
             !fullWidth && "max-w-4xl",
             frame === "device" &&
-              "rounded-[22px] border border-black/15 bg-slate-950 p-1.5 shadow-[0_32px_80px_-20px_rgb(15_23_42/0.45)] ring-1 ring-inset ring-white/15 @sm:rounded-[30px] @sm:p-3.5 dark:border-white/15 dark:shadow-[0_40px_90px_-18px_rgb(0_0_0/0.8)]",
+              "rounded-[24px] border border-black/30 bg-gradient-to-b from-zinc-500 via-zinc-900 to-zinc-700 p-2 ring-1 ring-black/15 shadow-[inset_0_1px_1px_#fff6,0_32px_80px_-20px_rgb(15_23_42/0.45)] ring-1 ring-inset ring-white/15 @sm:rounded-[30px] @sm:p-3.5 dark:border-white/15 dark:shadow-[0_40px_90px_-18px_rgb(0_0_0/0.8)]",
             frame === "browser" &&
-              "bg-card overflow-hidden rounded-2xl border shadow-[0_32px_80px_-20px_rgb(15_23_42/0.35)] dark:shadow-[0_40px_90px_-18px_rgb(0_0_0/0.75)]",
+              "bg-card overflow-hidden rounded-2xl border shadow-[inset_0_1px_1px_#fff6,0_32px_80px_-20px_rgb(15_23_42/0.35)] dark:shadow-[0_40px_90px_-18px_rgb(0_0_0/0.75)]",
             frame === "minimal" &&
               "bg-card overflow-hidden rounded-2xl border shadow-[0_24px_60px_-20px_rgb(15_23_42/0.26)] dark:shadow-[0_30px_70px_-16px_rgb(0_0_0/0.7)]",
             frameClassName

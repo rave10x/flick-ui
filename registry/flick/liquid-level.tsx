@@ -57,7 +57,7 @@ export const LiquidLevel = ({
   return (
     <div
       aria-label={`${label}: ${text}`}
-      className={cn("relative inline-block", className)}
+      className={cn("relative inline-block drop-shadow-[0_8px_10px_rgb(30_64_175/0.15)]", className)}
       role="img"
       style={{ height: size, width: size }}
     >
@@ -78,9 +78,13 @@ export const LiquidLevel = ({
           strokeWidth="3"
         />
         <g clipPath={`url(#${id}-circle)`}>
-          <path className="fill-blue-500/40" ref={back} />
+          <path className="fill-cyan-400/60" ref={back} />
           <path className="fill-blue-600" ref={front} />
         </g>
+        <path
+          d={`M ${size * .12} ${size * .43} Q ${size * .16} ${size * .22} ${size * .37} ${size * .14}`}
+          fill="none" stroke="white" strokeOpacity=".6" strokeWidth={size * .035} strokeLinecap="round"
+        />
         <text
           className="fill-foreground font-mono text-3xl font-medium"
           dominantBaseline="central"

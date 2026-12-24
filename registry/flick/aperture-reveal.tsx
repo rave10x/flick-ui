@@ -43,7 +43,7 @@ export const ApertureReveal = ({ auto = true, blades = 7, className, image }: Ap
     <button
       aria-label={open ? "Close the aperture" : "Open the aperture"}
       aria-pressed={open}
-      className={`relative block aspect-[16/10] w-full max-w-2xl cursor-pointer overflow-hidden rounded-2xl bg-slate-950 outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${className ?? ""}`}
+      className={`relative block aspect-[16/10] w-full max-w-2xl cursor-pointer overflow-hidden rounded-2xl bg-slate-950 shadow-xl outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${className ?? ""}`}
       onClick={() => setOpen((value) => !value)}
       ref={root}
       type="button"
@@ -57,10 +57,10 @@ export const ApertureReveal = ({ auto = true, blades = 7, className, image }: Ap
           const right = `${50 + REACH * Math.sin(half)},${50 - REACH * Math.cos(half)}`;
           return (
             <polygon
-              fill="#0b1220"
+              fill={index % 2 ? "#1b2330" : "#111822"}
               key={index}
               points={`50,50 ${left} ${right}`}
-              stroke="#1e293b"
+              stroke="#414958"
               strokeWidth="0.4"
               style={{
                 transform: `rotate(${angle + (open ? 28 : 0)}deg) translateY(${open ? -150 : 0}px)`,

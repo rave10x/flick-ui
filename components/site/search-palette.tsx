@@ -117,8 +117,13 @@ export const SearchPalette = () => {
         setOpen((value) => !value);
       }
     };
+    const show = () => setOpen(true);
+    window.addEventListener("flick:search", show);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("flick:search", show);
+      window.removeEventListener("keydown", onKey);
+    };
   }, []);
 
   return (

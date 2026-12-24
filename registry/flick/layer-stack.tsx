@@ -100,7 +100,7 @@ export const LayerStack = ({ className, layers = DEFAULT_LAYERS }: LayerStackPro
                   scale: isActive ? 1.05 : 1,
                   z: index * gap + (isActive ? 34 : 0),
                 }}
-                className="bg-card absolute inset-0 cursor-pointer overflow-hidden rounded-3xl border-2 shadow-[0_18px_36px_-18px_rgba(0,0,0,0.55)]"
+                className="bg-card absolute inset-0 cursor-pointer overflow-hidden rounded-3xl border-[3px] shadow-[0_18px_36px_-18px_rgba(0,0,0,0.55)]"
                 initial={false}
                 key={layer.name}
                 onClick={() => setPinned((value) => (value === index ? null : index))}
@@ -131,7 +131,7 @@ export const LayerStack = ({ className, layers = DEFAULT_LAYERS }: LayerStackPro
                 {/* Subtle glass specular sheen + bottom label scrim */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-white/10"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-white/10"
                 />
 
                 <div
@@ -163,7 +163,7 @@ export const LayerStack = ({ className, layers = DEFAULT_LAYERS }: LayerStackPro
         </div>
 
         <ul
-          className="bg-card divide-y overflow-hidden rounded-xl border"
+          className="bg-card divide-y overflow-hidden rounded-2xl border shadow-[0_1px_2px_rgb(15_23_42/0.08),0_12px_26px_-12px_rgb(15_23_42/0.24)]"
           onPointerLeave={() => setPeek(null)}
         >
           {[...layers]

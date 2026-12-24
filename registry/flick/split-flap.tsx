@@ -36,7 +36,7 @@ const Cell = ({ target }: { target: string }) => {
   }, [char, reduceMotion, target]);
 
   return (
-    <span className="relative inline-flex h-16 w-11 items-center justify-center overflow-hidden rounded-lg bg-zinc-900 font-mono text-4xl font-medium text-zinc-50 shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_2px_6px_rgb(0_0_0/0.35)]">
+    <span className="relative inline-flex h-16 w-11 items-center justify-center overflow-hidden rounded-lg bg-gradient-to-b from-zinc-800 via-zinc-950 to-zinc-800 font-mono text-4xl font-medium text-zinc-50 shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_2px_0_#08090a,0_5px_9px_-2px_rgb(0_0_0/0.4)]">
       <motion.span
         animate={{ opacity: 1, rotateX: 0 }}
         initial={reduceMotion ? false : { opacity: 0.3, rotateX: -80 }}
@@ -46,7 +46,7 @@ const Cell = ({ target }: { target: string }) => {
       >
         {char === " " ? " " : char}
       </motion.span>
-      <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-1/2 h-px bg-black/70" />
+      <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-1/2 h-[2px] bg-black/90 before:absolute before:-top-1 before:h-2.5 before:w-[3px] before:bg-zinc-500 after:absolute after:right-0 after:-top-1 after:h-2.5 after:w-[3px] after:bg-zinc-500" />
       <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/[0.07] to-transparent" />
     </span>
   );

@@ -1,79 +1,46 @@
-import { ArrowRightIcon, ArrowUpRightIcon } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
 import { FeaturedPreview } from "@/components/site/home/featured-previews";
-import { Reveal } from "@/components/site/home/reveal";
-import { Frame, SectionRule, SectionTitle } from "@/components/site/home/ui";
 import { components } from "@/lib/registry";
 
-const FEATURED = [
-  "flik-404",
-  "flik-cards",
-  "flik-rolodex",
-  "flik-shutter",
-  "flik-waveform",
-  "fluid-notch",
+const featured = [
+  ["bounce-cards", "bg-[#e7efff] dark:bg-blue-950/50"],
+  ["split-flap", "bg-[#dedfe3] dark:bg-zinc-800"],
+  ["flik-shutter", "bg-[#f2e9df] dark:bg-stone-800"],
+  ["flik-waveform", "bg-[#ece8fa] dark:bg-violet-950/50"],
+  ["flik-cards", "bg-[#e0eeec] dark:bg-teal-950/50"],
+  ["fluid-notch", "bg-[#e8ebf0] dark:bg-slate-800"],
 ];
 
-export const ComponentsShowcase = () => {
-  const featured = FEATURED.flatMap((slug) =>
-    components.filter((component) => component.slug === slug)
-  );
-
-  return (
-    <section>
-      <SectionRule />
-      <Frame>
-        <SectionTitle
-          count={`${components.length} components`}
-          text="Interactive controls, 3D surfaces, audio waveforms, and custom 404 pages."
-          title="Signature components"
-        />
-        <div className="px-4 pb-10 sm:px-6 md:px-10">
-          <div className="bg-border grid gap-px overflow-hidden rounded-2xl border sm:grid-cols-2 lg:grid-cols-3">
-            {featured.map((component, index) => (
-              <Reveal className="bg-background min-w-0" delay={(index % 3) * 0.06} key={component.slug}>
-                <article className="group hover:bg-muted/35 relative flex h-full min-w-0 flex-col gap-4 p-3.5 transition-colors focus-within:ring-2 focus-within:ring-ring focus-within:ring-inset sm:p-4">
-                  <div className="bg-muted/35 relative z-10 flex h-[17.5rem] min-w-0 items-center justify-center overflow-hidden rounded-xl border p-2.5 sm:h-[18.5rem] sm:p-3">
-                    <FeaturedPreview slug={component.slug} />
-                    <span className="bg-background/90 text-muted-foreground pointer-events-none absolute top-2.5 left-2.5 z-10 rounded-full border px-2 py-0.5 font-mono text-[10px] tracking-wide backdrop-blur">
-                      {component.category}
-                    </span>
-                  </div>
-                  <div className="flex flex-1 flex-col gap-1.5 px-1 pb-1">
-                    <div className="flex items-center justify-between gap-3">
-                      <h3 className="font-semibold tracking-tight">
-                        <Link
-                          className="outline-none after:absolute after:inset-0"
-                          href={`/components/${component.slug}`}
-                        >
-                          {component.title}
-                        </Link>
-                      </h3>
-                      <ArrowUpRightIcon
-                        aria-hidden="true"
-                        className="text-muted-foreground group-hover:text-foreground size-4 shrink-0 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      />
-                    </div>
-                    <p className="text-muted-foreground text-sm leading-relaxed">
-                      {component.description}
-                    </p>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-        <Reveal className="flex justify-center px-6 pb-20 md:px-10">
-          <Link
-            className="bg-foreground text-background inline-flex h-11 items-center gap-2 rounded-md px-5 text-sm font-medium transition-opacity hover:opacity-85"
-            href="/components/flik-stack"
-          >
-            Browse all {components.length} components
-            <ArrowRightIcon className="size-4" />
-          </Link>
-        </Reveal>
-      </Frame>
-    </section>
-  );
-};
+export const ComponentsShowcase = () => (
+  <section id="playground" className="mx-auto max-w-[1280px] scroll-mt-16 px-4 pt-10 pb-16 sm:px-6 md:px-10">
+    <div className="mb-6 flex items-center justify-between gap-2">
+      <h2 className="font-heading text-xl font-semibold tracking-[-0.045em] sm:text-3xl">
+        Component playground
+      </h2>
+      <Link className="inline-flex shrink-0 items-center gap-2 text-sm font-medium hover:text-brand" href="/components/flik-stack">
+        View all <ArrowRight size={16} />
+      </Link>
+    </div>
+    <div className="grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+      {featured.map(([slug, background]) => {
+        const component = components.find(item => item.slug === slug);
+        if (!component) return null;
+        return (
+          <article key={slug} className="min-w-0">
+            <div className={`relative flex h-72 items-center justify-center overflow-hidden rounded-3xl p-3 ${background}`}>
+              <FeaturedPreview slug={slug} />
+            </div>
+            <h3>
+              <Link className="group mt-3 flex items-center justify-between px-1 font-medium tracking-tight hover:text-brand" href={`/components/${slug}`}>
+                {component.title}
+                <ArrowUpRight className="text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" size={17} />
+              </Link>
+            </h3>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+);

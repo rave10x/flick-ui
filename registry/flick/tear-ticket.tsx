@@ -64,12 +64,13 @@ export const TearTicket = ({
   };
 
   return (
-    <div className={cn("drop-shadow-md", className)}>
+    <div className={cn("drop-shadow-[0_9px_10px_rgb(15_23_42/0.16)]", className)}>
       <div className="relative flex h-36 w-full max-w-md">
         <div
-          className="bg-secondary text-secondary-foreground relative flex flex-1 flex-col justify-center rounded-l-2xl px-6"
+          className="bg-card text-card-foreground relative flex flex-1 flex-col justify-center rounded-l-2xl px-6"
           style={{ mask: MAIN_MASK, WebkitMask: MAIN_MASK }}
         >
+          <span aria-hidden className="pointer-events-none absolute top-3 left-5 h-2 w-16 opacity-40 [background:repeating-linear-gradient(90deg,currentColor_0_1px,transparent_1px_3px,currentColor_3px_6px,transparent_6px_8px)]" />
           {children}
 
           {/* Torn / Verified stamp on the main ticket edge */}
@@ -124,7 +125,7 @@ export const TearTicket = ({
           transition={{ duration: 0.25 }}
         >
           <div
-            className="relative flex size-full flex-col items-center justify-center rounded-r-2xl bg-gradient-to-br from-blue-600 to-indigo-600 px-4 text-center text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]"
+            className="relative flex size-full flex-col items-center justify-center rounded-r-2xl bg-gradient-to-br from-blue-600 to-blue-800 px-4 text-center text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]"
             style={{ mask: STUB_MASK, WebkitMask: STUB_MASK }}
           >
             {stub}

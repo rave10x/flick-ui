@@ -81,8 +81,8 @@ export const FuseButton = ({
     <button
       aria-live="polite"
       className={cn(
-        "relative inline-flex h-11 cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-xl border px-5 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50",
-        phase === "idle" && "border-border bg-card text-foreground hover:bg-accent",
+        "relative inline-flex h-11 cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full border px-5 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50",
+        phase === "idle" && "border-border bg-card shadow-[inset_0_1px_0_rgb(255_255_255/0.35),inset_0_-2px_3px_rgb(0_0_0/0.06),0_2px_3px_rgb(15_23_42/0.09)] text-foreground hover:bg-accent",
         phase === "burning" && "border-amber-500/60 bg-amber-500/10 text-amber-600 dark:text-amber-300",
         phase === "confirmed" && "border-emerald-500/60 bg-emerald-500/10 text-emerald-600 dark:text-emerald-300",
         className

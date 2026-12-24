@@ -433,8 +433,8 @@ export const FlikDock = ({
       ? "items-end gap-1.5 px-2 pt-2 pb-3 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-2 sm:px-3 sm:overflow-visible"
       : "flex-col items-start gap-2 overflow-visible py-3 pr-2 pl-3",
     variant === "glass" &&
-      "bg-background/75 border-black/10 shadow-[0_16px_40px_-14px_rgb(15_23_42/0.22)] backdrop-blur-xl dark:border-white/15 dark:bg-card/80 dark:shadow-[0_20px_50px_-12px_rgb(0_0_0/0.7)]",
-    variant === "solid" && "bg-card border-border shadow-lg",
+      "bg-background/65 border-black/10 shadow-[inset_0_1px_2px_#ffffff90,0_2px_5px_-2px_#0002,0_18px_36px_-12px_rgb(15_23_42/0.25)] backdrop-blur-xl backdrop-saturate-150 dark:border-white/15 dark:bg-card/80 dark:shadow-[0_20px_50px_-12px_rgb(0_0_0/0.7)]",
+    variant === "solid" && "bg-card border-border shadow-[0_1px_2px_rgb(15_23_42/0.08),0_12px_26px_-12px_rgb(15_23_42/0.24)]",
     variant === "minimal" && "bg-card/65 border-border/80 shadow-xs",
     className
   );

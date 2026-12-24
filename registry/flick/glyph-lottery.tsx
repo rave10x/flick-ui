@@ -406,7 +406,7 @@ export const GlyphLottery = ({ button = true, className, drawMs = 420, onComplet
         <div aria-hidden className="relative mx-auto" style={{ height: STAGE_H, transform: `scale(${scale})`, transformOrigin: "top center", width: stageW }}>
           {/* globe */}
           <div
-            className="absolute rounded-full border-2 shadow-[inset_0_-18px_40px_-20px_rgb(0_0_0/0.18),0_30px_50px_-34px_rgb(0_0_0/0.4)]"
+            className="absolute rounded-full border-2 shadow-[inset_0_3px_4px_#fff6,inset_0_-18px_40px_-20px_rgb(0_0_0/0.18),0_30px_50px_-34px_rgb(0_0_0/0.4)]"
             style={{
               background: "radial-gradient(circle at 30% 22%, color-mix(in oklab, var(--background) 70%, white) 0, color-mix(in oklab, var(--muted) 60%, var(--background)) 72%)",
               height: GLOBE,
@@ -473,7 +473,7 @@ export const GlyphLottery = ({ button = true, className, drawMs = 420, onComplet
 
       {button && (
         <button
-          className="hover:bg-accent h-9 cursor-pointer rounded-lg border px-4 text-sm font-medium transition-colors disabled:cursor-default disabled:opacity-50"
+          className="bg-card hover:bg-accent h-10 cursor-pointer rounded-full border px-5 shadow-[inset_0_1px_0_rgb(255_255_255/0.35),inset_0_-2px_3px_rgb(0_0_0/0.06),0_2px_3px_rgb(15_23_42/0.09)] text-sm font-medium transition-colors disabled:cursor-default disabled:opacity-50"
           disabled={phase === "drawing"}
           onClick={phase === "done" ? again : () => void draw()}
           type="button"

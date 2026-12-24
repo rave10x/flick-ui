@@ -73,12 +73,13 @@ export function Services() {
               <motion.img
                 key={open}
                 src={SERVICES[open].img}
+                style={{ background: ["#f6a369", "#d7ebfd", "#fdebd6", "#dcd7ff"][open] }}
                 alt=""
                 initial={{ opacity: 0, scale: 1.08 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute inset-0 size-full object-cover"
+                className="absolute inset-0 size-full object-contain"
               />
             </AnimatePresence>
           </div>

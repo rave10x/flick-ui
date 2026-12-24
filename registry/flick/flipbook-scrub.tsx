@@ -58,7 +58,7 @@ export const FlipbookScrub = ({ className, frames, zoomFrames = 18 }: FlipbookSc
       aria-valuemax={count}
       aria-valuemin={1}
       aria-valuenow={1}
-      className={`relative aspect-[16/10] w-full max-w-2xl cursor-ew-resize touch-pan-y overflow-hidden rounded-2xl bg-slate-950 outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${className ?? ""}`}
+      className={`relative aspect-[16/10] w-full max-w-2xl cursor-ew-resize touch-pan-y overflow-hidden rounded-2xl bg-slate-950 shadow-xl outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${className ?? ""}`}
       onKeyDown={(event: ReactKeyboardEvent) => {
         if (event.key === "ArrowRight") {
           event.preventDefault();
@@ -90,10 +90,10 @@ export const FlipbookScrub = ({ className, frames, zoomFrames = 18 }: FlipbookSc
         />
       ))}
       <span className="pointer-events-none absolute right-4 bottom-4 left-4 flex items-center gap-3 text-xs font-medium text-white">
-        <span className="rounded-full bg-slate-950/70 px-2.5 py-1 font-mono tabular-nums backdrop-blur" ref={readout}>
+        <span className="rounded-md border border-white/20 bg-slate-950/80 px-2.5 py-1 font-mono tabular-nums backdrop-blur" ref={readout}>
           {`01 / ${String(count).padStart(2, "0")}`}
         </span>
-        <span className="h-0.5 flex-1 overflow-hidden rounded-full bg-white/25">
+        <span className="h-2 flex-1 overflow-hidden bg-black/25 [mask-image:repeating-linear-gradient(90deg,black_0_3px,transparent_3px_6px)]">
           <span className="block h-full origin-left bg-white" ref={bar} style={{ transform: `scaleX(${1 / count})` }} />
         </span>
       </span>

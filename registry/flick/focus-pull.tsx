@@ -73,7 +73,7 @@ export const FocusPull = ({ className, image }: FocusPullProps) => {
       ref={root}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img alt="" className="size-full scale-110 object-cover blur-xl" decoding="async" draggable={false} src={image} />
+      <img alt="" className="size-full scale-110 object-cover blur-lg" decoding="async" draggable={false} src={image} />
       <div
         className="pointer-events-none absolute top-0 left-0 overflow-hidden rounded-full shadow-[0_0_0_2px_rgb(255_255_255/0.7),0_20px_50px_rgb(0_0_0/0.5)] will-change-transform"
         ref={lens}
@@ -83,6 +83,8 @@ export const FocusPull = ({ className, image }: FocusPullProps) => {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img alt="" className="size-full object-cover" decoding="async" draggable={false} src={image} />
         </div>
+        <span aria-hidden className="absolute inset-2 rounded-full border border-dashed border-white/50" />
+        <span aria-hidden className="absolute top-1/2 left-1/2 size-5 -translate-1/2 rounded-[3px] border border-amber-300 shadow-sm" />
       </div>
       <span className="pointer-events-none absolute bottom-4 left-4 rounded-full bg-slate-950/70 px-3 py-1 font-mono text-xs text-white tabular-nums backdrop-blur">
         f/{fStop}

@@ -144,7 +144,6 @@ export function Footer() {
       <div className="border-t border-border">
         <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-2 px-5 py-5 text-sm text-muted-foreground md:px-8">
           <p>© 2026 {SITE.name}. All rights reserved.</p>
-          <p>Photos via Unsplash.</p>
         </div>
       </div>
     </footer>

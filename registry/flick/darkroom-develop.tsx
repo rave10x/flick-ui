@@ -27,7 +27,7 @@ export const DarkroomDevelop = ({ className, image, seconds = 5 }: DarkroomDevel
 
   return (
     <div className={`flex flex-col items-center gap-6 ${className ?? ""}`}>
-      <div className="relative aspect-[4/3] w-full max-w-xl overflow-hidden rounded-md bg-stone-100 p-3 shadow-2xl" key={round}>
+      <div className="relative aspect-[4/3] w-full max-w-xl overflow-hidden rounded-sm bg-[#fffdf7] p-3 pb-7 shadow-[0_3px_5px_#0002,0_24px_46px_-14px_#0005]" key={round}>
         <div className="relative size-full overflow-hidden bg-stone-200">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -54,7 +54,7 @@ export const DarkroomDevelop = ({ className, image, seconds = 5 }: DarkroomDevel
         </div>
       </div>
       <button
-        className="h-11 cursor-pointer rounded-full bg-blue-600 px-8 text-sm font-semibold text-white outline-none transition-colors hover:bg-blue-500 focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2"
+        className="h-11 cursor-pointer rounded-full bg-blue-600 shadow-[inset_0_1px_0_rgb(255_255_255/0.35),inset_0_-2px_3px_rgb(0_0_0/0.06),0_2px_3px_rgb(15_23_42/0.09)] px-8 text-sm font-semibold text-white outline-none transition-colors hover:bg-blue-500 focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2"
         onClick={develop}
         type="button"
       >

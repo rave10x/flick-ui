@@ -122,7 +122,7 @@ export const HoldRadialButton = ({
 
   const palette = destructive
     ? {
-        base: "border-red-500/30 bg-red-500/8 text-red-700 hover:bg-red-500/12 dark:text-red-300",
+        base: "border-red-500/30 bg-red-500/10 text-red-700 hover:bg-red-500/12 dark:text-red-300",
         fill: "bg-gradient-to-br from-red-600 via-rose-500 to-orange-500",
         pulse: "border-red-500/50",
         ring: "focus-visible:ring-red-500",
@@ -236,7 +236,7 @@ export const HoldRadialButton = ({
       }}
       aria-live="polite"
       className={cn(
-        "relative inline-flex h-12 cursor-pointer touch-none items-center justify-center overflow-hidden rounded-xl border px-5 text-sm font-semibold transition-colors outline-none select-none focus-visible:ring-2 focus-visible:ring-offset-2",
+        "relative inline-flex h-12 cursor-pointer touch-none items-center justify-center overflow-hidden rounded-full shadow-[inset_0_1px_0_rgb(255_255_255/0.35),inset_0_-2px_3px_rgb(0_0_0/0.06),0_2px_3px_rgb(15_23_42/0.09)] border px-5 text-sm font-semibold transition-colors outline-none select-none focus-visible:ring-2 focus-visible:ring-offset-2",
         palette.base,
         palette.ring,
         phase === "confirmed" &&
@@ -287,7 +287,7 @@ export const HoldRadialButton = ({
             animate={{ opacity: 0, scale: 1.18 }}
             aria-hidden="true"
             className={cn(
-              "pointer-events-none absolute inset-0 rounded-xl border-2",
+              "pointer-events-none absolute inset-0 rounded-full border-2",
               palette.pulse
             )}
             exit={{ opacity: 0 }}

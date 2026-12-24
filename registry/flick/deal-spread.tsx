@@ -27,7 +27,7 @@ export const DealSpread = ({ className, photos }: DealSpreadProps) => {
               key={src}
               style={{
                 transform: spread,
-                transition: "transform 650ms cubic-bezier(0.22, 1, 0.36, 1)",
+                transition: "transform 510ms cubic-bezier(0.22, 1, 0.36, 1)",
                 transitionDelay: `${(dealt ? index : count - index) * 60}ms`,
                 zIndex: index,
               }}
@@ -36,7 +36,7 @@ export const DealSpread = ({ className, photos }: DealSpreadProps) => {
                 className="relative size-full [transform-style:preserve-3d]"
                 style={{
                   transform: dealt ? "rotateY(0deg)" : "rotateY(180deg)",
-                  transition: "transform 650ms cubic-bezier(0.22, 1, 0.36, 1)",
+                  transition: "transform 510ms cubic-bezier(0.22, 1, 0.36, 1)",
                   transitionDelay: `${(dealt ? index : count - index) * 60}ms`,
                 }}
               >
@@ -44,8 +44,8 @@ export const DealSpread = ({ className, photos }: DealSpreadProps) => {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img alt="" className="size-full object-cover" decoding="async" draggable={false} loading="lazy" src={src} />
                 </div>
-                <div className="absolute inset-0 rounded-xl border-4 border-white bg-gradient-to-br from-blue-600 to-slate-900 shadow-xl [backface-visibility:hidden] [transform:rotateY(180deg)]">
-                  <div className="absolute inset-3 rounded-md border border-white/30" />
+                <div className="absolute inset-0 rounded-xl border-4 border-white bg-blue-800 bg-[repeating-linear-gradient(45deg,#ffffff30_0_1px,transparent_1px_7px),repeating-linear-gradient(-45deg,#ffffff30_0_1px,transparent_1px_7px)] shadow-xl [backface-visibility:hidden] [transform:rotateY(180deg)]">
+                  <div className="absolute inset-3 rounded-md border-[3px] border-double border-white/80" />
                 </div>
               </div>
             </div>

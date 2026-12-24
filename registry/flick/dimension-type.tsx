@@ -48,18 +48,18 @@ export const DimensionType = ({ children, className, label }: DimensionTypeProps
         initial={false}
         transition={{ duration: reduceMotion ? 0.01 : 0.18 }}
       >
-        <span className="h-2 w-px bg-blue-500" />
+        <span className="h-2 w-0.5 bg-blue-500" />
         <span className="h-px flex-1 bg-blue-500/60" />
-        <span className="shrink-0">{label ?? `${widthPx}px`}</span>
+        <span className="shrink-0 rounded bg-blue-600 px-1.5 py-0.5 text-white">{label ?? `${widthPx}px`}</span>
         <span className="h-px flex-1 bg-blue-500/60" />
-        <span className="h-2 w-px bg-blue-500" />
+        <span className="h-2 w-0.5 bg-blue-500" />
       </motion.span>
 
       {/* Baseline hairline */}
       <motion.span
         animate={{ opacity: active ? 1 : 0, scaleX: active ? 1 : 0.85 }}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-px origin-center bg-blue-500/50"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px origin-center bg-blue-500/75"
         initial={false}
         transition={{ duration: reduceMotion ? 0.01 : 0.2 }}
       />

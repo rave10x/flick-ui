@@ -40,7 +40,7 @@ export function Contact() {
 export function Footer() {
   return (
     <footer className="mx-auto flex max-w-[1100px] flex-col items-center justify-between gap-3 px-5 py-10 text-sm text-muted-foreground sm:flex-row md:px-8">
-      <p>© 2026 {SITE.name}. Photos via Unsplash.</p>
+      <p>© 2026 {SITE.name}.</p>
       <p className="flex items-center gap-2"><span className="size-1.5 rounded-full bg-pulse" /> {SITE.location.split(",")[0]} · <LocalTime /></p>
       <a href="#top" className="transition-colors hover:text-foreground">Back to top ↑</a>
     </footer>

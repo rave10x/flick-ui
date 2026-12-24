@@ -52,7 +52,7 @@ export const MorphStatus = ({ className, done = false, doneText = "All done", in
       <span className="sr-only">{text}</span>
 
       <div aria-hidden className="relative flex items-center gap-3">
-        <span className="relative flex h-[1.5em] items-center text-2xl font-medium tracking-tight whitespace-pre sm:text-3xl">
+        <span className="relative flex h-[1.5em] items-center text-2xl font-semibold tracking-[-0.04em] whitespace-pre sm:text-3xl">
           <AnimatePresence initial={false} mode="popLayout">
             {letters(text).map(({ char, key }, position) => (
               <motion.span
@@ -97,7 +97,7 @@ export const MorphStatus = ({ className, done = false, doneText = "All done", in
 
       {/* a thin timer for the current step, and a dot for every step */}
       <div aria-hidden className="flex flex-col items-center gap-3">
-        <div className="bg-foreground/10 relative h-px w-40 overflow-hidden rounded-full">
+        <div className="bg-foreground/10 relative h-1 w-40 overflow-hidden rounded-full">
           {!done && (
             <motion.span
               animate={{ scaleX: 1 }}
@@ -112,7 +112,7 @@ export const MorphStatus = ({ className, done = false, doneText = "All done", in
         <div className="flex gap-1.5">
           {phrases.map((phrase, dot) => (
             <span
-              className={`size-1.5 rounded-full transition-colors duration-300 ${done || dot <= index ? "bg-primary" : "bg-foreground/15"}`}
+              className={`size-2 rounded-full transition-colors duration-300 ${done || dot <= index ? "bg-primary" : "bg-foreground/15"}`}
               key={phrase}
             />
           ))}

@@ -110,7 +110,7 @@ const ToastCard = ({ item }: { item: ToastItem }) => {
   return (
     <motion.li
       animate={{ opacity: 1, scale: 1, y: 0 }}
-      className="bg-popover text-popover-foreground pointer-events-auto relative w-80 cursor-grab touch-pan-y overflow-hidden rounded-2xl border shadow-lg active:cursor-grabbing"
+      className="bg-popover/95 backdrop-blur-lg text-popover-foreground pointer-events-auto relative w-80 cursor-grab touch-pan-y overflow-hidden rounded-[18px] border shadow-[0_1px_2px_rgb(15_23_42/0.08),0_12px_26px_-12px_rgb(15_23_42/0.24)] active:cursor-grabbing"
       drag="x"
       dragConstraints={{ left: 0, right: 0 }}
       dragElastic={0.6}

@@ -76,7 +76,7 @@ export const RadialMenu = ({
             }
             aria-label={item.label}
             className={cn(
-              "group bg-card text-card-foreground absolute top-2 left-2 flex size-10 cursor-pointer items-center justify-center rounded-full border shadow-md outline-none focus-visible:ring-2 focus-visible:ring-blue-500",
+              "group bg-card text-card-foreground absolute top-2 left-2 flex size-10 cursor-pointer items-center justify-center rounded-full border shadow-[0_1px_2px_rgb(15_23_42/0.08),0_12px_26px_-12px_rgb(15_23_42/0.24)] outline-none focus-visible:ring-2 focus-visible:ring-blue-500",
               !open && "pointer-events-none"
             )}
             initial={false}
@@ -92,7 +92,7 @@ export const RadialMenu = ({
             whileTap={{ scale: 0.92 }}
           >
             {item.icon}
-            <span className="bg-foreground text-background pointer-events-none absolute -bottom-8 rounded-md px-2 py-1 text-xs font-medium whitespace-nowrap opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+            <span className="bg-foreground text-background pointer-events-none absolute -bottom-8 rounded-lg px-2 py-1 text-xs font-medium whitespace-nowrap opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
               {item.label}
             </span>
           </motion.button>
@@ -102,7 +102,7 @@ export const RadialMenu = ({
         animate={{ rotate: open ? 135 : 0 }}
         aria-expanded={open}
         aria-label={open ? "Close menu" : "Open menu"}
-        className="relative flex size-14 cursor-pointer items-center justify-center rounded-full bg-blue-600 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_10px_24px_-8px_rgb(37_99_235/0.7)] outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2"
+        className="relative flex size-14 cursor-pointer items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-blue-700 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_10px_24px_-8px_rgb(37_99_235/0.7)] outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2"
         onClick={() => setOpen((value) => !value)}
         transition={SPRING}
         type="button"

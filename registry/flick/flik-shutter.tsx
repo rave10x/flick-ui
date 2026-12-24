@@ -127,7 +127,7 @@ const FaceCanvas = ({
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/15"
+            className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent"
           />
         </>
       )}
@@ -139,7 +139,7 @@ const FaceCanvas = ({
           <div className="relative flex size-full flex-col justify-between p-5 sm:p-6">
             <div>
               {badge && (
-                <span className="inline-block rounded-full border border-white/20 bg-black/45 px-2.5 py-1 font-mono text-[10px] font-medium tracking-wider text-white/95 uppercase backdrop-blur-sm">
+                <span className="inline-block rounded-full border border-white/20 bg-black/60 px-2.5 py-1 font-mono text-[10px] font-medium tracking-wider text-white/95 uppercase backdrop-blur-sm">
                   {badge}
                 </span>
               )}
@@ -425,7 +425,7 @@ export const FlikShutter = ({
       aria-label={`${activeTitle}. Hover to ripple slats or press Enter to flip.`}
       aria-pressed={flipped}
       className={cn(
-        "group relative max-w-full cursor-pointer overflow-hidden rounded-2xl border shadow-lg outline-none select-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2",
+        "group relative max-w-full cursor-pointer overflow-hidden rounded-2xl border shadow-[0_2px_4px_#0002,0_18px_30px_-14px_#0006] outline-none select-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2",
         className
       )}
       onBlur={handlePointerLeave}

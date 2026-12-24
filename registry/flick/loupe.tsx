@@ -60,7 +60,7 @@ export const Loupe = ({
       <img alt={alt} className="block h-auto w-full select-none" draggable={false} src={src} />
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-0 rounded-full border-2 border-white shadow-[0_12px_40px_rgb(0_0_0/0.4)] ring-1 ring-black/20"
+        className="pointer-events-none absolute top-0 left-0 rounded-full border-[3px] border-white/90 shadow-[inset_0_0_0_2px_#0004,inset_0_4px_9px_#ffffff70,0_14px_34px_rgb(0_0_0/0.36)] ring-1 ring-black/30"
         style={{
           backgroundColor: "white",
           backgroundImage: `url("${src}")`,

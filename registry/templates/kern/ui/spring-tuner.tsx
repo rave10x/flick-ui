@@ -65,7 +65,7 @@ function Slider({ label, value, min, max, step, onChange, unit = "" }: { label: 
 /** A real spring you can tune. The puck chases your pointer using exactly the numbers on screen. */
 export function SpringTuner() {
   const reduce = useReducedMotion();
-  const [p, setP] = useState<Params>(PRESETS[0].p);
+  const [p, setP] = useState<Params>(PRESETS[2].p);
   const track = useRef<HTMLDivElement>(null);
   const x = useMotionValue(0.12);
   const [pos, setPos] = useState(0.12);
@@ -76,13 +76,13 @@ export function SpringTuner() {
 
   useMotionValueEvent(x, "change", (v) => setPos(v));
 
-  const go = (to: number) => {
+  const go = (to: number, params = p) => {
     const target = Math.min(0.96, Math.max(0.04, to));
     if (reduce) {
       x.set(target);
       return;
     }
-    animate(x, target, { type: "spring", stiffness: p.stiffness, damping: p.damping, mass: p.mass });
+    animate(x, target, { type: "spring", ...params });
   };
 
   const fromPointer = (e: PointerEvent<HTMLDivElement>) => {
@@ -90,9 +90,9 @@ export function SpringTuner() {
     if (r) go((e.clientX - r.left) / r.width);
   };
 
-  const replay = () => {
+  const replay = (params = p) => {
     side.current = !side.current;
-    go(side.current ? 0.9 : 0.1);
+    go(side.current ? 0.9 : 0.1, params);
   };
 
   return (
@@ -109,11 +109,11 @@ export function SpringTuner() {
         aria-label="Spring target. Press or drag along the track."
         aria-valuemin={0}
         aria-valuemax={100}
-        aria-valuenow={Math.round(pos * 100)}
+        aria-valuenow={Math.max(0, Math.min(100, Math.round(pos * 100)))}
         tabIndex={0}
         onPointerDown={(e) => { pressed.current = true; e.currentTarget.setPointerCapture(e.pointerId); fromPointer(e); }}
         onPointerMove={(e) => pressed.current && fromPointer(e)}
-        onPointerUp={() => { pressed.current = false; }}
+        onLostPointerCapture={() => { pressed.current = false; }}
         onKeyDown={(e) => { if (e.key === "ArrowRight") go(x.get() + 0.15); if (e.key === "ArrowLeft") go(x.get() - 0.15); }}
         className="kn-checker kn-ticks relative mt-4 h-16 cursor-ew-resize touch-none overflow-hidden rounded-2xl border border-border outline-none focus-visible:ring-2 focus-visible:ring-spark"
       >
@@ -121,7 +121,11 @@ export function SpringTuner() {
         <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-1.5 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">press or drag</span>
       </div>
 
-      <svg viewBox={`0 0 ${W} ${H}`} className="mt-4 h-28 w-full overflow-visible" role="img" aria-label="Spring response curve">
+      <svg viewBox={`0 0 ${W} ${H}`} className="mt-4 h-36 w-full rounded-xl bg-[#18191c] p-3" preserveAspectRatio="none" role="img" aria-label="Spring response curve">
+        {Array.from({ length: 15 }, (_, i) => (
+          <path key={i} d={`M${i * 20} 0v120 M0 ${i * 20}h300`} stroke="#ffffff15" />
+        ))}
+        <path d={`${path} L300 120H0Z`} fill="var(--spark)" opacity=".13" />
         <line x1="0" x2={W} y1={H - (1 / TOP) * H} y2={H - (1 / TOP) * H} stroke="var(--border)" strokeDasharray="4 4" />
         <line x1="0" x2={W} y1={H} y2={H} stroke="var(--border)" />
         <path d={path} fill="none" stroke="var(--spark)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -139,9 +143,9 @@ export function SpringTuner() {
 
       <div className="mt-5 flex flex-wrap items-center gap-2">
         {PRESETS.map((s) => (
-          <button key={s.name} type="button" onClick={() => setP(s.p)} aria-pressed={p === s.p} className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${p === s.p ? "border-foreground bg-foreground text-background" : "border-border hover:bg-surface"}`}>{s.name}</button>
+          <button key={s.name} type="button" onClick={() => { setP(s.p); replay(s.p); }} aria-pressed={p === s.p} className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${p === s.p ? "border-foreground bg-foreground text-background" : "border-border hover:bg-surface"}`}>{s.name}</button>
         ))}
-        <button type="button" onClick={replay} className="ml-auto rounded-lg bg-spark px-3 py-1.5 text-xs font-medium text-spark-ink transition-transform active:scale-95">Replay</button>
+        <button type="button" onClick={() => replay()} className="ml-auto rounded-lg bg-spark px-3 py-1.5 text-xs font-medium text-spark-ink transition-transform active:scale-95">Replay</button>
       </div>
     </div>
   );

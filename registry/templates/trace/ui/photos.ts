@@ -1,4 +1,5 @@
-const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+// Set NEXT_PUBLIC_BASE_PATH to an empty string to use your own public/trace-assets folder.
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "https://flick-ui.vercel.app";
 const asset = (file: string) => `${BASE}/trace-assets/${file}`;
 
 export const PHOTOS = {

@@ -460,7 +460,7 @@ export const FlikWaveform = ({
   return (
     <div
       className={cn(
-        "bg-card text-card-foreground flex w-full max-w-md flex-col gap-4 rounded-2xl border p-5 shadow-sm",
+        "bg-card text-card-foreground flex w-full max-w-md flex-col gap-4 rounded-3xl border p-5 shadow-[0_1px_2px_rgb(15_23_42/0.08),0_12px_26px_-12px_rgb(15_23_42/0.24)]",
         className
       )}
     >
@@ -480,7 +480,7 @@ export const FlikWaveform = ({
             className={cn(
               "grid size-10 shrink-0 cursor-pointer place-items-center rounded-xl border transition-all active:scale-95 outline-none focus-visible:ring-2 focus-visible:ring-blue-500",
               playing
-                ? "border-blue-600 bg-blue-600 text-white shadow-sm"
+                ? "border-blue-600 bg-blue-600 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.35),inset_0_-2px_3px_rgb(0_0_0/0.06),0_2px_3px_rgb(15_23_42/0.09)]"
                 : "bg-muted/70 hover:bg-accent text-foreground"
             )}
             onClick={() => setPlayback(!playing)}
@@ -497,7 +497,7 @@ export const FlikWaveform = ({
 
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <p className="truncate text-sm font-semibold tracking-tight">
+              <p className="truncate text-[15px] font-semibold tracking-tight">
                 {title}
               </p>
               {variant === "voice" && (

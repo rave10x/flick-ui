@@ -58,15 +58,15 @@ export const ClickSpark = ({
                 style={{ transform: `rotate(${(360 / count) * index}deg)` }}
               >
                 <motion.span
-                  animate={{ opacity: 0, scaleX: 0.3, x: radius }}
+                  animate={{ opacity: 0, scaleX: 0.3, x: radius * (index % 2 ? 0.7 : 1) }}
                   className="block h-full w-full origin-left rounded-full"
-                  initial={{ opacity: 1, scaleX: 1, x: radius * 0.3 }}
+                  initial={{ opacity: 1, scaleX: index % 2 ? 0.55 : 1, x: radius * 0.3 }}
                   onAnimationComplete={
                     index === 0
                       ? () => setSparks((current) => current.filter((item) => item.id !== spark.id))
                       : undefined
                   }
-                  style={{ backgroundColor: color }}
+                  style={{ backgroundColor: color, boxShadow: `0 0 5px ${color}` }}
                   transition={{ duration, ease: "easeOut" }}
                 />
               </span>

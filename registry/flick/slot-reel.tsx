@@ -119,7 +119,7 @@ export const SlotReel = ({
 
   return (
     <div className={cn("flex flex-col items-center gap-5", className)}>
-      <div className="flex gap-3 rounded-2xl bg-zinc-900 p-3 shadow-lg">
+      <div className="flex gap-2 rounded-3xl border-2 border-zinc-800 bg-gradient-to-b from-zinc-600 to-zinc-950 p-3 shadow-[inset_0_1px_2px_#fff5,0_10px_24px_-8px_#0005]">
         {targets.map((target, index) => (
           <Reel
             index={index}
@@ -132,7 +132,7 @@ export const SlotReel = ({
         ))}
       </div>
       <button
-        className="h-11 cursor-pointer rounded-xl bg-blue-600 px-8 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_8px_20px_-6px_rgb(37_99_235/0.55)] outline-none transition-colors hover:bg-blue-500 focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+        className="h-11 cursor-pointer rounded-full bg-blue-600 px-8 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_8px_20px_-6px_rgb(37_99_235/0.55)] outline-none transition-colors hover:bg-blue-500 focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
         disabled={spinning}
         onClick={spin}
         type="button"

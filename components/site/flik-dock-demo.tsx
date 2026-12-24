@@ -248,7 +248,7 @@ export const FlikDockDemo = () => {
           </motion.div>
         </AnimatePresence>
 
-        <div className="pt-4">
+        <div className="max-w-full pt-4">
           <FlikDock
             activeId={active}
             items={DOCK_ITEMS}
@@ -296,7 +296,7 @@ export const FlikDockDocs = () => {
           </p>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           <div className="bg-card flex min-h-56 flex-col items-center justify-between gap-4 rounded-2xl border p-6">
             <span className="text-muted-foreground self-start font-mono text-xs uppercase">
               Minimal horizontal
@@ -337,8 +337,8 @@ export const FlikDockDocs = () => {
           </p>
         </div>
 
-        <div className="bg-card grid gap-6 rounded-2xl border p-6 lg:grid-cols-[1.15fr_0.85fr]">
-          <div className="bg-muted/30 flex min-h-72 items-center justify-center rounded-xl border p-6">
+        <div className="bg-card grid grid-cols-1 gap-6 rounded-2xl border p-3 sm:p-6 lg:grid-cols-[1.15fr_0.85fr]">
+          <div className="bg-muted/30 flex min-h-72 min-w-0 items-center justify-center rounded-xl border p-2 sm:p-6">
             <FlikDock
               baseSize={baseSize}
               distance={distance}

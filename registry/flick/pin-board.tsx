@@ -79,12 +79,13 @@ export const PinBoard = ({ className, grid = 24, photos }: PinBoardProps) => {
             style={{ left: spot.left, top: spot.top }}
           >
             <figure
-              className="rounded-sm bg-white p-2 pb-7 shadow-xl"
+              className="rounded-[3px] bg-white p-2 pb-7 shadow-[0_2px_4px_#0002,0_12px_22px_-8px_#0004]"
               data-inner
               style={{ transform: `rotate(${spot.rotate}deg)` }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img alt={photo.caption} className="aspect-square w-full object-cover" draggable={false} src={photo.src} />
+              <span aria-hidden className="pointer-events-none absolute -top-1 left-1/2 size-4 rounded-full bg-[radial-gradient(circle_at_35%_25%,#ffc5ad,#e34528_45%,#98270f)] shadow-[1px_3px_3px_#0005]" />
               <figcaption className="absolute inset-x-0 bottom-1.5 text-center text-xs font-medium text-slate-700">
                 {photo.caption}
               </figcaption>

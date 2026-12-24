@@ -116,7 +116,7 @@ export function Footer() {
   return (
     <footer className="mx-auto flex max-w-[1240px] flex-col items-center justify-between gap-4 px-5 py-10 text-sm text-muted-foreground md:flex-row md:px-8">
       <Logo className="text-foreground" />
-      <p>© 2026 Tidemark Agency. Photos via Unsplash.</p>
+      <p>© 2026 Tidemark Agency.</p>
       <PillLink href="#top" variant="ghost">Back to top</PillLink>
     </footer>
   );

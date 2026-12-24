@@ -45,7 +45,9 @@ export const ScratchCard = ({
       ctx.globalCompositeOperation = "source-over";
       const foil = ctx.createLinearGradient(0, 0, w, h);
       foil.addColorStop(0, "#9aa7bd");
-      foil.addColorStop(0.45, "#dbe3f2");
+      foil.addColorStop(0.22, "#c3d8ff");
+      foil.addColorStop(0.38, "#f9e6fb");
+      foil.addColorStop(0.52, "#c0f4f4");
       foil.addColorStop(0.7, "#8b99b3");
       foil.addColorStop(1, "#c4cfe3");
       ctx.fillStyle = foil;
@@ -54,8 +56,8 @@ export const ScratchCard = ({
       for (let i = 0; i < 260; i += 1) {
         ctx.fillRect(Math.random() * w, Math.random() * h, 1.5, 1.5);
       }
-      ctx.fillStyle = "rgba(30,41,59,0.55)";
-      ctx.font = "600 14px sans-serif";
+      ctx.fillStyle = "rgba(20,32,58,0.88)";
+      ctx.font = "600 14px monospace";
       ctx.textAlign = "center";
       ctx.fillText("Scratch here", w / 2, h / 2 + 5);
     };
@@ -112,7 +114,7 @@ export const ScratchCard = ({
   return (
     <div
       className={cn(
-        "bg-card relative flex h-36 w-full max-w-xs items-center justify-center overflow-hidden rounded-2xl border",
+        "bg-card relative flex h-36 w-full max-w-xs items-center justify-center overflow-hidden rounded-2xl border shadow-[0_1px_2px_rgb(15_23_42/0.08),0_12px_26px_-12px_rgb(15_23_42/0.24)]",
         className
       )}
     >

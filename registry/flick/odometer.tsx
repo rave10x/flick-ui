@@ -12,10 +12,10 @@ export interface OdometerProps {
 }
 
 const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
-const SPRING = { damping: 24, mass: 0.8, stiffness: 160, type: "spring" } as const;
+const SPRING = { damping: 26, mass: 0.75, stiffness: 225, type: "spring" } as const;
 
 const Digit = ({ digit }: { digit: number }) => (
-  <span className="relative inline-block h-[1em] w-[0.62em] overflow-hidden leading-none">
+  <span className="relative inline-block h-[1em] w-[0.62em] overflow-hidden leading-none [mask-image:linear-gradient(transparent,black_10%,black_90%,transparent)]">
     <motion.span
       animate={{ y: `${-digit * 10}%` }}
       className="flex flex-col"

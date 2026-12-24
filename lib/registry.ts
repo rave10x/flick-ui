@@ -18,6 +18,7 @@ const CATEGORY_ORDER = [
   "Data & media",
   "Photography",
   "Anime",
+  "Backgrounds",
   "Next.js kit",
 ];
 
@@ -30,6 +31,7 @@ const BLOCK_GROUP_ORDER = [
   "Creative",
   "Cinematic",
   "Anime",
+  "Backgrounds",
   "Objects",
 ];
 

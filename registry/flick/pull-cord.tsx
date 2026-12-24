@@ -32,15 +32,15 @@ export const PullCord = ({ className, length = 64, onPull }: PullCordProps) => {
       className={cn("relative w-10", className)}
       style={{ height: length + MAX_PULL + 28 }}
     >
-      <span className="absolute top-0 left-1/2 h-1.5 w-5 -translate-x-1/2 rounded-full bg-zinc-500" />
+      <span className="absolute top-0 left-1/2 h-2 w-7 -translate-x-1/2 rounded-full bg-zinc-500" />
       <motion.span
         aria-hidden="true"
-        className="absolute top-1 left-1/2 w-px -translate-x-1/2 bg-zinc-400 dark:bg-zinc-500"
+        className="absolute top-1 left-1/2 w-[3px] -translate-x-1/2 bg-[repeating-linear-gradient(45deg,#787d88_0_2px,#bcc1ca_2px_4px)]"
         style={{ height: cordHeight }}
       />
       <motion.button
         aria-label="Pull cord"
-        className="absolute left-1/2 size-6 -translate-x-1/2 cursor-grab touch-none rounded-full bg-gradient-to-b from-zinc-200 to-zinc-400 shadow-[0_3px_6px_rgb(0_0_0/0.3)] outline-none focus-visible:ring-2 focus-visible:ring-blue-500 active:cursor-grabbing dark:from-zinc-300 dark:to-zinc-500"
+        className="absolute left-1/2 size-7 -translate-x-1/2 cursor-grab touch-none rounded-full bg-gradient-to-b from-amber-200 via-orange-400 to-orange-600 shadow-[0_3px_6px_rgb(0_0_0/0.3)] outline-none focus-visible:ring-2 focus-visible:ring-blue-500 active:cursor-grabbing dark:from-zinc-300 dark:to-zinc-500"
         drag="y"
         dragConstraints={{ bottom: MAX_PULL, top: 0 }}
         dragElastic={0.12}
