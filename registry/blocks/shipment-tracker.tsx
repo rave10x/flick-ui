@@ -67,9 +67,29 @@ const pointAt = (fraction: number) => {
 
 const PATH = `M${P[0][0]} ${P[0][1]} C ${P[1][0]} ${P[1][1]}, ${P[2][0]} ${P[2][1]}, ${P[3][0]} ${P[3][1]}`;
 
-export default function ShipmentTracker() {
-  const [value, setValue] = useState(SAMPLE.code);
-  const [stage, setStage] = useState<number | null>(SAMPLE.stage);
+export interface ShipmentTrackerProps {
+  accentClassName?: string;
+  buttonClassName?: string;
+  className?: string;
+  heading?: string;
+  initialStage?: number;
+  milestones?: Milestone[];
+  sampleCode?: string;
+  strokeClassName?: string;
+}
+
+export default function ShipmentTracker({
+  accentClassName = "border-blue-600 bg-blue-600 text-white",
+  buttonClassName = "bg-blue-600 text-white hover:bg-blue-500",
+  className = "mx-auto grid w-full max-w-6xl gap-8 px-6 py-20 lg:grid-cols-[1fr_1.25fr]",
+  heading = "Track a shipment",
+  initialStage = SAMPLE.stage,
+  milestones = MILESTONES,
+  sampleCode = SAMPLE.code,
+  strokeClassName = "stroke-blue-500",
+}: ShipmentTrackerProps) {
+  const [value, setValue] = useState(sampleCode);
+  const [stage, setStage] = useState<number | null>(initialStage);
   const [error, setError] = useState("");
   const progress = useMotionValue(0);
   const cx = useMotionValue(P[0][0]);
@@ -85,42 +105,43 @@ export default function ShipmentTracker() {
   const run = (target: number) => animate(progress, target, { duration: 1.8, ease: [0.22, 1, 0.36, 1] });
 
   useEffect(() => {
-    const controls = run((SAMPLE.stage + 0.4) / (MILESTONES.length - 1));
+    const controls = run((initialStage + 0.4) / (milestones.length - 1));
     return () => controls.stop();
     // Play the sample once on mount.
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    if (value.trim().toUpperCase() === SAMPLE.code) {
+    const cleaned = value.trim().toUpperCase();
+    if (cleaned === sampleCode.toUpperCase()) {
       setError("");
-      setStage(SAMPLE.stage);
+      setStage(initialStage);
       progress.set(0);
-      run((SAMPLE.stage + 0.4) / (MILESTONES.length - 1));
+      run((initialStage + 0.4) / (milestones.length - 1));
     } else {
       setStage(null);
-      setError(`We could not find that number. Try ${SAMPLE.code}.`);
+      setError(`We could not find that number. Try ${sampleCode}.`);
       animate(progress, 0, { duration: 0.5 });
     }
   };
 
   return (
-    <section className="mx-auto grid w-full max-w-6xl gap-8 px-6 py-20 lg:grid-cols-[1fr_1.25fr]">
+    <section className={className}>
       <div className="flex flex-col gap-6">
-        <h2 className="text-4xl font-bold tracking-tight text-balance">Track a shipment</h2>
+        <h2 className="text-4xl font-bold tracking-tight text-balance">{heading}</h2>
         <form className="flex flex-col gap-2" onSubmit={submit}>
           <label className="text-sm font-medium" htmlFor="tracking-number">
             Tracking number
           </label>
           <div className="flex gap-2">
             <input
-              className="bg-background h-12 min-w-0 flex-1 rounded-xl border px-4 font-mono text-sm outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              className="bg-background h-12 min-w-0 flex-1 rounded-xl border px-4 font-mono text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
               id="tracking-number"
               onChange={(event) => setValue(event.target.value)}
               value={value}
             />
             <button
-              className="inline-flex h-12 cursor-pointer items-center gap-2 rounded-xl bg-blue-600 px-5 text-sm font-semibold text-white outline-none transition-colors hover:bg-blue-500 focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2"
+              className={`inline-flex h-12 cursor-pointer items-center gap-2 rounded-xl px-5 text-sm font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${buttonClassName}`}
               type="submit"
             >
               <SearchIcon className="size-4" />
@@ -132,7 +153,7 @@ export default function ShipmentTracker() {
           </p>
         </form>
         <ol className="flex flex-col">
-          {MILESTONES.map((item, index) => {
+          {milestones.map((item, index) => {
             const done = stage !== null && index < stage;
             const current = stage === index;
             return (
@@ -140,13 +161,13 @@ export default function ShipmentTracker() {
                 <div className="flex flex-col items-center">
                   <span
                     className={`flex size-7 shrink-0 items-center justify-center rounded-full border-2 transition-colors ${
-                      done || current ? "border-blue-600 bg-blue-600 text-white" : "bg-background text-transparent"
+                      done || current ? accentClassName : "bg-background text-transparent"
                     }`}
                   >
-                    {done ? <CheckIcon className="size-4" /> : current ? <span className="size-2 rounded-full bg-white" /> : null}
+                    {done ? <CheckIcon className="size-4" /> : current ? <span className="size-2 rounded-full bg-current" /> : null}
                   </span>
-                  {index < MILESTONES.length - 1 && (
-                    <span className={`my-1 w-0.5 flex-1 transition-colors ${done ? "bg-blue-600" : "bg-border"}`} />
+                  {index < milestones.length - 1 && (
+                    <span className={`my-1 w-0.5 flex-1 transition-colors ${done ? "bg-foreground/40" : "bg-border"}`} />
                   )}
                 </div>
                 <div className={`pb-6 ${!done && !current ? "opacity-50" : ""}`}>
@@ -164,20 +185,20 @@ export default function ShipmentTracker() {
         <svg aria-label="Shipment route" className="size-full" role="img" viewBox="0 0 600 380">
           <path className="stroke-border" d={PATH} fill="none" strokeDasharray="6 8" strokeLinecap="round" strokeWidth="3" />
           <motion.path
-            className="stroke-blue-500"
+            className={strokeClassName}
             d={PATH}
             fill="none"
             strokeLinecap="round"
             strokeWidth="4"
             style={{ pathLength: progress }}
           />
-          {MILESTONES.map((item, index) => {
-            const [x, y] = pointAt(index / (MILESTONES.length - 1));
+          {milestones.map((item, index) => {
+            const [x, y] = pointAt(index / (milestones.length - 1));
             const reached = stage !== null && index <= stage;
             return (
               <g key={item.label}>
                 <circle
-                  className={reached ? "fill-blue-600 stroke-background" : "fill-muted stroke-border"}
+                  className={reached ? "fill-foreground stroke-background" : "fill-muted stroke-border"}
                   cx={x}
                   cy={y}
                   r="9"
@@ -189,8 +210,8 @@ export default function ShipmentTracker() {
               </g>
             );
           })}
-          <motion.circle className="fill-blue-500/25" cx={cx} cy={cy} r="20" />
-          <motion.circle className="fill-white stroke-blue-600" cx={cx} cy={cy} r="8" strokeWidth="4" />
+          <motion.circle className="fill-foreground/15" cx={cx} cy={cy} r="20" />
+          <motion.circle className={`fill-background ${strokeClassName}`} cx={cx} cy={cy} r="8" strokeWidth="4" />
         </svg>
       </div>
     </section>

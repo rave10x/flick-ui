@@ -91,7 +91,7 @@ export const DocsRail = ({
           Ship faster with Templates
         </h3>
         <p className="text-muted-foreground mt-1 text-xs leading-relaxed">
-          5 full-page Next.js templates &amp; custom theme builder. Install any page via <code className="font-mono">@flick</code>.
+          6 full-page Next.js templates &amp; custom theme builder. Install any page via <code className="font-mono">@flick</code>.
         </p>
         <Link
           className="bg-primary text-primary-foreground mt-3.5 inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-xl text-xs font-medium transition-opacity hover:opacity-90"

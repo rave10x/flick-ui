@@ -11,12 +11,14 @@ import { useCallback, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 export interface KnobProps {
+  arcClassName?: string;
   className?: string;
   defaultValue?: number;
   label?: string;
   max?: number;
   min?: number;
   onValueChange?: (value: number) => void;
+  pipClassName?: string;
   step?: number;
 }
 
@@ -28,12 +30,14 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
 /** A rotary control. Drag up or down, scroll, or use the arrow keys. */
 export const Knob = ({
+  arcClassName = "stroke-blue-500",
   className,
   defaultValue = 40,
   label = "Volume",
   max = 100,
   min = 0,
   onValueChange,
+  pipClassName = "bg-blue-500",
   step = 1,
 }: KnobProps) => {
   const [value, setValue] = useState(defaultValue);
@@ -113,7 +117,7 @@ export const Knob = ({
             strokeWidth="5"
           />
           <motion.circle
-            className="stroke-blue-500"
+            className={arcClassName}
             cx="50"
             cy="50"
             fill="none"
@@ -127,7 +131,7 @@ export const Knob = ({
           className="absolute inset-[18px] rounded-full bg-gradient-to-b from-zinc-100 to-zinc-300 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_6px_14px_-4px_rgb(0_0_0/0.35)] dark:from-zinc-700 dark:to-zinc-900 dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_6px_14px_-4px_rgb(0_0_0/0.7)]"
           style={{ rotate }}
         >
-          <span className="absolute top-2 left-1/2 h-3 w-1 -translate-x-1/2 rounded-full bg-blue-500" />
+          <span className={cn("absolute top-2 left-1/2 h-3 w-1 -translate-x-1/2 rounded-full", pipClassName)} />
         </motion.div>
       </div>
       <div className="text-center">

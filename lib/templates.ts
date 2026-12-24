@@ -46,9 +46,15 @@ const EXTRAS: Record<string, Pick<TemplateInfo, "kind" | "mode" | "preview" | "t
     preview: "/templates/tidemark.jpg",
     tags: ["Live dashboard", "ROI calculator", "Count-up stats"],
   },
+  "trace-template": {
+    kind: "Hardware store",
+    mode: "Light + dark, 4 accents",
+    preview: "/templates/trace.jpg",
+    tags: ["⌘K SKU search & datasheet", "Robot stack builder", "Live ESD tracker & checkout"],
+  },
 };
 
-const ORDER = ["fathom-template", "tidemark-template", "folio-template", "joist-template", "kern-template"];
+const ORDER = ["trace-template", "fathom-template", "tidemark-template", "folio-template", "joist-template", "kern-template"];
 
 export const templates: TemplateInfo[] = ORDER.flatMap((slug) => {
   const base = templateMeta.find((item) => item.slug === slug);

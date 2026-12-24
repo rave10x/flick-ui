@@ -13,8 +13,8 @@ export const LampDemo = () => {
       <div className="flex w-40 flex-col items-center">
         <div
           className={cn(
-            "h-14 w-28 rounded-t-[3rem] border-b-4 transition-colors duration-300",
-            on ? "border-amber-200 bg-amber-300" : "border-zinc-500 bg-zinc-600"
+            "h-14 w-28 transition-colors duration-300",
+            on ? "bg-amber-300" : "bg-zinc-600"
           )}
           style={{ clipPath: "polygon(18% 0, 82% 0, 100% 100%, 0 100%)" }}
         />

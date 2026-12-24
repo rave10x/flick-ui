@@ -990,5 +990,51 @@
     ],
     "group": "Creative",
     "live": true
+  },
+  {
+    "slug": "coworking-hero",
+    "title": "Coworking Hero",
+    "description": "Interactive 3D isometric coworking floor plan where visitors rotate the studio, pick a space, toggle daytime/evening lighting, and book a visit.",
+    "components": [
+      "directional-button",
+      "odometer",
+      "split-text"
+    ],
+    "dependencies": [
+      "motion",
+      "@phosphor-icons/react"
+    ],
+    "group": "Sections",
+    "live": true
+  },
+  {
+    "slug": "patch-steps",
+    "title": "Patch Steps",
+    "description": "Hardware patch-bay multi-step onboarding wizard with animated trace wires, TumblerPin, and SafetySwitch.",
+    "components": [
+      "directional-button",
+      "safety-switch",
+      "tumbler-pin"
+    ],
+    "dependencies": [
+      "motion",
+      "@phosphor-icons/react"
+    ],
+    "group": "Sections",
+    "live": true
+  },
+  {
+    "slug": "thermal-receipt",
+    "title": "Thermal Receipt",
+    "description": "Interactive checkout receipt that prints line items downward with an Odometer total and a tear-off confirmation stub.",
+    "components": [
+      "odometer"
+    ],
+    "dependencies": [
+      "motion",
+      "@phosphor-icons/react"
+    ],
+    "group": "Creative",
+    "live": true
   }
 ]

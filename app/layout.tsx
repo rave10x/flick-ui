@@ -22,7 +22,7 @@ const geistMono = Geist_Mono({
 });
 
 const THEME_SCRIPT =
-  "try{if(localStorage.getItem('flick-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}";
+  "try{if(localStorage.getItem('flick-theme')==='light')document.documentElement.classList.remove('dark');else document.documentElement.classList.add('dark')}catch(e){}";
 
 const googleVerification =
   process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ??
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
 
 const RootLayout = ({ children }: { children: ReactNode }) => (
   <html
-    className={`${dmSans.variable} ${geistMono.variable} h-full antialiased`}
+    className={`${dmSans.variable} ${geistMono.variable} dark h-full antialiased`}
     lang="en"
     suppressHydrationWarning
   >

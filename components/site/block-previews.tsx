@@ -1,6 +1,9 @@
 import type { ComponentType } from "react";
 
 import BrowserMockup from "@/registry/blocks/browser-mockup";
+import CoworkingHero from "@/registry/blocks/coworking-hero";
+import PatchSteps from "@/registry/blocks/patch-steps";
+import ThermalReceipt from "@/registry/blocks/thermal-receipt";
 import DeviceSwitcher from "@/registry/blocks/device-switcher";
 import OrbitSkills from "@/registry/blocks/orbit-skills";
 import CursorDemoMockup from "@/registry/blocks/cursor-demo-mockup";
@@ -61,6 +64,7 @@ import PolaroidPile from "@/registry/blocks/polaroid-pile";
 import AnimeHero from "@/registry/blocks/anime-hero";
 import AccordionSlider from "@/registry/blocks/accordion-slider";
 import BentoGallery from "@/registry/blocks/bento-gallery";
+import CatalogGrid from "@/registry/blocks/catalog-grid";
 import CheckoutCard from "@/registry/blocks/checkout-card";
 import CompareSlider from "@/registry/blocks/compare-slider";
 import EditorialHero from "@/registry/blocks/editorial-hero";
@@ -97,6 +101,19 @@ const ScrollStoryDemo = () => (
       { image: IMG("food-19"), text: "Only the ripe red cherries are chosen, then washed and dried on raised beds.", title: "Picked by hand" },
       { image: IMG("food-18"), text: "Every batch is roasted to a profile and cupped before it is released.", title: "Roasted in small batches" },
       { image: IMG("food-16"), text: "Fresh beans, filtered water and a steady hand. That is the whole secret.", title: "Poured with care" },
+    ]}
+  />
+);
+
+const CatalogDemo = () => (
+  <CatalogGrid
+    items={[
+      { category: "compute", id: "pi5-8g", image: "/trace-assets/pi5-board.jpg", inStock: true, name: "Raspberry Pi 5 — 8 GB", price: 80, sku: "RPI5-8G", spec: "Quad Cortex-A76 · PCIe 2.0" },
+      { category: "mcu", id: "giga-r1", image: "/trace-assets/arduino-giga.jpg", inStock: true, name: "Arduino GIGA R1 WiFi", price: 72, sku: "ABX00063", spec: "Dual-core STM32H7 · 76 GPIO" },
+      { category: "actuators", id: "sts3215", image: "/trace-assets/smart-servo.jpg", inStock: true, name: "STS3215 Bus Servo", price: 24, sku: "ACT-3215", spec: "30 kg·cm · Magnetic encoder" },
+      { category: "sensors", id: "tof-lidar", image: "/trace-assets/lidar-imu.jpg", inStock: true, name: "360° ToF LiDAR + IMU", price: 118, sku: "SNS-TOF12", spec: "12 m range · 4000 Hz sample" },
+      { category: "compute", id: "carrier-hat", image: "/trace-assets/motor-pcb.jpg", inStock: true, name: "Dual Stepper Carrier", price: 46, sku: "PCB-DRV2", spec: "4-layer 2 oz copper · 24 V" },
+      { category: "actuators", id: "arm-6dof", image: "/trace-assets/robotic-arm.jpg", inStock: true, name: "6-DOF Desktop Arm", price: 340, sku: "KIT-ARM6", spec: "CNC 6061 aluminum · USB-C" },
     ]}
   />
 );
@@ -328,6 +345,7 @@ export const blockPreviews: Record<string, ComponentType> = {
   "scroll-collage": CollageDemo,
   "accordion-slider": AccordionDemo,
   "bento-gallery": BentoDemo,
+  "catalog-grid": CatalogDemo,
   "compare-slider": CompareDemo,
   "horizontal-rail": RailDemo,
   "hover-reveal-list": RevealDemo,
@@ -408,4 +426,7 @@ export const blockPreviews: Record<string, ComponentType> = {
   "stack-cards": StackDemo,
   "stats-band": StatsBand,
   "vault-unlock": VaultUnlock,
+  "coworking-hero": CoworkingHero,
+  "patch-steps": PatchSteps,
+  "thermal-receipt": ThermalReceipt,
 };

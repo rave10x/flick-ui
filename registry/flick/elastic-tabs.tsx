@@ -13,6 +13,7 @@ export interface ElasticTab {
 export interface ElasticTabsProps {
   className?: string;
   defaultValue?: string;
+  indicatorClassName?: string;
   onValueChange?: (value: string) => void;
   tabs: ElasticTab[];
 }
@@ -24,6 +25,7 @@ const SLOW = { damping: 24, stiffness: 150, type: "spring" } as const;
 export const ElasticTabs = ({
   className,
   defaultValue,
+  indicatorClassName = "bg-blue-600",
   onValueChange,
   tabs,
 }: ElasticTabsProps) => {
@@ -90,7 +92,7 @@ export const ElasticTabs = ({
       ))}
       <motion.span
         aria-hidden="true"
-        className="absolute -bottom-px h-0.5 rounded-full bg-blue-600"
+        className={cn("absolute -bottom-px h-0.5 rounded-full", indicatorClassName)}
         style={{ left, width }}
       />
     </div>

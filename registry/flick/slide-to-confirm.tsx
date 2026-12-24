@@ -8,6 +8,9 @@ import { cn } from "@/lib/utils";
 
 export interface SlideToConfirmProps {
   className?: string;
+  confirmFillClassName?: string;
+  fillClassName?: string;
+  handleClassName?: string;
   label?: string;
   onConfirm?: () => void;
   successLabel?: string;
@@ -20,6 +23,9 @@ const RESET_AFTER_MS = 1800;
 
 export const SlideToConfirm = ({
   className,
+  confirmFillClassName = "bg-gradient-to-r from-emerald-500 to-emerald-400",
+  fillClassName = "bg-gradient-to-r from-blue-600 to-sky-500",
+  handleClassName = "bg-white text-blue-700",
   label = "Slide to pay",
   onConfirm,
   successLabel = "Payment sent",
@@ -77,13 +83,13 @@ export const SlideToConfirm = ({
     >
       <motion.div
         aria-hidden="true"
-        className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-blue-600 to-sky-500"
+        className={cn("absolute inset-y-0 left-0 rounded-full", fillClassName)}
         style={{ opacity: fillOpacity, width: fillWidth }}
       />
       <motion.div
         aria-hidden="true"
         animate={{ opacity: done ? 1 : 0 }}
-        className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-400"
+        className={cn("absolute inset-y-0 left-0 rounded-full", confirmFillClassName)}
         initial={false}
         style={{ width: fillWidth }}
         transition={{ duration: 0.35 }}
@@ -114,7 +120,10 @@ export const SlideToConfirm = ({
       </span>
       <motion.button
         aria-label={label}
-        className="absolute top-1 left-1 flex size-[52px] cursor-grab touch-none items-center justify-center rounded-full bg-white text-blue-700 shadow-[0_2px_8px_rgb(0_0_0/0.25)] outline-none focus-visible:ring-2 focus-visible:ring-blue-400 active:cursor-grabbing"
+        className={cn(
+          "absolute top-1 left-1 flex size-[52px] cursor-grab touch-none items-center justify-center rounded-full shadow-[0_2px_8px_rgb(0_0_0/0.25)] outline-none focus-visible:ring-2 focus-visible:ring-blue-400 active:cursor-grabbing",
+          handleClassName
+        )}
         drag={done ? false : "x"}
         dragConstraints={{ left: 0, right: max }}
         dragElastic={0.02}

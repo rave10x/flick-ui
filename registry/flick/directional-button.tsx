@@ -25,12 +25,19 @@ const nearestSide = (event: ReactPointerEvent<HTMLElement>): Side => {
   return dy < 0 ? "top" : "bottom";
 };
 
+export interface DirectionalButtonProps extends ComponentProps<"button"> {
+  activeTextClassName?: string;
+  fillClassName?: string;
+}
+
 /** The fill slides in from the side the pointer entered, and out the side it leaves. */
 export const DirectionalButton = ({
+  activeTextClassName = "text-white",
   children,
   className,
+  fillClassName = "bg-blue-600",
   ...props
-}: ComponentProps<"button">) => {
+}: DirectionalButtonProps) => {
   const x = useMotionValue("-101%");
   const y = useMotionValue("0%");
   const [active, setActive] = useState(false);
@@ -55,8 +62,8 @@ export const DirectionalButton = ({
   return (
     <button
       className={cn(
-        "bg-card relative inline-flex h-12 cursor-pointer items-center justify-center overflow-hidden rounded-xl border px-7 text-sm font-semibold outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 active:scale-[0.98]",
-        active ? "text-white" : "text-foreground",
+        "bg-card relative inline-flex h-12 cursor-pointer items-center justify-center overflow-hidden rounded-xl border px-7 text-sm font-semibold outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:scale-[0.98]",
+        active ? activeTextClassName : "text-foreground",
         className
       )}
       onPointerEnter={enter}
@@ -66,7 +73,7 @@ export const DirectionalButton = ({
     >
       <motion.span
         aria-hidden="true"
-        className="absolute inset-0 bg-blue-600"
+        className={cn("absolute inset-0", fillClassName)}
         style={{ x, y }}
       />
       <span className="relative">{children}</span>

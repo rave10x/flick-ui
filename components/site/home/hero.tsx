@@ -1,90 +1,74 @@
 import { ArrowRightIcon } from "lucide-react";
 import Link from "next/link";
 
-import { InstallCommand } from "@/components/site/home/install-command";
 import { HeroShelf } from "@/components/site/home/hero-shelf";
+import { InstallCommand } from "@/components/site/home/install-command";
 import { Reveal } from "@/components/site/home/reveal";
-import { Frame, Select } from "@/components/site/home/ui";
-import { blocks, components, getInstallTarget } from "@/lib/registry";
+import { Frame } from "@/components/site/home/ui";
+import { getInstallTarget } from "@/lib/registry";
 import { templates } from "@/lib/templates";
+import { CalloutLink } from "@/registry/flick/callout-link";
+import { DirectionalButton } from "@/registry/flick/directional-button";
 
 export const Hero = () => (
   <section className="relative overflow-x-clip">
-    {/* Theme-aware bespoke hero sculpture artwork */}
-    <div
-      aria-hidden
-      className="pointer-events-none absolute inset-x-0 top-0 h-[760px] overflow-hidden [mask-image:linear-gradient(to_bottom,rgba(0,0,0,0.92)_48%,transparent_100%)]"
-    >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        alt=""
-        className="size-full object-cover object-center opacity-75 dark:hidden"
-        src="/hero/hero-light.jpg"
-      />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        alt=""
-        className="hidden size-full object-cover object-center opacity-85 dark:block"
-        src="/hero/hero-dark.jpg"
-      />
-      {/* Soft top-center wash so headline contrast stays crisp */}
-      <div className="from-background/70 via-background/30 to-transparent absolute inset-0 bg-gradient-to-b" />
-    </div>
+    <Frame className="px-5 pt-12 pb-16 sm:px-8 lg:px-12 lg:pt-20 lg:pb-24">
+      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
+        <div className="flex flex-col items-start text-left lg:col-span-6">
+          <Reveal>
+            <h1 className="text-[2.65rem] leading-[1.02] font-semibold tracking-[-0.04em] text-balance sm:text-5xl lg:text-[4.15rem]">
+              Physical, tactile UI for React.
+            </h1>
+          </Reveal>
 
-    {/* Subtle architectural grid overlay */}
-    <div
-      aria-hidden
-      className="pointer-events-none absolute inset-x-0 top-0 h-[560px] [background-image:linear-gradient(to_right,color-mix(in_oklab,var(--foreground)_5%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklab,var(--foreground)_5%,transparent)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(60%_80%_at_50%_0%,#000,transparent)]"
-    />
+          <Reveal delay={0.06}>
+            <p className="text-muted-foreground mt-5 max-w-lg text-[16px] leading-relaxed text-pretty sm:text-[17px]">
+              Spring-driven controls, 3D surfaces, and motion primitives you own in a single file.
+              Built for Next.js, Tailwind CSS, and Motion.
+            </p>
+          </Reveal>
 
-    <Frame className="relative pt-10 pb-10 lg:pt-14">
-      <div className="mx-auto flex max-w-[60rem] flex-col items-center gap-5 px-5 text-center sm:px-6">
-        <Reveal>
-          <Link
-            className="bg-background/85 hover:bg-accent/70 text-muted-foreground inline-flex max-w-full items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium backdrop-blur-md transition-colors"
-            href="/components/flik-stack"
-          >
-            <span className="size-1.5 shrink-0 rounded-full bg-blue-600" />
-            <span className="truncate">
-              New: Flik Stack, Flik Shutter, Flik Cards &amp; Container Scroll
-            </span>
-            <ArrowRightIcon className="size-3 shrink-0" />
-          </Link>
-        </Reveal>
-        <Reveal delay={0.04}>
-          <h1 className="text-[2.35rem] leading-[1.05] font-semibold tracking-[-0.045em] text-balance sm:text-5xl lg:text-[4rem]">
-            The React component library for <Select>animated</Select> interfaces
-          </h1>
-        </Reveal>
-        <Reveal delay={0.08}>
-          <p className="text-muted-foreground max-w-xl text-[16px] leading-relaxed text-pretty sm:text-[17px]">
-            {components.length} interactive components, {blocks.length} tactile blocks and {templates.length} full templates. Install any piece with a single CLI command.
-          </p>
-        </Reveal>
-        <Reveal delay={0.14}>
-          <div className="flex flex-wrap justify-center gap-2.5 sm:gap-3">
-            <Link
-              className="bg-foreground text-background inline-flex h-11 items-center gap-2 rounded-md px-4 text-sm font-medium whitespace-nowrap transition-colors hover:opacity-85 sm:px-5"
-              href="/components/flik-stack"
-            >
-              Browse components
-              <ArrowRightIcon className="size-4 max-sm:hidden" />
-            </Link>
-            <Link
-              className="bg-background hover:bg-accent inline-flex h-11 items-center rounded-md border px-4 text-sm font-medium whitespace-nowrap transition-colors sm:px-5"
-              href="/templates"
-            >
-              View templates
-            </Link>
-          </div>
-        </Reveal>
-      </div>
+          <Reveal delay={0.12}>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <Link href="/components/flik-stack">
+                <DirectionalButton
+                  activeTextClassName="text-white"
+                  className="bg-foreground text-background h-12 rounded-xl border-0 px-6 text-sm font-medium shadow-sm"
+                  fillClassName="bg-blue-600"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    Browse components
+                    <ArrowRightIcon className="size-4" />
+                  </span>
+                </DirectionalButton>
+              </Link>
 
-      <div className="mt-10">
-        <HeroShelf />
-      </div>
-      <div className="mx-auto mt-8 w-full max-w-xl px-4 sm:px-6">
-        <InstallCommand target={getInstallTarget("flik-stack")} />
+              <CalloutLink
+                className="h-11 px-2 text-sm font-medium"
+                href="/templates"
+                preview={{
+                  description:
+                    "Full multi-section Next.js sites built with Flick UI components.",
+                  tag: `${templates.length} templates`,
+                  title: "Production Templates",
+                  url: "flick-ui.vercel.app/templates",
+                }}
+              >
+                View templates
+              </CalloutLink>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.16}>
+            <div className="mt-8 w-full max-w-md">
+              <InstallCommand target={getInstallTarget("flik-stack")} />
+            </div>
+          </Reveal>
+        </div>
+
+        <div className="lg:col-span-6">
+          <HeroShelf />
+        </div>
       </div>
     </Frame>
   </section>

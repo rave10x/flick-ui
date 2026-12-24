@@ -27,6 +27,15 @@ import { ScratchDemo } from "@/components/site/scratch-demo";
 import { SlotDemo } from "@/components/site/slot-demo";
 import { ToastDemo } from "@/components/site/toast-demo";
 import { BLUEPRINT_SRC } from "@/lib/blueprint";
+import { CalloutLink } from "@/registry/flick/callout-link";
+import { DimensionType } from "@/registry/flick/dimension-type";
+import { DraftingCanvas } from "@/registry/flick/drafting-canvas";
+import { FuseButton } from "@/registry/flick/fuse-button";
+import { GlassOtp } from "@/registry/flick/glass-otp";
+import { IsoIllustrationGallery } from "@/registry/flick/iso-illustrations";
+import { SafetySwitch } from "@/registry/flick/safety-switch";
+import { TumblerPin } from "@/registry/flick/tumbler-pin";
+import { VernierScrubber } from "@/registry/flick/vernier-scrubber";
 import { BlurText } from "@/registry/flick/blur-text";
 import { BounceCards } from "@/registry/flick/bounce-cards";
 import { CardSwap } from "@/registry/flick/card-swap";
@@ -64,6 +73,7 @@ import { DirectionalButton } from "@/registry/flick/directional-button";
 import { DateStrip } from "@/registry/flick/date-strip";
 import { ElasticTabs } from "@/registry/flick/elastic-tabs";
 import { FoldAccordion } from "@/registry/flick/fold-accordion";
+import { HotspotImage } from "@/registry/flick/hotspot-image";
 import { Hourglass } from "@/registry/flick/hourglass";
 import { KeyCap } from "@/registry/flick/key-cap";
 import { Knob } from "@/registry/flick/knob";
@@ -708,6 +718,30 @@ export function Example() {
   );
 }`,
   },
+  "hotspot-image": {
+    node: (
+      <div className="w-full max-w-xl">
+        <HotspotImage
+          alt="Hardware inspection preview"
+          spots={[
+            { id: "gpio", label: "40-pin GPIO", meta: "3.3V logic", detail: "Standard header for HATs, SPI, I2C and PWM channels.", x: 33, y: 31 },
+            { id: "soc", label: "BCM2712 Compute", meta: "2.4 GHz quad-core", detail: "ARM Cortex-A76 compute core with PCIe 2.0 lane.", x: 49, y: 40 },
+            { id: "lidar", label: "360° ToF LiDAR", meta: "12 m range", detail: "Brushless optical rangefinder over UART / USB.", x: 75, y: 60 },
+          ]}
+          src="/trace-assets/hero-carrier.jpg"
+        />
+      </div>
+    ),
+    usage: `import { HotspotImage } from "@/components/ui/hotspot-image";
+
+<HotspotImage
+  src="/board.jpg"
+  alt="Controller board"
+  spots={[
+    { id: "gpio", label: "40-pin GPIO", meta: "3.3V", detail: "SPI, I2C & PWM header", x: 28, y: 24 },
+  ]}
+/>`,
+  },
   "foil-testimonial": {
     node: (
       <FoilTestimonialDeck
@@ -1179,5 +1213,119 @@ import { toast } from "@/components/ui/toast";
 import type { ReactNode } from "react";
 
 toast.success("Saved", { description: "All changes synced." });`,
+  },
+  "drafting-canvas": {
+    bleed: true,
+    node: (
+      <DraftingCanvas className="flex h-72 w-full items-center justify-center rounded-2xl border bg-slate-950 text-white">
+        <div className="pointer-events-none text-center">
+          <p className="font-mono text-xs uppercase tracking-widest text-blue-400">
+            Interactive Grid
+          </p>
+          <p className="mt-1 text-sm text-slate-300">
+            Move pointer or drag anywhere to measure distance
+          </p>
+        </div>
+      </DraftingCanvas>
+    ),
+    usage: `import { DraftingCanvas } from "@/components/ui/drafting-canvas";
+
+<DraftingCanvas className="h-80 rounded-2xl bg-slate-950">
+  {children}
+</DraftingCanvas>`,
+  },
+  "fuse-button": {
+    node: <FuseButton>Archive project</FuseButton>,
+    usage: `import { FuseButton } from "@/components/ui/fuse-button";
+
+<FuseButton
+  armedLabel="Tap to cancel"
+  durationMs={2200}
+  onConfirm={() => archiveProject()}
+>
+  Archive project
+</FuseButton>`,
+  },
+  "safety-switch": {
+    node: <SafetySwitch label="Production deploy" />,
+    usage: `import { SafetySwitch } from "@/components/ui/safety-switch";
+
+<SafetySwitch
+  label="Production deploy"
+  onCheckedChange={(armed) => console.log(armed)}
+/>`,
+  },
+  "callout-link": {
+    node: (
+      <p className="text-muted-foreground text-sm">
+        Explore our{" "}
+        <CalloutLink
+          href="https://flick-ui.vercel.app/spaces/soho"
+          preview={{
+            description: "Sunlit industrial desks, quiet oak alcoves, and bookable meeting rooms.",
+            image: "/demo/coworking-hero.jpg",
+            tag: "02 cabins open",
+            title: "SoHo Studio · 142 Mercer",
+            url: "spaces/soho",
+          }}
+        >
+          SoHo studio
+        </CalloutLink>{" "}
+        for availability.
+      </p>
+    ),
+    usage: `import { CalloutLink } from "@/components/ui/callout-link";
+
+<CalloutLink
+  href="/spaces/soho"
+  preview={{
+    title: "SoHo Studio · 142 Mercer",
+    description: "Sunlit industrial desks and quiet oak alcoves.",
+    image: "/demo/coworking-hero.jpg",
+    tag: "02 cabins open",
+  }}
+>
+  SoHo studio
+</CalloutLink>`,
+  },
+  "tumbler-pin": {
+    node: <TumblerPin />,
+    usage: `import { TumblerPin } from "@/components/ui/tumbler-pin";
+
+<TumblerPin length={4} onComplete={(pin) => console.log(pin)} />`,
+  },
+  "vernier-scrubber": {
+    node: <VernierScrubber defaultValue={24.5} label="Focal offset" unit="mm" />,
+    usage: `import { VernierScrubber } from "@/components/ui/vernier-scrubber";
+
+<VernierScrubber label="Focal offset" unit="mm" onValueChange={setVal} />`,
+  },
+  "dimension-type": {
+    node: (
+      <DimensionType className="text-3xl font-semibold tracking-tight">
+        Architectural Grid
+      </DimensionType>
+    ),
+    usage: `import { DimensionType } from "@/components/ui/dimension-type";
+
+<DimensionType className="text-3xl font-semibold">
+  Architectural Grid
+</DimensionType>`,
+  },
+  "glass-otp": {
+    node: <GlassOtp expectedCode="424242" />,
+    usage: `import { GlassOtp } from "@/components/ui/glass-otp";
+
+<GlassOtp
+  expectedCode="424242"
+  onSuccess={(code) => console.log("Verified:", code)}
+/>`,
+  },
+  "iso-illustrations": {
+    node: <IsoIllustrationGallery />,
+    usage: `import { IsoIllustration } from "@/components/ui/iso-illustrations";
+
+<IsoIllustration name="empty-inbox" />
+<IsoIllustration name="cloud-deploy" />`,
   },
 };

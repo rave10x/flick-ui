@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { blockPreviews } from "@/components/site/block-previews";
 import { Reveal } from "@/components/site/home/reveal";
-import { DashedRule, Frame, Select, SectionTitle } from "@/components/site/home/ui";
+import { Frame, SectionRule, SectionTitle } from "@/components/site/home/ui";
 import { blocks } from "@/lib/registry";
 
 const FEATURED = [
@@ -19,17 +19,12 @@ export const BlocksSection = () => {
   const featured = FEATURED.flatMap((slug) => blocks.filter((block) => block.slug === slug));
   return (
     <section>
-      <DashedRule />
+      <SectionRule />
       <Frame>
         <SectionTitle
-          badge="Blocks"
           count={`${blocks.length} blocks`}
-          text="An instant camera that prints, a cassette deck with real keys, cork-board strings and a paper plane with physics."
-          title={
-            <>
-              Tactile <Select>blocks</Select> you won&apos;t find everywhere else
-            </>
-          }
+          text="An instant camera that prints, a cassette deck with real keys, cork-board strings, and a paper plane with physics."
+          title="Composable blocks ready to drop in"
         />
         <div className="px-6 pb-10 md:px-10">
           <div className="bg-border grid gap-px overflow-hidden rounded-2xl border sm:grid-cols-2 lg:grid-cols-3">

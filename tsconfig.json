@@ -53,6 +53,12 @@
       "@/lib/kern-theme": [
         "./registry/templates/kern/lib/kern-theme.ts"
       ],
+      "@/components/trace/*": [
+        "./registry/templates/trace/ui/*"
+      ],
+      "@/lib/trace-theme": [
+        "./registry/templates/trace/lib/trace-theme.ts"
+      ],
       "@/lib/fathom-theme": [
         "./registry/templates/fathom/lib/fathom-theme.ts"
       ],

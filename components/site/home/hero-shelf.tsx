@@ -1,17 +1,16 @@
 "use client";
 
 import {
-  ArrowUpRightIcon,
-  CompassIcon,
-  HomeIcon,
+  AudioLinesIcon,
+  CameraIcon,
   LayersIcon,
+  ShieldCheckIcon,
   SparklesIcon,
 } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
-import type { ReactNode } from "react";
 import { useState } from "react";
 
-import { cn } from "@/lib/utils";
 import { FlikCard } from "@/registry/flick/flik-cards";
 import type { FlikDockItem } from "@/registry/flick/flik-dock";
 import { FlikDock } from "@/registry/flick/flik-dock";
@@ -19,10 +18,12 @@ import { FlikShutter } from "@/registry/flick/flik-shutter";
 import type { FlikStackItem } from "@/registry/flick/flik-stack";
 import { FlikStack } from "@/registry/flick/flik-stack";
 import { FlikWaveform } from "@/registry/flick/flik-waveform";
+import { FuseButton } from "@/registry/flick/fuse-button";
+import { SafetySwitch } from "@/registry/flick/safety-switch";
 
 const HERO_STACK: FlikStackItem[] = [
   {
-    badge: "01 · Optics",
+    badge: "Optics",
     description: "Drag, tilt, or click to inspect in a focused modal.",
     id: "obsidian",
     image: "/hero/stack-01.jpg",
@@ -31,16 +32,16 @@ const HERO_STACK: FlikStackItem[] = [
     title: "Obsidian Lens",
   },
   {
-    badge: "02 · Hardware",
+    badge: "Hardware",
     description: "Tactile spring physics tuned for pointer and touch.",
     id: "torus",
     image: "/hero/stack-02.jpg",
     imageAlt: "Sculpted matte titanium geometric ring",
-    meta: "Zero Jitter",
+    meta: "Spring Physics",
     title: "Kinetic Ring",
   },
   {
-    badge: "03 · Liquid",
+    badge: "Liquid",
     description: "Refractive prism curves with keyboard navigation.",
     id: "prism",
     image: "/hero/stack-03.jpg",
@@ -49,196 +50,219 @@ const HERO_STACK: FlikStackItem[] = [
     title: "Prism Wave",
   },
   {
-    badge: "04 · Editorial",
+    badge: "Editorial",
     description: "Art-directed scenes ready to drop into any page.",
     id: "portal",
     image: "/404/portal-dark.jpg",
     imageAlt: "Atmospheric dark cobalt architectural archway",
-    meta: "Flik Visuals",
+    meta: "Flick UI",
     title: "Void Portal",
   },
 ];
 
-const ShelfTile = ({
-  children,
-  className,
-  href,
-  label,
-  overflowVisible = false,
-  tag,
-}: {
-  children: ReactNode;
-  className?: string;
-  href: string;
-  label: string;
-  overflowVisible?: boolean;
-  tag?: string;
-}) => (
-  <div
-    className={cn(
-      "bg-card/80 flex min-w-0 flex-col rounded-2xl border p-4 shadow-[0_18px_46px_-26px_rgb(15_23_42/0.4)] backdrop-blur-md transition-colors hover:border-foreground/20 dark:shadow-[0_22px_48px_-22px_rgb(0_0_0/0.8)]",
-      !overflowVisible && "overflow-hidden",
-      className
-    )}
-  >
-    <div className="mb-3 flex items-center justify-between gap-2">
-      <div className="flex min-w-0 items-center gap-2">
-        <span className="truncate font-mono text-[11px] font-medium tracking-wider uppercase text-foreground/85">
-          {label}
-        </span>
-        {tag ? (
-          <span className="text-muted-foreground hidden rounded-full border px-2 py-0.5 font-mono text-[10px] sm:inline-block">
-            {tag}
-          </span>
-        ) : null}
-      </div>
-      <Link
-        aria-label={`Open ${label}`}
-        className="text-muted-foreground hover:text-foreground inline-flex size-6 shrink-0 items-center justify-center rounded-md border transition-colors"
-        href={href}
-      >
-        <ArrowUpRightIcon className="size-3.5" />
-      </Link>
-    </div>
-    <div className="flex min-w-0 flex-1 flex-col justify-center">{children}</div>
-  </div>
-);
+type StageId = "stack" | "shutter" | "prism" | "waveform" | "controls";
+
+const STAGE_META: Record<StageId, { href: string; label: string; hint: string }> = {
+  controls: {
+    hint: "Lift guard or light fuse",
+    href: "/components/safety-switch",
+    label: "Tactile Controls",
+  },
+  prism: {
+    hint: "Move pointer to refract",
+    href: "/components/flik-cards",
+    label: "Flik Cards · Prism",
+  },
+  shutter: {
+    hint: "Hover or tap slats",
+    href: "/components/flik-shutter",
+    label: "Flik Shutter",
+  },
+  stack: {
+    hint: "Drag, tilt, or click card",
+    href: "/components/flik-stack",
+    label: "Flik Stack",
+  },
+  waveform: {
+    hint: "Click bars to scrub",
+    href: "/components/flik-waveform",
+    label: "Flik Waveform",
+  },
+};
 
 export const HeroShelf = () => {
-  const [activeDock, setActiveDock] = useState("stack");
+  const [active, setActive] = useState<StageId>("stack");
+  const meta = STAGE_META[active];
 
   const dockItems: FlikDockItem[] = [
-    {
-      icon: <HomeIcon className="size-4" />,
-      id: "home",
-      label: "Overview",
-      onClick: () => setActiveDock("home"),
-    },
     {
       icon: <LayersIcon className="size-4" />,
       id: "stack",
       label: "3D Stack",
-      onClick: () => setActiveDock("stack"),
+      onClick: () => setActive("stack"),
     },
     {
-      dividerBefore: true,
+      icon: <CameraIcon className="size-4" />,
+      id: "shutter",
+      label: "Shutter",
+      onClick: () => setActive("shutter"),
+    },
+    {
       icon: <SparklesIcon className="size-4" />,
       id: "prism",
       label: "Prism",
-      onClick: () => setActiveDock("prism"),
+      onClick: () => setActive("prism"),
     },
     {
-      icon: <CompassIcon className="size-4" />,
-      id: "explore",
-      label: "Scroll",
-      onClick: () => setActiveDock("explore"),
+      icon: <AudioLinesIcon className="size-4" />,
+      id: "waveform",
+      label: "Waveform",
+      onClick: () => setActive("waveform"),
+    },
+    {
+      dividerBefore: true,
+      icon: <ShieldCheckIcon className="size-4" />,
+      id: "controls",
+      label: "Controls",
+      onClick: () => setActive("controls"),
     },
   ];
 
   return (
-    <div className="mx-auto grid max-w-[1080px] grid-cols-1 gap-4 px-4 sm:px-6 lg:grid-cols-12">
-      <ShelfTile
-        className="lg:col-span-5"
-        href="/components/flik-stack"
-        label="Flik Stack"
-        tag="Drag & Tilt"
-      >
-        <div className="relative flex min-h-[380px] items-center justify-center py-2">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-6 top-8 bottom-16 rounded-full bg-[radial-gradient(circle_at_50%_45%,rgba(37,99,235,0.16),transparent_68%)]"
-          />
-          <FlikStack
-            cardHeight={300}
-            cardWidth={228}
-            items={HERO_STACK}
-            loop
-            showControls
-            stackSpacing={12}
-            variant="showcase"
-          />
-        </div>
-      </ShelfTile>
-
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
-        <ShelfTile
-          href="/components/flik-shutter"
-          label="Flik Shutter"
-          tag="Hover + Click"
+    <div className="relative flex flex-col items-center">
+      {/* Minimal stage readout */}
+      <div className="mb-3 flex w-full max-w-md items-center justify-between px-1">
+        <Link
+          className="font-mono text-[11px] font-medium tracking-wider uppercase text-foreground/80 transition-colors hover:text-blue-600"
+          href={meta.href}
         >
-          <FlikShutter
-            backBadge="After"
-            backImage="/demo/travel-03.jpg"
-            backImageAlt="Dusk mountain view"
-            backTitle="Dusk Shift"
-            className="w-full"
-            frontBadge="Before"
-            frontImage="/demo/nature-04.jpg"
-            frontImageAlt="Daylight alpine basin"
-            frontTitle="Daylight Frame"
-            height={178}
-            mode="peek"
-            orientation="vertical"
-            slats={10}
-            width="100%"
-          />
-        </ShelfTile>
+          {meta.label} ↗
+        </Link>
+        <span className="text-muted-foreground font-mono text-[11px]">{meta.hint}</span>
+      </div>
 
-        <ShelfTile
-          href="/components/flik-cards"
-          label="Flik Cards"
-          tag="Prism"
-        >
-          <FlikCard
-            accent="#2563eb"
-            badge="Prism"
-            className="w-full"
-            description="Specular refraction & depth zoom."
-            footer="4 card variants"
-            image="/demo/hotel-03.jpg"
-            imageAlt="Minimalist sunlit architectural interior"
-            tilt={10}
-            title="Glass Sweep"
-            variant="prism"
-          />
-        </ShelfTile>
+      {/* Unboxed interactive stage */}
+      <div className="relative flex min-h-[380px] w-full max-w-md items-center justify-center">
+        <AnimatePresence mode="wait">
+          {active === "stack" && (
+            <motion.div
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              className="flex w-full justify-center"
+              exit={{ opacity: 0, scale: 0.96, y: -6 }}
+              initial={{ opacity: 0, scale: 0.96, y: 8 }}
+              key="stack"
+              transition={{ duration: 0.22 }}
+            >
+              <FlikStack
+                cardHeight={300}
+                cardWidth={236}
+                items={HERO_STACK}
+                loop
+                showControls
+                stackSpacing={12}
+                variant="showcase"
+              />
+            </motion.div>
+          )}
 
-        <ShelfTile
-          href="/components/flik-waveform"
-          label="Flik Waveform"
-          tag="Audio Scrub"
-        >
-          <FlikWaveform
-            barCount={28}
-            duration={24}
-            subtitle="Click bars to scrub"
-            title="Studio Voice 01"
-            variant="voice"
-          />
-        </ShelfTile>
+          {active === "shutter" && (
+            <motion.div
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              className="w-full"
+              exit={{ opacity: 0, scale: 0.96, y: -6 }}
+              initial={{ opacity: 0, scale: 0.96, y: 8 }}
+              key="shutter"
+              transition={{ duration: 0.22 }}
+            >
+              <FlikShutter
+                backBadge="After"
+                backImage="/demo/travel-03.jpg"
+                backImageAlt="Dusk mountain view"
+                backTitle="Dusk Shift"
+                className="w-full"
+                frontBadge="Before"
+                frontImage="/demo/nature-04.jpg"
+                frontImageAlt="Daylight alpine basin"
+                frontTitle="Daylight Frame"
+                height={280}
+                mode="peek"
+                orientation="vertical"
+                slats={12}
+                width="100%"
+              />
+            </motion.div>
+          )}
 
-        <ShelfTile
-          className="relative z-20"
-          href="/components/flik-dock"
-          label="Flik Dock"
-          overflowVisible
-          tag="Spring Magnify"
-        >
-          <div className="flex min-h-[144px] flex-col items-center justify-center gap-3 pt-8 pb-2">
-            <FlikDock
-              activeId={activeDock}
-              ariaLabel="Hero magnetic dock"
-              baseSize={36}
-              distance={100}
-              items={dockItems}
-              magnification={54}
-              variant="glass"
-            />
-            <p className="text-muted-foreground text-center font-mono text-[10px]">
-              Hover icons for spring physics
-            </p>
-          </div>
-        </ShelfTile>
+          {active === "prism" && (
+            <motion.div
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              className="w-full max-w-sm"
+              exit={{ opacity: 0, scale: 0.96, y: -6 }}
+              initial={{ opacity: 0, scale: 0.96, y: 8 }}
+              key="prism"
+              transition={{ duration: 0.22 }}
+            >
+              <FlikCard
+                accent="#2563eb"
+                badge="Prism"
+                className="w-full"
+                description="Specular refraction & depth zoom."
+                footer="4 card variants"
+                image="/demo/hotel-03.jpg"
+                imageAlt="Minimalist sunlit architectural interior"
+                tilt={12}
+                title="Glass Sweep"
+                variant="prism"
+              />
+            </motion.div>
+          )}
+
+          {active === "waveform" && (
+            <motion.div
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              className="w-full max-w-sm"
+              exit={{ opacity: 0, scale: 0.96, y: -6 }}
+              initial={{ opacity: 0, scale: 0.96, y: 8 }}
+              key="waveform"
+              transition={{ duration: 0.22 }}
+            >
+              <FlikWaveform
+                barCount={32}
+                duration={24}
+                subtitle="Click bars to scrub"
+                title="Studio Voice 01"
+                variant="voice"
+              />
+            </motion.div>
+          )}
+
+          {active === "controls" && (
+            <motion.div
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              className="flex w-full max-w-sm flex-col items-center gap-4"
+              exit={{ opacity: 0, scale: 0.96, y: -6 }}
+              initial={{ opacity: 0, scale: 0.96, y: 8 }}
+              key="controls"
+              transition={{ duration: 0.22 }}
+            >
+              <SafetySwitch className="w-full justify-between" label="Production deploy" />
+              <FuseButton className="w-full">Archive workspace</FuseButton>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+
+      {/* Floating magnetic dock acts as live stage switcher */}
+      <div className="relative z-20 mt-4">
+        <FlikDock
+          activeId={active}
+          ariaLabel="Hero interactive showcase switcher"
+          baseSize={38}
+          distance={100}
+          items={dockItems}
+          magnification={56}
+          variant="glass"
+        />
       </div>
     </div>
   );

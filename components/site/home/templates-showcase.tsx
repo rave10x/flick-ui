@@ -7,7 +7,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 import { Reveal } from "@/components/site/home/reveal";
-import { DashedRule, Frame, SectionTitle, Select } from "@/components/site/home/ui";
+import { Frame, SectionRule, SectionTitle } from "@/components/site/home/ui";
 
 export interface TemplateRow {
   command: string;
@@ -156,17 +156,12 @@ const TemplateList = ({ rows }: { rows: TemplateRow[] }) => {
 
 export const TemplatesShowcase = ({ rows }: { rows: TemplateRow[] }) => (
   <section>
-    <DashedRule />
+    <SectionRule />
     <Frame>
       <SectionTitle
-        badge="Templates"
         count={`${rows.length} templates`}
-        text="Complete pages with real copy, light and dark mode and micro-interactions. Open the live preview, then install it in one command."
-        title={
-          <>
-            Next.js <Select>website templates</Select>
-          </>
-        }
+        text="Complete pages with real copy, light and dark mode, and micro-interactions. Open the live preview, then install in one command."
+        title="Next.js website templates"
       />
       <TemplateList rows={rows} />
     </Frame>

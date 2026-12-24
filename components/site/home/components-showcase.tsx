@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { FeaturedPreview } from "@/components/site/home/featured-previews";
 import { Reveal } from "@/components/site/home/reveal";
-import { DashedRule, Frame, Select, SectionTitle } from "@/components/site/home/ui";
+import { Frame, SectionRule, SectionTitle } from "@/components/site/home/ui";
 import { components } from "@/lib/registry";
 
 const FEATURED = [
@@ -22,17 +22,12 @@ export const ComponentsShowcase = () => {
 
   return (
     <section>
-      <DashedRule />
+      <SectionRule />
       <Frame>
         <SectionTitle
-          badge="Components"
           count={`${components.length} components`}
-          text="Original interactive controls, 3D surfaces, audio waveforms, and art-directed 404 pages — every single preview is live."
-          title={
-            <>
-              Signature <Select>components</Select> you can test right here
-            </>
-          }
+          text="Interactive controls, 3D surfaces, audio waveforms, and custom 404 pages."
+          title="Signature components"
         />
         <div className="px-4 pb-10 sm:px-6 md:px-10">
           <div className="bg-border grid gap-px overflow-hidden rounded-2xl border sm:grid-cols-2 lg:grid-cols-3">

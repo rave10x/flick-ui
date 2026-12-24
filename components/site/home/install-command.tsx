@@ -11,30 +11,13 @@ const MANAGERS = [
   { id: "bun", prefix: "bunx --bun shadcn@latest add" },
 ] as const;
 
-const CORNERS = ["-left-[3px] -top-[3px]", "-right-[3px] -top-[3px]", "-bottom-[3px] -left-[3px]", "-bottom-[3px] -right-[3px]"];
-
-/** The registry target, drawn like a design-tool selection so it reads as the thing you are adding. */
-const Selected = ({ children }: { children: string }) => (
-  <span className="relative mx-1.5 inline-block px-2 py-0.5">
-    <span
-      aria-hidden
-      className="absolute inset-0 border border-blue-500/70 [background-image:repeating-linear-gradient(135deg,rgb(59_130_246/0.16)_0_1px,transparent_1px_5px)]"
-    >
-      {CORNERS.map((position) => (
-        <span className={`bg-background absolute size-[6px] border border-blue-500 ${position}`} key={position} />
-      ))}
-    </span>
-    <span className="text-foreground relative font-medium">{children}</span>
-  </span>
-);
-
 export const InstallCommand = ({ target }: { target: string }) => {
   const [active, setActive] = useState<(typeof MANAGERS)[number]["id"]>("npx");
   const current = MANAGERS.find((item) => item.id === active) ?? MANAGERS[0];
   const command = `${current.prefix} ${target}`;
 
   return (
-    <div className="bg-card/80 w-full max-w-xl min-w-0 overflow-hidden rounded-2xl border shadow-[0_1px_0_rgb(255_255_255/0.6)_inset,0_24px_48px_-32px_rgb(15_23_42/0.35)] backdrop-blur">
+    <div className="bg-card w-full max-w-xl min-w-0 overflow-hidden rounded-2xl border shadow-sm">
       <div className="flex items-center justify-between gap-3 px-3.5 pt-3">
         <div
           className="bg-muted/60 relative inline-flex rounded-full border p-0.5 text-xs"
@@ -64,10 +47,10 @@ export const InstallCommand = ({ target }: { target: string }) => {
         </div>
         <CopyButton className="size-8 shrink-0" value={command} />
       </div>
-      <div className="overflow-x-auto px-4 pt-4 pb-5 font-mono text-[13.5px] whitespace-nowrap [scrollbar-width:none] [mask-image:linear-gradient(to_right,#000_calc(100%-40px),transparent)] [&::-webkit-scrollbar]:hidden">
+      <div className="overflow-x-auto px-4 pt-3.5 pb-4 font-mono text-[13px] whitespace-nowrap">
         <span className="text-muted-foreground mr-2 select-none">$</span>
-        <span className="text-muted-foreground">{current.prefix}</span>
-        <Selected>{target}</Selected>
+        <span className="text-muted-foreground">{current.prefix} </span>
+        <span className="text-foreground font-medium">{target}</span>
       </div>
     </div>
   );

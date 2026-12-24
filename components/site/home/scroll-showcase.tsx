@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { DashedRule, Frame, SectionBadge, Select } from "@/components/site/home/ui";
+import { Frame, SectionRule } from "@/components/site/home/ui";
 import { ContainerScroll } from "@/registry/flick/container-scroll";
 import { FlikCard } from "@/registry/flick/flik-cards";
 import type { FlikRolodexItem } from "@/registry/flick/flik-rolodex";
@@ -49,7 +49,7 @@ export const ScrollShowcase = () => {
 
   return (
     <section>
-      <DashedRule />
+      <SectionRule />
       <Frame className="py-10 sm:py-14">
         <ContainerScroll
           className="py-4 @sm:py-8"
@@ -58,13 +58,12 @@ export const ScrollShowcase = () => {
           headerTravel={24}
           startAngle={18}
           titleComponent={
-            <div className="flex flex-col items-center gap-4 px-2">
-              <SectionBadge count="3D Perspective" label="Container Scroll" />
+            <div className="flex flex-col items-center gap-3 px-2">
               <h2 className="text-3xl leading-[1.08] font-semibold tracking-[-0.035em] text-balance sm:text-5xl">
-                Scroll-driven <Select>3D stage</Select> out of the box
+                Scroll-driven 3D stage out of the box
               </h2>
               <p className="text-muted-foreground max-w-xl text-sm leading-relaxed text-pretty sm:text-base">
-                Every interactive primitive fits together cleanly. Flip kinetic shutters, tune 3D prism tilt, scrub waveforms, and browse the rolodex.
+                Flip kinetic shutters, tune 3D prism tilt, scrub waveforms, and browse the rolodex.
               </p>
             </div>
           }

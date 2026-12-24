@@ -681,5 +681,95 @@
       "motion",
       "lucide-react"
     ]
+  },
+  {
+    "slug": "hotspot-image",
+    "title": "Hotspot Image",
+    "description": "An interactive product photo with numbered hardware pins that reveal technical callouts on click.",
+    "category": "Data & media",
+    "dependencies": [
+      "motion"
+    ]
+  },
+  {
+    "slug": "drafting-canvas",
+    "title": "Drafting Canvas",
+    "description": "An interactive architectural grid on canvas with pointer crosshairs and click-and-drag distance measurement.",
+    "category": "Backgrounds",
+    "dependencies": []
+  },
+  {
+    "slug": "fuse-button",
+    "title": "Fuse Button",
+    "description": "An undo-window action button: clicking lights a fuse, and clicking again before it finishes cancels.",
+    "category": "Controls",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ]
+  },
+  {
+    "slug": "safety-switch",
+    "title": "Safety Switch",
+    "description": "A two-stage physical guarded toggle: lift the hinged cover first to arm and flip the switch underneath.",
+    "category": "Controls",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ]
+  },
+  {
+    "slug": "callout-link",
+    "title": "Callout Link",
+    "description": "An architectural redline hyperlink that draws drafting brackets and an edge-aware floating callout tag.",
+    "category": "Effects",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ]
+  },
+  {
+    "slug": "tumbler-pin",
+    "title": "Tumbler Pin",
+    "description": "A mechanical OTP and PIN input where each digit is a tactile dial wheel you can type, scroll, or drag vertically.",
+    "category": "Controls",
+    "dependencies": [
+      "motion"
+    ]
+  },
+  {
+    "slug": "vernier-scrubber",
+    "title": "Vernier Scrubber",
+    "description": "A precision numeric scrubber: drag horizontally to adjust, or pull vertically to shift into 0.1x or 0.01x micro-precision.",
+    "category": "Controls",
+    "dependencies": []
+  },
+  {
+    "slug": "dimension-type",
+    "title": "Dimension Type",
+    "description": "Architectural display typography that reveals live pixel-width callout lines and baseline ticks on hover.",
+    "category": "Effects",
+    "dependencies": [
+      "motion"
+    ]
+  },
+  {
+    "slug": "glass-otp",
+    "title": "Glass OTP",
+    "description": "Six glass cells for a one-time code. Digits fall in as dots, a right code runs green, and a wrong one shakes the row.",
+    "category": "Controls",
+    "dependencies": [
+      "motion",
+      "@phosphor-icons/react"
+    ]
+  },
+  {
+    "slug": "iso-illustrations",
+    "title": "Isometric Illustrations",
+    "description": "Isometric SVG illustrations for empty states and product pages, grouped by set.",
+    "category": "Data & media",
+    "dependencies": [
+      "motion"
+    ]
   }
 ]

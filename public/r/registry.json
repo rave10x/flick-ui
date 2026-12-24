@@ -1371,6 +1371,186 @@
     },
     {
       "categories": [
+        "Data & media"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "An interactive product photo with numbered hardware pins that reveal technical callouts on click.",
+      "files": [
+        {
+          "path": "registry/flick/hotspot-image.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "hotspot-image",
+      "title": "Hotspot Image",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "description": "An interactive architectural grid on canvas with pointer crosshairs and click-and-drag distance measurement.",
+      "files": [
+        {
+          "path": "registry/flick/drafting-canvas.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "drafting-canvas",
+      "title": "Drafting Canvas",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Controls"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "description": "An undo-window action button: clicking lights a fuse, and clicking again before it finishes cancels.",
+      "files": [
+        {
+          "path": "registry/flick/fuse-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "fuse-button",
+      "title": "Fuse Button",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Controls"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "description": "A two-stage physical guarded toggle: lift the hinged cover first to arm and flip the switch underneath.",
+      "files": [
+        {
+          "path": "registry/flick/safety-switch.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "safety-switch",
+      "title": "Safety Switch",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Effects"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "description": "An architectural redline hyperlink that draws drafting brackets and an edge-aware floating callout tag.",
+      "files": [
+        {
+          "path": "registry/flick/callout-link.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "callout-link",
+      "title": "Callout Link",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Controls"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "A mechanical OTP and PIN input where each digit is a tactile dial wheel you can type, scroll, or drag vertically.",
+      "files": [
+        {
+          "path": "registry/flick/tumbler-pin.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "tumbler-pin",
+      "title": "Tumbler Pin",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Controls"
+      ],
+      "dependencies": [],
+      "description": "A precision numeric scrubber: drag horizontally to adjust, or pull vertically to shift into 0.1x or 0.01x micro-precision.",
+      "files": [
+        {
+          "path": "registry/flick/vernier-scrubber.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "vernier-scrubber",
+      "title": "Vernier Scrubber",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Effects"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "Architectural display typography that reveals live pixel-width callout lines and baseline ticks on hover.",
+      "files": [
+        {
+          "path": "registry/flick/dimension-type.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "dimension-type",
+      "title": "Dimension Type",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Controls"
+      ],
+      "dependencies": [
+        "motion",
+        "@phosphor-icons/react"
+      ],
+      "description": "Six glass cells for a one-time code. Digits fall in as dots, a right code runs green, and a wrong one shakes the row.",
+      "files": [
+        {
+          "path": "registry/flick/glass-otp.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "glass-otp",
+      "title": "Glass OTP",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Data & media"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "description": "Isometric SVG illustrations for empty states and product pages, grouped by set.",
+      "files": [
+        {
+          "path": "registry/flick/iso-illustrations.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "iso-illustrations",
+      "title": "Isometric Illustrations",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
         "Blocks"
       ],
       "dependencies": [
@@ -3128,6 +3308,79 @@
     },
     {
       "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion",
+        "@phosphor-icons/react"
+      ],
+      "description": "Interactive 3D isometric coworking floor plan where visitors rotate the studio, pick a space, toggle daytime/evening lighting, and book a visit.",
+      "files": [
+        {
+          "path": "registry/blocks/coworking-hero.tsx",
+          "target": "components/blocks/coworking-hero.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "coworking-hero",
+      "registryDependencies": [
+        "http://localhost:3001/r/directional-button.json",
+        "http://localhost:3001/r/odometer.json",
+        "http://localhost:3001/r/split-text.json"
+      ],
+      "title": "Coworking Hero",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion",
+        "@phosphor-icons/react"
+      ],
+      "description": "Hardware patch-bay multi-step onboarding wizard with animated trace wires, TumblerPin, and SafetySwitch.",
+      "files": [
+        {
+          "path": "registry/blocks/patch-steps.tsx",
+          "target": "components/blocks/patch-steps.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "patch-steps",
+      "registryDependencies": [
+        "http://localhost:3001/r/directional-button.json",
+        "http://localhost:3001/r/safety-switch.json",
+        "http://localhost:3001/r/tumbler-pin.json"
+      ],
+      "title": "Patch Steps",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion",
+        "@phosphor-icons/react"
+      ],
+      "description": "Interactive checkout receipt that prints line items downward with an Odometer total and a tear-off confirmation stub.",
+      "files": [
+        {
+          "path": "registry/blocks/thermal-receipt.tsx",
+          "target": "components/blocks/thermal-receipt.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "thermal-receipt",
+      "registryDependencies": [
+        "http://localhost:3001/r/odometer.json"
+      ],
+      "title": "Thermal Receipt",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
         "Templates"
       ],
       "cssVars": {
@@ -4201,6 +4454,254 @@
         "http://localhost:3001/r/faq-fold.json"
       ],
       "title": "Kern - design engineer studio site",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Templates"
+      ],
+      "cssVars": {
+        "theme": {
+          "font-sans": "var(--font-tr-sans), ui-sans-serif, system-ui, sans-serif",
+          "font-display": "var(--font-tr-display), var(--font-tr-sans), ui-sans-serif, sans-serif",
+          "font-mono": "var(--font-tr-mono), ui-monospace, monospace",
+          "color-surface": "var(--surface)",
+          "color-rail": "var(--rail)",
+          "color-spark": "var(--spark)",
+          "color-spark-ink": "var(--spark-ink)",
+          "color-spark-text": "var(--spark-text)",
+          "color-accent": "var(--surface)",
+          "color-muted": "var(--surface)",
+          "color-card-foreground": "var(--foreground)",
+          "color-ring": "var(--spark)"
+        }
+      },
+      "css": {
+        ":root": {
+          "--background": "#eef1ee",
+          "--foreground": "#0f1714",
+          "--muted-foreground": "#495852",
+          "--border": "#cbd3cc",
+          "--card": "#f9fbf9",
+          "--surface": "#e3e8e3",
+          "--rail": "#b7c2b9",
+          "--spark": "#0c7c53",
+          "--spark-ink": "#ffffff",
+          "--spark-text": "#086140",
+          "--shadow-soft": "0 1px 2px rgb(15 23 20 / 0.05), 0 20px 44px -22px rgb(15 23 20 / 0.24)"
+        },
+        ".dark": {
+          "--background": "#0b100e",
+          "--foreground": "#edf2ee",
+          "--muted-foreground": "#93a39b",
+          "--border": "#26332d",
+          "--card": "#151d1a",
+          "--surface": "#101714",
+          "--rail": "#36463e",
+          "--spark": "#22c58b",
+          "--spark-ink": "#041f15",
+          "--spark-text": "#4ade9c",
+          "--shadow-soft": "0 1px 2px rgb(0 0 0 / 0.5), 0 24px 48px -24px rgb(0 0 0 / 0.88)"
+        },
+        "[data-accent=\"copper\"]": {
+          "--spark": "#c84a16",
+          "--spark-ink": "#ffffff",
+          "--spark-text": "#a1380c"
+        },
+        ".dark[data-accent=\"copper\"]": {
+          "--spark": "#f06a35",
+          "--spark-ink": "#1f0902",
+          "--spark-text": "#ff8757"
+        },
+        "[data-accent=\"cobalt\"]": {
+          "--spark": "#1d4ed8",
+          "--spark-ink": "#ffffff",
+          "--spark-text": "#173eab"
+        },
+        ".dark[data-accent=\"cobalt\"]": {
+          "--spark": "#608dff",
+          "--spark-ink": "#081233",
+          "--spark-text": "#85a8ff"
+        },
+        "[data-accent=\"graphite\"]": {
+          "--spark": "#18201d",
+          "--spark-ink": "#ffffff",
+          "--spark-text": "#18201d"
+        },
+        ".dark[data-accent=\"graphite\"]": {
+          "--spark": "#edf2ee",
+          "--spark-ink": "#0b100e",
+          "--spark-text": "#edf2ee"
+        },
+        "html": {
+          "scroll-behavior": "smooth"
+        },
+        "body": {
+          "background": "var(--background)",
+          "color": "var(--foreground)",
+          "font-family": "var(--font-tr-sans), ui-sans-serif, system-ui, sans-serif"
+        },
+        ".tr-display": {
+          "font-family": "var(--font-tr-display), var(--font-tr-sans), ui-sans-serif, sans-serif",
+          "font-weight": "700",
+          "letter-spacing": "-0.035em"
+        },
+        ".tr-bench-grid": {
+          "background-image": "linear-gradient(to right, color-mix(in oklab, var(--foreground) 5.5%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 5.5%, transparent) 1px, transparent 1px)",
+          "background-size": "48px 48px"
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          "*": {
+            "animation-duration": "0.001ms !important",
+            "animation-iteration-count": "1 !important",
+            "transition-duration": "0.001ms !important"
+          }
+        },
+        "::view-transition-old(root), ::view-transition-new(root)": {
+          "animation": "none",
+          "mix-blend-mode": "normal"
+        },
+        "::view-transition-old(root)": {
+          "z-index": "0"
+        },
+        "::view-transition-new(root)": {
+          "z-index": "1"
+        }
+      },
+      "dependencies": [
+        "motion",
+        "@phosphor-icons/react",
+        "lucide-react"
+      ],
+      "description": "A full robotics and embedded hardware storefront template. Features an interactive PCB pinout hotspot hero, filterable catalog with rolling odometer prices, macro PCB loupe inspection, rotary drive-rail simulator, complete rover and arm kits, hover-reveal wiring guides, slide-over bench cart with slide-to-dispatch, and light/dark mode with four corner-spreading solder accents.",
+      "files": [
+        {
+          "path": "registry/templates/trace/page.tsx",
+          "target": "app/page.tsx",
+          "type": "registry:page"
+        },
+        {
+          "path": "registry/templates/trace/layout.tsx",
+          "target": "app/layout.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "registry/templates/trace/lib/trace-theme.ts",
+          "target": "lib/trace-theme.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/templates/trace/ui/bench.tsx",
+          "target": "components/trace/bench.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/trace/ui/cart-context.tsx",
+          "target": "components/trace/cart-context.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/trace/ui/cart-drawer.tsx",
+          "target": "components/trace/cart-drawer.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/trace/ui/catalog.tsx",
+          "target": "components/trace/catalog.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/trace/ui/faq.tsx",
+          "target": "components/trace/faq.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/trace/ui/footer.tsx",
+          "target": "components/trace/footer.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/trace/ui/fx.tsx",
+          "target": "components/trace/fx.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/trace/ui/guides.tsx",
+          "target": "components/trace/guides.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/trace/ui/hero.tsx",
+          "target": "components/trace/hero.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/trace/ui/kits.tsx",
+          "target": "components/trace/kits.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/trace/ui/nav.tsx",
+          "target": "components/trace/nav.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/trace/ui/photos.ts",
+          "target": "components/trace/photos.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/trace/ui/product-sheet.tsx",
+          "target": "components/trace/product-sheet.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/trace/ui/search-modal.tsx",
+          "target": "components/trace/search-modal.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/trace/ui/site.ts",
+          "target": "components/trace/site.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/trace/ui/stack-builder.tsx",
+          "target": "components/trace/stack-builder.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/trace/ui/stats.tsx",
+          "target": "components/trace/stats.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/trace/ui/theme-toggle.tsx",
+          "target": "components/trace/theme-toggle.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/templates/trace/ui/tracker.tsx",
+          "target": "components/trace/tracker.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "trace-template",
+      "registryDependencies": [
+        "http://localhost:3001/r/stats-band.json",
+        "http://localhost:3001/r/catalog-grid.json",
+        "http://localhost:3001/r/shipment-tracker.json",
+        "http://localhost:3001/r/hover-reveal-list.json",
+        "http://localhost:3001/r/faq-fold.json",
+        "http://localhost:3001/r/hotspot-image.json",
+        "http://localhost:3001/r/loupe.json",
+        "http://localhost:3001/r/knob.json",
+        "http://localhost:3001/r/split-flap.json",
+        "http://localhost:3001/r/odometer.json",
+        "http://localhost:3001/r/directional-button.json",
+        "http://localhost:3001/r/slide-to-confirm.json"
+      ],
+      "title": "Trace — robotics, Raspberry Pi & Arduino store",
       "type": "registry:block"
     }
   ],

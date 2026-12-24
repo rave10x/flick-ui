@@ -14,23 +14,19 @@ import { DirectionalButton } from "@/registry/flick/directional-button";
 const NAV = [
   { href: "/components/flik-stack", label: "Components", match: "/components" },
   { href: "/blocks", label: "Blocks", match: "/blocks" },
-  { href: "/templates", label: "Templates", isNew: true, match: "/templates" },
+  { href: "/illustrations", label: "Illustrations", match: "/illustrations" },
+  { href: "/templates", label: "Templates", match: "/templates" },
 ];
 
 const NAV_SPRING = { damping: 32, mass: 0.65, stiffness: 420, type: "spring" } as const;
 
 const Mark = () => (
-  <motion.span
-    className="relative inline-flex size-7 items-center justify-center rounded-lg shadow-[0_6px_16px_-6px_rgb(37_99_235/0.65)]"
-    transition={NAV_SPRING}
-    whileHover={{ rotate: -6, scale: 1.06 }}
-    whileTap={{ scale: 0.94 }}
-  >
+  <span className="relative inline-flex size-7 items-center justify-center rounded-lg">
     <svg aria-hidden className="size-7" viewBox="0 0 24 24">
       <rect fill="#2563eb" height="24" rx="7" width="24" />
       <path d="M7 6h9M7 12h6M7 18h3" stroke="white" strokeLinecap="round" strokeWidth="2.2" />
     </svg>
-  </motion.span>
+  </span>
 );
 
 export const SiteHeader = () => {
@@ -43,12 +39,7 @@ export const SiteHeader = () => {
   const pillTarget = hovered ?? activeNav;
 
   return (
-    <header className="bg-background/78 sticky top-0 z-40 border-b backdrop-blur-xl">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-blue-500/35 to-transparent"
-      />
-
+    <header className="bg-background/85 sticky top-0 z-40 border-b backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[90rem] items-center justify-between gap-3 px-4 sm:gap-6 sm:px-6">
         <div className="flex min-w-0 items-center gap-6 lg:gap-8">
           <Link
@@ -58,10 +49,6 @@ export const SiteHeader = () => {
           >
             <Mark />
             <span>Flick UI</span>
-            <span className="bg-muted/70 text-muted-foreground hidden items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-[10px] font-medium sm:inline-flex">
-              <span className="size-1.5 rounded-full bg-blue-600" />
-              v4
-            </span>
           </Link>
 
           <nav
@@ -92,11 +79,6 @@ export const SiteHeader = () => {
                     />
                   )}
                   <span>{item.label}</span>
-                  {item.isNew && (
-                    <span className="rounded-full border border-blue-500/40 bg-blue-500/10 px-1.5 py-0.2 font-mono text-[9px] leading-4 font-semibold tracking-wide text-blue-600 uppercase dark:text-blue-400">
-                      new
-                    </span>
-                  )}
                 </Link>
               );
             })}
@@ -154,14 +136,7 @@ export const SiteHeader = () => {
                     key={item.href}
                     onClick={() => setMenuOpen(false)}
                   >
-                    <span className="flex items-center gap-2">
-                      {item.label}
-                      {item.isNew && (
-                        <span className="rounded-full border border-blue-500/40 bg-blue-500/10 px-1.5 font-mono text-[9px] leading-4 font-semibold text-blue-600 uppercase dark:text-blue-400">
-                          new
-                        </span>
-                      )}
-                    </span>
+                    <span>{item.label}</span>
                     <ArrowRightIcon className="size-3.5 opacity-60" />
                   </Link>
                 );
