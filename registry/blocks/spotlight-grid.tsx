@@ -26,7 +26,15 @@ const Grid = ({ photos, color }: { photos: SpotPhoto[]; color: boolean }) => (
 );
 
 /** A dim, grey grid that lights up in colour under a soft spotlight. With no pointer it sweeps by itself. */
-export default function SpotlightGrid({ photos }: { photos?: SpotPhoto[] }) {
+export default function SpotlightGrid({
+  heading = "Shine a light on it",
+  photos,
+  subheading = "Move your pointer across the grid.",
+}: {
+  heading?: string;
+  photos?: SpotPhoto[];
+  subheading?: string;
+}) {
   const items = photos ?? Array.from({ length: 8 }, () => ({}));
   const reduceMotion = useReducedMotion();
   const stage = useRef<HTMLDivElement>(null);
@@ -53,8 +61,8 @@ export default function SpotlightGrid({ photos }: { photos?: SpotPhoto[] }) {
   return (
     <section className="bg-slate-950 px-4 py-16 text-white sm:px-6 sm:py-24">
       <div className="mx-auto mb-10 max-w-2xl text-center">
-        <h2 className="text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.04em]">Shine a light on it</h2>
-        <p className="mt-3 text-white/60">Move your pointer across the grid.</p>
+        <h2 className="text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.04em]">{heading}</h2>
+        <p className="mt-3 text-white/60">{subheading}</p>
       </div>
       <div
         className="relative mx-auto h-[26rem] max-w-4xl overflow-hidden rounded-3xl border border-white/10 sm:h-[22rem]"

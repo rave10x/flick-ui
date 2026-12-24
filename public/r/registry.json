@@ -317,9 +317,10 @@
         "Controls"
       ],
       "dependencies": [
-        "motion"
+        "motion",
+        "lucide-react"
       ],
-      "description": "Press and hold to confirm. Release early and it springs back.",
+      "description": "Press and hold to confirm with a liquid wave fill, rising bubbles, and progress ring.",
       "files": [
         {
           "path": "registry/flick/hold-button.tsx",
@@ -328,6 +329,44 @@
       ],
       "name": "hold-button",
       "title": "Hold Button",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Controls"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "description": "Press and hold to bloom a radial ink fill directly from the pointer coordinates.",
+      "files": [
+        {
+          "path": "registry/flick/hold-radial-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "hold-radial-button",
+      "title": "Hold Radial Button",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "Controls"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "description": "Press and hold to sweep animated diagonal tension stripes with a laser leading edge.",
+      "files": [
+        {
+          "path": "registry/flick/hold-kinetic-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "hold-kinetic-button",
+      "title": "Hold Kinetic Button",
       "type": "registry:ui"
     },
     {
@@ -1547,6 +1586,82 @@
       ],
       "name": "iso-illustrations",
       "title": "Isometric Illustrations",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "E-Commerce"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "description": "Editorial product card with hover image swap, live color swatches, wishlist pop, and quick-add confirmation.",
+      "files": [
+        {
+          "path": "registry/flick/product-swatch-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "product-swatch-card",
+      "title": "Product Swatch Card",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "E-Commerce"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "description": "Tactile quantity stepper with directional digit flip and delete-on-minimum morph.",
+      "files": [
+        {
+          "path": "registry/flick/cart-quantity-stepper.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "cart-quantity-stepper",
+      "title": "Cart Quantity Stepper",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "E-Commerce"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "description": "Animated free-shipping threshold bar with glowing leading edge and unlocked celebration state.",
+      "files": [
+        {
+          "path": "registry/flick/shipping-progress-bar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "shipping-progress-bar",
+      "title": "Shipping Progress Bar",
+      "type": "registry:ui"
+    },
+    {
+      "categories": [
+        "E-Commerce"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "description": "Circular category and live-drop story strip with gradient ring, LIVE badge, and spring hover lift.",
+      "files": [
+        {
+          "path": "registry/flick/commerce-story-strip.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "name": "commerce-story-strip",
+      "title": "Commerce Story Strip",
       "type": "registry:ui"
     },
     {
@@ -3377,6 +3492,115 @@
         "http://localhost:3001/r/odometer.json"
       ],
       "title": "Thermal Receipt",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "description": "10-mode product showcase system (grids, editorial, spotlight, carousel, categories, compare, bundle) with 24 products and Quick View.",
+      "files": [
+        {
+          "path": "registry/blocks/commerce-product-showcase.tsx",
+          "target": "components/blocks/commerce-product-showcase.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "commerce-product-showcase",
+      "registryDependencies": [
+        "http://localhost:3001/r/cart-quantity-stepper.json",
+        "http://localhost:3001/r/commerce-story-strip.json",
+        "http://localhost:3001/r/directional-button.json",
+        "http://localhost:3001/r/elastic-tabs.json",
+        "http://localhost:3001/r/hold-button.json",
+        "http://localhost:3001/r/odometer.json",
+        "http://localhost:3001/r/shipping-progress-bar.json"
+      ],
+      "title": "Commerce Product Showcase",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "description": "Luxury editorial product detail page with cursor-zoom gallery, sticky variant panel, hotspots, reviews, FAQ, and slide-out cart.",
+      "files": [
+        {
+          "path": "registry/blocks/commerce-product-detail.tsx",
+          "target": "components/blocks/commerce-product-detail.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "commerce-product-detail",
+      "registryDependencies": [
+        "http://localhost:3001/r/cart-quantity-stepper.json",
+        "http://localhost:3001/r/fold-accordion.json",
+        "http://localhost:3001/r/hold-button.json",
+        "http://localhost:3001/r/odometer.json",
+        "http://localhost:3001/r/product-swatch-card.json",
+        "http://localhost:3001/r/shipping-progress-bar.json",
+        "http://localhost:3001/r/slide-to-confirm.json"
+      ],
+      "title": "Commerce Product Detail",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "description": "Interactive shopping bag composing ShippingProgressBar, CartQuantityStepper, Odometer total, and SlideToConfirm.",
+      "files": [
+        {
+          "path": "registry/blocks/commerce-cart-drawer.tsx",
+          "target": "components/blocks/commerce-cart-drawer.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "commerce-cart-drawer",
+      "registryDependencies": [
+        "http://localhost:3001/r/cart-quantity-stepper.json",
+        "http://localhost:3001/r/odometer.json",
+        "http://localhost:3001/r/shipping-progress-bar.json",
+        "http://localhost:3001/r/slide-to-confirm.json"
+      ],
+      "title": "Commerce Cart & Checkout",
+      "type": "registry:block"
+    },
+    {
+      "categories": [
+        "Blocks"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "description": "Express checkout identity verification composing GlassOtp, HoldRadialButton, and DirectionalButton.",
+      "files": [
+        {
+          "path": "registry/blocks/commerce-account-otp.tsx",
+          "target": "components/blocks/commerce-account-otp.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "name": "commerce-account-otp",
+      "registryDependencies": [
+        "http://localhost:3001/r/directional-button.json",
+        "http://localhost:3001/r/glass-otp.json",
+        "http://localhost:3001/r/hold-radial-button.json"
+      ],
+      "title": "Commerce Express OTP",
       "type": "registry:block"
     },
     {

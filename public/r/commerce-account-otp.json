@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "commerce-account-otp",
+  "title": "Commerce Express OTP",
+  "description": "Express checkout identity verification composing GlassOtp, HoldRadialButton, and DirectionalButton.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:3001/r/directional-button.json",
+    "http://localhost:3001/r/glass-otp.json",
+    "http://localhost:3001/r/hold-radial-button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/commerce-account-otp.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\n\nimport { DirectionalButton } from \"@/registry/flick/directional-button\";\nimport { GlassOtp } from \"@/registry/flick/glass-otp\";\nimport { HoldRadialButton } from \"@/registry/flick/hold-radial-button\";\nimport { toast } from \"@/registry/flick/toast\";\n\nexport default function CommerceAccountOtp() {\n  const [email, setEmail] = useState(\"aarav@atelier.studio\");\n  const [otp, setOtp] = useState(\"\");\n  const [verified, setVerified] = useState(false);\n\n  return (\n    <div className=\"@container bg-card mx-auto w-full max-w-md space-y-5 rounded-2xl border p-4 shadow-sm @md:space-y-6 @md:p-6\">\n      <div>\n        <p className=\"text-muted-foreground font-mono text-xs uppercase tracking-wider\">\n          Express Checkout Verification\n        </p>\n        <h3 className=\"mt-1 text-xl font-semibold tracking-tight\">\n          Confirm identity to unlock saved cards\n        </h3>\n      </div>\n\n      <div className=\"space-y-2\">\n        <label className=\"text-xs font-medium\" htmlFor=\"otp-email\">\n          Account email\n        </label>\n        <input\n          className=\"bg-background h-10 w-full rounded-xl border px-3.5 text-sm outline-none focus:ring-2 focus:ring-ring\"\n          id=\"otp-email\"\n          onChange={(e) => setEmail(e.target.value)}\n          type=\"email\"\n          value={email}\n        />\n      </div>\n\n      <div className=\"space-y-2\">\n        <p className=\"text-xs font-medium\">6-digit verification code</p>\n        <div className=\"flex justify-center overflow-x-auto py-1\">\n          <GlassOtp\n            expectedCode=\"424242\"\n            length={6}\n            onSuccess={(code: string) => {\n              setOtp(code);\n              setVerified(true);\n              toast.success(\"Verification code accepted\");\n            }}\n          />\n        </div>\n      </div>\n\n      <div className=\"flex flex-col gap-3 pt-1\">\n        <HoldRadialButton\n          className=\"w-full\"\n          confirmedLabel=\"Payment authorized\"\n          onComplete={() =>\n            toast.success(\n              verified\n                ? `Authorized for ${email}`\n                : \"Hold complete — enter 6-digit OTP to link account\"\n            )\n          }\n        >\n          Hold to authorize · $190\n        </HoldRadialButton>\n        <DirectionalButton\n          className=\"h-10 w-full rounded-xl text-xs\"\n          onClick={() => toast.success(`Resent OTP (${otp || \"000000\"}) to ${email}`)}\n        >\n          Resend verification code\n        </DirectionalButton>\n      </div>\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/commerce-account-otp.tsx"
+    }
+  ],
+  "categories": [
+    "Blocks"
+  ],
+  "type": "registry:block"
+}

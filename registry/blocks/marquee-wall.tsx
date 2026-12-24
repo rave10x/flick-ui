@@ -34,7 +34,9 @@ const Row = ({ direction, offset, photos, speed }: { direction: 1 | -1; offset: 
     // Ease to a stop on hover and back up to speed on leave, instead of snapping.
     rate.current += ((paused.current ? 0 : 1) - rate.current) * 0.08;
     const half = track.current.scrollWidth / 2;
-    x.set(wrap(-half, 0, x.get() + direction * speed * rate.current * (delta / 1000)));
+    if (half > 0) {
+      x.set(wrap(-half, 0, x.get() + direction * speed * rate.current * (delta / 1000)));
+    }
   });
 
   // The list is doubled so the loop has no seam.
@@ -70,13 +72,21 @@ const Row = ({ direction, offset, photos, speed }: { direction: 1 | -1; offset: 
 };
 
 /** Three rows of photos drifting in opposite directions. Hover a row and it eases to a stop. */
-export default function MarqueeWall({ photos = PHOTOS }: { photos?: WallPhoto[] }) {
+export default function MarqueeWall({
+  eyebrow = "Wall of places",
+  heading = "Every trip, always moving",
+  photos = PHOTOS,
+}: {
+  eyebrow?: string;
+  heading?: string;
+  photos?: WallPhoto[];
+}) {
   return (
     <section className="overflow-hidden bg-slate-950 py-20 text-white">
       <div className="mx-auto mb-10 max-w-2xl px-6 text-center">
-        <p className="font-mono text-xs tracking-[0.18em] text-sky-300 uppercase">Wall of places</p>
+        <p className="font-mono text-xs tracking-[0.18em] text-sky-300 uppercase">{eyebrow}</p>
         <h2 className="mt-3 text-[clamp(2rem,1.2rem+3.5vw,3.75rem)] leading-[1.05] font-semibold tracking-[-0.04em]">
-          Every trip, always moving
+          {heading}
         </h2>
       </div>
       <div

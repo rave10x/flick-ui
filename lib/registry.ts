@@ -11,6 +11,7 @@ export interface ComponentMeta {
 
 const CATEGORY_ORDER = [
   "Controls",
+  "E-Commerce",
   "Surfaces",
   "Motion",
   "Effects",
@@ -21,6 +22,7 @@ const CATEGORY_ORDER = [
 ];
 
 const BLOCK_GROUP_ORDER = [
+  "E-Commerce",
   "Sections",
   "Mockups",
   "Motion",

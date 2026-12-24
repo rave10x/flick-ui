@@ -154,11 +154,12 @@ export const HeroShelf = () => {
               transition={{ duration: 0.22 }}
             >
               <FlikStack
-                cardHeight={300}
-                cardWidth={236}
+                cardClassName="shadow-[0_28px_60px_-20px_rgba(17,19,24,0.32)]"
+                cardHeight={316}
+                cardWidth={248}
                 items={HERO_STACK}
                 loop
-                showControls
+                showControls={false}
                 stackSpacing={12}
                 variant="showcase"
               />

@@ -14,7 +14,7 @@ import { FlikStackDemo, FlikStackDocs } from "@/components/site/flik-stack-demo"
 import { FlikWaveformDemo, FlikWaveformDocs } from "@/components/site/flik-waveform-demo";
 import { FluidNotchDemo, FluidNotchDocs } from "@/components/site/fluid-notch-demo";
 import { GaugeDemo } from "@/components/site/gauge-demo";
-import { HoldDemo } from "@/components/site/hold-demo";
+import { HoldDemo, HoldKineticDemo, HoldRadialDemo } from "@/components/site/hold-demo";
 import { Replay } from "@/components/site/replay";
 import { IslandDemo } from "@/components/site/island-demo";
 import { LampDemo } from "@/components/site/lamp-demo";
@@ -31,6 +31,10 @@ import { CalloutLink } from "@/registry/flick/callout-link";
 import { DimensionType } from "@/registry/flick/dimension-type";
 import { DraftingCanvas } from "@/registry/flick/drafting-canvas";
 import { FuseButton } from "@/registry/flick/fuse-button";
+import { CartQuantityStepper } from "@/registry/flick/cart-quantity-stepper";
+import { CommerceStoryStrip } from "@/registry/flick/commerce-story-strip";
+import { ProductSwatchCard } from "@/registry/flick/product-swatch-card";
+import { ShippingProgressBar } from "@/registry/flick/shipping-progress-bar";
 import { GlassOtp } from "@/registry/flick/glass-otp";
 import { IsoIllustrationGallery } from "@/registry/flick/iso-illustrations";
 import { SafetySwitch } from "@/registry/flick/safety-switch";
@@ -745,10 +749,16 @@ export function Example() {
   "foil-testimonial": {
     node: (
       <FoilTestimonialDeck
-        autoPlay={7000}
+        autoPlay={4500}
         items={[
           {
             avatar: "/demo/person-01.jpg",
+            back: {
+              body: "Simplified checkout from four steps to one, added saved-cart recovery, and rebuilt product pages for mobile speed.",
+              eyebrow: "Case note · 6 weeks",
+              footer: "Hearth & Form · Q3 launch",
+              headline: "2.1x checkout conversion",
+            },
             company: "Hearth & Form",
             metric: { label: "increase in repeat orders after the rebuild", suffix: "%", value: 212 },
             name: "Priya Nair",
@@ -757,6 +767,12 @@ export function Example() {
           },
           {
             avatar: "/demo/person-02.jpg",
+            back: {
+              body: "Replaced client-side waterfalls with edge-cached routes, trimmed JS payload by 62%, and cut support tickets in half.",
+              eyebrow: "Performance audit",
+              footer: "Northgate Labs · Core Web Vitals",
+              headline: "0.4s median LCP",
+            },
             company: "Northgate Labs",
             metric: { label: "faster page loads across the site", suffix: "x", value: 3 },
             name: "Tomas Herrera",
@@ -765,6 +781,12 @@ export function Example() {
           },
           {
             avatar: "/demo/person-03.jpg",
+            back: {
+              body: "Delivered a modular design system and interactive configurator three days ahead of the autumn campaign.",
+              eyebrow: "Launch recap",
+              footer: "Kiln & Co · Brand + Web",
+              headline: "64% more qualified leads",
+            },
             company: "Kiln & Co",
             metric: { label: "more enquiries from the new landing page", suffix: "%", value: 64 },
             name: "Amara Osei",
@@ -774,6 +796,12 @@ export function Example() {
           },
           {
             avatar: "/demo/person-04.jpg",
+            back: {
+              body: "Shipped a typed component library with automated accessibility checks and zero regressions across 18 templates.",
+              eyebrow: "Delivery summary",
+              footer: "Meridian · Editorial Platform",
+              headline: "Zero handoff friction",
+            },
             company: "Meridian",
             metric: { label: "monthly readers on the new platform", prefix: "", suffix: "k", value: 400 },
             name: "Daniel Reyes",
@@ -795,10 +823,16 @@ export function Example() {
   quote="They rebuilt our funnel. **Conversion doubled** and repeat orders followed."
   rating={5}
   metric={{ value: 212, suffix: "%", label: "increase in repeat orders" }}
+  back={{
+    eyebrow: "Case note · 6 weeks",
+    headline: "2.1x checkout conversion",
+    body: "Simplified checkout from four steps to one and rebuilt product pages for mobile speed.",
+    footer: "Hearth & Form · Q3 launch",
+  }}
 />
 
 // Several: flick, use the arrow keys, tap a side card or use the dots
-<FoilTestimonialDeck autoPlay={7000} items={testimonials} />`,
+<FoilTestimonialDeck autoPlay={4500} items={testimonials} />`,
   },
   "tilted-card": {
     node: <TiltedCard alt="Misty pine forest" caption="Misty pine forest" src="/demo/nature-14.jpg" />,
@@ -914,6 +948,28 @@ export function Example() {
 <HoldButton destructive onComplete={() => remove()}>
   Hold to delete
 </HoldButton>`,
+  },
+  "hold-radial-button": {
+    node: <HoldRadialDemo />,
+    usage: `import { HoldRadialButton } from "@/components/ui/hold-radial-button";
+
+<HoldRadialButton duration={1200} onComplete={() => deploy()}>
+  Hold to deploy
+</HoldRadialButton>
+<HoldRadialButton destructive onComplete={() => revoke()}>
+  Revoke key
+</HoldRadialButton>`,
+  },
+  "hold-kinetic-button": {
+    node: <HoldKineticDemo />,
+    usage: `import { HoldKineticButton } from "@/components/ui/hold-kinetic-button";
+
+<HoldKineticButton duration={1200} onComplete={() => arm()}>
+  Hold to arm
+</HoldKineticButton>
+<HoldKineticButton destructive onComplete={() => purge()}>
+  Purge cache
+</HoldKineticButton>`,
   },
   "notification-stack": {
     node: (
@@ -1327,5 +1383,65 @@ toast.success("Saved", { description: "All changes synced." });`,
 
 <IsoIllustration name="empty-inbox" />
 <IsoIllustration name="cloud-deploy" />`,
+  },
+  "product-swatch-card": {
+    node: (
+      <ProductSwatchCard
+        colors={[
+          { hex: "#18181b", name: "Obsidian" },
+          { hex: "#a1a1aa", name: "Titanium" },
+          { hex: "#2563eb", name: "Cobalt" },
+        ]}
+        image="/demo/travel-02.jpg"
+        price={180}
+        secondaryImage="/demo/travel-06.jpg"
+        subtitle="A classic vintage-wash silhouette with durable stitching for everyday streetwear."
+        title="Vintage Denim Jacket"
+      />
+    ),
+    usage: `import { ProductSwatchCard } from "@/components/ui/product-swatch-card";
+
+<ProductSwatchCard
+  title="Vintage Denim Jacket"
+  price={180}
+  subtitle="A classic vintage-wash silhouette with durable stitching."
+  image="/demo/travel-02.jpg"
+  secondaryImage="/demo/travel-06.jpg"
+/>`,
+  },
+  "cart-quantity-stepper": {
+    node: <CartQuantityStepper value={2} />,
+    usage: `import { CartQuantityStepper } from "@/components/ui/cart-quantity-stepper";
+
+<CartQuantityStepper value={qty} onChange={setQty} onRemove={removeItem} />`,
+  },
+  "shipping-progress-bar": {
+    node: <ShippingProgressBar subtotal={115} threshold={150} />,
+    usage: `import { ShippingProgressBar } from "@/components/ui/shipping-progress-bar";
+
+<ShippingProgressBar subtotal={115} threshold={150} />`,
+  },
+  "commerce-story-strip": {
+    node: (
+      <CommerceStoryStrip
+        items={[
+          { id: "skincare", image: "/demo/nature-04.jpg", label: "Skincare", live: true },
+          { id: "makeup", image: "/demo/person-01.jpg", label: "Makeup" },
+          { id: "nails", image: "/demo/person-02.jpg", label: "Nails" },
+          { id: "fragrance", image: "/demo/hotel-02.jpg", label: "Fragrance" },
+          { id: "tools", image: "/demo/food-16.jpg", label: "Tools" },
+          { id: "organic", image: "/demo/nature-10.jpg", label: "Organic" },
+          { id: "hair", image: "/demo/nature-11.jpg", label: "Hair" },
+        ]}
+      />
+    ),
+    usage: `import { CommerceStoryStrip } from "@/components/ui/commerce-story-strip";
+
+<CommerceStoryStrip
+  items={[
+    { id: "skincare", label: "Skincare", image: "/demo/nature-04.jpg", live: true },
+    { id: "makeup", label: "Makeup", image: "/demo/person-01.jpg" },
+  ]}
+/>`,
   },
 };

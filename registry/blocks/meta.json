@@ -1036,5 +1036,78 @@
     ],
     "group": "Creative",
     "live": true
+  },
+  {
+    "slug": "commerce-product-showcase",
+    "title": "Commerce Product Showcase",
+    "description": "10-mode product showcase system (grids, editorial, spotlight, carousel, categories, compare, bundle) with 24 products and Quick View.",
+    "components": [
+      "cart-quantity-stepper",
+      "commerce-story-strip",
+      "directional-button",
+      "elastic-tabs",
+      "hold-button",
+      "odometer",
+      "shipping-progress-bar"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "group": "E-Commerce",
+    "live": true
+  },
+  {
+    "slug": "commerce-product-detail",
+    "title": "Commerce Product Detail",
+    "description": "Luxury editorial product detail page with cursor-zoom gallery, sticky variant panel, hotspots, reviews, FAQ, and slide-out cart.",
+    "components": [
+      "cart-quantity-stepper",
+      "fold-accordion",
+      "hold-button",
+      "odometer",
+      "product-swatch-card",
+      "shipping-progress-bar",
+      "slide-to-confirm"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "group": "E-Commerce",
+    "live": true
+  },
+  {
+    "slug": "commerce-cart-drawer",
+    "title": "Commerce Cart & Checkout",
+    "description": "Interactive shopping bag composing ShippingProgressBar, CartQuantityStepper, Odometer total, and SlideToConfirm.",
+    "components": [
+      "cart-quantity-stepper",
+      "odometer",
+      "shipping-progress-bar",
+      "slide-to-confirm"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "group": "E-Commerce",
+    "live": true
+  },
+  {
+    "slug": "commerce-account-otp",
+    "title": "Commerce Express OTP",
+    "description": "Express checkout identity verification composing GlassOtp, HoldRadialButton, and DirectionalButton.",
+    "components": [
+      "directional-button",
+      "glass-otp",
+      "hold-radial-button"
+    ],
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "group": "E-Commerce",
+    "live": true
   }
 ]

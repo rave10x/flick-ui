@@ -1,7 +1,7 @@
 "use client";
 
 import { LockIcon, LockOpenIcon } from "lucide-react";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useRef, useState } from "react";
 import type { KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent } from "react";
 
@@ -23,11 +23,13 @@ const Wheel = ({
   index,
   onChange,
   position,
+  unlocked,
 }: {
   disabled: boolean;
   index: number;
   onChange: (position: number) => void;
   position: number;
+  unlocked: boolean;
 }) => {
   const drag = useRef<{ position: number; y: number } | null>(null);
   const nudge = (event: ReactKeyboardEvent) => {
@@ -55,7 +57,10 @@ const Wheel = ({
       aria-valuemax={9}
       aria-valuemin={0}
       aria-valuenow={mod(position)}
-      className="relative w-12 cursor-ns-resize touch-none overflow-hidden rounded-lg bg-zinc-900 text-zinc-50 shadow-[inset_0_2px_6px_rgb(0_0_0/0.6)] outline-none select-none focus-visible:ring-2 focus-visible:ring-blue-500"
+      className={cn(
+        "relative w-12 cursor-ns-resize touch-none overflow-hidden rounded-xl border bg-zinc-900 text-zinc-50 shadow-[inset_0_2px_8px_rgb(0_0_0/0.75)] transition-colors outline-none select-none focus-visible:ring-2 focus-visible:ring-blue-500",
+        unlocked ? "border-emerald-500/40" : "border-white/10"
+      )}
       onKeyDown={nudge}
       onPointerDown={(event) => {
         event.currentTarget.setPointerCapture(event.pointerId);
@@ -69,12 +74,42 @@ const Wheel = ({
       style={{ height: ROW * 3 }}
       tabIndex={0}
     >
+      {/* Center aperture highlight */}
+      <div
+        aria-hidden="true"
+        className={cn(
+          "pointer-events-none absolute inset-x-0 top-1/2 z-10 -translate-y-1/2 border-y transition-colors",
+          unlocked
+            ? "border-emerald-400/35 bg-emerald-500/10"
+            : "border-white/12 bg-white/[0.04]"
+        )}
+        style={{ height: ROW }}
+      />
+
+      {/* Knurled side ticks */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-2 left-0.5 z-10 flex flex-col justify-between opacity-25"
+      >
+        {Array.from({ length: 9 }).map((_, i) => (
+          <span className="h-px w-1 bg-white" key={i} />
+        ))}
+      </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-2 right-0.5 z-10 flex flex-col justify-between opacity-25"
+      >
+        {Array.from({ length: 9 }).map((_, i) => (
+          <span className="h-px w-1 bg-white" key={i} />
+        ))}
+      </div>
+
       {[-2, -1, 0, 1, 2].map((offset) => {
         const slot = position + offset;
         return (
           <motion.span
-            animate={{ opacity: offset === 0 ? 1 : 0.28, y: offset * ROW + ROW }}
-            className="absolute inset-x-0 top-0 flex items-center justify-center font-mono text-2xl font-medium"
+            animate={{ opacity: offset === 0 ? 1 : 0.25, y: offset * ROW + ROW }}
+            className="absolute inset-x-0 top-0 flex items-center justify-center font-mono text-2xl font-medium tabular-nums"
             initial={false}
             key={slot}
             style={{ height: ROW }}
@@ -84,8 +119,8 @@ const Wheel = ({
           </motion.span>
         );
       })}
-      <span className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-zinc-900 to-transparent" />
-      <span className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-zinc-900 to-transparent" />
+      <span className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-zinc-950/90 to-transparent" />
+      <span className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-zinc-950/90 to-transparent" />
     </div>
   );
 };
@@ -111,33 +146,66 @@ export const CombinationLock = ({
   };
 
   return (
-    <div className={cn("flex flex-col items-center gap-5", className)}>
+    <div className={cn("flex flex-col items-center gap-4", className)}>
       <motion.div
-        animate={{ scale: unlocked ? [1, 1.25, 1] : 1, y: unlocked ? -4 : 0 }}
+        animate={{ scale: unlocked ? [1, 1.18, 1] : 1, y: unlocked ? -3 : 0 }}
         className={cn(
           "flex size-14 items-center justify-center rounded-full border transition-colors duration-300",
           unlocked
-            ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+            ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-600 shadow-[0_0_20px_rgba(16,185,129,0.25)] dark:text-emerald-400"
             : "bg-card text-muted-foreground"
         )}
-        transition={{ duration: 0.4 }}
+        transition={SPRING}
       >
-        {unlocked ? <LockOpenIcon className="size-6" /> : <LockIcon className="size-6" />}
+        <AnimatePresence initial={false} mode="wait">
+          {unlocked ? (
+            <motion.span
+              animate={{ opacity: 1, rotate: 0, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.7 }}
+              initial={{ opacity: 0, rotate: -15, scale: 0.7 }}
+              key="open"
+              transition={SPRING}
+            >
+              <LockOpenIcon className="size-6" />
+            </motion.span>
+          ) : (
+            <motion.span
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.7 }}
+              initial={{ opacity: 0, scale: 0.7 }}
+              key="closed"
+              transition={{ duration: 0.15 }}
+            >
+              <LockIcon className="size-6" />
+            </motion.span>
+          )}
+        </AnimatePresence>
       </motion.div>
-      <div className="flex gap-2">
+
+      <div className="bg-muted/40 flex gap-2 rounded-2xl border p-2.5 shadow-inner">
         {positions.map((position, index) => (
           <Wheel
-            disabled={unlocked}
+            disabled={false}
             index={index}
             key={index}
             onChange={(next) => change(index, next)}
             position={position}
+            unlocked={unlocked}
           />
         ))}
       </div>
-      <p aria-live="polite" className="text-muted-foreground text-sm">
-        {unlocked ? "Unlocked" : "Drag the wheels or use the arrow keys"}
-      </p>
+
+      <span
+        aria-live="polite"
+        className={cn(
+          "font-mono text-[11px] tracking-wider uppercase transition-colors",
+          unlocked
+            ? "font-semibold text-emerald-600 dark:text-emerald-400"
+            : "text-muted-foreground"
+        )}
+      >
+        {unlocked ? "Unlocked" : "Drag or use arrow keys"}
+      </span>
     </div>
   );
 };

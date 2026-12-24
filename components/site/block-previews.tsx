@@ -3,6 +3,10 @@ import type { ComponentType } from "react";
 import BrowserMockup from "@/registry/blocks/browser-mockup";
 import CoworkingHero from "@/registry/blocks/coworking-hero";
 import PatchSteps from "@/registry/blocks/patch-steps";
+import CommerceAccountOtp from "@/registry/blocks/commerce-account-otp";
+import CommerceCartDrawer from "@/registry/blocks/commerce-cart-drawer";
+import CommerceProductDetail from "@/registry/blocks/commerce-product-detail";
+import CommerceProductShowcase from "@/registry/blocks/commerce-product-showcase";
 import ThermalReceipt from "@/registry/blocks/thermal-receipt";
 import DeviceSwitcher from "@/registry/blocks/device-switcher";
 import OrbitSkills from "@/registry/blocks/orbit-skills";
@@ -429,4 +433,8 @@ export const blockPreviews: Record<string, ComponentType> = {
   "coworking-hero": CoworkingHero,
   "patch-steps": PatchSteps,
   "thermal-receipt": ThermalReceipt,
+  "commerce-product-showcase": CommerceProductShowcase,
+  "commerce-product-detail": CommerceProductDetail,
+  "commerce-cart-drawer": CommerceCartDrawer,
+  "commerce-account-otp": CommerceAccountOtp,
 };

@@ -14,7 +14,7 @@ const subscribe = (callback: () => void) => {
   return () => observer.disconnect();
 };
 const getSnapshot = () => document.documentElement.classList.contains("dark");
-const getServerSnapshot = () => true;
+const getServerSnapshot = () => false;
 
 export const ThemeToggle = () => {
   const dark = useSyncExternalStore(

@@ -12,17 +12,18 @@ import { DirectionalButton } from "@/registry/flick/directional-button";
 
 export const Hero = () => (
   <section className="relative overflow-x-clip">
-    <Frame className="px-5 pt-12 pb-16 sm:px-8 lg:px-12 lg:pt-20 lg:pb-24">
-      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
+    <Frame className="px-5 pt-10 pb-14 sm:px-8 lg:px-12 lg:pt-16 lg:pb-20">
+      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
         <div className="flex flex-col items-start text-left lg:col-span-6">
           <Reveal>
-            <h1 className="text-[2.65rem] leading-[1.02] font-semibold tracking-[-0.04em] text-balance sm:text-5xl lg:text-[4.15rem]">
-              Physical, tactile UI for React.
+            <h1 className="font-[family-name:var(--font-heading)] text-[2.75rem] leading-[1.01] font-semibold tracking-[-0.04em] text-balance sm:text-5xl lg:text-[4.25rem]">
+              Physical, tactile
+              <br className="hidden sm:inline" /> UI for React.
             </h1>
           </Reveal>
 
           <Reveal delay={0.06}>
-            <p className="text-muted-foreground mt-5 max-w-lg text-[16px] leading-relaxed text-pretty sm:text-[17px]">
+            <p className="text-muted-foreground mt-5 max-w-lg text-[16px] leading-[1.6] text-pretty sm:text-[17px]">
               Spring-driven controls, 3D surfaces, and motion primitives you own in a single file.
               Built for Next.js, Tailwind CSS, and Motion.
             </p>
@@ -33,18 +34,18 @@ export const Hero = () => (
               <Link href="/components/flik-stack">
                 <DirectionalButton
                   activeTextClassName="text-white"
-                  className="bg-foreground text-background h-12 rounded-xl border-0 px-6 text-sm font-medium shadow-sm"
-                  fillClassName="bg-blue-600"
+                  className="bg-foreground text-background h-12 rounded-xl border-0 px-6 text-sm font-medium shadow-[0_8px_20px_-8px_rgba(17,19,24,0.35)]"
+                  fillClassName="bg-[#386BFF]"
                 >
-                  <span className="inline-flex items-center gap-2">
+                  <span className="group/btn inline-flex items-center gap-2">
                     Browse components
-                    <ArrowRightIcon className="size-4" />
+                    <ArrowRightIcon className="size-4 transition-transform duration-200 group-hover/btn:translate-x-0.5" />
                   </span>
                 </DirectionalButton>
               </Link>
 
               <CalloutLink
-                className="h-11 px-2 text-sm font-medium"
+                className="text-foreground/80 hover:text-foreground h-11 px-2 text-sm font-medium transition-colors"
                 href="/templates"
                 preview={{
                   description:
@@ -60,7 +61,7 @@ export const Hero = () => (
           </Reveal>
 
           <Reveal delay={0.16}>
-            <div className="mt-8 w-full max-w-md">
+            <div className="mt-9 w-full max-w-md">
               <InstallCommand target={getInstallTarget("flik-stack")} />
             </div>
           </Reveal>

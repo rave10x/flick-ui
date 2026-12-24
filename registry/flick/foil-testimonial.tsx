@@ -4,7 +4,6 @@ import {
   animate,
   motion,
   useAnimationFrame,
-  useInView,
   useMotionValue,
   useReducedMotion,
   useSpring,
@@ -13,9 +12,22 @@ import {
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent as ReactPointerEvent } from "react";
 
+export interface FoilTestimonialBack {
+  /** Small mono label at the top of the back face. */
+  eyebrow?: string;
+  /** Main headline on the back face (replaces the default metric block when provided). */
+  headline?: string;
+  /** Supporting story, context, or outcome details on the back face. */
+  body?: string;
+  /** Optional footer note at the bottom of the back face. */
+  footer?: string;
+}
+
 export interface FoilTestimonialProps {
   /** Portrait shown top-left of the footer. */
   avatar: string;
+  /** Optional custom content shown when the card is flipped. */
+  back?: FoilTestimonialBack;
   className?: string;
   company?: string;
   /** A result to count up, shown on the front and large on the back. */
@@ -71,6 +83,7 @@ const Star = ({ delay, filled, still }: { delay: number; filled: boolean; still:
  */
 export const FoilTestimonial = ({
   avatar,
+  back,
   className,
   company,
   metric,
@@ -80,8 +93,6 @@ export const FoilTestimonial = ({
   role,
 }: FoilTestimonialProps) => {
   const reduce = useReducedMotion() ?? false;
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { margin: "-80px", once: true });
   const [flipped, setFlipped] = useState(false);
   const [hover, setHover] = useState(false);
 
@@ -104,9 +115,9 @@ export const FoilTestimonial = ({
   const words = parse(quote);
   const quoteEnd = words.length * STEP + 0.35;
 
-  /* Develop the portrait and count the result once the card scrolls into view. */
+  /* Develop the portrait and count the result immediately on initial mount. */
   useEffect(() => {
-    if (!inView || reduce) {
+    if (reduce) {
       return;
     }
     const develop = animate(dot, 3.7, { delay: 0.25, duration: 1.5, ease: [0.22, 1, 0.36, 1] });
@@ -115,11 +126,11 @@ export const FoilTestimonial = ({
       develop.stop();
       tick?.stop();
     };
-  }, [inView, reduce, dot, counter, metric, quoteEnd]);
+  }, [reduce, dot, counter, metric, quoteEnd]);
 
   /* While nobody is touching it, the foil drifts slowly so the card never looks dead. */
   useAnimationFrame((time) => {
-    if (inView && !hover && !reduce) {
+    if (!hover && !reduce) {
       angle.set((time / 45) % 360);
     }
   });
@@ -163,7 +174,7 @@ export const FoilTestimonial = ({
   ) : null;
 
   return (
-    <div className={`relative mx-auto w-full max-w-[26rem] [perspective:1100px] ${className ?? ""}`} ref={ref}>
+    <div className={`relative mx-auto w-full max-w-[26rem] [perspective:1100px] ${className ?? ""}`}>
       <motion.div
         aria-label={`Testimonial from ${name}. Press to flip.`}
         aria-pressed={flipped}
@@ -188,7 +199,14 @@ export const FoilTestimonial = ({
         tabIndex={0}
       >
         {/* ---------- front ---------- */}
-        <div className="bg-card absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[1.75rem] border p-7 shadow-[0_30px_60px_-30px_rgb(0_0_0/0.45)] [backface-visibility:hidden]">
+        <div
+          className="bg-card absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[1.75rem] border p-7 shadow-[0_30px_60px_-30px_rgb(0_0_0/0.45)]"
+          style={{
+            WebkitBackfaceVisibility: "hidden",
+            backfaceVisibility: "hidden",
+            transform: "rotateY(0deg) translateZ(1px)",
+          }}
+        >
           <div className="flex flex-col gap-5">
             <div className="flex gap-1">
               {Array.from({ length: 5 }, (_, i) => (
@@ -201,7 +219,7 @@ export const FoilTestimonial = ({
                   <span className="relative inline-block whitespace-pre">
                     {word.hl && (
                       <motion.span
-                        animate={inView || reduce ? { scaleX: 1 } : {}}
+                        animate={{ scaleX: 1 }}
                         aria-hidden
                         className="bg-primary/25 absolute -inset-x-0.5 inset-y-0.5 origin-left rounded-sm"
                         initial={{ scaleX: reduce ? 1 : 0 }}
@@ -209,7 +227,7 @@ export const FoilTestimonial = ({
                       />
                     )}
                     <motion.span
-                      animate={inView || reduce ? { filter: "blur(0px)", opacity: 1, y: 0 } : {}}
+                      animate={{ filter: "blur(0px)", opacity: 1, y: 0 }}
                       className="relative inline-block"
                       initial={reduce ? false : { filter: "blur(6px)", opacity: 0, y: 10 }}
                       transition={{ delay: 0.3 + index * STEP, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
@@ -262,28 +280,46 @@ export const FoilTestimonial = ({
         {/* holographic edge, drawn only on the border ring */}
         <motion.div
           aria-hidden
-          className="pointer-events-none absolute -inset-px rounded-[1.75rem] opacity-100 mix-blend-normal [backface-visibility:hidden] dark:opacity-80"
+          className="pointer-events-none absolute -inset-px rounded-[1.75rem] opacity-100 mix-blend-normal dark:opacity-80"
           style={{
             "--a": edge,
+            WebkitBackfaceVisibility: "hidden",
             WebkitMask: "linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0)",
             WebkitMaskComposite: "xor",
+            backfaceVisibility: "hidden",
             background:
               "conic-gradient(from var(--a), #7dd3fc, #a7f3d0, #fde68a, #fbcfe8, #c4b5fd, #7dd3fc)",
             mask: "linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0)",
             maskComposite: "exclude",
             padding: "2px",
+            transform: "rotateY(0deg) translateZ(2px)",
           } as never}
         />
 
         {/* ---------- back ---------- */}
         <div
-          className="bg-foreground text-background absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[1.75rem] p-7 [backface-visibility:hidden]"
-          style={{ transform: "rotateY(180deg)" }}
+          className="bg-foreground text-background absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[1.75rem] p-7"
+          style={{
+            WebkitBackfaceVisibility: "hidden",
+            backfaceVisibility: "hidden",
+            transform: "rotateY(180deg) translateZ(1px)",
+          }}
         >
           <div aria-hidden className="absolute inset-0 opacity-[0.12]" style={{ backgroundImage: "radial-gradient(currentColor 1px, transparent 1.2px)", backgroundSize: "14px 14px" }} />
-          <p className="relative font-mono text-[11px] tracking-[0.18em] uppercase opacity-60">Verified result</p>
+          <p className="relative font-mono text-[11px] tracking-[0.18em] uppercase opacity-60">
+            {back?.eyebrow ?? "Verified result"}
+          </p>
           <div className="relative">
-            {metric ? (
+            {back?.headline || back?.body ? (
+              <>
+                {back.headline && (
+                  <p className="text-3xl leading-tight font-semibold tracking-tight">{back.headline}</p>
+                )}
+                {back.body && (
+                  <p className={`${back.headline ? "mt-3" : ""} text-sm leading-relaxed opacity-80`}>{back.body}</p>
+                )}
+              </>
+            ) : metric ? (
               <>
                 <p className="text-6xl font-semibold tracking-tight tabular-nums">
                   {metric.prefix}
@@ -297,8 +333,7 @@ export const FoilTestimonial = ({
             )}
           </div>
           <p className="relative text-sm opacity-60">
-            {name}
-            {company ? `, ${company}` : ""}. Press to flip back.
+            {back?.footer ?? `${name}${company ? `, ${company}` : ""}. Tap to flip back.`}
           </p>
         </div>
       </motion.div>
@@ -307,7 +342,7 @@ export const FoilTestimonial = ({
 };
 
 export interface FoilTestimonialDeckProps {
-  /** Milliseconds between automatic turns. 0 turns it off. */
+  /** Milliseconds between automatic turns. 0 turns it off. Defaults to 4500ms. */
   autoPlay?: number;
   className?: string;
   items: Omit<FoilTestimonialProps, "className">[];
@@ -317,9 +352,9 @@ const DECK_SPRING = { damping: 26, mass: 0.9, stiffness: 170, type: "spring" } a
 
 /**
  * Several testimonials as a deck. The front card is fully interactive, the others fan out behind it
- * in depth. Flick sideways, press the arrow keys, use the dots, or tap a side card to bring it forward.
+ * in depth. Loops automatically by default; flick sideways, press the arrow keys, use the dots, or tap a side card.
  */
-export const FoilTestimonialDeck = ({ autoPlay = 0, className, items }: FoilTestimonialDeckProps) => {
+export const FoilTestimonialDeck = ({ autoPlay = 4500, className, items }: FoilTestimonialDeckProps) => {
   const reduce = useReducedMotion() ?? false;
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -384,11 +419,12 @@ export const FoilTestimonialDeck = ({ autoPlay = 0, className, items }: FoilTest
           const offset = ((index - active + count + half) % count) - half;
           const distance = Math.abs(offset);
           const front = offset === 0;
+          const hidden = distance > 2 || (count % 2 === 0 && offset === -half);
           return (
             <motion.div
               animate={{
-                filter: front ? "blur(0px)" : "blur(1.5px)",
-                opacity: distance > 2 ? 0 : 1 - distance * 0.2,
+                filter: front ? "none" : "blur(1.5px)",
+                opacity: hidden ? 0 : 1 - distance * 0.2,
                 rotateY: reduce ? 0 : -offset * 24,
                 scale: 1 - Math.min(distance, 3) * 0.09,
                 x: `${offset * 62}%`,
@@ -398,11 +434,11 @@ export const FoilTestimonialDeck = ({ autoPlay = 0, className, items }: FoilTest
               className="absolute inset-x-0 top-1 mx-auto w-[min(26rem,84vw)]"
               initial={false}
               key={`${item.name}-${index}`}
-              style={{ pointerEvents: distance > 2 ? "none" : "auto", transformStyle: "preserve-3d", zIndex: 10 - distance }}
+              style={{ pointerEvents: hidden ? "none" : "auto", transformStyle: "preserve-3d", zIndex: 10 - distance }}
               transition={reduce ? { duration: 0 } : DECK_SPRING}
             >
               <FoilTestimonial {...item} />
-              {!front && distance <= 2 && (
+              {!front && !hidden && (
                 <button
                   aria-label={`Show testimonial from ${item.name}`}
                   className="absolute inset-0 z-20 cursor-pointer rounded-[1.75rem]"

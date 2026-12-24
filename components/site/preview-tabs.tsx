@@ -83,12 +83,19 @@ const ViewportStage = ({
         )}
         <div
           className={cn(
-            "@container overflow-hidden [&>.preview-stage]:rounded-none [&>.preview-stage]:border-0",
-            isMobile ? "rounded-[1.6rem] border" : "rounded-xl border"
+            "@container overscroll-contain overflow-x-hidden overflow-y-auto [&>.preview-stage]:min-h-full [&>.preview-stage]:rounded-none [&>.preview-stage]:border-0",
+            isMobile
+              ? "h-[680px] max-h-[76vh] rounded-[1.6rem] border"
+              : "h-[720px] max-h-[80vh] rounded-xl border"
           )}
         >
           {children}
         </div>
+        {isMobile && (
+          <div className="flex items-center justify-center py-1.5" aria-hidden="true">
+            <span className="h-1 w-24 rounded-full bg-foreground/20" />
+          </div>
+        )}
       </motion.div>
     </div>
   );

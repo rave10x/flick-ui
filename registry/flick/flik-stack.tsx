@@ -214,13 +214,19 @@ const DefaultCardBody = ({
   const isMinimal = variant === "minimal";
   const hasImage = Boolean(item.image);
 
-  // Full-bleed immersive photo card (Aceternity / React Bits style)
+  // Full-bleed immersive obsidian glass photo card
   if (hasImage && !isCompact && !isMinimal) {
     return (
       <div
-        className="relative flex size-full flex-col justify-between overflow-hidden bg-slate-950 text-white"
+        className="relative flex size-full flex-col justify-between overflow-hidden bg-[#0B0D12] text-white ring-1 ring-white/15 ring-inset"
         style={{ transformStyle: "preserve-3d" }}
       >
+        {/* Top metallic specular rim */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-4 top-0 z-20 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"
+        />
+
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           alt={item.imageAlt ?? item.title ?? ""}
@@ -229,10 +235,10 @@ const DefaultCardBody = ({
           src={item.image}
         />
 
-        {/* Editorial dark gradient scrim for crisp legibility */}
+        {/* Soft cinematic vignette & obsidian reflection */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/20"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06070A]/95 via-[#06070A]/30 to-white/[0.04]"
         />
 
         {/* Top row floating slightly in 3D Z-space */}
@@ -1058,7 +1064,7 @@ const ExpandedCardModal = ({
       animate={{ opacity: 1 }}
       aria-label={item.title ?? "Expanded card"}
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#06070A]/65 p-4 backdrop-blur-sm sm:p-6"
       exit={{ opacity: 0 }}
       initial={{ opacity: 0 }}
       onClick={(event) => {
@@ -1085,13 +1091,13 @@ const ExpandedCardModal = ({
         transition={{ duration: 0.22, ease: EASE_OUT }}
       >
         <div className="flex items-center justify-between border-b px-5 py-3.5">
-          <span className="text-muted-foreground font-mono text-xs">
+          <span className="text-muted-foreground font-mono text-xs tabular-nums">
             {positionLabel}
           </span>
           <div className="flex items-center gap-1.5">
             <button
               aria-label="Previous card"
-              className="hover:bg-accent text-muted-foreground hover:text-foreground grid size-8 cursor-pointer place-items-center rounded-lg border transition-colors outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              className="hover:bg-accent text-muted-foreground hover:text-foreground grid size-8 cursor-pointer place-items-center rounded-lg border transition-all outline-none focus-visible:ring-2 focus-visible:ring-[#386BFF] active:scale-95"
               onClick={onPrev}
               type="button"
             >
@@ -1099,7 +1105,7 @@ const ExpandedCardModal = ({
             </button>
             <button
               aria-label="Next card"
-              className="hover:bg-accent text-muted-foreground hover:text-foreground grid size-8 cursor-pointer place-items-center rounded-lg border transition-colors outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              className="hover:bg-accent text-muted-foreground hover:text-foreground grid size-8 cursor-pointer place-items-center rounded-lg border transition-all outline-none focus-visible:ring-2 focus-visible:ring-[#386BFF] active:scale-95"
               onClick={onNext}
               type="button"
             >
@@ -1107,7 +1113,7 @@ const ExpandedCardModal = ({
             </button>
             <button
               aria-label="Close expanded card"
-              className="hover:bg-accent text-muted-foreground hover:text-foreground ml-1 grid size-8 cursor-pointer place-items-center rounded-lg border transition-colors outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              className="hover:bg-accent text-muted-foreground hover:text-foreground ml-1 grid size-8 cursor-pointer place-items-center rounded-lg border transition-all outline-none focus-visible:ring-2 focus-visible:ring-[#386BFF] active:scale-95"
               onClick={onClose}
               ref={closeButtonRef}
               type="button"
@@ -1513,21 +1519,21 @@ export const FlikStack = ({
         </div>
       </div>
 
-      {/* Accessible alternative controls */}
+      {/* Floating showcase toolbar */}
       {showControls && items.length > 0 && (
-        <div className="bg-card/80 flex flex-wrap items-center justify-center gap-1.5 rounded-full border px-2.5 py-1.5 shadow-sm">
+        <div className="bg-card/95 flex flex-wrap items-center justify-center gap-1 rounded-full border p-1 shadow-[0_8px_24px_-12px_rgba(17,19,24,0.2)] backdrop-blur-md">
           <button
             aria-label="Previous card"
-            className="hover:bg-accent text-foreground inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-35 outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            className="hover:bg-accent text-foreground inline-flex h-8 cursor-pointer items-center gap-1 rounded-full px-3 text-xs font-medium transition-all outline-none focus-visible:ring-2 focus-visible:ring-[#386BFF] active:scale-95 disabled:cursor-not-allowed disabled:opacity-35"
             disabled={!loop && dismissedCount === 0}
             onClick={handlePrev}
             type="button"
           >
             <ChevronLeftIcon className="size-3.5" />
-            Prev
+            <span>Prev</span>
           </button>
 
-          <span className="text-muted-foreground min-w-10 text-center font-mono text-[11px] tabular-nums">
+          <span className="text-muted-foreground min-w-11 text-center font-mono text-[11px] tabular-nums">
             {isExhausted
               ? `${items.length}/${items.length}`
               : `${currentIndex + 1}/${items.length}`}
@@ -1535,39 +1541,41 @@ export const FlikStack = ({
 
           <button
             aria-label="Dismiss top card"
-            className="hover:bg-accent text-foreground inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-35 outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            className="hover:bg-accent text-foreground inline-flex h-8 cursor-pointer items-center gap-1 rounded-full px-3 text-xs font-medium transition-all outline-none focus-visible:ring-2 focus-visible:ring-[#386BFF] active:scale-95 disabled:cursor-not-allowed disabled:opacity-35"
             disabled={isExhausted}
             onClick={() => triggerDismiss(1)}
             type="button"
           >
-            {loop ? "Next" : "Swipe"}
+            <span>{loop ? "Next" : "Swipe"}</span>
             <ChevronRightIcon className="size-3.5" />
           </button>
+
+          <span aria-hidden="true" className="bg-border mx-0.5 h-4 w-px" />
 
           {enableExpand && !isExhausted && (
             <button
               aria-label="Expand active card"
-              className="hover:bg-accent text-foreground inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 text-xs font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              className="hover:bg-accent text-foreground inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-medium transition-all outline-none focus-visible:ring-2 focus-visible:ring-[#386BFF] active:scale-95"
               onClick={() => openExpand(currentIndex)}
               type="button"
             >
               <ExpandIcon className="size-3.5" />
-              Inspect
+              <span>Inspect</span>
             </button>
           )}
 
           <button
             aria-label={loop ? "Jump to start" : "Reset card stack"}
-            className="hover:bg-accent text-muted-foreground hover:text-foreground inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 text-xs font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            className="hover:bg-accent text-muted-foreground hover:text-foreground inline-flex size-8 cursor-pointer items-center justify-center rounded-full transition-all outline-none focus-visible:ring-2 focus-visible:ring-[#386BFF] active:scale-95"
             onClick={handleReset}
+            title="Reset"
             type="button"
           >
             {loop ? (
-              <ShuffleIcon className="size-3" />
+              <ShuffleIcon className="size-3.5" />
             ) : (
-              <RotateCcwIcon className="size-3" />
+              <RotateCcwIcon className="size-3.5" />
             )}
-            Reset
           </button>
         </div>
       )}

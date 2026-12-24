@@ -4,7 +4,9 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
 export interface RailCard {
+  href?: string;
   image?: string;
+  tag?: string;
   text: string;
   title: string;
 }
@@ -20,7 +22,13 @@ const CARDS: RailCard[] = [
 const TONES = ["from-teal-800 to-slate-900", "from-blue-800 to-slate-900", "from-sky-700 to-slate-900", "from-slate-600 to-slate-900", "from-blue-700 to-sky-900"];
 
 /** Vertical scroll pans a row of tall photo cards sideways while the section stays pinned. */
-export default function HorizontalRail({ cards = CARDS }: { cards?: RailCard[] }) {
+export default function HorizontalRail({
+  cards = CARDS,
+  heading = "Spaces we love",
+}: {
+  cards?: RailCard[];
+  heading?: string;
+}) {
   const ref = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const [distance, setDistance] = useState(0);
@@ -41,10 +49,10 @@ export default function HorizontalRail({ cards = CARDS }: { cards?: RailCard[] }
   }, []);
 
   return (
-    <section className="relative bg-slate-950 text-white" ref={ref} style={{ height: `calc(${distance}px + 100svh)` }}>
+    <section className="relative bg-slate-950 text-white" ref={ref} style={{ height: `calc(${Math.max(distance, 400)}px + 100svh)` }}>
       <div className="sticky top-(--flick-sticky-top,0px) flex h-[calc(100svh-var(--flick-sticky-top,0px))] flex-col justify-center gap-8 overflow-hidden">
         <h2 className="px-6 text-[clamp(2.25rem,1.2rem+4vw,4.5rem)] leading-none font-bold tracking-[-0.035em] md:px-10">
-          Spaces we love
+          {heading}
         </h2>
         <motion.div className="flex w-max gap-5 px-6 md:px-10" ref={track} style={{ x }}>
           {cards.map((card, index) => (

@@ -1,6 +1,6 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
-import { DM_Sans, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Inter } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 
@@ -11,9 +11,14 @@ import { ScrollProgress } from "@/registry/flick/scroll-progress";
 import { Toaster } from "@/registry/flick/toast";
 import type { ReactNode } from "react";
 
-const dmSans = DM_Sans({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-dm-sans",
+  variable: "--font-inter",
+});
+
+const geist = Geist({
+  subsets: ["latin"],
+  variable: "--font-geist",
 });
 
 const geistMono = Geist_Mono({
@@ -22,7 +27,7 @@ const geistMono = Geist_Mono({
 });
 
 const THEME_SCRIPT =
-  "try{if(localStorage.getItem('flick-theme')==='light')document.documentElement.classList.remove('dark');else document.documentElement.classList.add('dark')}catch(e){}";
+  "try{if(localStorage.getItem('flick-theme')==='dark')document.documentElement.classList.add('dark');else document.documentElement.classList.remove('dark')}catch(e){}";
 
 const googleVerification =
   process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ??
@@ -41,7 +46,7 @@ export const metadata: Metadata = {
 
 const RootLayout = ({ children }: { children: ReactNode }) => (
   <html
-    className={`${dmSans.variable} ${geistMono.variable} dark h-full antialiased`}
+    className={`${inter.variable} ${geist.variable} ${geistMono.variable} h-full antialiased`}
     lang="en"
     suppressHydrationWarning
   >

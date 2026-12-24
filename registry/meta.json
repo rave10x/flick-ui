@@ -159,10 +159,31 @@
   {
     "slug": "hold-button",
     "title": "Hold Button",
-    "description": "Press and hold to confirm. Release early and it springs back.",
+    "description": "Press and hold to confirm with a liquid wave fill, rising bubbles, and progress ring.",
     "category": "Controls",
     "dependencies": [
-      "motion"
+      "motion",
+      "lucide-react"
+    ]
+  },
+  {
+    "slug": "hold-radial-button",
+    "title": "Hold Radial Button",
+    "description": "Press and hold to bloom a radial ink fill directly from the pointer coordinates.",
+    "category": "Controls",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ]
+  },
+  {
+    "slug": "hold-kinetic-button",
+    "title": "Hold Kinetic Button",
+    "description": "Press and hold to sweep animated diagonal tension stripes with a laser leading edge.",
+    "category": "Controls",
+    "dependencies": [
+      "motion",
+      "lucide-react"
     ]
   },
   {
@@ -770,6 +791,46 @@
     "category": "Data & media",
     "dependencies": [
       "motion"
+    ]
+  },
+  {
+    "slug": "product-swatch-card",
+    "title": "Product Swatch Card",
+    "description": "Editorial product card with hover image swap, live color swatches, wishlist pop, and quick-add confirmation.",
+    "category": "E-Commerce",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ]
+  },
+  {
+    "slug": "cart-quantity-stepper",
+    "title": "Cart Quantity Stepper",
+    "description": "Tactile quantity stepper with directional digit flip and delete-on-minimum morph.",
+    "category": "E-Commerce",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ]
+  },
+  {
+    "slug": "shipping-progress-bar",
+    "title": "Shipping Progress Bar",
+    "description": "Animated free-shipping threshold bar with glowing leading edge and unlocked celebration state.",
+    "category": "E-Commerce",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ]
+  },
+  {
+    "slug": "commerce-story-strip",
+    "title": "Commerce Story Strip",
+    "description": "Circular category and live-drop story strip with gradient ring, LIVE badge, and spring hover lift.",
+    "category": "E-Commerce",
+    "dependencies": [
+      "motion",
+      "lucide-react"
     ]
   }
 ]

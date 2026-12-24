@@ -1,7 +1,8 @@
 "use client";
 
 import { animate, motion, useMotionValue, useTransform } from "motion/react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
+import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -20,8 +21,9 @@ export interface ElasticTabsProps {
 
 const FAST = { damping: 26, stiffness: 520, type: "spring" } as const;
 const SLOW = { damping: 24, stiffness: 150, type: "spring" } as const;
+const PILL_SPRING = { damping: 30, stiffness: 420, type: "spring" } as const;
 
-/** Tabs with an underline that stretches: the leading edge leaps, the trailing edge follows. */
+/** Tabs with an elastic underline that stretches between selections and a hover ghost pill. */
 export const ElasticTabs = ({
   className,
   defaultValue,
@@ -29,7 +31,9 @@ export const ElasticTabs = ({
   onValueChange,
   tabs,
 }: ElasticTabsProps) => {
+  const id = useId();
   const [value, setValue] = useState(defaultValue ?? tabs[0]?.value);
+  const [hovered, setHovered] = useState<string | null>(null);
   const refs = useRef<Record<string, HTMLButtonElement | null>>({});
   const left = useMotionValue(0);
   const right = useMotionValue(0);
@@ -61,38 +65,75 @@ export const ElasticTabs = ({
     ready.current = true;
   }, [place, value]);
 
+  const select = (next: string) => {
+    setValue(next);
+    onValueChange?.(next);
+  };
+
+  const onKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    const idx = tabs.findIndex((t) => t.value === value);
+    if (idx === -1) return;
+    let nextIdx: number | null = null;
+    if (event.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
+    else if (event.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
+    else if (event.key === "Home") nextIdx = 0;
+    else if (event.key === "End") nextIdx = tabs.length - 1;
+    if (nextIdx !== null) {
+      event.preventDefault();
+      const target = tabs[nextIdx];
+      select(target.value);
+      refs.current[target.value]?.focus();
+    }
+  };
+
   return (
     <div
       aria-label="Tabs"
-      className={cn("relative flex w-fit gap-1 border-b", className)}
+      className={cn("relative flex w-fit gap-1 border-b pb-1", className)}
+      onKeyDown={onKeyDown}
+      onPointerLeave={() => setHovered(null)}
       role="tablist"
     >
-      {tabs.map((tab) => (
-        <button
-          aria-selected={value === tab.value}
-          className={cn(
-            "relative cursor-pointer px-4 py-3 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-blue-500",
-            value === tab.value
-              ? "text-foreground"
-              : "text-muted-foreground hover:text-foreground"
-          )}
-          key={tab.value}
-          onClick={() => {
-            setValue(tab.value);
-            onValueChange?.(tab.value);
-          }}
-          ref={(node) => {
-            refs.current[tab.value] = node;
-          }}
-          role="tab"
-          type="button"
-        >
-          {tab.label}
-        </button>
-      ))}
+      {tabs.map((tab) => {
+        const isActive = value === tab.value;
+        const isHovered = hovered === tab.value;
+        return (
+          <button
+            aria-selected={isActive}
+            className={cn(
+              "relative cursor-pointer rounded-lg px-3.5 py-2 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-blue-500 active:scale-[0.98]",
+              isActive
+                ? "text-foreground"
+                : "text-muted-foreground hover:text-foreground"
+            )}
+            key={tab.value}
+            onClick={() => select(tab.value)}
+            onPointerEnter={() => setHovered(tab.value)}
+            ref={(node) => {
+              refs.current[tab.value] = node;
+            }}
+            role="tab"
+            tabIndex={isActive ? 0 : -1}
+            type="button"
+          >
+            {isHovered && (
+              <motion.span
+                aria-hidden="true"
+                className="bg-muted/70 absolute inset-0 -z-10 rounded-lg"
+                layoutId={`${id}-hover-pill`}
+                transition={PILL_SPRING}
+              />
+            )}
+            <span className="relative">{tab.label}</span>
+          </button>
+        );
+      })}
       <motion.span
         aria-hidden="true"
-        className={cn("absolute -bottom-px h-0.5 rounded-full", indicatorClassName)}
+        className={cn(
+          "absolute -bottom-px h-0.5 rounded-full shadow-[0_0_8px_rgba(37,99,235,0.45)]",
+          indicatorClassName
+        )}
         style={{ left, width }}
       />
     </div>

@@ -14,7 +14,15 @@ type Device = keyof typeof DEVICES;
 const TONES = ["from-sky-500 to-blue-700", "from-emerald-500 to-teal-700", "from-amber-500 to-orange-700", "from-rose-500 to-pink-700", "from-violet-500 to-indigo-700", "from-lime-500 to-green-700"];
 
 /** One small site shown in a phone, tablet and desktop frame. The frame resizes with a spring and the layout inside truly reflows. */
-export default function DeviceSwitcher({ images = [] }: { images?: string[] }) {
+export default function DeviceSwitcher({
+  eyebrow = "Interactive mock-up",
+  heading = "Responsive, at a tap",
+  images = [],
+}: {
+  eyebrow?: string;
+  heading?: string;
+  images?: string[];
+}) {
   const [device, setDevice] = useState<Device>("desktop");
   const spec = DEVICES[device];
   const cards = device === "phone" ? 2 : device === "tablet" ? 4 : 6;
@@ -22,8 +30,8 @@ export default function DeviceSwitcher({ images = [] }: { images?: string[] }) {
   return (
     <section className="bg-slate-950 px-4 py-16 text-white sm:px-6 sm:py-24">
       <div className="mx-auto max-w-3xl text-center">
-        <p className="font-mono text-xs tracking-[0.18em] text-sky-300 uppercase">Interactive mock-up</p>
-        <h2 className="mt-3 text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.04em]">Responsive, at a tap</h2>
+        <p className="font-mono text-xs tracking-[0.18em] text-sky-300 uppercase">{eyebrow}</p>
+        <h2 className="mt-3 text-[clamp(2rem,1.2rem+3.5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-0.04em]">{heading}</h2>
         <div className="mt-6 inline-flex rounded-full border border-white/15 bg-white/5 p-1" role="tablist">
           {(Object.keys(DEVICES) as Device[]).map((id) => (
             <button

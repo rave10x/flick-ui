@@ -21,12 +21,17 @@ const NAV = [
 const NAV_SPRING = { damping: 32, mass: 0.65, stiffness: 420, type: "spring" } as const;
 
 const Mark = () => (
-  <span className="relative inline-flex size-7 items-center justify-center rounded-lg">
+  <motion.span
+    className="relative inline-flex size-7 items-center justify-center rounded-lg shadow-[0_2px_8px_-2px_rgba(56,107,255,0.4)]"
+    transition={NAV_SPRING}
+    whileHover={{ scale: 1.04 }}
+    whileTap={{ scale: 0.96 }}
+  >
     <svg aria-hidden className="size-7" viewBox="0 0 24 24">
-      <rect fill="#2563eb" height="24" rx="7" width="24" />
+      <rect fill="#386BFF" height="24" rx="7" width="24" />
       <path d="M7 6h9M7 12h6M7 18h3" stroke="white" strokeLinecap="round" strokeWidth="2.2" />
     </svg>
-  </span>
+  </motion.span>
 );
 
 export const SiteHeader = () => {
@@ -53,7 +58,7 @@ export const SiteHeader = () => {
 
           <nav
             aria-label="Primary navigation"
-            className="bg-muted/45 relative hidden items-center gap-0.5 rounded-full border p-1 md:flex"
+            className="bg-muted/45 relative hidden items-center gap-0.5 rounded-full border p-1 lg:flex"
             onPointerLeave={() => setHovered(null)}
           >
             {NAV.map((item) => {
@@ -90,19 +95,21 @@ export const SiteHeader = () => {
           <ThemeToggle />
 
           <DirectionalButton
-            className="hidden h-9 rounded-full px-4 text-xs font-semibold sm:inline-flex"
+            activeTextClassName="text-white"
+            className="bg-foreground text-background hidden h-9 rounded-full border-0 px-4 text-xs font-semibold sm:inline-flex"
+            fillClassName="bg-[#386BFF]"
             onClick={() => router.push("/components/flik-stack")}
           >
-            <span className="inline-flex items-center gap-1.5">
+            <span className="group/cta inline-flex items-center gap-1.5">
               Get started
-              <ArrowRightIcon className="size-3.5" />
+              <ArrowRightIcon className="size-3.5 transition-transform duration-200 group-hover/cta:translate-x-0.5" />
             </span>
           </DirectionalButton>
 
           <button
             aria-expanded={menuOpen}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
-            className="bg-background hover:bg-accent inline-flex size-9 items-center justify-center rounded-lg border transition-colors md:hidden"
+            className="bg-background hover:bg-accent inline-flex size-9 items-center justify-center rounded-lg border transition-colors lg:hidden"
             onClick={() => setMenuOpen((v) => !v)}
             type="button"
           >
@@ -116,7 +123,7 @@ export const SiteHeader = () => {
           <motion.nav
             animate={{ height: "auto", opacity: 1 }}
             aria-label="Mobile navigation"
-            className="bg-background/95 overflow-hidden border-t backdrop-blur-xl md:hidden"
+            className="bg-background/95 overflow-hidden border-t backdrop-blur-xl lg:hidden"
             exit={{ height: 0, opacity: 0 }}
             initial={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
